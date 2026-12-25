@@ -6,7 +6,7 @@ import { claimedJoint, leavesOf, probabilityText, readProbability } from './prob
 import type { ProbabilityTreeData, ProbabilityTreeNode } from './types.js';
 import { MAX_DEPTH, MAX_LEAVES } from './limits.js';
 
-export const PROBABILITY_TREE_FIELDS: readonly DomainFieldSpec[] = [{ name: 'root', kind: 'object', required: true }];
+export const probabilityTreeSchema: readonly DomainFieldSpec[] = [{ name: 'root', kind: 'object', required: true }];
 
 export function validateProbabilityTree(input: unknown): readonly ContractIssue[] {
   const issues: IssueList = [];

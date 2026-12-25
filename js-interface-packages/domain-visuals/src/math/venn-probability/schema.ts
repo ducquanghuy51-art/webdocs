@@ -5,7 +5,7 @@ import { formatNumberVi } from '../shared/math-text.js';
 import type { VennProbabilityData } from './types.js';
 import { vennNumbers } from './values.js';
 
-export const VENN_PROBABILITY_FIELDS: readonly DomainFieldSpec[] = [{ name: 'sets', kind: 'array', required: true }];
+export const vennProbabilitySchema: readonly DomainFieldSpec[] = [{ name: 'sets', kind: 'array', required: true }];
 
 export function validateVennProbability(input: unknown): readonly ContractIssue[] {
   const issues: IssueList = [];

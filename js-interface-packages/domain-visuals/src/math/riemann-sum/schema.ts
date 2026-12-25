@@ -6,7 +6,7 @@ import { integrate, partition, toFunction } from './sums.js';
 import type { RiemannSumData } from './types.js';
 import { MAX_PIECES } from './limits.js';
 
-export const RIEMANN_SUM_FIELDS: readonly DomainFieldSpec[] = [
+export const riemannSumSchema: readonly DomainFieldSpec[] = [
   { name: 'a', kind: 'number', required: true },
   { name: 'b', kind: 'number', required: true },
   { name: 'n', kind: 'number', required: true },

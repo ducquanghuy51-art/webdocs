@@ -26,10 +26,10 @@ import { hypothesisTestStageSchema } from '../charts/hypothesis-test-stage/schem
 import { discretePMFChartSchema } from '../charts/discrete-pmf-chart/schema.js';
 import { summaryStatsPanelSchema } from '../charts/summary-stats-panel/schema.js';
 import { contingencyTableSchema } from '../charts/contingency-table/schema.js';
-import { UNIT_CIRCLE_FIELDS } from '../math/unit-circle/schema.js';
-import { RIEMANN_SUM_FIELDS } from '../math/riemann-sum/schema.js';
-import { STEP_DERIVATION_BOARD_FIELDS } from '../math/step-derivation-board/schema.js';
-import { VECTOR_FIELD_2D_FIELDS } from '../math/vector-field-2d/schema.js';
+import { unitCircleSchema } from '../math/unit-circle/schema.js';
+import { riemannSumSchema } from '../math/riemann-sum/schema.js';
+import { stepDerivationBoardSchema } from '../math/step-derivation-board/schema.js';
+import { vectorField2DSchema } from '../math/vector-field-2d/schema.js';
 import { waveInterferenceSchema } from '../physics/wave-interference/schema.js';
 import { springOscillatorSchema } from '../physics/spring-oscillator/schema.js';
 import { collisionTrackSchema } from '../physics/collision-track/schema.js';
@@ -38,8 +38,8 @@ import { reactionKineticsPlotSchema } from '../chemistry/reaction-kinetics-plot/
 import { codeWindowSchema } from '../code/code-window/schema.js';
 import { codeDiffSchema } from '../code/code-diff/schema.js';
 import { traceTableSchema } from '../code/trace-table/schema.js';
-import { PROBABILITY_TREE_FIELDS } from '../math/probability-tree/schema.js';
-import { VENN_PROBABILITY_FIELDS } from '../math/venn-probability/schema.js';
+import { probabilityTreeSchema } from '../math/probability-tree/schema.js';
+import { vennProbabilitySchema } from '../math/venn-probability/schema.js';
 import { phasorDiagramSchema } from '../physics/phasor-diagram/schema.js';
 import { nuclearDecayCurveSchema } from '../physics/nuclear-decay-curve/schema.js';
 import { hessCycleDiagramSchema } from '../chemistry/hess-cycle-diagram/schema.js';
@@ -94,10 +94,10 @@ export const DOMAIN_VISUAL_SCHEMAS: Readonly<Record<string, readonly DomainField
   SummaryStatsPanelView: summaryStatsPanelSchema,
   ContingencyTableView: contingencyTableSchema,
   // Wave 3 — Math (+4)
-  UnitCircleView: UNIT_CIRCLE_FIELDS,
-  RiemannSumView: RIEMANN_SUM_FIELDS,
-  StepDerivationBoardView: STEP_DERIVATION_BOARD_FIELDS,
-  VectorField2DView: VECTOR_FIELD_2D_FIELDS,
+  UnitCircleView: unitCircleSchema,
+  RiemannSumView: riemannSumSchema,
+  StepDerivationBoardView: stepDerivationBoardSchema,
+  VectorField2DView: vectorField2DSchema,
   // Wave 3 — Physics (+3)
   WaveInterferenceView: waveInterferenceSchema,
   SpringOscillatorView: springOscillatorSchema,
@@ -110,8 +110,8 @@ export const DOMAIN_VISUAL_SCHEMAS: Readonly<Record<string, readonly DomainField
   CodeDiffView: codeDiffSchema,
   TraceTableView: traceTableSchema,
   // Wave 4 — Math (+2), Physics (+2), Chemistry (+1), Charts (+3)
-  ProbabilityTreeView: PROBABILITY_TREE_FIELDS,
-  VennProbabilityView: VENN_PROBABILITY_FIELDS,
+  ProbabilityTreeView: probabilityTreeSchema,
+  VennProbabilityView: vennProbabilitySchema,
   PhasorDiagramView: phasorDiagramSchema,
   NuclearDecayCurveView: nuclearDecayCurveSchema,
   HessCycleDiagramView: hessCycleDiagramSchema,

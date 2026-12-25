@@ -7,7 +7,7 @@ import type { UnitCircleData } from './types.js';
 import { MAX_ANGLE } from './limits.js';
 import { labelDegrees, normalizeDeg, trigValue } from './values.js';
 
-export const UNIT_CIRCLE_FIELDS: readonly DomainFieldSpec[] = [{ name: 'angleDeg', kind: 'number', required: true }];
+export const unitCircleSchema: readonly DomainFieldSpec[] = [{ name: 'angleDeg', kind: 'number', required: true }];
 
 const FLAGS = ['showSin', 'showCos', 'showTan', 'showCotAxis'] as const;
 const KEYS = ['angleDeg', ...FLAGS, 'angleLabel', 'pointLabel', 'specialAngles'];

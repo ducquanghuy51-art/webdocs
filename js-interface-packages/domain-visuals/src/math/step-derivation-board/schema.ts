@@ -6,7 +6,7 @@ import { equationSides, numericSidesAgree, satisfies, statedSolution } from './c
 import type { StepDerivationBoardData } from './types.js';
 import { MAX_STEPS } from './limits.js';
 
-export const STEP_DERIVATION_BOARD_FIELDS: readonly DomainFieldSpec[] = [{ name: 'steps', kind: 'array', required: true }];
+export const stepDerivationBoardSchema: readonly DomainFieldSpec[] = [{ name: 'steps', kind: 'array', required: true }];
 
 export function validateStepDerivationBoard(input: unknown): readonly ContractIssue[] {
   const issues: IssueList = [];
