@@ -68,6 +68,9 @@
   /** Chữ nhìn thấy cùng vị trí, để so với dữ liệu đưa vào. */
   const texts = (root) => textRuns(root).map(({ text, rect }) => ({ text, x: rect.left, y: rect.top + rect.height / 2 }));
 
+  /** Màn hình còn đang nạp nội dung không. */
+  const loading = () => Boolean(document.querySelector('[data-ws-state="loading"]')) || textRuns(document.body).some((run) => /^Đang (tải|mở|dựng)/.test(run.text) && !run.element.closest(CODE));
+
   /** Nội dung có hiện, có sạch không. */
   function content(root) {
     const runs = textRuns(root);
@@ -138,7 +141,7 @@
       if (size < minFont[role] - 0.25) add(`font-${role}`, `${size.toFixed(1)}px "${clip(run.text, 28)}"`);
     }
 
-    const visible = runs.filter((run) => run.opacity >= 0.5).flatMap((run) => run.rects.map((rect) => ({ ...run, rect })));
+    const visible = runs.filter((run) => run.opacity >= 0.5 && !run.element.closest('[data-ws-offscreen]')).flatMap((run) => run.rects.map((rect) => ({ ...run, rect })));
     for (let i = 0; i < visible.length; i += 1) {
       for (let j = i + 1; j < visible.length; j += 1) {
         const a = visible[i];
@@ -150,6 +153,8 @@
         if (x * y > 0.25 * Math.min(a.rect.width * a.rect.height, b.rect.width * b.rect.height)) add('overlap', `"${clip(a.text, 20)}" × "${clip(b.text, 20)}"`);
       }
     }
+    // Cỡ chữ nhỏ nhất đứng đầu.
+    for (const [check, details] of Object.entries(found)) if (check.startsWith('font-')) details.sort((a, b) => parseFloat(a) - parseFloat(b));
     return Object.entries(found).map(([check, details]) => ({ check, count: details.length, detail: details.slice(0, 3).join(' · ') }));
   }
 
@@ -198,5 +203,5 @@
   veil.textContent = '*,*::before,*::after{color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;caret-color:transparent!important}svg text,svg tspan{fill:transparent!important;stroke:transparent!important}';
   const setTextHidden = (hidden) => (hidden ? document.head.append(veil) : veil.remove());
 
-  window.__gates = { texts, content, geometry, inks, setTextHidden, scaleOf };
+  window.__gates = { loading, texts, content, geometry, inks, setTextHidden, scaleOf };
 })();

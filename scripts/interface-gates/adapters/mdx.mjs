@@ -44,6 +44,12 @@ export class MdxBookAdapter extends ShellAdapter {
   }
 
   async openExample(page, item) {
+    // Người dùng đổi sách qua thư viện; nhảy thẳng từ sách này sang sách khác thì trang cũ còn gọi ảnh theo địa chỉ mới.
+    const book = (hash) => hash.split('/')[2];
+    if (book(await page.evaluate(() => location.hash)) !== book(item.hash)) {
+      await page.evaluate(() => (location.hash = '#/'));
+      await page.locator(SELECTORS.exampleStage).waitFor({ state: 'hidden' });
+    }
     await page.evaluate((hash) => (location.hash = hash), item.hash);
     await page.locator(SELECTORS.exampleStage).waitFor({ timeout: 8000 });
     await page.waitForFunction((stage) => !/^\s*Đang tải/.test(document.querySelector(stage).innerText) && document.querySelector(stage).innerText.length > 40, SELECTORS.exampleStage, { timeout: 8000 }).catch(() => {});

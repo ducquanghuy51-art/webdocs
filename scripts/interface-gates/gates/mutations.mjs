@@ -28,7 +28,7 @@ function findFile(dir, name) {
 }
 
 /**
- * Chín lỗi của rev-118, F-04. Mỗi dòng: tệp bị phá, cách phá, cổng phải báo đỏ và lý do phải nêu.
+ * Chín lỗi của rev-118, F-04, và lỗi F-01. Mỗi dòng: tệp bị phá, cách phá, cổng phải báo đỏ và lý do phải nêu.
  * `expect.check` và `expect.item` là lý do: báo đỏ vì chuyện khác không được tính.
  */
 const MUTATIONS = [
@@ -58,7 +58,7 @@ const MUTATIONS = [
     file: (dir) => path.join(dir, 'slidekit-studio/src/index.css'),
     change: (text) => `${text}\n.katex { color: transparent !important; }\n`,
     gate: ['theme'],
-    expect: { check: 'contrast-katex', item: 'template:concept-definition' },
+    expect: { check: 'contrast-katex', item: 'template:concept-definition', detail: 'thấp nhất 1.00' },
   },
   {
     id: 'example-throws',
@@ -91,6 +91,15 @@ const MUTATIONS = [
     expect: { check: 'app-blank', item: 'app' },
   },
   {
+    id: 'two-reacts-book',
+    title: 'Gỡ dedupe React của MDX-Book, bản build trắng trang (F-01)',
+    studio: 'mdx',
+    file: (dir) => path.join(dir, 'mdx-book-studio/vite.config.ts'),
+    change: (text) => text.replace(/dedupe: \[[^\]]*\],/, ''),
+    gate: ['open', '--mode', 'build'],
+    expect: { check: 'app-blank', item: 'app' },
+  },
+  {
     id: 'cross-domain-import',
     title: 'Import chéo môn viết trên nhiều dòng',
     studio: 'remotion',
@@ -113,9 +122,9 @@ const MUTATIONS = [
     title: 'Chữ 3 px trong template Remotion',
     studio: 'remotion',
     file: (dir) => findFile(path.join(dir, 'remotion-studio/src/lib/video/templates'), 'VideoConceptDefinitionScene'),
-    change: (text) => text.replace(/fontSize: ?[^,\n}]+/, 'fontSize: 3'),
+    change: (text) => text.replaceAll('fontSize={theme.typography.captionSize}', 'fontSize={3}'),
     gate: ['geometry'],
-    expect: { check: /^font-/, item: 'template:concept-definition', detail: ' 3.0px' },
+    expect: { check: /^font-/, item: 'template:concept-definition', detail: ': 3.0px' },
   },
 ];
 

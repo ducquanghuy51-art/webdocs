@@ -46,7 +46,7 @@ export async function runA11y({ adapter, browser, url, root, jobs, only }) {
           await adapter.open(page, url);
           await page.evaluate(axe);
           await SCREENS[name](page, adapter);
-          await page.waitForTimeout(adapter.settleMs);
+          await adapter.settle(page);
           for (const dark of [false, true]) {
             await page.setViewportSize({ width: 1440, height: 900 });
             await adapter.setShellDark(page, dark);

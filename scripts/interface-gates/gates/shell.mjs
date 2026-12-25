@@ -39,7 +39,8 @@ export async function runShell({ studios, browser, catalog, only }) {
           await page.locator(SELECTORS.scroll).evaluate((node) => (node.scrollTop = 0));
           await page.locator(SELECTORS.sidebarScroll).first().evaluate((node) => (node.scrollTop = 0));
           await page.mouse.move(700, 895);
-          await page.waitForTimeout(Math.max(300, adapter.settleMs));
+          await adapter.settle(page);
+          await page.waitForTimeout(150);
           if (OWN_GRID.has(name)) await page.locator(SELECTORS.grid).evaluateAll((nodes) => nodes.forEach((node) => node.setAttribute('data-gate-own', '')));
           captures.set(`${adapter.id}|${name}|${dark ? 'tối' : 'sáng'}`, {
             image: decodePng(await page.screenshot()),

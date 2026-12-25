@@ -14,7 +14,7 @@ node scripts/interface-gates/run.mjs <cổng> [--studio remotion|slidekit|mdx] [
 | `a11y` | axe WCAG 2 A và AA, khung sáng và tối, rộng 1440 và 390 px | APP-4 |
 | `theme` | Màu theo vai trò, tương phản chữ và công thức trên nền thật, ảnh trùng giữa hai theme | THM-3, 4, 5 |
 | `geometry` | Tràn, cắt, đè chữ, cỡ chữ ở kích thước thiết kế | DOM-4, TPL-2, mục 4.4 |
-| `mutations` | Cài 9 lỗi của rev-118 F-04 vào bản sao tạm, mỗi lỗi phải bị đúng cổng bắt đúng lý do | F-04 |
+| `mutations` | Cài 9 lỗi của rev-118 F-04 và lỗi F-01 vào bản sao tạm, mỗi lỗi phải bị đúng cổng bắt đúng lý do | F-01, F-04 |
 
 - `--only` nhận tên mục, có thể dùng dấu `*`, như in trong báo cáo: `template:concept-definition`, `domain:SignTableView`, `primitive:VennOverlapDiagram`, `example:block-samples`, `screen:overview`, `app`, hoặc mã lỗi cài thử như `venn-empty`.
 - `--mode build` luôn chạy lại `npm run build` của studio rồi mở bản build đó.

@@ -199,7 +199,10 @@ export class ShellAdapter {
     await page.locator(SELECTORS.exampleStage).waitFor({ timeout: 8000 });
   }
 
+  /** Chờ nội dung nạp theo nhu cầu hiện ra rồi đứng yên. Chữ "Đang tải" không phải là nội dung. */
   async settle(page) {
+    await page.waitForTimeout(50);
+    await page.waitForFunction(() => !window.__gates.loading(), null, { timeout: 20_000 });
     await page.waitForTimeout(this.settleMs);
   }
 
