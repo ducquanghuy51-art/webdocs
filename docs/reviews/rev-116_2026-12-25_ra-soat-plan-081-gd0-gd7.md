@@ -14,13 +14,13 @@
 
 GĐ0 và GĐ1 là bản ghi tại thời điểm làm, không chạy lại được. Các mục trình duyệt của GĐ4 và GĐ6 dựa vào cổng `browser`, không thử tay lại.
 
-## Chưa đạt
+## Chưa đạt lúc rà, đã sửa cùng ngày
 
-1. **CI chưa từng chạy.** `js-compute-gates.yml` chưa có trên `master` (nhánh mặc định), chưa có PR, và kích hoạt `push` ghi `main`. plan-084 ghi có kiểm tra ngân sách trong CI: đã bỏ tích.
-2. `remotion-studio`: `npm run build:libs` thất bại, 321 lỗi TS (215 TS6059, 106 TS2307). Lỗi có từ trước đợt cutover. Lệnh còn sinh tệp `.d.ts` và `dist` lẫn vào `src/lib`.
-3. `npm ci` ở `remotion-studio` và `slidekit-studio` lỗi ERESOLVE.
+1. CI chưa từng chạy vì workflow chưa có trên `master` và kích hoạt `push` ghi `main`. Đã sửa nhánh kích hoạt; job `gates` đạt trên [PR #1](https://github.com/ducquanghuy51-art/webdocs/pull/1). Kích hoạt khi push vào `master` chỉ được thấy sau khi merge.
+2. `remotion-studio`: `build:libs` thất bại với 321 lỗi TS do thư viện import vòng nhau. Nay sinh tệp kiểu trong một lần chạy, đầu ra ở `dist-libs/`.
+3. `npm ci` ở `remotion-studio` và `slidekit-studio` lỗi ERESOLVE. Đã nâng `esbuild` lên `^0.28.0`.
 
-Mục 2 và 3 không phải ô nào trong plan-081, nhưng ảnh hưởng tới việc dựng lại hai studio từ đầu.
+Sau khi sửa: `build:libs`, lint, test, build của `remotion-studio`; lint, test, build, `verify:lib`, `verify:geometry` của `slidekit-studio`; `verify:interface-symmetry` đều đạt.
 
 ## Không áp dụng vì không phát hành
 

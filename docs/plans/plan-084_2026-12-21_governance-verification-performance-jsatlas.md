@@ -1,6 +1,6 @@
 # Kế hoạch `plan-084`: API inventory, thứ tự guide-006, verification và performance JSAtlas
 
-- **Trạng thái:** ✅ Hoàn thành GĐ0–GĐ6 (2026-12-24); bằng chứng ở [rev-113](../reviews/rev-113_2026-12-24_nghiem-thu-plan-081-gd5.md) Rà lại 25/12/2026: còn mở việc CI chưa từng chạy ([rev-116](../reviews/rev-116_2026-12-25_ra-soat-plan-081-gd0-gd7.md)).
+- **Trạng thái:** ✅ Hoàn thành GĐ0–GĐ6 (2026-12-24); bằng chứng ở [rev-113](../reviews/rev-113_2026-12-24_nghiem-thu-plan-081-gd5.md)
 - **Ngày tạo:** 2026-12-21
 - **Phạm vi:** scripts/CI, package API manifests, JSAtlas sync/order, test toolchain, bundle and route budgets; runtime output/UI implementation thuộc plan-082/083
 - **Tiền nhiệm (Trước đó):** [rev-110 — Kiểm toán chuẩn hóa 12 package](../reviews/rev-110_2026-12-21_kiem-toan-chuan-hoa-toan-bo-12-goi-jsatlas.md) · [plan-081 — Chương trình tổng](plan-081_2026-12-21_chuong-trinh-chuan-hoa-triet-de-jsatlas-12-goi.md)
@@ -60,7 +60,7 @@ Tạo các gate độc lập chứng minh package exports, public API inventory,
 - [x] Chốt budgets có evidence: initial JS ≤500 kB raw (align Vite current warning threshold); lazy package/domain chunks ≤500 kB raw hoặc phải tách; gzip budget theo measured baseline và product target; ghi exception owner/expiry.
 - [x] Đánh giá root 786.89 kB và FastCalc 624.26 kB: split heavy registry/compiler/compute modules, avoid importing 12 packages when loading shell, preserve tree-shaking and lazy library loading.
 - [x] Measure before/after using identical build/runtime/browser, record raw/gzip and route-level requests; no claim from minified size alone.
-- [ ] Add CI bundle budget checker and failure when new build crosses threshold without reviewed exception. *Bỏ tích 25/12/2026: bộ kiểm tra ngân sách chạy và đạt trên máy, nhưng workflow CI chưa từng chạy ([rev-116](../reviews/rev-116_2026-12-25_ra-soat-plan-081-gd0-gd7.md)).*
+- [x] Add CI bundle budget checker and failure when new build crosses threshold without reviewed exception. *Tích lại 25/12/2026: CI đạt trên [PR #1](https://github.com/ducquanghuy51-art/webdocs/pull/1).*
 - **Nghiệm thu:** No unexplained chunk >500 kB raw on initial route; package-specific heavy chunks split/lazy or have accepted measured exception; build report and budget gate persist.
 
 ### Giai đoạn 5 — Cross-project release dependency register — ✅ Hoàn thành
@@ -77,7 +77,7 @@ Tạo các gate độc lập chứng minh package exports, public API inventory,
 - [x] Confirm root `verify:structure` catches all required manifests, exports/order invariants and package list exactly 12.
 - [x] Produce audit artifacts with command, environment, exit code and per-package coverage; no summary-only aggregate hides skipped packages.
 - [x] Close R110-08/09/10/11 and send evidence to plan-081 GĐ5.
-- **Nghiệm thu:** Each gate is runnable locally and in CI; failure is reproducible and points to package/symbol/group/chunk/test path. *Rà lại 25/12/2026: đạt phần chạy trên máy; phần CI chưa được chứng minh.*
+- **Nghiệm thu:** Each gate is runnable locally and in CI; failure is reproducible and points to package/symbol/group/chunk/test path. *Rà lại 25/12/2026: đạt trên máy và trong CI ([PR #1](https://github.com/ducquanghuy51-art/webdocs/pull/1)).*
 
 **Ghi chú nghiệm thu (2026-12-24).** Ngân sách áp dụng theo decision record GĐ1 của plan-081 (đơn vị KiB, kèm trần gzip). Không có ngoại lệ. Số liệu trước/sau, gate và sổ downstream ở [rev-113](../reviews/rev-113_2026-12-24_nghiem-thu-plan-081-gd5.md). CI đã viết nhưng chưa chạy trên GitHub.
 

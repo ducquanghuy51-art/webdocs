@@ -1,6 +1,6 @@
 # Kế hoạch `plan-081`: Chương trình chuẩn hóa triệt để JSAtlas và 12 package
 
-- **Trạng thái:** 🟡 GĐ0–GĐ7 hoàn tất ở phạm vi dùng trong kho (25/12/2026, không phát hành); CI chưa từng chạy; GĐ8 chưa bắt đầu. Rà soát ở [rev-116](../reviews/rev-116_2026-12-25_ra-soat-plan-081-gd0-gd7.md).
+- **Trạng thái:** 🟡 GĐ0–GĐ7 hoàn tất ở phạm vi dùng trong kho (25/12/2026, không phát hành); CI đã đạt; GĐ8 chưa bắt đầu. Rà soát ở [rev-116](../reviews/rev-116_2026-12-25_ra-soat-plan-081-gd0-gd7.md).
 - **Ngày tạo:** 2026-12-21
 - **Phạm vi:** JSAtlas và 12 package trong `js-compute-packages`; downstream integrations được kiểm kê/điều phối trước breaking release, thay đổi code dự án khác cần kế hoạch và sự đồng thuận riêng
 - **Tiền nhiệm (Trước đó):** [rev-110 — Kiểm toán chuẩn hóa toàn bộ 12 package JSAtlas](../reviews/rev-110_2026-12-21_kiem-toan-chuan-hoa-toan-bo-12-goi-jsatlas.md) · [plan-080 — GĐ1 hợp đồng SceneIR/SVG/Canvas](plan-080_2026-12-21_chuan-hoa-hop-dong-sceneir-va-renderer-12-goi.md)
@@ -117,7 +117,7 @@ These are **consumer identities**, not edits to those projects. The user confirm
 
 - [x] Hoàn tất plan-084 GĐ4–GĐ5: bundle baseline/budgets và downstream release register.
 - [x] Đóng R110-08 đến R110-11; tạo gate ngăn drift tái diễn.
-- **Nghiệm thu:** Plan-084 ordering/API-manifest/test-runner/performance gates sẵn sàng; downstream register đủ owner và budget gate có evidence. Đạt theo [rev-113](../reviews/rev-113_2026-12-24_nghiem-thu-plan-081-gd5.md); phát hành major còn chờ xác nhận downstream. *Rà lại 25/12/2026: các cổng đạt trên máy; workflow CI chưa từng chạy ([rev-116](../reviews/rev-116_2026-12-25_ra-soat-plan-081-gd0-gd7.md)).*
+- **Nghiệm thu:** Plan-084 ordering/API-manifest/test-runner/performance gates sẵn sàng; downstream register đủ owner và budget gate có evidence. Đạt theo [rev-113](../reviews/rev-113_2026-12-24_nghiem-thu-plan-081-gd5.md); phát hành major còn chờ xác nhận downstream. *Rà lại 25/12/2026: các cổng đạt trên máy và trong CI ([PR #1](https://github.com/ducquanghuy51-art/webdocs/pull/1)).*
 
 ### Giai đoạn 6 — Integrated cross-package acceptance — ✅ Hoàn thành
 
