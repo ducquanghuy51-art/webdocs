@@ -5,11 +5,8 @@ import { motion, useReducedMotion } from 'motion/react';
 import { useSlideStep } from '../../core/state/StepContext';
 import { SlideMorphElement } from '../../slide/navigation/transitions/SlideMorphElement';
 import { getEffectivePrimitiveTokens } from '../shared/tokens';
-import type {
-  FormulaExpressionPart,
-  FormulaTokenTerm,
-  PrimitiveSurface,
-} from '../shared/types';
+import type { FormulaExpressionPart, FormulaTokenTerm } from './types';
+import type { PrimitiveSurface } from '../shared/types';
 import { renderKatexToHtml } from '../shared/utils';
 
 export interface LiveFormulaInspectorProps {

@@ -5,8 +5,9 @@ import { motion, useReducedMotion } from 'motion/react';
 import { useSlideStep } from '../../core/state/StepContext';
 import { SlideMorphElement } from '../../slide/navigation/transitions/SlideMorphElement';
 import { getEffectivePrimitiveTokens } from '../shared/tokens';
-import type { PrimitiveSurface, SpotlightRegion } from '../shared/types';
-import { resolveSpotlightCallout } from '../shared/utils';
+import type { PrimitiveSurface } from '../shared/types';
+import type { SpotlightRegion } from './types';
+import { resolveSpotlightCallout } from './utils';
 
 export interface FocusSpotlightLensProps {
   /** Underlying diagram, code, formula, or visual frame illuminated by the spotlight lens. */

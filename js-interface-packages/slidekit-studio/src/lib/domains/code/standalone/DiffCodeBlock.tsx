@@ -4,8 +4,9 @@ import { useEffect, useMemo } from 'react';
 import { useSlideStep } from '../../../core/state/StepContext';
 import { SlideMorphElement } from '../../../slide/navigation/transitions/SlideMorphElement';
 import { getEffectivePrimitiveTokens } from '../../../primitives/shared/tokens';
-import type { CodeDiffLine, PrimitiveSurface, PrimitiveSyntaxPalette } from '../../../primitives/shared/types';
-import { computeCodeDiffLines, tokenizeCodeLine } from '../../../primitives/shared/utils';
+import type { CodeDiffLine } from '../../../primitives/code/types';
+import type { PrimitiveSurface, PrimitiveSyntaxPalette } from '../../../primitives/shared/types';
+import { computeCodeDiffLines, tokenizeCodeLine } from '../../../primitives/code/utils';
 
 export type DiffCodeMode = 'unified' | 'split';
 

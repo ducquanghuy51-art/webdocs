@@ -5,7 +5,8 @@ import { motion, useReducedMotion } from 'motion/react';
 import { useSlideStep } from '../../core/state/StepContext';
 import { SlideMorphElement } from '../../slide/navigation/transitions/SlideMorphElement';
 import { getEffectivePrimitiveTokens } from '../shared/tokens';
-import type { MarginaliaRowItem, PrimitiveSurface } from '../shared/types';
+import type { MarginaliaRowItem } from './types';
+import type { PrimitiveSurface } from '../shared/types';
 import { renderKatexToHtml } from '../shared/utils';
 
 export interface MarginaliaLayoutProps {

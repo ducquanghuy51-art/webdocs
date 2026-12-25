@@ -6,15 +6,16 @@ import { useSlideStep } from '../../../core/state/StepContext';
 import { SvgPathDraw } from '../../../primitives/animation/SvgPathDraw';
 import { SlideMorphElement } from '../../../slide/navigation/transitions/SlideMorphElement';
 import { getEffectivePrimitiveTokens } from '../../../primitives/shared/tokens';
-import type { LineChartSeries, PrimitiveSurface } from '../../../primitives/shared/types';
+import type { LineChartSeries } from '../../../primitives/shared/charts/types';
+import type { PrimitiveSurface } from '../../../primitives/shared/types';
 import {
   buildAreaPath,
   buildLinearPath,
   buildMonotoneSplinePath,
   computeNiceTicks,
   formatMetricValue,
-  type ChartPoint2D,
-} from '../../../primitives/shared/utils';
+} from '../../../primitives/shared/charts/utils';
+import { type ChartPoint2D } from '../../../primitives/shared/utils';
 
 export interface LineAreaChartProps {
   /** Ordered X-axis labels (e.g., epochs, quarters, input sizes). */

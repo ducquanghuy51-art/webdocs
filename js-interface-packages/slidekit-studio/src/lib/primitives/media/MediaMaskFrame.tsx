@@ -3,7 +3,8 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { SlideMorphElement } from '../../slide/navigation/transitions/SlideMorphElement';
 import { getEffectivePrimitiveTokens } from '../shared/tokens';
-import type { MediaMaskShape, PrimitiveSurface } from '../shared/types';
+import type { MediaMaskShape } from './types';
+import type { PrimitiveSurface } from '../shared/types';
 import { resolveAspectRatioValue, type DiagramAspectRatio } from '../shared/utils';
 
 export interface MediaMaskFrameProps {
