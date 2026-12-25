@@ -1,6 +1,6 @@
 # Kế hoạch `plan-087`: Chuẩn hóa hệ Interface ba studio, chạy song song tối đa
 
-- **Trạng thái:** 🔵 Đang làm Giai đoạn 1, 2 và 4 song song (31 trên 69 gói đã ghép). Chủ dự án cho phép bắt đầu với 8 subagent và đồng ý Q1–Q3 ngày 25/12/2026
+- **Trạng thái:** 🔵 Đang làm Giai đoạn 1, 2 và 4 song song (32 trên 69 gói đã ghép). Chủ dự án cho phép bắt đầu với 8 subagent và đồng ý Q1–Q3 ngày 25/12/2026
 - **Ngày tạo:** 2026-12-25
 - **Phạm vi:** `remotion-studio` · `slidekit-studio` · `mdx-book-studio` · `studio-shell` · `scene-renderer` · `domain-visuals` · `fastdocs` (chỉ gói `mdx-books` và lockfile) · `scripts/`, `.github/`, `docs/` ở gốc
 - **Tiền nhiệm (Trước đó):** [guide-008 — Mô tả chuẩn hóa](../guide/guide-008_2026-12-25_mo-ta-chuan-hoa-he-interface-ba-studio.md) (đã duyệt) · [rev-118 — Kiểm toán ba studio](../reviews/rev-118_2026-12-25_kiem-toan-toan-dien-ba-studio.md) · [plan-086](plan-086_2026-12-25_xu-ly-rev-118-ba-studio.md) (đã đóng, nhập vào kế hoạch này)
@@ -72,7 +72,7 @@ Khôi phục phần đang hỏng, chốt hợp đồng và **tách các tệp m�
 | Gói | Sở hữu | Việc | Chờ gói | Đóng |
 | --- | --- | --- | --- | --- |
 | ✅ N1 | `scene-renderer/src/theme/`, tệp kiểu ở `domain-visuals/src/contracts/` | Viết hợp đồng dạng mã: kiểu theme và vai trò màu, hồ sơ hình, kiểu gốc 3 bộ template, vùng layout, 18 primitives lõi, từ điển tên thuộc tính, danh mục tên hiển thị | – | mọi mã |
-| N2 | `scripts/interface-gates/` (mới) | Bộ đo trên trình duyệt thật: so khung app, đo màu theo vai trò, hình học, dữ liệu sai, lỗi cài thử; script tạo bản làm việc và hàng đợi việc nặng | – | F-04 |
+| ✅ N2 | `scripts/interface-gates/` (mới) | Bộ đo trên trình duyệt thật: so khung app, đo màu theo vai trò, hình học, dữ liệu sai, lỗi cài thử; script tạo bản làm việc và hàng đợi việc nặng | – | F-04 |
 | ✅ N3 | `scene-renderer`, `domain-visuals` | Import có đuôi tệp để Node và Webpack đọc được; tách mỗi hình một thư mục (hiện 9 tệp chứa 48 hình), tách danh mục và kiểu theo hình | – | F-02 |
 | ✅ N4 | `mdx-book-studio`: cấu hình Vite, `scripts/` | Bản build hết trắng trang; ảnh và mô phỏng hiện đủ; `preview:lan` đọc được sách | – | F-01, F-07 |
 | ✅ N5 | `remotion-studio`: `remotion.config.js`, tài liệu xuất | Xuất video theo đúng tài liệu, đủ 12 gói tính toán | – | F-02 |
@@ -81,7 +81,7 @@ Khôi phục phần đang hỏng, chốt hợp đồng và **tách các tệp m�
 | ✅ N8 | `mdx-book-studio/src/app` | Tách `BookStudioApp` theo màn hình | – | F-18 |
 | ✅ N9 | `fastdocs` lockfile, `scripts/sync-mdx-books.mjs` | Cài đặt sạch chạy được; đồng bộ gói và lockfile cùng lúc | – | F-06 |
 
-**Tiến độ (25/12/2026):** ✅ là gói đã được điều phối kiểm lại và ghép. Mẫu vàng (G1–G3) đã ghép, **đã được duyệt** (xem cuối tài liệu). Đã sửa và ghép các phát hiện của rev-119 và rev-120 (chưa kiểm độc lập lại nên DOM-2 chưa đánh dấu đạt; K1-17 sửa một phần, K1-24 và câu hỏi t½ chờ chủ dự án). Đang làm: N2. Ngoài 69 gói đã làm thêm hai việc chuyển hết sang tên màu chuẩn (Remotion, sách). Chờ chủ dự án: màu đổi so với bảng 4.3 của guide-008 (T5), câu thay thế cho hai AGENTS.md (mục 8 design-005).
+**Tiến độ (25/12/2026):** ✅ là gói đã được điều phối kiểm lại và ghép. Mẫu vàng (G1–G3) đã ghép, **đã được duyệt** (xem cuối tài liệu). Đã sửa và ghép các phát hiện của rev-119 và rev-120 (chưa kiểm độc lập lại nên DOM-2 chưa đánh dấu đạt; K1-17 sửa một phần, K1-24 và câu hỏi t½ chờ chủ dự án). Bộ đo trình duyệt (`npm run interface-gates`) đã ghép, sổ lỗi còn mở 682 dòng. Ngoài 69 gói đã làm thêm hai việc chuyển hết sang tên màu chuẩn (Remotion, sách). Chờ chủ dự án: màu đổi so với bảng 4.3 của guide-008 (T5), câu thay thế cho hai AGENTS.md (mục 8 design-005).
 - `interface:check` xanh, nghĩa là **không có lỗi mới**. Danh sách lỗi cũ còn 3.818 chỗ (ban đầu 5.801); chỉ được ngắn đi và phải rỗng trước Giai đoạn 8.
 - Năm demo Remotion hỏng sẵn, gồm `charts-continuous-dist-explorer` mới phát hiện (D3/P1).
 - Bộ hình học của MDX-Book nay chạy thật: 1.096/1.128 đạt. 32 mục hỏng thuộc `worked-example`, `closing-qa` (dòng quá dài; B4) và `BohrAtomView`, `PeriodicTableHighlightView` (chữ quá nhỏ; D7).
