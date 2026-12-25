@@ -1,121 +1,136 @@
-import type { FC } from 'react';
-import { clampProgress, resolveVisualTheme } from '../../theme.js';
-import { SvgFrame, fmtNum } from '../../svg-frame.js';
-import { formatScientificText } from '../../geometry-utils.js';
-import type { LineChartViewProps } from './types.js';
+import { defineDomainVisualView } from '../../domain-visual-view.js';
+import { inkFromColor, seriesLineStyle } from '../../figure-colors.js';
+import { SvgFrame } from '../../svg-frame.js';
+import {
+  FRAME_PADDING,
+  LINE_HEIGHT,
+  Legend,
+  Marker,
+  SAMPLE_WIDTH,
+  TITLE_SPACE,
+  TextLines,
+  XAxis,
+  YAxis,
+  fixedAxis,
+  frameHeight,
+  layoutLegend,
+  niceAxis,
+  scaleX,
+  scaleY,
+  textWidth,
+  tickText,
+  xAxisSpace,
+  xTickTarget,
+  yAxisSpace,
+} from '../shared/plot.js';
+import { lineChartProfile } from './catalog.js';
+import { marksEveryPoint } from './limits.js';
+import type { LineChartData } from './types.js';
 
-/**
- * Pure SVG multi-series line chart.
- */
-export const LineChartView: FC<LineChartViewProps> = ({
-  series,
-  xLabel,
-  yLabel,
-  theme,
-  edition,
-  progress,
-  width = 560,
-  height = 280,
-  title,
-  className,
-  medium,
-}) => {
-  const t = resolveVisualTheme({ theme, edition, medium });
-  const p = clampProgress(progress);
-  const useDirectLabel = series.length < 3;
-  const padL = 52;
-  const padR = useDirectLabel ? 76 : 24;
-  const padT = title ? 52 : useDirectLabel ? 26 : 42;
-  const padB = 42;
-  const allPts = series.flatMap((s) => s.points);
-  const minX = allPts.length ? Math.min(...allPts.map((pt) => pt.x)) : 0;
-  const maxX = allPts.length ? Math.max(...allPts.map((pt) => pt.x)) : 10;
-  const minY = allPts.length ? Math.min(...allPts.map((pt) => pt.y)) : 0;
-  const maxY = allPts.length ? Math.max(...allPts.map((pt) => pt.y)) : 10;
-  const spanX = maxX - minX || 1;
-  const spanY = maxY - minY || 1;
-  const toX = (x: number) => padL + ((x - minX) / spanX) * (width - padL - padR);
-  const toY = (y: number) => padT + ((maxY - y) / spanY) * (height - padT - padB);
-  const palette = t.colors.series;
-  const yTicks = [minY, (minY + maxY) / 2, maxY];
-  const xTicks = [minX, (minX + maxX) / 2, maxX];
+/** Tách các nhãn cuối đường theo chiều dọc để không chồng lên nhau, giữ trong khoảng từ `top` đến `bottom`. */
+function spreadLabels(wanted: readonly number[], gap: number, top: number, bottom: number): readonly number[] {
+  const order = wanted.map((_, index) => index).sort((a, b) => wanted[a] - wanted[b]);
+  const placed = [...wanted];
+  order.forEach((index, rank) => {
+    placed[index] = Math.max(placed[index], rank === 0 ? top : placed[order[rank - 1]] + gap);
+  });
+  [...order].reverse().forEach((index, rank, reversed) => {
+    placed[index] = Math.min(placed[index], rank === 0 ? bottom : placed[reversed[rank - 1]] - gap);
+  });
+  return placed;
+}
 
-  return (
-    <SvgFrame theme={t} width={width} height={height} title={title} ariaLabel="Line chart" className={className}>
-      {yTicks.map((yt, i) => (
-        <g key={`lcyt-${i}`}>
-          <line x1={padL} y1={toY(yt)} x2={width - padR} y2={toY(yt)} stroke={t.colors.grid} strokeWidth={1} strokeDasharray="3 3" />
-          <text x={padL - 8} y={toY(yt) + 4} textAnchor="end" fill={t.colors.textSecondary} fontSize={10.5} fontFamily={t.fonts.mono}>
-            {formatScientificText(fmtNum(yt, 1))}
-          </text>
-        </g>
-      ))}
-      {xTicks.map((xt, i) => (
-        <text key={`lcxt-${i}`} x={toX(xt)} y={height - padB + 16} textAnchor="middle" fill={t.colors.textSecondary} fontSize={10.5} fontFamily={t.fonts.mono}>
-          {formatScientificText(fmtNum(xt, 1))}
-        </text>
-      ))}
-      <line x1={padL} y1={padT} x2={padL} y2={height - padB} stroke={t.colors.axis} strokeWidth={t.stroke.axis} />
-      <line x1={padL} y1={height - padB} x2={width - padR} y2={height - padB} stroke={t.colors.axis} strokeWidth={t.stroke.axis} />
+/** Biểu đồ đường nhiều chuỗi; chuỗi phân biệt bằng màu, kiểu nét và ký hiệu điểm. */
+export const LineChartView = defineDomainVisualView<LineChartData>(
+  lineChartProfile,
+  ({ series, xLabel, yLabel, theme, progress, width = 560, height = 280, title, className, description }) => {
+    const { colors, stroke, textSizes } = theme;
+    const size = textSizes.figureLabel;
+    const points = series.flatMap((item) => item.points);
+    const ys = points.map((point) => point.y);
+    const yAxis = niceAxis(Math.min(...ys), Math.max(...ys), 4);
+    const xs = points.map((point) => point.x);
+    const [minX, maxX] = [Math.min(...xs), Math.max(...xs)];
 
-      {!useDirectLabel ? (
-        <g>
-          {series.map((s, sIdx) => {
-            const color = s.color ?? palette[sIdx % palette.length];
-            const lx = width - padR - (series.length - 1 - sIdx) * 86;
-            const ly = padT - 16;
-            return (
-              <g key={`lcl-${sIdx}`}>
-                <line x1={lx - 18} y1={ly} x2={lx - 4} y2={ly} stroke={color} strokeWidth={2.5} strokeLinecap="round" />
-                <text x={lx} y={ly + 4} fill={t.colors.textPrimary} fontSize={11} fontWeight={600}>
-                  {s.label}
-                </text>
-              </g>
-            );
-          })}
-        </g>
-      ) : null}
+    const labelRoom = Math.max(...series.map((item) => textWidth(theme, item.label, size))) * 1.06 + 14;
+    // Tên ghi ngay cuối đường dễ đọc hơn chú giải; chỉ dùng khi ít chuỗi và tên đủ ngắn.
+    const direct = series.length < 3 && labelRoom <= width * 0.3;
+    const left = FRAME_PADDING + yAxisSpace(theme, yAxis, yLabel);
+    const tickCount = xTickTarget(theme, [minX, maxX], width - left - (direct ? labelRoom : 0));
+    const xAxis = maxX > minX ? fixedAxis([minX, maxX], tickCount) : niceAxis(minX, maxX, tickCount);
+    // Nửa nhãn của vạch cuối nhô ra ngoài đầu trục.
+    const lastTickRoom = Math.max(0, textWidth(theme, tickText(xAxis, xAxis.ticks[xAxis.ticks.length - 1]), size, 'mono') / 2 - 8);
+    const right = width - FRAME_PADDING - (direct ? labelRoom : lastTickRoom);
+    const legend = layoutLegend(theme, direct ? [] : series.map((item) => item.label), right - left);
+    const legendTop = title ? TITLE_SPACE : FRAME_PADDING;
+    const top = legendTop + (direct ? size * 0.5 : legend.height + 8);
+    const below = xAxisSpace(theme, xLabel) + 8;
+    const svgHeight = frameHeight(height, top, below, direct ? 120 : 160);
+    const rect = { left, right, top, bottom: svgHeight - below };
 
-      {series.map((s, sIdx) => {
-        const count = Math.max(1, Math.round(s.points.length * p));
-        const vis = s.points.slice(0, count);
-        const d = vis
-          .map((pt, i) => `${i === 0 ? 'M' : 'L'} ${toX(pt.x).toFixed(1)} ${toY(pt.y).toFixed(1)}`)
-          .join(' ');
-        const color = s.color ?? palette[sIdx % palette.length];
-        const last = vis[vis.length - 1];
-        return d ? (
-          <g key={`lc-${sIdx}`}>
-            <path d={d} fill="none" stroke={color} strokeWidth={t.stroke.primary} strokeLinecap="round" strokeLinejoin="round" />
-            {last ? <circle cx={toX(last.x)} cy={toY(last.y)} r={3.5} fill={color} stroke={t.colors.background} strokeWidth={1.2} /> : null}
-            {useDirectLabel && last && s.label ? (
-              <text
-                x={toX(last.x) + 8}
-                y={toY(last.y) + 4}
-                fill={color}
-                fontSize={11.5}
-                fontWeight={700}
-                paintOrder="stroke fill"
-                stroke={t.colors.background}
-                strokeWidth={3.5}
-                strokeLinejoin="round"
-              >
-                {s.label}
-              </text>
-            ) : null}
-          </g>
-        ) : null;
-      })}
-      {xLabel ? (
-        <text x={(padL + width - padR) / 2} y={height - 10} textAnchor="middle" fill={t.colors.textSecondary} fontSize={11}>
-          {xLabel}
-        </text>
-      ) : null}
-      {yLabel ? (
-        <text x={16} y={(padT + height - padB) / 2} transform={`rotate(-90 16 ${(padT + height - padB) / 2})`} textAnchor="middle" fill={t.colors.textSecondary} fontSize={11}>
-          {yLabel}
-        </text>
-      ) : null}
-    </SvgFrame>
-  );
-};
+    const toX = scaleX(xAxis, rect);
+    const toY = scaleY(yAxis, rect);
+    const visible = series.map((item) => item.points.slice(0, Math.max(1, Math.round(item.points.length * progress))));
+    const ends = visible.map((item) => item[item.length - 1]);
+    const labelYs = spreadLabels(ends.map((point) => toY(point.y)), size * LINE_HEIGHT, rect.top, rect.bottom);
+    const radius = Math.max(3.4, stroke.primary * 1.35);
+
+    return (
+      <SvgFrame theme={theme} width={width} height={svgHeight} title={title} ariaLabel={description} className={className}>
+        <YAxis theme={theme} axis={yAxis} rect={rect} title={yLabel} />
+        <XAxis theme={theme} axis={xAxis} rect={rect} title={xLabel} grid={false} />
+        {yAxis.min < 0 && yAxis.max > 0 ? (
+          <line x1={left} y1={toY(0)} x2={right} y2={toY(0)} stroke={colors.axis} strokeWidth={stroke.grid} />
+        ) : null}
+        <Legend
+          theme={theme}
+          layout={legend}
+          x={left}
+          y={legendTop}
+          items={legend.places.map((_, index) => ({
+            label: series[index].label,
+            sample: (x, y) => (
+              <>
+                <line x1={x} y1={y} x2={x + SAMPLE_WIDTH} y2={y} {...seriesLineStyle(theme, index)} />
+                <Marker index={index} x={x + SAMPLE_WIDTH / 2} y={y} radius={radius} fill={colors.series[index]} outline={colors.background} />
+              </>
+            ),
+          }))}
+        />
+        {visible.map((item, index) => {
+          const fill = colors.series[index];
+          const marked = marksEveryPoint(series[index]) ? item : item.slice(-1);
+          return (
+            <g key={index}>
+              {item.length > 1 ? (
+                <path
+                  data-part="series-line"
+                  d={item.map((point, order) => `${order === 0 ? 'M' : 'L'} ${toX(point.x).toFixed(2)} ${toY(point.y).toFixed(2)}`).join(' ')}
+                  fill="none"
+                  strokeLinejoin="round"
+                  {...seriesLineStyle(theme, index)}
+                />
+              ) : null}
+              {marked.map((point, order) => (
+                <Marker key={order} part="series-point" index={index} x={toX(point.x)} y={toY(point.y)} radius={radius} fill={fill} outline={colors.background} />
+              ))}
+              {direct ? (
+                <TextLines
+                  part="series-label"
+                  lines={[series[index].label]}
+                  x={toX(ends[index].x) + radius + 6}
+                  y={labelYs[index]}
+                  size={size}
+                  anchor="start"
+                  fill={inkFromColor(theme, fill)}
+                  weight={600}
+                  halo={colors.background}
+                />
+              ) : null}
+            </g>
+          );
+        })}
+      </SvgFrame>
+    );
+  },
+);

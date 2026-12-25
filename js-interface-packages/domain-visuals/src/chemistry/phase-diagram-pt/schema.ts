@@ -6,7 +6,7 @@ import { formatNumber } from '../shared/number.js';
 import { PHASE_NAMES, expandsOnFreezing, phaseAt, phaseBoundaries, phaseNamed, plainFormula } from './model.js';
 import type { PhaseDiagramPTData } from './types.js';
 
-export const phaseDiagramPTFieldSpecs: readonly DomainFieldSpec[] = [
+export const phaseDiagramPTSchema: readonly DomainFieldSpec[] = [
   { name: 'triplePoint', kind: 'object', required: true },
   { name: 'criticalPoint', kind: 'object', required: true },
   { name: 'meltingTopT', kind: 'number', required: false },

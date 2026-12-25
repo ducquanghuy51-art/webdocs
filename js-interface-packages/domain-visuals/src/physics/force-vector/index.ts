@@ -1,2 +1,3 @@
 export { ForceVectorView } from './view.js';
-export type { ForceVectorItem, ForceVectorViewProps } from './types.js';
+export { forceVectorProfile } from './catalog.js';
+export type { ForceVectorData, ForceVectorItem, ForceVectorViewProps } from './types.js';
