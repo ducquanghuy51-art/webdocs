@@ -3,7 +3,7 @@ import { CORE_RENDERER_REGISTRY } from "@webdocs/domain-visuals/renderers";
 import { BOOK_TEMPLATE_REGISTRY } from "../../lib/book/templates/registry.ts";
 import { BookRichMathText } from "../../lib/primitives/typography/index.ts";
 import { BookCoreRendererShell } from "../../lib/domains/dispatcher/domain-figure-view.tsx";
-import { BookStyleProvider } from "../../lib/core/runtime/book-style-context.tsx";
+import { BookThemeProvider } from "../../lib/book/themes/book-theme.tsx";
 import type { BookThemeId } from "../../schema/document.ts";
 import { PRIMITIVE_CATALOG } from "../catalog/primitives/index.ts";
 import { PRIMITIVE_DEMOS } from "../screens/components/primitives/index.ts";
@@ -71,13 +71,12 @@ export function BookGeometryAuditView({
       : [];
 
   return (
-    <BookStyleProvider style={themeId}>
+    <BookThemeProvider theme={themeId}>
       <div
         data-audit-root="true"
         data-audit-studio="mdx-book"
         data-audit-scope={scope}
         data-audit-mode={mode}
-        data-style={themeId}
         style={{
           maxWidth: mode === "print" ? 794 : 920,
           margin: "0 auto",
@@ -115,6 +114,6 @@ export function BookGeometryAuditView({
           </div>
         ))}
       </div>
-    </BookStyleProvider>
+    </BookThemeProvider>
   );
 }
