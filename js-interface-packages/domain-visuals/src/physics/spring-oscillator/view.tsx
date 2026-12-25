@@ -1,114 +1,197 @@
-import { useId, type FC } from 'react';
-import { clampProgress, resolveVisualTheme } from '../../theme.js';
-import { SvgMathLabel } from '../../math-label.js';
-import { formatScientificText } from '../../geometry-utils.js';
-import { SvgFrame, fmtNum } from '../../svg-frame.js';
-import type { SpringOscillatorViewProps } from './types.js';
+import { defineDomainVisualView, type DomainVisualDrawProps } from '../../domain-visual-view.js';
+import { inkOnFill } from '../../figure-colors.js';
+import { ArrowMarker, SvgFrame, useSvgId } from '../../svg-frame.js';
+import { Arrow } from '../shared/arrow.js';
+import { QuantityLabel } from '../shared/quantity-label.js';
+import { formatNumberVi } from '../shared/quantity-text.js';
+import { themeInk } from '../shared/theme-ink.js';
+import { springOscillatorProfile } from './catalog.js';
+import { layoutSpringOscillator } from './layout.js';
+import { displacementAt, positionText } from './model.js';
+import type { SpringOscillatorData } from './types.js';
 
-/** Con lắc lò xo ngang: vị trí vật, lò xo co giãn và đồ thị x(t) song song. */
-export const SpringOscillatorView: FC<SpringOscillatorViewProps> = ({
-  amplitude,
-  period,
-  time,
-  massLabel = 'm',
-  springConstantLabel = 'k',
+const COILS = 9;
+const SAMPLES_PER_PERIOD = 60;
+
+/** Con lắc lò xo nằm ngang và đồ thị x(t) tại cùng thời điểm. */
+function SpringOscillatorDrawing({
   theme,
-  edition,
-  progress,
+  progress: p,
   width = 560,
   height = 300,
   title,
   className,
-  idPrefix,
-  medium,
-  latexMode = 'none',
-}) => {
-  const t = resolveVisualTheme({ theme, edition, medium });
-  const p = clampProgress(progress);
-  const reactId = useId().replace(/[^a-zA-Z0-9_-]/g, '');
-  const arrowId = `${idPrefix ?? 'sp'}-arrow-${reactId}`;
-  const T = Math.max(0.0001, period);
-  const now = time ?? p * 2 * T;
-  const omega = (2 * Math.PI) / T;
-  const safeAmp = Math.max(0.0001, Math.abs(amplitude));
-  const x = amplitude * Math.cos(omega * now);
-  const padT = title ? 52 : 28;
-  const wallX = 36;
-  const railY = padT + 52;
-  const eqX = 178;
-  const scale = 88 / safeAmp;
-  const massX = eqX + x * scale;
-  const massW = 44;
-  const turns = 10;
-  const sx0 = wallX;
-  const sx1 = massX - massW / 2;
-  const springPts = Array.from({ length: turns * 2 + 1 }, (_, i) => {
-    const px = sx0 + ((sx1 - sx0) * i) / (turns * 2);
-    const py = i === 0 || i === turns * 2 ? railY : railY + (i % 2 === 0 ? -11 : 11);
-    return `${px.toFixed(1)},${py.toFixed(1)}`;
+  idPrefix = 'sp',
+  latexMode,
+  description,
+  ...data
+}: SpringOscillatorData & DomainVisualDrawProps) {
+  const arrowId = useSvgId('arrow', idPrefix);
+  const { colors, stroke, textSizes } = theme;
+  const { amplitude, period } = data;
+  const layout = layoutSpringOscillator(data, theme, width, height, Boolean(title));
+  const { wallX, equilibriumX, reach, railY, blockSize, graph, row, markY } = layout;
+  const label = { theme, latexMode };
+
+  const now = data.time ?? p * 2 * period;
+  const ratio = displacementAt(data, now) / amplitude;
+  const massX = equilibriumX + ratio * reach;
+  const centerY = railY - blockSize / 2;
+  const springEnd = massX - blockSize / 2;
+  const lead = 8;
+  const coil = Math.min(11, blockSize / 3);
+  const springPoints = [
+    [wallX, centerY],
+    ...Array.from({ length: COILS * 2 }, (_, i) => [
+      wallX + lead + ((springEnd - wallX - 2 * lead) * (i + 0.5)) / (COILS * 2),
+      centerY + (i % 2 === 0 ? -coil : coil),
+    ]),
+    [springEnd, centerY],
+  ];
+
+  // Cửa sổ đồ thị rộng hai chu kì, trượt theo thời điểm đang xét.
+  const first = now > 2 * period ? Math.ceil(now / period - 1e-9) - 2 : 0;
+  const perPeriod = (graph.right - graph.left) / 2;
+  const toX = (time: number) => graph.left + (time / period - first) * perPeriod;
+  const toY = (value: number) => graph.axisY - value * graph.half;
+  const start = first * period;
+  const count = Math.ceil(((now - start) / period) * SAMPLES_PER_PERIOD);
+  const curve = Array.from({ length: count + 1 }, (_, i) => {
+    const time = count === 0 ? start : start + ((now - start) * i) / count;
+    return `${toX(time).toFixed(2)},${toY(displacementAt(data, time) / amplitude).toFixed(2)}`;
   }).join(' ');
-  const gx0 = 316;
-  const gx1 = width - 28;
-  const gy0 = padT + 132;
-  const gh = 54;
-  const curve = Array.from({ length: 100 }, (_, i) => {
-    const tt = (i / 99) * 2 * T;
-    if (tt > now) return null;
-    const px = gx0 + ((gx1 - gx0) * i) / 99;
-    const py = gy0 - ((amplitude * Math.cos(omega * tt)) / safeAmp) * gh;
-    return `${px.toFixed(1)} ${py.toFixed(1)}`;
-  })
-    .filter((v): v is string => v !== null)
-    .map((v, i) => `${i === 0 ? 'M' : 'L'} ${v}`)
-    .join(' ');
-  const curDotX = gx0 + Math.min(1, now / (2 * T)) * (gx1 - gx0);
-  const curDotY = gy0 - (x / safeAmp) * gh;
+
+  // `{T}` để `2T` là hai lần chu kì, không phải 2 tesla.
+  const periodName = (k: number) => (k === 1 ? 'T' : `${formatNumberVi(k)}{T}`);
+  const head = textSizes.figureLabel * 0.55;
+  const thin = { stroke: colors.textSecondary, strokeWidth: stroke.grid, strokeDasharray: '4 4' };
 
   return (
-    <SvgFrame theme={t} width={width} height={height} title={title} ariaLabel="Spring oscillator" className={className}>
+    <SvgFrame theme={theme} width={width} height={height} title={title} ariaLabel={description} className={className}>
       <defs>
-        <marker id={arrowId} viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-          <path d="M 0 1 L 10 5 L 0 9 z" fill={t.colors.axis} />
-        </marker>
+        <ArrowMarker id={arrowId} size={head / stroke.axis} />
       </defs>
-      {/* Hatched fixed wall */}
-      <line x1={wallX} y1={railY - 44} x2={wallX} y2={railY + 38} stroke={t.colors.axis} strokeWidth={3.5} />
-      {Array.from({ length: 8 }, (_, i) => {
-        const hy = railY - 40 + i * 10;
-        return <line key={`wh-${i}`} x1={wallX} y1={hy} x2={wallX - 9} y2={hy + 7} stroke={t.colors.textSecondary} strokeWidth={1.3} />;
-      })}
-      <line x1={wallX} y1={railY + 24} x2={gx0 - 24} y2={railY + 24} stroke={t.colors.grid} strokeWidth={2} />
-      <line x1={eqX} y1={railY - 40} x2={eqX} y2={railY + 42} stroke={t.colors.textSecondary} strokeWidth={1.3} strokeDasharray="5 4" />
-      <SvgMathLabel
-        x={eqX}
-        y={railY + 56}
-        text="x = 0"
-        fill={t.colors.textSecondary}
-        fontSize={11.5}
-        fontWeight={600}
-        dominantBaseline="middle"
-        latexMode={latexMode}
-        haloColor={t.colors.background}
-      />
-      <polyline points={springPts} fill="none" stroke={t.colors.secondary} strokeWidth={2.3} strokeLinejoin="round" />
-      <rect x={massX - massW / 2} y={railY - 22} width={massW} height={44} rx={8} fill={t.colors.accent} />
-      <SvgMathLabel x={massX} y={railY} text={massLabel} fill={t.colors.textOnAccent} fontSize={14} fontWeight={800} dominantBaseline="middle" latexMode={latexMode} />
-      <SvgMathLabel x={(wallX + sx1) / 2} y={railY - 22} text={springConstantLabel} fill={t.colors.secondary} fontSize={12.5} fontWeight={700} dominantBaseline="middle" latexMode={latexMode} haloColor={t.colors.background} />
-      <text x={24} y={padT + 148} fill={t.colors.textSecondary} fontSize={11.5} fontFamily={t.fonts.mono}>
-        {formatScientificText(`x = ${fmtNum(x, 2)} · T = ${fmtNum(T, 2)} s`)}
-      </text>
 
-      {/* Synchronized x(t) plot */}
-      <line x1={gx0} y1={gy0 - gh} x2={gx1} y2={gy0 - gh} stroke={t.colors.grid} strokeWidth={1} strokeDasharray="3 3" />
-      <line x1={gx0} y1={gy0 + gh} x2={gx1} y2={gy0 + gh} stroke={t.colors.grid} strokeWidth={1} strokeDasharray="3 3" />
-      <line x1={gx0} y1={gy0} x2={gx1 + 8} y2={gy0} stroke={t.colors.axis} strokeWidth={1.6} markerEnd={`url(#${arrowId})`} />
-      <line x1={gx0} y1={gy0 + gh + 8} x2={gx0} y2={gy0 - gh - 12} stroke={t.colors.axis} strokeWidth={1.6} markerEnd={`url(#${arrowId})`} />
-      <SvgMathLabel x={gx0 - 10} y={gy0 - gh} text="A" textAnchor="end" dominantBaseline="middle" fill={t.colors.textSecondary} fontSize={11} fontWeight={600} latexMode={latexMode} />
-      <SvgMathLabel x={gx0 - 10} y={gy0 + gh} text="-A" textAnchor="end" dominantBaseline="middle" fill={t.colors.textSecondary} fontSize={11} fontWeight={600} latexMode={latexMode} />
-      <SvgMathLabel x={gx0 - 10} y={gy0 - gh - 18} text="x" textAnchor="end" dominantBaseline="middle" fill={t.colors.axis} fontSize={12} fontWeight={700} latexMode={latexMode} />
-      <SvgMathLabel x={gx1 + 14} y={gy0} text="t" textAnchor="start" dominantBaseline="middle" fill={t.colors.axis} fontSize={12} fontWeight={700} latexMode={latexMode} />
-      {curve ? <path d={curve} fill="none" stroke={t.colors.highlight} strokeWidth={2.6} strokeLinecap="round" /> : null}
-      <circle cx={curDotX} cy={curDotY} r={4} fill={t.colors.highlight} stroke={t.colors.background} strokeWidth={1.5} />
+      {layout.header.map(({ text, x, y }) => (
+        <QuantityLabel key={text} {...label} x={x} y={y} text={text} textAnchor="start" fill={colors.textPrimary} part="parameter" />
+      ))}
+
+      <g stroke={colors.textSecondary} strokeWidth={stroke.grid}>
+        {Array.from({ length: 6 }, (_, i) => {
+          const y = railY - blockSize + (i * blockSize) / 6;
+          return <line key={i} x1={wallX} y1={y} x2={wallX - 8} y2={y + 7} />;
+        })}
+      </g>
+      <line data-part="wall" x1={wallX} y1={railY - blockSize - 4} x2={wallX} y2={railY} stroke={colors.axis} strokeWidth={stroke.emphasis} />
+      <line x1={wallX} y1={railY} x2={equilibriumX + reach + blockSize / 2 + 4} y2={railY} stroke={colors.axis} strokeWidth={stroke.axis} />
+
+      <line data-part="equilibrium" x1={equilibriumX} y1={railY - blockSize - 8} x2={equilibriumX} y2={railY + 7} {...thin} />
+      {[-1, 1].map((side) => (
+        <line
+          key={side}
+          data-part="amplitude-mark"
+          x1={equilibriumX + side * reach}
+          y1={railY}
+          x2={equilibriumX + side * reach}
+          y2={railY + 7}
+          stroke={colors.axis}
+          strokeWidth={stroke.axis}
+        />
+      ))}
+      {[
+        { text: '−A', x: equilibriumX - reach },
+        { text: 'x = 0', x: equilibriumX },
+        { text: 'A', x: equilibriumX + reach },
+      ].map(({ text, x }) => (
+        <QuantityLabel key={text} {...label} x={x} y={markY + row * 0.1} text={text} fontWeight={400} fill={colors.textSecondary} part="mark-label" />
+      ))}
+
+      <polyline
+        data-part="spring"
+        points={springPoints.map(([x, y]) => `${x.toFixed(2)},${y.toFixed(2)}`).join(' ')}
+        fill="none"
+        stroke={colors.secondary}
+        strokeWidth={stroke.primary}
+        strokeLinejoin="round"
+      />
+      <rect data-part="mass" x={massX - blockSize / 2} y={railY - blockSize} width={blockSize} height={blockSize} rx={theme.radius.sm} fill={colors.accent} />
+      <line data-part="position" x1={massX} y1={railY} x2={massX} y2={railY + 7} stroke={colors.highlight} strokeWidth={stroke.emphasis} />
+      <QuantityLabel {...label} x={massX} y={centerY} text={layout.onBlock} fill={inkOnFill(theme, colors.accent)} haloColor={colors.accent} part="mass-label" />
+      <QuantityLabel
+        {...label}
+        x={wallX + layout.restLength / 2}
+        y={railY - blockSize - row / 2}
+        text={layout.onSpring}
+        fill={themeInk(theme, colors.secondary)}
+        part="spring-label"
+      />
+      <QuantityLabel
+        {...label}
+        x={16}
+        y={layout.readoutY}
+        text={`x = ${positionText(data, now)}`}
+        textAnchor="start"
+        fill={colors.textPrimary}
+        part="readout"
+      />
+      <QuantityLabel
+        {...label}
+        x={16 + layout.widthOf(`x = ${positionText(data, now)}`) + textSizes.figureLabel * 1.4}
+        y={layout.readoutY}
+        text={`t = ${formatNumberVi(now, 2)} s`}
+        textAnchor="start"
+        fill={colors.textPrimary}
+        part="readout"
+      />
+
+      {[1, -1].map((side) => (
+        <line key={side} data-part="level" x1={graph.left} y1={toY(side)} x2={graph.right} y2={toY(side)} {...thin} stroke={colors.grid} />
+      ))}
+      <Arrow
+        part="time-axis"
+        from={{ x: graph.left, y: graph.axisY }}
+        to={{ x: graph.right + 14, y: graph.axisY }}
+        stroke={colors.axis}
+        strokeWidth={stroke.axis}
+        markerId={arrowId}
+        head={head}
+      />
+      <Arrow
+        part="value-axis"
+        from={{ x: graph.left, y: toY(-1) + 6 }}
+        to={{ x: graph.left, y: toY(1) - 12 }}
+        stroke={colors.axis}
+        strokeWidth={stroke.axis}
+        markerId={arrowId}
+        head={head}
+      />
+      {[1, 2].map((k) => (
+        <g key={k}>
+          <line data-part="time-mark" x1={toX((first + k) * period)} y1={graph.axisY - 4} x2={toX((first + k) * period)} y2={graph.axisY + 4} stroke={colors.axis} strokeWidth={stroke.axis} />
+          <line x1={toX((first + k) * period)} y1={toY(1)} x2={toX((first + k) * period)} y2={toY(-1)} stroke={colors.grid} strokeWidth={stroke.grid} strokeDasharray="4 4" />
+          <QuantityLabel
+            {...label}
+            x={toX((first + k) * period)}
+            y={toY(-1) + row * 0.6}
+            text={periodName(first + k)}
+            fontWeight={400}
+            fill={colors.textSecondary}
+            part="time-label"
+          />
+        </g>
+      ))}
+      <QuantityLabel {...label} x={graph.left - 8} y={toY(1)} text="A" textAnchor="end" fontWeight={400} fill={colors.textSecondary} part="value-label" />
+      <QuantityLabel {...label} x={graph.left - 8} y={toY(-1)} text="−A" textAnchor="end" fontWeight={400} fill={colors.textSecondary} part="value-label" />
+      <QuantityLabel {...label} x={graph.left + 8} y={toY(1) - row * 0.7} text="x" textAnchor="start" fill={colors.textPrimary} part="axis-title" />
+      <QuantityLabel {...label} x={graph.right + 18} y={graph.axisY} text="t" textAnchor="start" fill={colors.textPrimary} part="axis-title" />
+
+      {count > 0 ? (
+        <polyline data-part="curve" points={curve} fill="none" stroke={colors.accent} strokeWidth={stroke.primary} strokeLinejoin="round" strokeLinecap="round" />
+      ) : null}
+      <line data-part="now" x1={toX(now)} y1={graph.axisY} x2={toX(now)} y2={toY(ratio)} stroke={colors.highlight} strokeWidth={stroke.axis} />
+      <circle data-part="now-dot" cx={toX(now)} cy={toY(ratio)} r={stroke.primary * 1.7} fill={colors.highlight} stroke={colors.background} strokeWidth={1.4} />
     </SvgFrame>
   );
-};
+}
+
+export const SpringOscillatorView = defineDomainVisualView(springOscillatorProfile, SpringOscillatorDrawing);

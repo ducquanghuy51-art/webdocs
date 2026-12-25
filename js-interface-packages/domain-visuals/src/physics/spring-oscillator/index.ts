@@ -1,2 +1,3 @@
 export { SpringOscillatorView } from './view.js';
-export type { SpringOscillatorViewProps } from './types.js';
+export { springOscillatorProfile } from './catalog.js';
+export type { SpringOscillatorData, SpringOscillatorViewProps } from './types.js';

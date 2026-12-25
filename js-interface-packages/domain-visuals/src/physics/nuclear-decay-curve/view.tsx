@@ -1,149 +1,126 @@
-import { useId, type FC } from 'react';
-import { clampProgress, resolveVisualTheme } from '../../theme.js';
-import { SvgMathLabel } from '../../math-label.js';
-import { SvgFrame, fmtNum } from '../../svg-frame.js';
-import type { NuclearDecayCurveViewProps } from './types.js';
+import { defineDomainVisualView, type DomainVisualDrawProps } from '../../domain-visual-view.js';
+import { ArrowMarker, SvgFrame, useSvgId } from '../../svg-frame.js';
+import { Arrow } from '../shared/arrow.js';
+import { QuantityLabel, measureLabel } from '../shared/quantity-label.js';
+import { formatNumberVi } from '../shared/quantity-text.js';
+import { nuclearDecayCurveProfile } from './catalog.js';
+import { readable, remainingRatio, settingsOf } from './model.js';
+import type { NuclearDecayCurveData } from './types.js';
 
-/** Đường cong phân rã phóng xạ N(t) = N₀ · 2^(-t/T) theo số chu kỳ bán rã. */
-export const NuclearDecayCurveView: FC<NuclearDecayCurveViewProps> = ({
-  halfLife = 1,
-  initialAmount = 100,
-  unit = '%',
-  timeUnit = 'T',
-  maxHalfLives = 4,
+const SAMPLES_PER_HALF_LIFE = 32;
+
+/** Đường cong N = N₀·2^(−t/T), đường gióng tại mỗi chu kì bán rã. */
+function NuclearDecayDrawing({
   theme,
-  edition,
-  progress,
+  progress: p,
   width = 560,
   height = 340,
   title,
   className,
-  idPrefix,
-  medium,
-  latexMode = 'none',
-}) => {
-  const t = resolveVisualTheme({ theme, edition, medium });
-  const p = clampProgress(progress);
-  const reactId = useId().replace(/[^a-zA-Z0-9_-]/g, '');
-  const arrowId = `${idPrefix ?? 'nd'}-arrow-${reactId}`;
-  const padL = 68;
-  const padR = 32;
-  const padT = title ? 56 : 32;
-  const padB = 48;
-  const plotW = width - padL - padR;
-  const plotH = height - padT - padB;
-  const safeMaxT = Math.max(2, maxHalfLives);
+  idPrefix = 'nd',
+  latexMode,
+  description,
+  ...data
+}: NuclearDecayCurveData & DomainVisualDrawProps) {
+  const arrowId = useSvgId('arrow', idPrefix);
+  const { halfLife, initialAmount, unit, timeUnit, maxHalfLives } = settingsOf(data);
+  const { colors, stroke, textSizes } = theme;
+  const fontSize = textSizes.figureLabel;
+  const row = fontSize * 1.45;
+  const widthOf = (text: string) => measureLabel(theme, text).width;
+  const label = { theme, latexMode };
 
-  const toX = (k: number) => padL + (k / safeMaxT) * plotW;
-  const toY = (ratio: number) => padT + (1 - ratio) * plotH;
+  const amount = (value: number) => `${readable(value)}${unit === '%' ? '%' : ''}`;
+  const amountTitle = unit === '%' ? 'N' : `N (${unit})`;
+  const timeTitle = timeUnit ? `t (${timeUnit})` : 't';
+  const levels = Array.from({ length: maxHalfLives + 1 }, (_, k) => remainingRatio(k));
 
-  const samples = 60;
-  const maxDraw = Math.max(1, Math.round(samples * p));
-  const pts: string[] = [];
-  for (let i = 0; i <= maxDraw; i += 1) {
-    const k = (i / samples) * safeMaxT;
-    const ratio = Math.pow(0.5, k);
-    pts.push(`${i === 0 ? 'M' : 'L'} ${toX(k).toFixed(1)} ${toY(ratio).toFixed(1)}`);
-  }
+  const headerY = (title ? 40 : 4) + row / 2;
+  const top = headerY + row / 2 + 10;
+  const bottom = height - 2 * row - 8;
+  const toY = (ratio: number) => bottom - ratio * (bottom - top);
+  // Mức nào sát mức trên thì không ghi số, vẫn có đường gióng.
+  const amountLabels = levels.reduce<{ text: string; y: number }[]>((list, ratio) => {
+    const y = toY(ratio);
+    const last = list[list.length - 1];
+    if (!last || (y - last.y >= row * 0.9 && bottom - y >= row * 0.35)) list.push({ text: amount(initialAmount * ratio), y });
+    return list;
+  }, []);
+  const left = 16 + Math.max(...amountLabels.map(({ text }) => widthOf(text)));
+  const right = width - widthOf(timeTitle) - 26;
+  const toX = (k: number) => left + (k / maxHalfLives) * (right - left);
+
+  // `{T}` để `2T` là hai lần chu kì, không phải 2 tesla.
+  const names = levels.map((_, k) => (k === 1 ? 'T' : `${k}{T}`));
+  const values = levels.map((_, k) => formatNumberVi(k * halfLife));
+  const widest = Math.max(...names.map(widthOf), ...values.map(widthOf));
+  const every = Math.max(1, Math.ceil((widest + 12) / ((right - left) / maxHalfLives)));
+
+  const count = maxHalfLives * SAMPLES_PER_HALF_LIFE;
+  const shown = p > 0 ? Math.max(1, Math.round(count * p)) : 0;
+  const curve = Array.from({ length: shown + 1 }, (_, i) => {
+    const k = (i / count) * maxHalfLives;
+    return `${toX(k).toFixed(2)},${toY(remainingRatio(k)).toFixed(2)}`;
+  }).join(' ');
+
+  const head = fontSize * 0.6;
+  const guide = { stroke: colors.textSecondary, strokeWidth: stroke.grid, strokeDasharray: '4 4' };
+  const reached = (k: number) => (p >= k / maxHalfLives ? 1 : 0.3);
+  const header = `T = ${formatNumberVi(halfLife)}${timeUnit ? ` ${timeUnit}` : ''}`;
 
   return (
-    <SvgFrame
-      theme={t}
-      width={width}
-      height={height}
-      title={title}
-      ariaLabel="Nuclear decay curve"
-      className={className}
-    >
+    <SvgFrame theme={theme} width={width} height={height} title={title} ariaLabel={description} className={className}>
       <defs>
-        <marker id={arrowId} viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-          <path d="M 0 1 L 10 5 L 0 9 z" fill={t.colors.axis} />
-        </marker>
+        <ArrowMarker id={arrowId} size={head / stroke.axis} />
       </defs>
-      <line
-        x1={padL}
-        y1={padT + plotH}
-        x2={padL + plotW + 10}
-        y2={padT + plotH}
-        stroke={t.colors.axis}
-        strokeWidth={1.7}
-        markerEnd={`url(#${arrowId})`}
-      />
-      <line
-        x1={padL}
-        y1={padT + plotH}
-        x2={padL}
-        y2={padT - 10}
-        stroke={t.colors.axis}
-        strokeWidth={1.7}
-        markerEnd={`url(#${arrowId})`}
-      />
-      <SvgMathLabel x={padL - 22} y={padT - 10} text="N" fill={t.colors.axis} fontSize={12.5} fontWeight={700} dominantBaseline="middle" latexMode={latexMode} />
-      <SvgMathLabel x={padL + plotW + 18} y={padT + plotH} text="t" fill={t.colors.axis} fontSize={12.5} fontWeight={700} dominantBaseline="middle" latexMode={latexMode} />
-      {[1, 2, 3, 4].map((k) => {
-        if (k > safeMaxT) return null;
-        const ratio = Math.pow(0.5, k);
-        const x = toX(k);
-        const y = toY(ratio);
+
+      {levels.slice(1).map((ratio, i) => {
+        const k = i + 1;
         return (
-          <g key={`hl-${k}`} opacity={p >= k / safeMaxT ? 1 : 0.25}>
-            <line x1={x} y1={y} x2={x} y2={padT + plotH} stroke={t.colors.grid} strokeDasharray="4 3" />
-            <line x1={padL} y1={y} x2={x} y2={y} stroke={t.colors.grid} strokeDasharray="4 3" />
-            <circle cx={x} cy={y} r={4.5} fill={t.colors.highlight} stroke={t.colors.background} strokeWidth={1.5} />
-            <SvgMathLabel
-              x={x}
-              y={padT + plotH + 18}
-              text={k === 1 ? `T_{1/2}` : `${k}T_{1/2}`}
-              fill={t.colors.textSecondary}
-              fontSize={11.5}
-              fontWeight={600}
-              dominantBaseline="middle"
-              latexMode={latexMode}
-            />
-            <text
-              x={padL - 8}
-              y={y + 4}
-              textAnchor="end"
-              fill={t.colors.textSecondary}
-              fontSize={11}
-              fontFamily={t.fonts.mono}
-            >
-              {fmtNum(initialAmount * ratio, 1)}
-              {unit}
-            </text>
+          <g key={k} opacity={reached(k)}>
+            <line data-part="half-life-guide" x1={toX(k)} y1={toY(ratio)} x2={toX(k)} y2={bottom} {...guide} />
+            <line x1={left} y1={toY(ratio)} x2={toX(k)} y2={toY(ratio)} {...guide} />
           </g>
         );
       })}
-      <path
-        d={pts.join(' ')}
-        fill="none"
-        stroke={t.colors.accent}
-        strokeWidth={2.8}
-        strokeLinecap="round"
-      />
-      <SvgMathLabel
-        x={padL - 8}
-        y={padT + 2}
-        text={`N_0 = ${fmtNum(initialAmount, 0)}${unit === '%' ? '\\%' : ''}`}
+
+      <Arrow part="time-axis" from={{ x: left, y: bottom }} to={{ x: right + 16, y: bottom }} stroke={colors.axis} strokeWidth={stroke.axis} markerId={arrowId} head={head} />
+      <Arrow part="amount-axis" from={{ x: left, y: bottom }} to={{ x: left, y: top - 8 }} stroke={colors.axis} strokeWidth={stroke.axis} markerId={arrowId} head={head} />
+      <line data-part="n0-mark" x1={left - 5} y1={top} x2={left + 5} y2={top} stroke={colors.axis} strokeWidth={stroke.axis} />
+
+      <QuantityLabel {...label} x={left + 10} y={headerY} text={amountTitle} textAnchor="start" fill={colors.textPrimary} part="axis-title" />
+      <QuantityLabel {...label} x={right + 20} y={bottom} text={timeTitle} textAnchor="start" fill={colors.textPrimary} part="axis-title" />
+      <QuantityLabel {...label} x={width - 14} y={headerY} text={header} textAnchor="end" fill={colors.textPrimary} part="formula" />
+      <QuantityLabel
+        {...label}
+        x={width - 14 - widthOf(header) - fontSize * 1.4}
+        y={headerY}
+        text="N = N_0·2^{−t/T}"
         textAnchor="end"
-        dominantBaseline="middle"
-        fill={t.colors.textPrimary}
-        fontSize={11.5}
-        fontWeight={700}
-        latexMode={latexMode}
+        fill={colors.textPrimary}
+        part="formula"
       />
-      <SvgMathLabel
-        x={padL + plotW}
-        y={padT + 14}
-        text={`N(t) = N_0 e^{-\\lambda t},\\; T_{1/2} = ${fmtNum(halfLife)}\\,${timeUnit}`}
-        textAnchor="end"
-        dominantBaseline="middle"
-        fill={t.colors.secondary}
-        fontSize={12}
-        fontWeight={700}
-        latexMode={latexMode}
-        haloColor={t.colors.background}
-      />
+
+      {amountLabels.map(({ text, y }) => (
+        <QuantityLabel key={y} {...label} x={left - 8} y={y} text={text} textAnchor="end" fontWeight={400} fill={colors.textSecondary} part="amount-label" />
+      ))}
+      {levels.map((_, k) =>
+        k > 0 && k % every === 0 ? (
+          <g key={k}>
+            <QuantityLabel {...label} x={toX(k)} y={bottom + 4 + row / 2} text={names[k]} fill={colors.textPrimary} part="time-label" />
+            <QuantityLabel {...label} x={toX(k)} y={bottom + 4 + row * 1.5} text={values[k]} fontWeight={400} fill={colors.textSecondary} part="time-label" />
+          </g>
+        ) : null,
+      )}
+
+      {shown > 0 ? (
+        <polyline data-part="curve" points={curve} fill="none" stroke={colors.accent} strokeWidth={stroke.primary} strokeLinecap="round" strokeLinejoin="round" />
+      ) : null}
+      {levels.slice(1).map((ratio, i) => (
+        <circle key={i} data-part="half-life-point" cx={toX(i + 1)} cy={toY(ratio)} r={stroke.primary * 1.6} fill={colors.highlight} stroke={colors.background} strokeWidth={1.4} opacity={reached(i + 1)} />
+      ))}
     </SvgFrame>
   );
-};
+}
+
+export const NuclearDecayCurveView = defineDomainVisualView(nuclearDecayCurveProfile, NuclearDecayDrawing);

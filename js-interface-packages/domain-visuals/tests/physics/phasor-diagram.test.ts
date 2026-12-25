@@ -1,23 +1,42 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import React from 'react';
-import { renderToStaticMarkup } from 'react-dom/server';
-import { PhasorDiagramView } from '../../src/index.js';
+import { PhasorDiagramView, phasorDiagramProfile as profile } from '../../src/physics/index.js';
+import { checkDrawnFigure } from '../../src/contracts/index.js';
+import { assertCleanFigure, assertProfileHolds, markup, readFigure, rejectedPaths } from './read-figure.js';
 
-test('Phase 4: PhasorDiagramView renders cleanly in SvgFrame', () => {
-  const html = renderToStaticMarkup(
-    React.createElement(PhasorDiagramView, {
-      theme: 'editorial',
-      latexMode: 'svg-foreign-object',
-      phasors: [
-        { label: 'U_R', magnitude: 60, angleDeg: 0 },
-        { label: 'U', magnitude: 80, angleDeg: 45 },
-      ],
-      phaseAngleLabel: '\\varphi',
-    }),
-  );
-  assert.ok(html.includes('data-design-spec="design-001-v2"'), 'PhasorDiagramView must use SvgFrame');
-  assert.ok(html.includes('dv-katex'), 'PhasorDiagramView must render KaTeX');
-  assert.ok(!html.includes('NaN'), 'PhasorDiagramView must not contain NaN');
-  assert.ok(!html.includes('undefined'), 'PhasorDiagramView must not contain undefined');
+const v = (label: string, magnitude: number, angleDeg: number) => ({ label, magnitude, angleDeg });
+const rlc = [v('U_R', 80, 0), v('U_L', 90, 90), v('U_C', 30, -90), v('U', 100, 36.87)];
+const draw = (data: object) => readFigure(markup(PhasorDiagramView, data));
+
+test('hồ sơ đủ, dữ liệu sai hiện thông báo, mốc tiến trình đúng', () => {
+  assertProfileHolds(PhasorDiagramView, profile);
+  assert.deepEqual(rejectedPaths(profile, { phasors: [] }), ['phasors']);
+  assert.deepEqual(rejectedPaths(profile, { phasors: [v('U', -1, 0)] }), ['phasors[0].magnitude']);
+  assert.deepEqual(rejectedPaths(profile, { phasors: [{ ...v('U', 1, 0), color: 'red' }] }), ['phasors[0].color']);
+});
+
+test('vectơ tổng và góc pha khai sai thì báo', () => {
+  assert.deepEqual(rejectedPaths(profile, { phasors: [...rlc.slice(0, 3), v('U', 200, 36.87)] }), ['phasors[3]']);
+  assert.deepEqual(rejectedPaths(profile, { phasors: [v('U_R', 80, 0), v('U_L', 90, 60)] }), ['phasors[1].angleDeg']);
+  assert.deepEqual(rejectedPaths(profile, { phasors: rlc, phaseAngleLabel: 'φ = 63,4°' }), ['phaseAngleLabel']);
+  assert.deepEqual(rejectedPaths(profile, { phasors: [v('a', 1, 0), v('b', 1, 90), { ...v('c', 2, 45), resultant: true }] }), ['phasors[2]']);
+});
+
+test('góc và độ dài vẽ đúng, cung φ đi từ trục chuẩn tới đúng vectơ tổng (F-03)', () => {
+  const data = { phasors: rlc, phaseAngleLabel: 'φ = 36,9°' };
+  const figure = draw(data);
+  assert.deepEqual(checkDrawnFigure(profile, data, figure), []);
+  const arc = figure.segments.filter(({ part }) => part === 'phase-arc');
+  assert.ok(arc.length >= 23);
+  const axis = figure.segments.find(({ part }) => part === 'reference-axis')!;
+  const tail = figure.segments.find(({ part }) => part === 'phasor')!;
+  const end = arc[arc.length - 1];
+  const angle = (Math.atan2(tail.y1 - end.y2, end.x2 - tail.x1) * 180) / Math.PI;
+  assert.ok(Math.abs(angle - 36.87) < 0.5, `cung dừng ở ${angle}°`);
+  assert.ok(axis.x2 > axis.x1);
+});
+
+test('chữ đủ cỡ, không đè, không tràn', () => {
+  for (const data of [profile.samples.typical, profile.samples.edge]) assertCleanFigure(PhasorDiagramView, profile, data);
+  assertCleanFigure(PhasorDiagramView, profile, { phasors: rlc, phaseAngleLabel: 'φ = 36,9°' }, { title: 'Giản đồ Fresnel của đoạn mạch RLC nối tiếp' });
 });

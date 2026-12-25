@@ -1,183 +1,170 @@
-import type { FC } from 'react';
-import { clampProgress, resolveVisualTheme } from '../../theme.js';
-import { SvgMathLabel } from '../../math-label.js';
-import { computeLabelPillWidth, trimEndpoint } from '../../geometry-utils.js';
+import { defineDomainVisualView, type DomainVisualDrawProps } from '../../domain-visual-view.js';
+import { inkOnFill } from '../../figure-colors.js';
 import { SvgFrame } from '../../svg-frame.js';
-import type { ProbabilityTreeNode, ProbabilityTreeViewProps } from './types.js';
+import { MathTextLabel } from '../shared/math-text-label.js';
+import { readableInk } from '../shared/readable-ink.js';
+import { isProse, measureMath } from '../shared/math-text.js';
+import { probabilityTreeProfile } from './catalog.js';
+import type { ProbabilityTreeData, ProbabilityTreeNode } from './types.js';
 
-/** Cây xác suất phân nhánh hiển thị xác suất điều kiện trên nhánh và kết cục ở nút lá. */
-export const ProbabilityTreeView: FC<ProbabilityTreeViewProps> = ({
-  root = { id: 'root', label: 'Ω', children: [] },
+interface Placed {
+  readonly node: ProbabilityTreeNode;
+  readonly depth: number;
+  /** Vị trí theo chiều ngang của cây (đơn vị: thứ tự lá). */
+  readonly order: number;
+  readonly parent?: Placed;
+}
+
+/** Lá xếp đều theo thứ tự; nút trong nằm giữa các con của nó. */
+function placeNodes(root: ProbabilityTreeNode): readonly Placed[] {
+  const placed: { node: ProbabilityTreeNode; depth: number; order: number; parent?: Placed }[] = [];
+  let leaf = 0;
+  const visit = (node: ProbabilityTreeNode, depth: number, parent?: Placed): number => {
+    const item = { node, depth, order: 0, parent };
+    placed.push(item);
+    const children = node.children ?? [];
+    item.order = children.length ? children.reduce((sum, child) => sum + visit(child, depth + 1, item), 0) / children.length : leaf++;
+    return item.order;
+  };
+  visit(root, 0);
+  return placed;
+}
+
+/** Cây xác suất: xác suất có điều kiện trên nhánh, biến cố ở nút, kết cục ở lá. */
+function DrawProbabilityTree({
+  root,
+  orientation = 'horizontal',
   theme,
-  edition,
   progress,
-  width = 560,
-  height = 360,
+  width,
+  height,
   title,
   className,
-  medium,
-  latexMode = 'none',
-}) => {
-  const t = resolveVisualTheme({ theme, edition, medium });
-  const p = clampProgress(progress);
-  const padL = 56;
-  const padR = 84;
-  const padT = title ? 56 : 28;
-  const padB = 28;
+  latexMode,
+  description,
+}: ProbabilityTreeData & DomainVisualDrawProps) {
+  const { colors, textSizes, stroke, radius } = theme;
+  const unit = theme.medium === 'video' ? 1.35 : 1;
+  const size = textSizes.figureLabel;
+  const latex = latexMode === 'svg-foreign-object';
+  const flat = orientation === 'horizontal';
 
-  type PlacedNode = {
-    readonly node: ProbabilityTreeNode;
-    readonly depth: number;
-    readonly x: number;
-    readonly y: number;
-    readonly parent?: PlacedNode;
+  const nodes = placeNodes(root);
+  const depths = Math.max(1, ...nodes.map((item) => item.depth));
+  const leafCount = nodes.filter((item) => !item.node.children?.length).length;
+  const isLeaf = (item: Placed) => item.depth > 0 && !item.node.children?.length;
+  // KaTeX chừa khoảng rộng hai bên các phép toán tập hợp và dấu quan hệ, nên cộng thêm cho chúng.
+  const textWidth = (text: string) => {
+    const math = latex && !isProse(text);
+    const spaced = math ? (text.match(/[∩∪=|]|\\(?:cap|cup|mid)/g)?.length ?? 0) * size * 0.45 : 0;
+    return measureMath(text, size, math).width * (math ? 1.15 : 1) + spaced;
   };
+  const pillH = size * 1.9;
+  const pillW = (item: Placed) => Math.max(pillH, textWidth(item.node.label) + size);
+  const dot = 6 * unit;
+  const probabilityW = Math.max(size * 2, ...nodes.map((item) => (item.node.probability ? textWidth(item.node.probability) + size * 0.8 : 0)));
+  const probabilityH = nodes.some((item) => item.node.probability?.includes('/')) ? size * 2.6 : size * 1.6;
+  const top = title ? 48 : 12;
+  const pad = 16;
 
-  const countLeaves = (n: ProbabilityTreeNode): number =>
-    !n.children || n.children.length === 0
-      ? 1
-      : n.children.reduce((acc, c) => acc + countLeaves(c), 0);
+  const columns = Array.from({ length: depths + 1 }, (_, depth) => nodes.filter((item) => item.depth === depth));
+  const columnW = columns.map((column) => Math.max(0, ...column.map((item) => (isLeaf(item) ? dot * 2 : pillW(item)))));
+  const leafLabelW = Math.max(0, ...nodes.filter(isLeaf).map((item) => textWidth(item.node.label)));
 
-  const getMaxDepth = (n: ProbabilityTreeNode, d = 0): number =>
-    !n.children || n.children.length === 0
-      ? d
-      : Math.max(...n.children.map((c) => getMaxDepth(c, d + 1)));
-
-  const totalLeaves = Math.max(1, countLeaves(root));
-  const maxDepth = Math.max(1, getMaxDepth(root));
-  const innerW = Math.max(120, width - padL - padR);
-  const innerH = Math.max(100, height - padT - padB);
-
-  const placed: PlacedNode[] = [];
-  let leafIdx = 0;
-
-  const place = (
-    node: ProbabilityTreeNode,
-    depth: number,
-    parent?: PlacedNode,
-  ): PlacedNode => {
-    const x = padL + (depth / maxDepth) * innerW;
-    if (!node.children || node.children.length === 0) {
-      const y =
-        totalLeaves === 1
-          ? padT + innerH / 2
-          : padT + (leafIdx / (totalLeaves - 1)) * innerH;
-      leafIdx += 1;
-      const item: PlacedNode = { node, depth, x, y, parent };
-      placed.push(item);
-      return item;
-    }
-    const childrenPlaced = node.children.map((c) => place(c, depth + 1));
-    const y =
-      childrenPlaced.reduce((sum, c) => sum + c.y, 0) / childrenPlaced.length;
-    const item: PlacedNode = { node, depth, x, y, parent };
-    for (const c of childrenPlaced) {
-      placed.push({ ...c, parent: item });
-    }
-    if (depth === 0) placed.push(item);
-    return item;
-  };
-
-  const dedup = new Map<string, PlacedNode>();
-  place(root, 0);
-  for (const item of placed) {
-    const prev = dedup.get(item.node.id);
-    if (!prev || item.parent) dedup.set(item.node.id, item);
+  let w: number;
+  let h: number;
+  let position: (item: Placed) => { x: number; y: number };
+  if (flat) {
+    const row = Math.max(probabilityH * 1.9, pillH + 10);
+    const tail = leafLabelW + 10;
+    const minGap = probabilityW * 1.7;
+    const needW = pad * 2 + columnW.reduce((sum, value) => sum + value, 0) + minGap * depths + tail;
+    w = Math.max(width ?? 560 * unit, needW);
+    const gap = minGap + (w - needW) / depths;
+    const needH = top + row * leafCount + 12;
+    h = Math.max(height ?? 0, needH);
+    const span = (h - top - 12) / leafCount;
+    const centers = columnW.map((value, depth) => pad + columnW.slice(0, depth).reduce((sum, item) => sum + item + gap, 0) + value / 2);
+    position = (item) => ({ x: centers[item.depth], y: top + span * (item.order + 0.5) });
+  } else {
+    const column = Math.max(probabilityW * 1.5, leafLabelW + 14, ...nodes.map((item) => (isLeaf(item) ? 0 : pillW(item) + 10)));
+    w = Math.max(width ?? 560 * unit, column * leafCount + pad * 2);
+    const level = probabilityH * 2 + pillH + 12;
+    const needH = top + pillH + level * depths + size * 2.4;
+    h = Math.max(height ?? 0, needH);
+    const gap = (h - top - pillH - size * 2.4) / depths;
+    const span = (w - pad * 2) / leafCount;
+    position = (item) => ({ x: pad + span * (item.order + 0.5), y: top + pillH / 2 + gap * item.depth });
   }
-  const nodes = Array.from(dedup.values());
+
+  /** Nhánh nối mép nút cha với mép nút con, theo chiều phát triển của cây. */
+  const edge = (item: Placed) => {
+    const from = position(item.parent!);
+    const to = position(item);
+    const reach = isLeaf(item) ? dot : flat ? pillW(item) / 2 : pillH / 2;
+    return flat
+      ? { x1: from.x + pillW(item.parent!) / 2, y1: from.y, x2: to.x - reach, y2: to.y }
+      : { x1: from.x, y1: from.y + pillH / 2, x2: to.x, y2: to.y - reach };
+  };
+  const opacity = (depth: number) => Math.max(0, Math.min(1, progress * (depths + 0.5) - (depth - 1)));
 
   return (
-    <SvgFrame
-      theme={t}
-      width={width}
-      height={height}
-      title={title}
-      ariaLabel="Probability tree diagram"
-      className={className}
-    >
-      {nodes
-        .filter((n) => n.parent)
-        .map((n, idx) => {
-          const par = n.parent!;
-          const stageOpacity = Math.max(
-            0,
-            Math.min(1, p * (maxDepth + 0.5) - (n.depth - 1)),
-          );
-          const color = n.node.highlight ? t.colors.highlight : t.colors.secondary;
-          const rPar = par.depth === 0 ? 15 : 13;
-          const rNode = 13;
-          const seg = trimEndpoint(par, n, rPar, rNode);
-          const mx = (seg.start.x + seg.end.x) / 2;
-          const my = (seg.start.y + seg.end.y) / 2;
-          const pillW = n.node.probability ? computeLabelPillWidth(n.node.probability, 11, 16) : 0;
+    <SvgFrame theme={theme} width={w} height={h} title={title} ariaLabel={description} className={className}>
+      {nodes.map((item, i) => {
+        if (!item.parent) return null;
+        const line = edge(item);
+        const emphasis = item.node.emphasis;
+        const color = emphasis ? colors.highlight : colors.secondary;
+        // Nhãn đặt gần phía con để các nhánh cùng gốc đã tách xa nhau.
+        const at = 0.6;
+        const mx = line.x1 + (line.x2 - line.x1) * at;
+        const my = line.y1 + (line.y2 - line.y1) * at;
+        const text = item.node.probability;
+        const boxW = text ? textWidth(text) + size * 0.8 : 0;
+        return (
+          <g key={item.node.id} opacity={opacity(item.depth)}>
+            <line data-part={`branch-${i}`} {...line} stroke={color} strokeWidth={emphasis ? stroke.emphasis : stroke.axis} strokeLinecap="round" />
+            {text ? (
+              <g>
+                <rect x={mx - boxW / 2} y={my - probabilityH / 2} width={boxW} height={probabilityH} rx={radius.sm} fill={colors.background} stroke={color} strokeWidth={emphasis ? stroke.primary : stroke.grid} />
+                <MathTextLabel part={`probability-${i}`} x={mx} y={my} text={text} fill={readableInk(theme, color)} fontSize={size} fontWeight={emphasis ? 800 : 600} latexMode={latexMode} />
+              </g>
+            ) : null}
+          </g>
+        );
+      })}
+      {nodes.map((item) => {
+        const { x, y } = position(item);
+        const emphasis = item.node.emphasis;
+        const color = emphasis ? colors.highlight : item.depth === 0 ? colors.accent : colors.textPrimary;
+        const { label } = item.node;
+        if (isLeaf(item)) {
           return (
-            <g key={`edge-${n.node.id}-${idx}`} opacity={stageOpacity}>
-              <line
-                x1={seg.start.x}
-                y1={seg.start.y}
-                x2={seg.end.x}
-                y2={seg.end.y}
-                stroke={color}
-                strokeWidth={n.node.highlight ? 2.6 : 1.8}
-                strokeLinecap="round"
+            <g key={item.node.id}>
+              <circle data-part="node" cx={x} cy={y} r={dot} fill={emphasis ? colors.highlight : colors.surface} stroke={color} strokeWidth={stroke.axis} />
+              <MathTextLabel
+                part="node-label"
+                x={flat ? x + dot + 6 : x}
+                y={flat ? y : y + dot + size}
+                text={label}
+                textAnchor={flat ? 'start' : 'middle'}
+                fill={emphasis ? readableInk(theme, colors.highlight) : colors.textPrimary}
+                fontSize={size}
+                fontWeight={emphasis ? 800 : 600}
+                latexMode={latexMode}
               />
-              {n.node.probability ? (
-                <g>
-                  <rect
-                    x={mx - pillW / 2}
-                    y={my - 10}
-                    width={pillW}
-                    height={20}
-                    rx={5}
-                    fill={t.colors.background}
-                    stroke={color}
-                    strokeWidth={1}
-                  />
-                  <SvgMathLabel
-                    x={mx}
-                    y={my}
-                    text={n.node.probability}
-                    fill={color}
-                    fontSize={11}
-                    fontWeight={700}
-                    dominantBaseline="middle"
-                    latexMode={latexMode}
-                    haloColor={t.colors.background}
-                  />
-                </g>
-              ) : null}
             </g>
           );
-        })}
-      {nodes.map((n) => {
-        const isRoot = n.depth === 0;
-        const isLeaf = !n.node.children || n.node.children.length === 0;
-        const color = n.node.highlight ? t.colors.highlight : isRoot ? t.colors.accent : t.colors.textPrimary;
+        }
         return (
-          <g key={`node-${n.node.id}`}>
-            <circle
-              cx={n.x}
-              cy={n.y}
-              r={isRoot ? 14 : 12}
-              fill={n.node.highlight ? t.colors.highlight : t.colors.surface}
-              stroke={color}
-              strokeWidth={2}
-            />
-            <SvgMathLabel
-              x={isLeaf ? n.x + 18 : n.x}
-              y={n.y}
-              text={n.node.label}
-              textAnchor={isLeaf ? 'start' : 'middle'}
-              dominantBaseline="middle"
-              fill={isLeaf ? color : n.node.highlight ? t.colors.textOnAccent : color}
-              fontSize={12}
-              fontWeight={700}
-              latexMode={latexMode}
-              haloColor={isLeaf ? t.colors.background : undefined}
-            />
+          <g key={item.node.id}>
+            <rect data-part="node" x={x - pillW(item) / 2} y={y - pillH / 2} width={pillW(item)} height={pillH} rx={pillH / 2} fill={emphasis ? colors.highlight : colors.surface} stroke={color} strokeWidth={stroke.axis} />
+            <MathTextLabel part="node-label" x={x} y={y} text={label} fill={emphasis ? inkOnFill(theme, colors.highlight) : color} fontSize={size} fontWeight={700} latexMode={latexMode} />
           </g>
         );
       })}
     </SvgFrame>
   );
-};
+}
+
+export const ProbabilityTreeView = defineDomainVisualView(probabilityTreeProfile, DrawProbabilityTree);
