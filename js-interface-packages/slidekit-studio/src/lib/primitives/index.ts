@@ -18,24 +18,30 @@ export {
 
 // 5 Core Primitive Groups (Typography, Code, Surfaces, Overlays, Media) + Effects
 export {
-  MathBlock,
-  type MathBlockProps,
-  EquationDerivation,
-  type EquationDerivationProps,
+  SlideMathBlock,
+  type SlideMathBlockProps,
+  SlideRichMathText,
+  type SlideRichMathTextProps,
+  SlideScientificNumber,
+  type SlideScientificNumberProps,
+  SlideAnnotatedEquation,
+  type SlideAnnotatedEquationProps,
+  SlideEquationDerivation,
+  type SlideEquationDerivationProps,
 } from './typography';
 export {
-  CodeBlock,
-  type CodeBlockProps,
+  SlideCodeBlock,
+  type SlideCodeBlockProps,
 } from './code';
 export {
-  DiagramFrame,
-  type DiagramFrameProps,
-  LiquidGlassPanel,
-  type LiquidGlassPanelProps,
-  BlueprintSpecSheet,
-  type BlueprintSpecSheetProps,
-  EditorialTheoremCard,
-  type EditorialTheoremCardProps,
+  SlideDiagramFrame,
+  type SlideDiagramFrameProps,
+  SlideSurfaceCard,
+  type SlideSurfaceCardProps,
+  SlideSpecSheet,
+  type SlideSpecSheetProps,
+  SlideTheoremCard,
+  type SlideTheoremCardProps,
 } from './surfaces';
 export {
   SlideCallout,
@@ -51,12 +57,12 @@ export {
   type SumiInkAnnotationProps,
 } from './overlays';
 export {
-  MediaMaskFrame,
-  type MediaMaskFrameProps,
-  DeviceMockupFrame,
-  type DeviceMockupFrameProps,
-  BeforeAfterCompare,
-  type BeforeAfterCompareProps,
+  SlideMediaFrame,
+  type SlideMediaFrameProps,
+  SlideDeviceMockupFrame,
+  type SlideDeviceMockupFrameProps,
+  SlideBeforeAfterCompare,
+  type SlideBeforeAfterCompareProps,
 } from './media';
 export {
   FocusSpotlightLens,
@@ -117,9 +123,6 @@ export {
   type TerminalLineKind,
   type TerminalLine,
 } from './code/types';
-export {
-  type DerivationEquationRow,
-} from './typography/types';
 export {
   type NiceScaleTicks,
   type LinearRegressionResult,

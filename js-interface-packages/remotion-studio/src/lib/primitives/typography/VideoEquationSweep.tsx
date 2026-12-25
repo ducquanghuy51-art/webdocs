@@ -10,22 +10,22 @@ import {
   RateFunctionName,
   useMotionProgress,
 } from '@lib/core';
+import {useBlockType} from './blockFrame';
+import type {TextSizeName} from '@webdocs/domain-visuals/contracts';
 
-export type EquationSweepMode = 'reveal' | 'sweep-highlight' | 'dual-wave';
+export type VideoEquationSweepMode = 'reveal' | 'sweep-highlight' | 'dual-wave';
 
-export interface EquationSweepProps extends BaseEffectProps {
+export interface VideoEquationSweepProps extends BaseEffectProps {
   /** LaTeX equation string (rendered safely via <Latex> with trust: false). */
   latex?: string;
   displayMode?: boolean;
-  fontSize?: number;
-  color?: string;
+  textSize?: TextSizeName;
   /** Optional custom equation node (used when `latex` is omitted). */
   children?: React.ReactNode;
-  mode?: EquationSweepMode;
+  mode?: VideoEquationSweepMode;
   direction?: 'ltr' | 'rtl';
   /** Width of the luminous scan beam in pixels. */
   beamWidthPx?: number;
-  beamColor?: string;
   /** Base opacity of unread terms in `'sweep-highlight'` mode. */
   dimBaseOpacity?: number;
   easing?: EasingPreset | ((t: number) => number);
@@ -40,16 +40,14 @@ export interface EquationSweepProps extends BaseEffectProps {
 
 const clamp01 = (v: number): number => Math.max(0, Math.min(1, v));
 
-export const EquationSweep: React.FC<EquationSweepProps> = ({
+export const VideoEquationSweep: React.FC<VideoEquationSweepProps> = ({
   latex,
   displayMode = false,
-  fontSize,
-  color,
+  textSize = 'title',
   children,
   mode = 'reveal',
   direction = 'ltr',
   beamWidthPx = 44,
-  beamColor,
   dimBaseOpacity = 0.28,
   easing = 'editorialOut',
   rateFunction,
@@ -70,6 +68,7 @@ export const EquationSweep: React.FC<EquationSweepProps> = ({
   style,
 }) => {
   const theme = useVideoTheme();
+  const fontSize = useBlockType().type[textSize];
   const capabilities = useRenderCapabilities();
   const resolvedQuality = quality ?? capabilities.quality;
 
@@ -90,8 +89,8 @@ export const EquationSweep: React.FC<EquationSweepProps> = ({
     disabled,
   });
 
-  const resolvedColor = color ?? theme.colors.textPrimary;
-  const resolvedBeamColor = beamColor ?? theme.colors.accent;
+  const resolvedColor = theme.colors.textPrimary;
+  const resolvedBeamColor = theme.colors.accent;
   const clampedIntensity = clamp01(intensity);
   const clampedProgress = clamp01(progress);
 

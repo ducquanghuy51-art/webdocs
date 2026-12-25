@@ -7,41 +7,44 @@ import {
   useVideoTheme,
   type MotionTimingProps,
 } from '@lib/core';
+import {useBlockType} from './blockFrame';
+import type {TextSizeName} from '@webdocs/domain-visuals/contracts';
+import type {Tone} from '@webdocs/scene-renderer/theme';
 
-export type RotatingTextTransition = 'slide-up' | 'flip' | 'fade-scale';
+export type VideoRotatingTextTransition = 'slide-up' | 'flip' | 'fade-scale';
 
-export interface RotatingTextProps extends MotionTimingProps {
+export interface VideoRotatingTextProps extends MotionTimingProps {
   prefix?: string;
   words: readonly string[];
   suffix?: string;
   /** Frames each word stays visible before transitioning (default `36`). */
   holdFrames?: number;
   transitionFrames?: number;
-  transitionPreset?: RotatingTextTransition;
-  fontSize?: number;
-  color?: string;
-  highlightColor?: string;
+  transitionPreset?: VideoRotatingTextTransition;
+  textSize?: TextSizeName;
+  /** Sắc thái của cụm từ đang đổi; bỏ trống thì dùng màu nhấn của theme. */
+  tone?: Tone;
   style?: React.CSSProperties;
 }
 
 /**
  * In-place rotating phrase headline for cycling concepts within a fixed sentence frame.
  */
-export const RotatingText: React.FC<RotatingTextProps> = ({
+export const VideoRotatingText: React.FC<VideoRotatingTextProps> = ({
   prefix = '',
   words,
   suffix = '',
   holdFrames = 36,
   transitionFrames = 12,
   transitionPreset = 'slide-up',
-  fontSize = 40,
-  color,
-  highlightColor,
+  textSize = 'subtitle',
+  tone,
   delayFrames = 0,
   style,
 }) => {
   const frame = useSafeFrame();
   const theme = useVideoTheme();
+  const fontSize = useBlockType().type[textSize];
   const {reducedMotion} = useRenderCapabilities();
 
   const safeWords = words.length > 0 ? words : [''];
@@ -54,8 +57,8 @@ export const RotatingText: React.FC<RotatingTextProps> = ({
   const isEntering = !reducedMotion && inCycle < transitionFrames && rawIdx > 0;
   const t = isEntering ? applyEasing(inCycle / transitionFrames, 'editorialOut') : 1;
 
-  const accent = highlightColor ?? theme.colors.accent;
-  const textCol = color ?? theme.colors.textPrimary;
+  const accent = tone ? theme.colors.tones[tone].ink : theme.colors.accent;
+  const textCol = theme.colors.textPrimary;
 
   let slotStyle: React.CSSProperties = {opacity: t};
   if (reducedMotion) {
@@ -97,7 +100,7 @@ export const RotatingText: React.FC<RotatingTextProps> = ({
         style={{
           display: 'inline-block',
           padding: '2px 14px',
-          borderRadius: 10,
+          borderRadius: theme.radius.md,
           backgroundColor: toRgba(accent, 0.16),
           color: accent,
           overflow: 'hidden',

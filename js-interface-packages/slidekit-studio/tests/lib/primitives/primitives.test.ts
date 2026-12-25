@@ -152,12 +152,15 @@ test('computeCodeDiffLines computes accurate LCS diff rows and line numbers', ()
   assert.equal(emptyDiff.lines.length, 0);
 });
 
-test('PRIMITIVE_REGISTRY registers all 7 P1 core primitives with unique IDs and valid snippets', () => {
+test('PRIMITIVE_REGISTRY registers all 10 P1 core primitives with unique IDs and valid snippets', () => {
   const corePrimitives = getPrimitivesByCategory('core');
-  assert.equal(corePrimitives.length, 7);
+  assert.equal(corePrimitives.length, 10);
 
   const expectedIds = [
     'math-block',
+    'rich-math-text',
+    'scientific-number',
+    'annotated-equation',
     'equation-derivation',
     'code-block',
     'diff-code-block',
@@ -179,12 +182,12 @@ test('PRIMITIVE_REGISTRY registers all 7 P1 core primitives with unique IDs and 
   }
 
   const counts = getPrimitiveCategoryCounts();
-  assert.equal(counts.core, 7);
+  assert.equal(counts.core, 10);
   assert.equal(counts.data, 7);
   assert.equal(counts.diagrams, 7);
   assert.equal(counts.media, 6);
   assert.equal(counts.signature, 9);
-  assert.equal(PRIMITIVE_REGISTRY.length, 36);
+  assert.equal(PRIMITIVE_REGISTRY.length, 39);
 });
 
 test('computeNiceTicks produces clean axis ticks and safely handles edge bounds', () => {
@@ -378,7 +381,7 @@ test('PRIMITIVE_REGISTRY registers all 7 P3 diagram and 6 P3 media primitives wi
     'venn-overlap-diagram',
     'timeline-rail',
     'connector-annotation',
-    'media-mask-frame',
+    'media-frame',
     'device-mockup-frame',
     'before-after-compare',
     'callout-box',
@@ -455,18 +458,18 @@ test('P4 pure geometry helpers produce valid Sumi-e paths, Bento spans, Spotligh
   assert.ok(w2.y >= w1.y + w1.height);
 });
 
-test('PRIMITIVE_REGISTRY registers all 9 P4 Ultra-Aesthetic Signature primitives (36 total) with valid snippets', () => {
+test('PRIMITIVE_REGISTRY registers all 9 P4 Ultra-Aesthetic Signature primitives (39 total) with valid snippets', () => {
   const sigPrimitives = getPrimitivesByCategory('signature');
   assert.equal(sigPrimitives.length, 9);
 
   const expectedSignatureIds = [
-    'editorial-theorem-card',
+    'theorem-card',
     'marginalia-layout',
     'sumi-ink-annotation',
-    'liquid-glass-panel',
+    'surface-card',
     'bento-showcase-grid',
     'focus-spotlight-lens',
-    'blueprint-spec-sheet',
+    'spec-sheet',
     'architecture-node-canvas',
     'live-formula-inspector',
   ];

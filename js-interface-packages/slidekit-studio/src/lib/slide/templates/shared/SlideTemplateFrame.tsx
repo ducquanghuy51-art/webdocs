@@ -88,9 +88,8 @@ function FrameContent({ eyebrow, sectionCode, title, subtitle, footer, source, s
         {subtitle ? (
           <SlideRichMathText
             content={subtitle}
-            fontSize={textSizes.body}
-            lineHeight={1.4}
-            style={{ color: colors.textSecondary }}
+                        lineHeight={1.4}
+            style={{ color: colors.textSecondary, fontSize: textSizes.body }}
           />
         ) : null}
       </div>

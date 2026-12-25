@@ -7,11 +7,13 @@ import {
   useVideoTheme,
   type MotionTimingProps,
 } from '@lib/core';
+import {useBlockType} from './blockFrame';
+import type {TextSizeName} from '@webdocs/domain-visuals/contracts';
 
-export type TimecodeMode = 'stopwatch' | 'countdown' | 'step';
+export type VideoTimecodeMode = 'stopwatch' | 'countdown' | 'step';
 
-export interface TimecodeCounterProps extends MotionTimingProps {
-  mode?: TimecodeMode;
+export interface VideoTimecodeCounterProps extends MotionTimingProps {
+  mode?: VideoTimecodeMode;
   /** Starting seconds (for `'countdown'`) or total steps (for `'step'`). */
   startSeconds?: number;
   /** Total steps when `mode="step"`. */
@@ -21,8 +23,7 @@ export interface TimecodeCounterProps extends MotionTimingProps {
   showMilliseconds?: boolean;
   showProgressBar?: boolean;
   label?: string;
-  fontSize?: number;
-  accentColor?: string;
+  textSize?: TextSizeName;
   style?: React.CSSProperties;
 }
 
@@ -40,7 +41,7 @@ export function formatTimecode(seconds: number, showMs: boolean): string {
 /**
  * Tabular-numeral timer, countdown, or step progress counter with optional progress bar.
  */
-export const TimecodeCounter: React.FC<TimecodeCounterProps> = ({
+export const VideoTimecodeCounter: React.FC<VideoTimecodeCounterProps> = ({
   mode = 'stopwatch',
   startSeconds = 30,
   totalSteps = 10,
@@ -48,8 +49,7 @@ export const TimecodeCounter: React.FC<TimecodeCounterProps> = ({
   showMilliseconds = true,
   showProgressBar = true,
   label,
-  fontSize = 36,
-  accentColor,
+  textSize = 'subtitle',
   delayFrames = 0,
   durationFrames = 120,
   style,
@@ -57,6 +57,8 @@ export const TimecodeCounter: React.FC<TimecodeCounterProps> = ({
   const frame = useSafeFrame();
   const {fps} = useSafeVideoConfig();
   const theme = useVideoTheme();
+  const {type} = useBlockType();
+  const fontSize = type[textSize];
   const {reducedMotion, staticBehavior} = useRenderCapabilities();
 
   const localFrame = Math.max(0, frame - delayFrames);
@@ -85,7 +87,7 @@ export const TimecodeCounter: React.FC<TimecodeCounterProps> = ({
     barRatio = step / safeTotal;
   }
 
-  const accent = accentColor ?? theme.colors.accent;
+  const accent = theme.colors.accent;
 
   return (
     <div
@@ -94,7 +96,7 @@ export const TimecodeCounter: React.FC<TimecodeCounterProps> = ({
         flexDirection: 'column',
         gap: 8,
         padding: '10px 18px',
-        borderRadius: 12,
+        borderRadius: theme.radius.md,
         backgroundColor: toRgba(theme.colors.surface, 0.85),
         border: `1px solid ${toRgba(theme.colors.border, 0.8)}`,
         minWidth: 180,
@@ -105,7 +107,7 @@ export const TimecodeCounter: React.FC<TimecodeCounterProps> = ({
         <div
           style={{
             fontFamily: theme.fonts.body,
-            fontSize: 14,
+            fontSize: type.caption,
             fontWeight: 600,
             textTransform: 'uppercase',
             letterSpacing: '0.07em',

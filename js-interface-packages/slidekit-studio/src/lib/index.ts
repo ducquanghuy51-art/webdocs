@@ -42,10 +42,7 @@ export {
   resolveEffectiveTransitionPreset,
   resolveTransitionMotion,
 } from './core/transitions';
-export {
-  buildMorphLayoutId,
-  useMorphContext,
-} from './slide/navigation/transitions';
+
 export type {
   EasingCurveMeta,
   EffectiveTransitionResolution,
@@ -55,9 +52,6 @@ export type {
   TransitionShadingSpec,
 } from './core/transitions';
 export type {
-  MorphContextValue,
-  SlideMorphElementProps,
-  SlideMorphProviderProps,
   SlideSplitPanelTransitionProps,
   SlideTransitionStageRendererProps,
 } from './slide/navigation/transitions';
@@ -215,11 +209,14 @@ export type {
 
 // Primitives (style-neutral & surface-adaptive composable blocks — 36 components)
 export {
-  MathBlock,
-  EquationDerivation,
-  CodeBlock,
+  SlideMathBlock,
+  SlideRichMathText,
+  SlideScientificNumber,
+  SlideAnnotatedEquation,
+  SlideEquationDerivation,
+  SlideCodeBlock,
   StepItem,
-  DiagramFrame,
+  SlideDiagramFrame,
   ProcessChevronFlow,
   HierarchyTreeGraph,
   CycleRadialDiagram,
@@ -227,19 +224,19 @@ export {
   VennOverlapDiagram,
   TimelineRail,
   ConnectorAnnotation,
-  MediaMaskFrame,
-  DeviceMockupFrame,
-  BeforeAfterCompare,
+  SlideMediaFrame,
+  SlideDeviceMockupFrame,
+  SlideBeforeAfterCompare,
   SlideCallout,
   QuotePullBlock,
   FootnoteReferenceBar,
-  EditorialTheoremCard,
+  SlideTheoremCard,
   MarginaliaLayout,
   SumiInkAnnotation,
-  LiquidGlassPanel,
+  SlideSurfaceCard,
   BentoShowcaseGrid,
   FocusSpotlightLens,
-  BlueprintSpecSheet,
+  SlideSpecSheet,
   ArchitectureNodeCanvas,
   LiveFormulaInspector,
   PRIMITIVE_CATEGORY_META,
@@ -272,12 +269,15 @@ export {
   tokenizeCodeLine,
 } from './primitives';
 export type {
-  MathBlockProps,
-  EquationDerivationProps,
-  CodeBlockProps,
+  SlideMathBlockProps,
+  SlideRichMathTextProps,
+  SlideScientificNumberProps,
+  SlideAnnotatedEquationProps,
+  SlideEquationDerivationProps,
+  SlideCodeBlockProps,
   StepItemMode,
   StepItemProps,
-  DiagramFrameProps,
+  SlideDiagramFrameProps,
   ProcessChevronFlowProps,
   HierarchyTreeGraphProps,
   CycleRadialDiagramProps,
@@ -285,19 +285,19 @@ export type {
   VennOverlapDiagramProps,
   TimelineRailProps,
   ConnectorAnnotationProps,
-  MediaMaskFrameProps,
-  DeviceMockupFrameProps,
-  BeforeAfterCompareProps,
+  SlideMediaFrameProps,
+  SlideDeviceMockupFrameProps,
+  SlideBeforeAfterCompareProps,
   SlideCalloutProps,
   QuotePullBlockProps,
   FootnoteReferenceBarProps,
-  EditorialTheoremCardProps,
+  SlideTheoremCardProps,
   MarginaliaLayoutProps,
   SumiInkAnnotationProps,
-  LiquidGlassPanelProps,
+  SlideSurfaceCardProps,
   BentoShowcaseGridProps,
   FocusSpotlightLensProps,
-  BlueprintSpecSheetProps,
+  SlideSpecSheetProps,
   ArchitectureNodeCanvasProps,
   LiveFormulaInspectorProps,
   ArchEdgeItem,
@@ -317,7 +317,6 @@ export type {
   CycleStageItem,
   DataTableColumn,
   DataTableRow,
-  DerivationEquationRow,
   DeviceFrameType,
   DiagramAspectRatio,
   DonutSegment,
@@ -1066,8 +1065,6 @@ export {
   type SlideStepProgressProps,
   SlideOverviewSearch,
   type SlideOverviewSearchProps,
-  SlideMorphElement,
-  SlideMorphProvider,
   SlideSplitPanelTransition,
   SlideTransitionStageRenderer,
   isIncomingRevealSplitKind,
@@ -1167,3 +1164,16 @@ export {
   SlideCoreRendererShell,
   type SlideCoreRendererShellProps,
 } from './domains';
+export {
+  buildMorphLayoutId,
+  useMorphContext,
+} from './core/motion/SlideMorphElement';
+export type {
+  MorphContextValue,
+  SlideMorphElementProps,
+  SlideMorphProviderProps,
+} from './core/motion/SlideMorphElement';
+export {
+  SlideMorphElement,
+  SlideMorphProvider,
+} from './core/motion/SlideMorphElement';

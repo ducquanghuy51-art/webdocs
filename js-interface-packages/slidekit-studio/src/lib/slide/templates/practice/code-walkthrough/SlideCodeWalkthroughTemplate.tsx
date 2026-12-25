@@ -6,7 +6,7 @@ import type { CanonicalThemeId } from '@webdocs/scene-renderer';
 import { themeCssVars } from '@webdocs/scene-renderer/theme';
 import { SlideThemeProvider, useSlideTheme } from '../../../../core/tokens';
 import type { CodeWalkthroughStep } from '../../../../core/types';
-import { CodeBlock, StepItem } from '../../../../primitives';
+import { SlideCodeBlock, StepItem } from '../../../../primitives';
 import { buildStandardJsxSnippet, buildStandardMdxSnippet } from '../../shared/snippet-helpers';
 
 export interface SlideCodeWalkthroughTemplateProps {
@@ -137,9 +137,10 @@ export function SlideCodeWalkthroughTemplate(props: SlideCodeWalkthroughTemplate
 
         <div className="flex-1 min-h-0 grid grid-cols-12 gap-7 items-center py-5">
           <div className="col-span-7">
-            <CodeBlock
+            <SlideCodeBlock
+              style={{ fontSize: 'calc(var(--theme-size-code) - 4px)' }}
               code={merged.code}
-              filename={merged.filename}
+              title={merged.filename}
               language={merged.language}
               stepHighlightMap={stepHighlightMap}
             />

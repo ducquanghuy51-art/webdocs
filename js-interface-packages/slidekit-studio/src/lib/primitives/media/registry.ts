@@ -1,10 +1,10 @@
-import type { BeforeAfterCompareProps, DeviceMockupFrameProps, MediaMaskFrameProps } from './index';
+import type { SlideBeforeAfterCompareProps, SlideDeviceMockupFrameProps, SlideMediaFrameProps } from './index';
 import { escapeJsxString } from '../shared/escape-jsx';
 import type { PrimitiveRegistryEntry } from '../shared/types';
 
 export const mediaMaskFrameEntry: PrimitiveRegistryEntry<any> = {
-  id: 'media-mask-frame',
-  componentName: 'MediaMaskFrame',
+  id: 'media-frame',
+  componentName: 'SlideMediaFrame',
   title: 'Keynote Masked Media',
   category: 'media',
   origin: 'keynote',
@@ -15,23 +15,25 @@ export const mediaMaskFrameEntry: PrimitiveRegistryEntry<any> = {
   tags: ['media', 'mask', 'frame', 'keynote', 'aspect-ratio'],
   defaultProps: {
     shape: 'arch',
-    aspectRatio: '16/9',
+    aspectRatio: '16 / 9',
+    title: 'Giao thoa sóng',
     caption: 'Hình minh họa mặt cắt sóng giao thoa chuẩn hóa',
-    credit: 'SlideKit Studio',
-  } satisfies MediaMaskFrameProps,
-  buildJsxSnippet: (props: MediaMaskFrameProps) =>
-    `<MediaMaskFrame\n  shape="${props.shape ?? 'rounded'}"\n  aspectRatio="${String(
-      props.aspectRatio ?? '16/9',
-    )}"\n  caption="${escapeJsxString(props.caption ?? '')}"\n>\n  {/* Ảnh hoặc đồ họa SVG */}\n</MediaMaskFrame>`,
-  buildMdxSnippet: (props: MediaMaskFrameProps) =>
-    `<MediaMaskFrame shape="${props.shape ?? 'rounded'}" caption="${escapeJsxString(
-      props.caption ?? '',
-    )}" />`,
+    source: 'SlideKit Studio',
+    children: null,
+  } satisfies SlideMediaFrameProps,
+  buildJsxSnippet: (props: SlideMediaFrameProps) =>
+    `<SlideMediaFrame\n  shape="${props.shape ?? 'rounded'}"\n  aspectRatio="${String(
+      props.aspectRatio ?? '16 / 9',
+    )}"\n  caption="${escapeJsxString(String(props.caption ?? ''))}"\n>\n  {/* Ảnh hoặc đồ họa SVG */}\n</SlideMediaFrame>`,
+  buildMdxSnippet: (props: SlideMediaFrameProps) =>
+    `<SlideMediaFrame shape="${props.shape ?? 'rounded'}" caption="${escapeJsxString(
+      String(props.caption ?? ''),
+    )}">\n  {/* Ảnh hoặc đồ họa SVG */}\n</SlideMediaFrame>`,
 };
 
 export const deviceMockupFrameEntry: PrimitiveRegistryEntry<any> = {
   id: 'device-mockup-frame',
-  componentName: 'DeviceMockupFrame',
+  componentName: 'SlideDeviceMockupFrame',
   title: 'Minimalist Device Frame',
   category: 'media',
   origin: 'keynote',
@@ -45,20 +47,20 @@ export const deviceMockupFrameEntry: PrimitiveRegistryEntry<any> = {
     title: 'studio.slidekit.dev/preview',
     meta: '1280×720',
     children: null,
-  } satisfies DeviceMockupFrameProps,
-  buildJsxSnippet: (props: DeviceMockupFrameProps) =>
-    `<DeviceMockupFrame\n  device="${props.device ?? 'browser'}"\n  title="${escapeJsxString(
+  } satisfies SlideDeviceMockupFrameProps,
+  buildJsxSnippet: (props: SlideDeviceMockupFrameProps) =>
+    `<SlideDeviceMockupFrame\n  device="${props.device ?? 'browser'}"\n  title="${escapeJsxString(
       props.title ?? 'app.slidekit.dev',
-    )}"\n>\n  {/* Giao diện sản phẩm */}\n</DeviceMockupFrame>`,
-  buildMdxSnippet: (props: DeviceMockupFrameProps) =>
-    `<DeviceMockupFrame device="${props.device ?? 'browser'}" title="${escapeJsxString(
+    )}"\n>\n  {/* Giao diện sản phẩm */}\n</SlideDeviceMockupFrame>`,
+  buildMdxSnippet: (props: SlideDeviceMockupFrameProps) =>
+    `<SlideDeviceMockupFrame device="${props.device ?? 'browser'}" title="${escapeJsxString(
       props.title ?? 'app.slidekit.dev',
-    )}">\n  {/* Nội dung màn hình */}\n</DeviceMockupFrame>`,
+    )}">\n  {/* Nội dung màn hình */}\n</SlideDeviceMockupFrame>`,
 };
 
 export const beforeAfterCompareEntry: PrimitiveRegistryEntry<any> = {
   id: 'before-after-compare',
-  componentName: 'BeforeAfterCompare',
+  componentName: 'SlideBeforeAfterCompare',
   title: 'Split Comparison Lens',
   category: 'media',
   origin: 'keynote',
@@ -74,13 +76,13 @@ export const beforeAfterCompareEntry: PrimitiveRegistryEntry<any> = {
     initialPosition: 50,
     before: null,
     after: null,
-  } satisfies BeforeAfterCompareProps,
-  buildJsxSnippet: (props: BeforeAfterCompareProps) =>
-    `<BeforeAfterCompare\n  title="${escapeJsxString(props.title ?? 'So sánh Trước / Sau')}"\n  beforeLabel="${escapeJsxString(
+  } satisfies SlideBeforeAfterCompareProps,
+  buildJsxSnippet: (props: SlideBeforeAfterCompareProps) =>
+    `<SlideBeforeAfterCompare\n  title="${escapeJsxString(props.title ?? 'So sánh Trước / Sau')}"\n  beforeLabel="${escapeJsxString(
       props.beforeLabel ?? 'Trước',
     )}"\n  afterLabel="${escapeJsxString(props.afterLabel ?? 'Sau')}"\n  before={/* Nội dung trước */}\n  after={/* Nội dung sau */}\n/>`,
-  buildMdxSnippet: (props: BeforeAfterCompareProps) =>
-    `<BeforeAfterCompare beforeLabel="${escapeJsxString(
+  buildMdxSnippet: (props: SlideBeforeAfterCompareProps) =>
+    `<SlideBeforeAfterCompare beforeLabel="${escapeJsxString(
       props.beforeLabel ?? 'Trước',
     )}" afterLabel="${escapeJsxString(props.afterLabel ?? 'Sau')}" before={null} after={null} />`,
 };

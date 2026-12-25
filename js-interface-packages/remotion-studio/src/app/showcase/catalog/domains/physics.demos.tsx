@@ -435,7 +435,7 @@ export const ThermoCycleDiagramDemo: React.FC = () => (
   to: '1',
   kind: 'adiabatic'},
   ]}
-      workLabel="A = \\oint p\\, dV"
+      workLabel="A = \oint p\, dV"
     />
   </VideoStageLayout>
 );

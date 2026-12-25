@@ -1,4 +1,5 @@
 import React from 'react';
+import type {RadiusName} from '@webdocs/domain-visuals/contracts';
 import {useRenderCapabilities} from '@lib/core';
 import {useVideoTheme} from '@lib/core';
 import {
@@ -10,12 +11,12 @@ import {toRgba} from '@lib/core';
 import {applyEasing, NonSpringEasingPreset} from '@lib/core';
 import {BaseEffectProps, useMotionProgress} from '@lib/core';
 
-export type ShimmerSheenMode = 'loop' | 'impulse';
+export type VideoShimmerSheenMode = 'loop' | 'impulse';
 
-export interface ShimmerSheenProps extends BaseEffectProps {
+export interface VideoShimmerSheenProps extends BaseEffectProps {
   children?: React.ReactNode;
   /** 'loop' sweeps periodically across the surface; 'impulse' sweeps once at delay/duration. */
-  mode?: ShimmerSheenMode;
+  mode?: VideoShimmerSheenMode;
   /** Sweep band angle in degrees (default 115deg diagonal). */
   angleDeg?: number;
   /** Width of the illuminated sheen band as a percentage of the container width (default 34). */
@@ -26,17 +27,15 @@ export interface ShimmerSheenProps extends BaseEffectProps {
   periodSec?: number;
   /** Fraction of each loop cycle kept dark/resting between sweeps (0..0.85, default 0.45). */
   pauseRatio?: number;
-  /** Specular sheen color (defaults to theme.effects.sheenColor). */
-  color?: string;
-  /** Border radius matching the wrapped container. */
-  borderRadius?: number;
+  /** Bậc bo góc của khung đang phủ; bỏ trống là góc vuông. */
+  radius?: RadiusName;
   /** Easing curve across each active sweep pass. */
   easing?: NonSpringEasingPreset | ((t: number) => number);
   /** Z-index of the sheen layer over children. */
   zIndex?: number;
 }
 
-export const ShimmerSheen: React.FC<ShimmerSheenProps> = ({
+export const VideoShimmerSheen: React.FC<VideoShimmerSheenProps> = ({
   children,
   mode = 'loop',
   angleDeg = 115,
@@ -44,8 +43,7 @@ export const ShimmerSheen: React.FC<ShimmerSheenProps> = ({
   periodFrames,
   periodSec,
   pauseRatio = 0.45,
-  color,
-  borderRadius = 0,
+  radius,
   easing = 'editorialOut',
   zIndex = 2,
   delayFrames,
@@ -59,6 +57,7 @@ export const ShimmerSheen: React.FC<ShimmerSheenProps> = ({
   style,
 }) => {
   const theme = useVideoTheme();
+  const borderRadius = radius ? theme.radius[radius] : 0;
   const capabilities = useRenderCapabilities();
   const frame = useSafeFrame();
   const {fps, isStatic, hasExplicitFrame} = useSafeVideoConfig();
@@ -131,7 +130,7 @@ export const ShimmerSheen: React.FC<ShimmerSheenProps> = ({
     }
   }
 
-  const baseColor = color ?? theme.effects.sheenColor;
+  const baseColor = theme.effects.sheenColor;
   const edgeFade = toRgba(baseColor, 0);
   const safeBandWidth = Math.max(12, Math.min(85, bandWidthPct));
   const translateXPct = -120 + sweepProgress * 240;

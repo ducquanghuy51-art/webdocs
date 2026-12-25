@@ -1,12 +1,3 @@
-export {
-  MediaMaskFrame,
-  type MediaMaskFrameProps,
-} from './MediaMaskFrame';
-export {
-  DeviceMockupFrame,
-  type DeviceMockupFrameProps,
-} from './DeviceMockupFrame';
-export {
-  BeforeAfterCompare,
-  type BeforeAfterCompareProps,
-} from './BeforeAfterCompare';
+export { SlideMediaFrame, type SlideMediaFrameProps } from './SlideMediaFrame';
+export { SlideDeviceMockupFrame, type SlideDeviceMockupFrameProps } from './SlideDeviceMockupFrame';
+export { SlideBeforeAfterCompare, type SlideBeforeAfterCompareProps } from './SlideBeforeAfterCompare';

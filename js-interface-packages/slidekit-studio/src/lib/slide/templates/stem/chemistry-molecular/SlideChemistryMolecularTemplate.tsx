@@ -7,7 +7,7 @@ import { themeCssVars } from '@webdocs/scene-renderer/theme';
 import { SlideThemeProvider, useSlideTheme } from '../../../../core/tokens';
 import { useSlideStep } from '../../../../core/state/StepContext';
 import type { ChemAtomNode, ChemBondEdge } from '../../../../core/types';
-import { BlueprintSpecSheet, FootnoteReferenceBar, type SpecSheetRow } from '../../../../primitives';
+import { SlideSpecSheet, FootnoteReferenceBar, type SpecSheetRow } from '../../../../primitives';
 import { computeMoleculeBondLines } from '../../shared/stem-geometry';
 import { SlideBohrAtom, type SlideBohrAtomProps } from '../../../../domains/chemistry';
 import { buildStandardJsxSnippet, buildStandardMdxSnippet } from '../../shared/snippet-helpers';
@@ -52,11 +52,11 @@ export const slideChemistryMolecularSampleProps: Required<
   ],
   specTitle: 'Thông số Hóa lý & Độ phân cực',
   specRows: [
-    { id: 's1', code: 'M', parameter: 'Khối lượng mol', value: '46.07', unit: 'g/mol' },
-    { id: 's2', code: 'Δχ', parameter: 'Hiệu độ âm điện O–H', value: '1.24', tolerance: 'Phân cực', unit: 'Pauling', highlight: true },
-    { id: 's3', code: 'μ', parameter: 'Momen lưỡng cực', value: '1.69', unit: 'Debye' },
-    { id: 's4', code: 'Tb', parameter: 'Nhiệt độ sôi (1 atm)', value: '78.37', unit: '°C', highlight: true },
-    { id: 's5', code: 'SOL', parameter: 'Độ tan trong nước', value: '∞', tolerance: 'Mọi tỷ lệ', unit: 'miscible' },
+    { id: 's1', badge: 'M', title: 'Khối lượng mol', value: '46.07', unit: 'g/mol' },
+    { id: 's2', badge: 'Δχ', title: 'Hiệu độ âm điện O–H', value: '1.24', tolerance: 'Phân cực', unit: 'Pauling', emphasis: true },
+    { id: 's3', badge: 'μ', title: 'Momen lưỡng cực', value: '1.69', unit: 'Debye' },
+    { id: 's4', badge: 'Tb', title: 'Nhiệt độ sôi (1 atm)', value: '78.37', unit: '°C', emphasis: true },
+    { id: 's5', badge: 'SOL', title: 'Độ tan trong nước', value: '∞', tolerance: 'Mọi tỷ lệ', unit: 'miscible' },
   ],
   polaritySummary:
     'Nhờ độ âm điện lớn của nguyên tử Oxy (χ = 3.44 so với H = 2.20), nhóm –OH tạo mạng liên kết hydro liên phân tử, đẩy nhiệt độ sôi lên 78.4 °C (cao hơn 102 °C so với đồng phân dimethyl ether).',
@@ -216,7 +216,7 @@ export function SlideChemistryMolecularTemplate(props: SlideChemistryMolecularTe
             transition={{ duration: instant ? 0 : 0.52, delay: instant ? 0 : 0.12, ease: [0.22, 1, 0.36, 1] }}
             className="col-span-6 flex flex-col gap-4"
           >
-            <BlueprintSpecSheet
+            <SlideSpecSheet
               title={merged.specTitle}
               drawingCode={merged.sectionCode}
               revision="IUPAC"

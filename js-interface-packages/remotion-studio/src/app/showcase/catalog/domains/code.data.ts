@@ -576,7 +576,7 @@ export const Example = () => (
   'T = 2 * 3.1416 * (L / g) ** 0.5',
   'print(f"T = {T:.4f} s")']}
     outputText="T = 2.0061 s"
-    outputLatex="T = 2\\\\pi\\\\sqrt{\\\\frac{L}{g}} \\\\approx 2.0061\\\\text{ s}"
+    outputLatex="T = 2\\pi\\sqrt{\\frac{L}{g}} \\approx 2.0061\\text{ s}"
   />
 );`,
   props: [

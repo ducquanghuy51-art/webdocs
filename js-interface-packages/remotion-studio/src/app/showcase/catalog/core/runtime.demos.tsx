@@ -23,7 +23,7 @@ import {
   ParticleField,
   VideoCallout,
   Latex,
-  TiltCard3D,
+  VideoTiltCard3D,
   PulseWave,
 } from '@lib/primitives';
 import {
@@ -482,7 +482,7 @@ const RenderCapabilitiesTile: React.FC<{title: string; badgeBg: string}> = ({
   const badgeText = pickReadableTextColor(badgeBg);
 
   return (
-    <TiltCard3D padding={28} borderRadius={18} style={{height: '100%'}}>
+    <VideoTiltCard3D padding={28} radius="lg" style={{height: '100%'}}>
       <div style={{display: 'flex',
   flexDirection: 'column',
   gap: 18,
@@ -549,7 +549,7 @@ const RenderCapabilitiesTile: React.FC<{title: string; badgeBg: string}> = ({
           <PulseWave size={96} maxRadius={42} periodSec={1.5} />
         </div>
       </div>
-    </TiltCard3D>
+    </VideoTiltCard3D>
   );
 };
 
