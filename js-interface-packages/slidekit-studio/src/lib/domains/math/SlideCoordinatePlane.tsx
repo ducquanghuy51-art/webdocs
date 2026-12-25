@@ -6,8 +6,7 @@ import {
   type CoordinatePlaneViewProps as BaseCoordinatePlaneViewProps,
 } from '@webdocs/domain-visuals/math';
 import {
-  useSlideDomainTheme,
-  useSlideDomainProgress,
+  useSlideDomainContext,
   type SlideDomainBaseProps,
 } from '../shared/theme';
 
@@ -19,13 +18,6 @@ export const SlideCoordinatePlane: React.FC<SlideCoordinatePlaneProps> = ({
   step,
   ...rest
 }) => {
-  const progress = useSlideDomainProgress(animateOnStep, step);
-  const visualTheme = useSlideDomainTheme(theme);
-  return (
-    <BaseCoordinatePlaneView
-      theme={visualTheme}
-      progress={progress}
-      {...rest}
-    />
-  );
+  const context = useSlideDomainContext(theme, animateOnStep, step);
+  return <BaseCoordinatePlaneView {...context} {...rest} />;
 };

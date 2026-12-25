@@ -16,5 +16,5 @@ export const VideoGeometryCanvas: React.FC<VideoGeometryCanvasProps> = ({
   ...rest
 }) => {
   const ctx = useResolvedVideoDomainContext({startFrame, durationFrames, progress, theme});
-  return <BaseGeometryCanvasView {...rest} progress={ctx.progress} theme={ctx.theme} />;
+  return <BaseGeometryCanvasView {...ctx} {...rest} />;
 };

@@ -99,6 +99,7 @@ export const MechCollisionTrack: React.FC<MechCollisionTrackProps> = ({
         height={height}
         theme={theme.id}
         medium="video"
+        latexMode="svg-foreign-object"
         progress={progress}
       />
     </div>

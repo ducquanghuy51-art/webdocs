@@ -64,6 +64,7 @@ export const StatHypothesisTestStage: React.FC<StatHypothesisTestStageProps> = (
         height={height}
         theme={theme.id}
         medium="video"
+        latexMode="svg-foreign-object"
         progress={progress}
       />
     </div>

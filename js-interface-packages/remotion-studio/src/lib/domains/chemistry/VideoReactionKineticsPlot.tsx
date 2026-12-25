@@ -16,5 +16,5 @@ export const VideoReactionKineticsPlot: React.FC<VideoReactionKineticsPlotProps>
   ...rest
 }) => {
   const ctx = useResolvedVideoDomainContext({startFrame, durationFrames, progress, theme});
-  return <BaseReactionKineticsPlotView {...rest} progress={ctx.progress} theme={ctx.theme} />;
+  return <BaseReactionKineticsPlotView {...ctx} {...rest} />;
 };

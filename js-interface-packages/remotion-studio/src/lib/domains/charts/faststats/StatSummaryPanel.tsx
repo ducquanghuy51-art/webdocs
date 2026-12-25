@@ -62,6 +62,7 @@ export const StatSummaryPanel: React.FC<StatSummaryPanelProps> = ({
         columns={columns}
         theme={theme.id}
         medium="video"
+        latexMode="svg-foreign-object"
         progress={progress}
       />
     </div>

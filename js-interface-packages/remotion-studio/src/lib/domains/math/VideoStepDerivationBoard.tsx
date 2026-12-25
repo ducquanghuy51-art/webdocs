@@ -16,5 +16,5 @@ export const VideoStepDerivationBoard: React.FC<VideoStepDerivationBoardProps> =
   ...rest
 }) => {
   const ctx = useResolvedVideoDomainContext({startFrame, durationFrames, progress, theme});
-  return <BaseStepDerivationBoardView {...rest} progress={ctx.progress} theme={ctx.theme} />;
+  return <BaseStepDerivationBoardView {...ctx} {...rest} />;
 };

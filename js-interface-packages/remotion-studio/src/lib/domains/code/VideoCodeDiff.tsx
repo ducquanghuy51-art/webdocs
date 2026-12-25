@@ -16,5 +16,5 @@ export const VideoCodeDiff: React.FC<VideoCodeDiffProps> = ({
   ...rest
 }) => {
   const ctx = useResolvedVideoDomainContext({startFrame, durationFrames, progress, theme});
-  return <BaseCodeDiffView {...rest} progress={ctx.progress} theme={ctx.theme} />;
+  return <BaseCodeDiffView {...ctx} {...rest} />;
 };

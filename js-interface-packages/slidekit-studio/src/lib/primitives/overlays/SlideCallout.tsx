@@ -2,9 +2,8 @@
 
 import { useEffect, type ReactNode } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { CircleCheck, FileText, Info, OctagonAlert, TriangleAlert, type LucideIcon } from 'lucide-react';
 import type { CalloutProps, PrimitiveMediumPropsMap } from '@webdocs/domain-visuals/contracts';
-import type { Tone } from '@webdocs/scene-renderer/theme';
+import { TONE_ICON_PATHS, type Tone } from '@webdocs/scene-renderer/theme';
 import { SlideRichMathText } from '../typography/SlideRichMathText';
 import { SlideMorphElement } from '../../slide/navigation/transitions/SlideMorphElement';
 import { useSlideStep } from '../../core/state/StepContext';
@@ -16,13 +15,13 @@ export type SlideCalloutProps = CalloutProps &
     readonly reference?: string;
   };
 
-/** Mỗi sắc thái có nhãn và hình biểu tượng riêng, để phân biệt được khi không thấy màu. */
-const TONE_MARKS: Readonly<Record<Tone, { readonly labelVi: string; readonly Icon: LucideIcon }>> = {
-  neutral: { labelVi: 'Ghi chú', Icon: FileText },
-  info: { labelVi: 'Cần nhớ', Icon: Info },
-  success: { labelVi: 'Mẹo', Icon: CircleCheck },
-  warning: { labelVi: 'Lưu ý', Icon: TriangleAlert },
-  danger: { labelVi: 'Sai lầm thường gặp', Icon: OctagonAlert },
+/** Nhãn mặc định của từng sắc thái; hình biểu tượng dùng chung với video và sách. */
+const TONE_LABELS: Readonly<Record<Tone, string>> = {
+  neutral: 'Ghi chú',
+  info: 'Cần nhớ',
+  success: 'Mẹo',
+  warning: 'Lưu ý',
+  danger: 'Sai lầm thường gặp',
 };
 
 /** Hộp ghi chú trên slide: một nền nhạt, một đường viền, tiêu đề mang màu sắc thái. */
@@ -41,7 +40,6 @@ export function SlideCallout({
   const theme = useSlideTheme();
   const step = useSlideStep();
   const reducedMotion = useReducedMotion();
-  const { labelVi, Icon } = TONE_MARKS[tone];
   const colors = theme.colors.tones[tone];
   const { spacing, textSizes } = theme;
 
@@ -78,9 +76,24 @@ export function SlideCallout({
     >
       <style>{'[data-primitive="slide-callout"] .katex { font-size: 1.08em; }'}</style>
       <div style={{ display: 'flex', alignItems: 'center', gap: spacing[8], color: colors.ink, fontSize: textSizes.label }}>
-        <Icon aria-hidden="true" size={textSizes.label + 2} strokeWidth={2} style={{ flexShrink: 0 }} />
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          width={textSizes.label + 2}
+          height={textSizes.label + 2}
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={2}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          style={{ flexShrink: 0 }}
+        >
+          {TONE_ICON_PATHS[tone].map((d) => (
+            <path key={d} d={d} />
+          ))}
+        </svg>
         <span data-callout-title="" style={{ fontWeight: 600 }}>
-          {title ?? labelVi}
+          {title ?? TONE_LABELS[tone]}
         </span>
         {reference ? (
           <span

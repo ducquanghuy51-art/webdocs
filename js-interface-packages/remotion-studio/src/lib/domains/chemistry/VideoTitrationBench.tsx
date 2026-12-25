@@ -16,5 +16,5 @@ export const VideoTitrationBench: React.FC<VideoTitrationBenchProps> = ({
   ...rest
 }) => {
   const ctx = useResolvedVideoDomainContext({startFrame, durationFrames, progress, theme});
-  return <BaseTitrationBenchView {...rest} progress={ctx.progress} theme={ctx.theme} />;
+  return <BaseTitrationBenchView {...ctx} {...rest} />;
 };

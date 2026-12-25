@@ -16,5 +16,5 @@ export const VideoVariationTable: React.FC<VideoVariationTableProps> = ({
   ...rest
 }) => {
   const ctx = useResolvedVideoDomainContext({startFrame, durationFrames, progress, theme});
-  return <BaseVariationTableView {...rest} progress={ctx.progress} theme={ctx.theme} />;
+  return <BaseVariationTableView {...ctx} {...rest} />;
 };

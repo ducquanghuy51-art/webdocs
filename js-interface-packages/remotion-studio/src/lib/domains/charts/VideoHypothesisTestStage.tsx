@@ -16,5 +16,5 @@ export const VideoHypothesisTestStage: React.FC<VideoHypothesisTestStageProps> =
   ...rest
 }) => {
   const ctx = useResolvedVideoDomainContext({startFrame, durationFrames, progress, theme});
-  return <BaseHypothesisTestStageView {...rest} progress={ctx.progress} theme={ctx.theme} />;
+  return <BaseHypothesisTestStageView {...ctx} {...rest} />;
 };
