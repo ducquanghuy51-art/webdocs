@@ -38,6 +38,7 @@ export const REGIONS = {
   navLabel: '.ws-sidebar-desktop .ws-nav-section-label',
   topbar: '.ws-topbar',
   breadcrumb: '.ws-topbar .ws-breadcrumb',
+  breadcrumbText: '.ws-topbar .ws-breadcrumb',
   themes: '.ws-topbar [aria-label="4 Phong cách chuẩn"]',
   filter: '.ws-workbench-filter',
   chip: '.ws-workbench-filter .ws-chip, .ws-ex-chips .ws-chip',

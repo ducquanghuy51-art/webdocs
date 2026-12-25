@@ -45,7 +45,7 @@ export async function runShell({ studios, browser, catalog, only }) {
           captures.set(`${adapter.id}|${name}|${dark ? 'tối' : 'sáng'}`, {
             image: decodePng(await page.screenshot()),
             masks: await masks(page),
-            regions: await regions(page),
+            regions: await regions(page, adapter.prefix),
           });
         }
       }
@@ -150,19 +150,21 @@ async function masks(page) {
 }
 
 /** Vị trí và kiểu dáng của phần tử đầu tiên ở mỗi vùng. Vùng vắng mặt là null. */
-const regions = (page) =>
+const regions = (page, prefix) =>
   page.evaluate(
-    ([map, properties]) =>
+    ([map, properties, prefix]) =>
       Object.fromEntries(
         Object.entries(map).map(([name, selector]) => {
           const node = [...document.querySelectorAll(selector)].find((n) => n.getClientRects().length && !n.classList.contains('ws-active'));
           if (!node) return [name, null];
           const { x, y, width, height } = node.getBoundingClientRect();
           const style = getComputedStyle(node);
+          // Đoạn đầu của breadcrumb là tên studio, và tên hình mang tiền tố của studio: cả hai được phép khác.
+          if (name === 'breadcrumbText') return [name, { text: [...node.children].slice(1).map((part) => part.querySelector('[title]')?.title ?? part.textContent).map((part) => part.replace(new RegExp(`^${prefix}(?=[A-Z])`), '')).join(' / ') }];
           return [name, { box: [x, y, width, height].map(Math.round), ...Object.fromEntries(properties.map((p) => [p, style[p]])) }];
         }),
       ),
-    [REGIONS, STYLE],
+    [REGIONS, STYLE, prefix],
   );
 
 function describe(value, base) {

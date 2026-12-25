@@ -27,6 +27,13 @@ export async function launchBrowser(root) {
 export async function newPage(browser, { width = 1440, height = 900, print = false } = {}) {
   const context = await browser.newContext({ viewport: { width, height }, reducedMotion: 'reduce', locale: 'vi-VN' });
   await context.addInitScript({ path: PROBES });
+  // Chuyển màu dở dang làm hai lần đo ra hai kết quả, nên mọi chuyển động CSS xong ngay.
+  await context.addInitScript(() => {
+    if (window !== window.top) return;
+    const sheet = new CSSStyleSheet();
+    sheet.replaceSync('*,*::before,*::after{transition-duration:0s!important;transition-delay:0s!important;animation-duration:0s!important;animation-delay:0s!important}');
+    document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
+  });
   const page = await context.newPage();
   if (print) await page.emulateMedia({ media: 'print', reducedMotion: 'reduce' });
   page.setDefaultTimeout(10_000);

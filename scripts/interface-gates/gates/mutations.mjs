@@ -178,7 +178,7 @@ export async function runMutations({ root, cacheDir, portBase, only }) {
   const gateFindings = async (mutation, tag) => {
     const { gate, studio, expect } = mutation;
     const reports = path.join(work, 'reports', `${mutation.id}-${tag}`);
-    // Chỉ mở đúng mục bị phá để cả chín phép thử xong trong vài phút.
+    // Chỉ mở đúng mục bị phá để cả mười phép thử xong trong vài phút.
     const args = [cli, ...gate, '--studio', studio, '--only', expect.item, '--root', work, '--reports', reports, '--port-base', String(portBase + (studio === 'slidekit' ? 5 : studio === 'mdx' ? 10 : 0)), '--port-span', '5', '--jobs', '1'];
     const run = await execute(process.execPath, args, {});
     const file = path.join(reports, `${gate[0]}.json`);
