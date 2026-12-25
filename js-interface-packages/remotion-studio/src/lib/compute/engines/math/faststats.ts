@@ -43,24 +43,32 @@ import type {
 // ============================================================================
 
 /**
+ * Năm số và điểm ngoại lai để vẽ biểu đồ hộp. Đầu râu là giá trị dữ liệu xa nhất còn
+ * trong hàng rào Tukey (không phải chính hàng rào) và không lùi vào trong hộp khi
+ * tứ phân vị nội suy nằm ngoài mọi giá trị còn lại.
+ */
+function boxNumbers(dataset: RawDataset) {
+  const { q1, median, q3 } = statSummary(dataset);
+  const { inliers, outliers } = statOutliers(dataset);
+  return {
+    min: Math.min(q1, ...inliers),
+    q1,
+    median,
+    q3,
+    max: Math.max(q3, ...inliers),
+    outliers: [...outliers],
+  };
+}
+
+/**
  * Convert a `faststats` `RawDataset` into a `@lib/charts` `BoxPlotGroup`
  * using `statSummary` and `statOutliers` (no duplicated math in UI).
  */
 export function fromFastStatsBoxGroup(id: string, label: string, ds: RawDataset): BoxPlotGroup {
-  const s = statSummary(ds);
-  const out = statOutliers(ds);
   return {
     id,
     label,
-    stats: {
-      min: s.min,
-      q1: s.q1,
-      median: s.median,
-      q3: s.q3,
-      max: s.max,
-      mean: s.mean,
-      outliers: [...out.outliers],
-    },
+    stats: { ...boxNumbers(ds), mean: statSummary(ds).mean },
   };
 }
 
@@ -398,17 +406,7 @@ export function fromFastStatsBoxToDomain(
   label: string,
   dataset: RawDataset,
 ): DomainBoxPlotGroup {
-  const summary = statSummary(dataset);
-  const outliers = statOutliers(dataset);
-  const q1 = summary.q1;
-  const q3 = summary.q3;
-  return adaptStatsSummaryToBoxGroup(label, {
-    min: outliers.lowerFence ?? summary.min,
-    q1,
-    median: summary.median,
-    q3,
-    max: outliers.upperFence ?? summary.max,
-  });
+  return adaptStatsSummaryToBoxGroup(label, boxNumbers(dataset));
 }
 
 /** Convert faststats BivariateDataset into @webdocs/domain-visuals ScatterRegressionViewProps. */

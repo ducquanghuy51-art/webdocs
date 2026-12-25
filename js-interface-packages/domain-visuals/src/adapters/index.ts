@@ -126,6 +126,8 @@ export interface StatsSummaryLike {
   readonly median: number;
   readonly q3: number;
   readonly max: number;
+  /** Điểm ngoại lai; khi có thì `min`, `max` là đầu râu chứ không phải cực trị của mẫu. */
+  readonly outliers?: readonly number[];
 }
 
 /**
@@ -142,6 +144,7 @@ export function adaptStatsSummaryToBoxGroup(
     median: summary.median,
     q3: summary.q3,
     max: summary.max,
+    ...(summary.outliers?.length ? { outliers: summary.outliers } : {}),
   };
 }
 
