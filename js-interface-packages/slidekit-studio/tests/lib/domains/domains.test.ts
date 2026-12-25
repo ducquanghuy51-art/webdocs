@@ -79,7 +79,10 @@ test('all 26 Slide* domain components render cleanly via SSR renderToStaticMarku
     [
       'SlideElectricCircuit',
       React.createElement(SlideElectricCircuit, {
-        elements: [{ id: 'v', kind: 'source', label: 'E', value: '12V' }],
+        elements: [
+          { id: 'v', kind: 'source', label: 'E', value: '12V' },
+          { id: 'r', kind: 'resistor', label: 'R', value: '6Ω' },
+        ],
       }),
     ],
     [
@@ -181,7 +184,11 @@ test('all 26 Slide* domain components render cleanly via SSR renderToStaticMarku
     [
       'SlideThermoCycleDiagram',
       React.createElement(SlideThermoCycleDiagram, {
-        states: [{ label: '1', volume: 2, pressure: 4 }],
+        states: [
+          { label: '1', volume: 2, pressure: 4 },
+          { label: '2', volume: 6, pressure: 4 },
+          { label: '3', volume: 6, pressure: 1 },
+        ],
       }),
     ],
     [

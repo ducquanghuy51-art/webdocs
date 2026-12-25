@@ -1,2 +1,3 @@
 export { EnergyLevelView } from './view.js';
-export type { EnergyLevelItem, EnergyLevelTransition, EnergyLevelViewProps } from './types.js';
+export { energyLevelProfile } from './catalog.js';
+export type { EnergyLevelData, EnergyLevelItem, EnergyLevelTransition, EnergyLevelViewProps } from './types.js';
