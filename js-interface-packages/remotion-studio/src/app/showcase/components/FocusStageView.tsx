@@ -26,6 +26,8 @@ import {
 import {useEffect, useRef, useState} from 'react';
 import {getItemPlatformBadges, hasCustomBackendHelpers} from '../catalogFilters';
 import type {ShowcaseItem} from '../registry';
+import {useDemoComponent} from '../useDemoComponent';
+import {ErrorBoundary, ErrorNotice, LoadingNotice} from '../../studio/LoadBoundary';
 
 export type ShowcaseThemeId = CanonicalShellThemeId;
 export type ShowcaseAspectId = '16:9' | '9:16' | '4:5' | '1:1';
@@ -134,6 +136,7 @@ export function FocusStageView({
   const staticContainerRef = useRef<HTMLDivElement>(null);
   const [staticContainerWidth, setStaticContainerWidth] = useState<number>(960);
   const [inspectorTab, setInspectorTab] = useState<InspectorTabId>('props');
+  const demo = useDemoComponent(item);
 
   const supportsStaticMode = item.libraryId !== 'examples';
   const effectiveRenderMode = supportsStaticMode ? renderMode : 'player';
@@ -444,42 +447,51 @@ export function FocusStageView({
               THEME_PRESETS[previewTheme].containerClass
             }`}
           >
-            <VideoThemeProvider theme={THEME_PRESETS[previewTheme].theme}>
-              {effectiveRenderMode === 'player' ? (
-                <Player
-                  key={`${item.id}-${effectiveAspect}`}
-                  ref={playerRef}
-                  component={item.demoComponent}
-                  durationInFrames={item.durationInFrames}
-                  compositionWidth={previewWidth}
-                  compositionHeight={previewHeight}
-                  fps={item.fps}
-                  controls
-                  loop
-                  autoPlay
-                  style={{width: '100%', height: '100%'}}
-                />
-              ) : (
-                <StaticFrameProvider
-                  frame={Math.min(staticFrame, item.durationInFrames - 1)}
-                  width={previewWidth}
-                  height={previewHeight}
-                  fps={item.fps}
-                  durationInFrames={item.durationInFrames}
-                >
-                  <div
-                    style={{
-                      width: previewWidth,
-                      height: previewHeight,
-                      transform: `scale(${staticContainerWidth / previewWidth})`,
-                      transformOrigin: 'top left',
-                    }}
+            <ErrorBoundary
+              resetKey={`${item.id}-${effectiveRenderMode}`}
+              text="Không dựng được bản xem trước của mục này."
+            >
+              <VideoThemeProvider theme={THEME_PRESETS[previewTheme].theme}>
+                {demo.status === 'loading' ? (
+                  <LoadingNotice text="Đang tải bản xem trước…" />
+                ) : demo.status === 'error' ? (
+                  <ErrorNotice text="Không tải được bản xem trước. Hãy tải lại trang rồi thử lại." />
+                ) : effectiveRenderMode === 'player' ? (
+                  <Player
+                    key={`${item.id}-${effectiveAspect}`}
+                    ref={playerRef}
+                    component={demo.Component}
+                    durationInFrames={item.durationInFrames}
+                    compositionWidth={previewWidth}
+                    compositionHeight={previewHeight}
+                    fps={item.fps}
+                    controls
+                    loop
+                    autoPlay
+                    style={{width: '100%', height: '100%'}}
+                  />
+                ) : (
+                  <StaticFrameProvider
+                    frame={Math.min(staticFrame, item.durationInFrames - 1)}
+                    width={previewWidth}
+                    height={previewHeight}
+                    fps={item.fps}
+                    durationInFrames={item.durationInFrames}
                   >
-                    <item.demoComponent />
-                  </div>
-                </StaticFrameProvider>
-              )}
-            </VideoThemeProvider>
+                    <div
+                      style={{
+                        width: previewWidth,
+                        height: previewHeight,
+                        transform: `scale(${staticContainerWidth / previewWidth})`,
+                        transformOrigin: 'top left',
+                      }}
+                    >
+                      <demo.Component />
+                    </div>
+                  </StaticFrameProvider>
+                )}
+              </VideoThemeProvider>
+            </ErrorBoundary>
 
             {canShowHud && showHudOverlay && (
               <div

@@ -1,7 +1,7 @@
 import {
   getPlatformProfile,
   type PlatformAspectLabel,
-} from '@lib/video';
+} from '../../lib/video/stage/view/VideoPlatformProfiles';
 import type {FastPackageId, ShowcaseRole} from './classification';
 import type {ShowcaseItem} from './registry';
 
