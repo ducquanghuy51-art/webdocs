@@ -4,9 +4,10 @@ import {
   toRgba,
   useRenderCapabilities,
   useSafeFrame,
-  useVideoTheme,
   type MotionTimingProps,
 } from '@lib/core';
+import {useBlockType} from '../typography/blockFrame';
+import {richNode} from '../typography/richNode';
 import type {Tone} from '@webdocs/scene-renderer/theme';
 import {CALLOUT_TONE_LABELS, CalloutToneIcon} from './calloutTone';
 
@@ -44,13 +45,13 @@ export const VideoFloatingNotice: React.FC<VideoFloatingNoticeProps> = ({
   holdFrames = 60,
   inFrames = 16,
   outFrames = 16,
-  edgeInset = 48,
-  maxWidth = 460,
+  edgeInset,
+  maxWidth,
   delayFrames = 0,
   style,
 }) => {
   const frame = useSafeFrame();
-  const theme = useVideoTheme();
+  const {theme, type, space} = useBlockType();
   const {quality, reducedMotion} = useRenderCapabilities();
   const {ink, border} = theme.colors.tones[tone];
 
@@ -73,25 +74,28 @@ export const VideoFloatingNotice: React.FC<VideoFloatingNoticeProps> = ({
   const isTop = position.startsWith('top-');
   const isLeft = position.endsWith('-left');
   const isCenter = position.endsWith('-center');
+  const inset = edgeInset ?? Math.round(48 * type.unit);
   const slideY = (1 - progress) * (isTop ? -18 : 18);
 
   const posStyle: React.CSSProperties = {
     position: 'absolute',
-    ...(isTop ? {top: edgeInset} : {bottom: edgeInset}),
+    ...(isTop ? {top: inset} : {bottom: inset}),
     ...(isCenter
       ? {left: '50%', transform: `translate(-50%, ${slideY.toFixed(2)}px)`}
       : isLeft
-        ? {left: edgeInset, transform: `translateY(${slideY.toFixed(2)}px)`}
-        : {right: edgeInset, transform: `translateY(${slideY.toFixed(2)}px)`}),
+        ? {left: inset, transform: `translateY(${slideY.toFixed(2)}px)`}
+        : {right: inset, transform: `translateY(${slideY.toFixed(2)}px)`}),
   };
 
   return (
     <div
       style={{
         ...posStyle,
-        maxWidth,
+        boxSizing: 'border-box',
+        width: 'max-content',
+        maxWidth: `min(${maxWidth ?? Math.round(640 * type.unit)}px, calc(100% - ${inset * 2}px))`,
         opacity: progress,
-        padding: '14px 18px',
+        padding: `${space(12)}px ${space(16)}px`,
         borderRadius: theme.radius.md,
         backgroundColor: toRgba(theme.colors.surface, 0.94),
         border: `1.5px solid ${border}`,
@@ -106,30 +110,30 @@ export const VideoFloatingNotice: React.FC<VideoFloatingNoticeProps> = ({
       }}
     >
       <div style={{marginTop: 2}}>
-        <CalloutToneIcon tone={tone} color={ink} size={22} label={CALLOUT_TONE_LABELS[tone]} />
+        <CalloutToneIcon tone={tone} color={ink} size={Math.round(type.label * 1.15)} label={CALLOUT_TONE_LABELS[tone]} />
       </div>
       <div style={{flex: 1, minWidth: 0}}>
         {title ? (
           <div
             style={{
               fontFamily: theme.fonts.display,
-              fontSize: 18,
+              fontSize: type.label,
               fontWeight: theme.fonts.displayWeight,
               color: ink,
               marginBottom: 3,
             }}
           >
-            {title}
+            {richNode(title)}
           </div>
         ) : null}
         <div
           style={{
-            fontSize: 19,
-            lineHeight: 1.4,
+            fontSize: type.label,
+            lineHeight: theme.lineHeights.body,
             color: theme.colors.textPrimary,
           }}
         >
-          {message}
+          {richNode(message)}
         </div>
       </div>
     </div>

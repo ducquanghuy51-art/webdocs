@@ -1,6 +1,6 @@
 import React from 'react';
 import {toRgba} from '@lib/core';
-import {VideoRichMathText} from '../typography/VideoRichMathText';
+import {richNode} from '../typography/richNode';
 import {useBlockProgress, useBlockType} from '../typography/blockFrame';
 
 export interface ItemTiming {
@@ -20,13 +20,8 @@ export function useItemProgress(timing: ItemTiming, index: number): number {
 }
 
 /** Chữ viết được `$công thức$`, nhận phông, cỡ và màu của phần tử chứa. */
-export const Rich: React.FC<{text: string; align?: 'left' | 'center' | 'right'}> = ({text, align = 'left'}) => (
-  <VideoRichMathText
-    content={text.normalize('NFC')}
-    align={align}
-    animation="none"
-    style={{fontFamily: 'inherit', fontSize: 'inherit', fontWeight: 'inherit', color: 'inherit', lineHeight: 'inherit'}}
-  />
+export const Rich: React.FC<{text: string; align?: 'left' | 'center' | 'right'}> = ({text, align}) => (
+  <>{richNode(text, align)}</>
 );
 
 /** Nhãn ngắn cạnh mục (số thứ tự, mã, giai đoạn). */

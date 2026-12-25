@@ -132,3 +132,23 @@ describe('đường cũ và màu viết cứng', () => {
     expect(bad).toEqual([]);
   });
 });
+
+describe('khối đặc thù overlays', () => {
+  it.each([
+    ['VideoSpeechBubble', {speaker: 'GV', children: 'Hệ số $a > 0$'}],
+    ['VideoFloatingNotice', {title: 'Mẹo $x$', message: 'Đạo hàm $f\'$', delayFrames: 0, holdFrames: 400}],
+    ['VideoTopicPillBar', {items: [{label: 'Hàm $y$'}]}],
+    ['VideoCallout', {title: 'Khi $x>0$', children: 'thì'}],
+  ])('%s dựng công thức, không hiện $ thô', (name, props) => {
+    const Component = P[name]!;
+    const html = frame(<Component {...props} />);
+    expect(html).toContain('katex');
+    expect(html.replace(/<annotation[\s\S]*?<\/annotation>/g, '').replace(/<[^>]+>/g, '')).not.toContain('$');
+  });
+
+  it('không nhận mã màu qua thuộc tính', () => {
+    for (const name of readdirSync(path.join(SRC, 'overlays'))) {
+      expect(readFileSync(path.join(SRC, 'overlays', name), 'utf8'), name).not.toMatch(/accentColor\?|backgroundColor\?/);
+    }
+  });
+});

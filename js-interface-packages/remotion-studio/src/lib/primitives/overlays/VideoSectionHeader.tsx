@@ -1,7 +1,7 @@
 import React from 'react';
 import type {CorePrimitiveProps} from '@webdocs/domain-visuals/contracts';
 import {toRgba} from '@lib/core';
-import {VideoRichMathText} from '../typography/VideoRichMathText';
+import {richNode} from '../typography/richNode';
 import {revealStyle, useBlockProgress, useBlockType} from '../typography/blockFrame';
 
 export type VideoSectionHeaderProps = CorePrimitiveProps<'video', 'SectionHeader'>;
@@ -26,18 +26,6 @@ export const VideoSectionHeader: React.FC<VideoSectionHeaderProps> = ({
   const progress = useBlockProgress({delayFrames, durationFrames, animate});
   const rule = useBlockProgress({delayFrames: delayFrames + staggerFrames, durationFrames, animate});
   const isCenter = align === 'center';
-  const rich = (node: React.ReactNode) =>
-    typeof node === 'string' ? (
-      <VideoRichMathText
-        content={node.normalize('NFC')}
-        align={align}
-        animation="none"
-        style={{fontFamily: 'inherit', fontSize: 'inherit', fontWeight: 'inherit', color: 'inherit', lineHeight: 'inherit'}}
-      />
-    ) : (
-      node
-    );
-
   return (
     <header
       className={className}
@@ -87,7 +75,7 @@ export const VideoSectionHeader: React.FC<VideoSectionHeaderProps> = ({
           textWrap: 'balance',
         }}
       >
-        {rich(title)}
+        {richNode(title, align)}
       </h2>
       {showAccentRule ? (
         <span
@@ -109,7 +97,7 @@ export const VideoSectionHeader: React.FC<VideoSectionHeaderProps> = ({
             color: theme.colors.textSecondary,
           }}
         >
-          {rich(subtitle)}
+          {richNode(subtitle, align)}
         </div>
       ) : null}
     </header>

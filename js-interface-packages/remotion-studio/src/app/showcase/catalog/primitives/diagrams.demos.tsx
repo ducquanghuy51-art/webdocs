@@ -23,7 +23,7 @@ const Stage: React.FC<{children: React.ReactNode}> = ({children}) => {
 export const TimelineRailDemo: React.FC = () => (
   <Stage>
     <VideoTimelineRail
-      title="Ba cột mốc của giải tích"
+      title="Bốn cột mốc của giải tích"
       items={[
         {time: '1665', title: 'Newton', detail: 'Phương pháp thông lượng'},
         {time: '1684', title: 'Leibniz', detail: 'Ký hiệu $dx$ và $\\int$', emphasis: true},
@@ -121,6 +121,7 @@ export const ConnectorAnnotationDemo: React.FC = () => (
       title="Cực đại tại $x = 0$"
       width={720}
       height={280}
+      style={{margin: '0 auto'}}
     />
   </Stage>
 );

@@ -70,6 +70,7 @@ const Milestone: React.FC<{
     <span
       aria-hidden="true"
       style={{
+        display: 'block',
         flexShrink: 0,
         boxSizing: 'border-box',
         width: dot,

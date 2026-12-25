@@ -4,6 +4,7 @@ import {
 import {
   Fade,
   MaskedRise,
+  MIN_TEXT_PX,
   type MotionTimingProps,
   resolveTimingFrames,
   SpringSlide,
@@ -63,7 +64,6 @@ export interface VideoTitleCardProps extends MotionTimingProps {
   /** Exit fade duration in frames before `totalFrames`. */
   outFrames?: number;
   totalFrames?: number;
-  accentColor?: string;
   /** Applies StageContext safeInsets padding (default `true`). */
   respectSafeArea?: boolean;
   style?: React.CSSProperties;
@@ -88,7 +88,6 @@ export const VideoTitleCard: React.FC<VideoTitleCardProps> = ({
   delaySec,
   durationFrames,
   durationSec,
-  accentColor,
   respectSafeArea = true,
   style,
 }) => {
@@ -122,15 +121,15 @@ export const VideoTitleCard: React.FC<VideoTitleCardProps> = ({
     align ??
     (variant === 'editorial' || variant === 'split-hero' ? 'left' : 'center');
 
-  const resolvedAccent = accentColor ?? theme.colors.accent;
-  const subtitleColor = accentColor ?? theme.colors.textSecondary;
+  const resolvedAccent = theme.colors.accent;
+  const subtitleColor = theme.colors.textSecondary;
   const resolvedShowRule =
     showAccentRule ?? (variant !== 'centered' || Boolean(eyebrow));
 
   const titleSize = Math.round(theme.textSizes.display * typeScale);
   const subtitleSize = Math.round(theme.textSizes.subtitle * typeScale);
-  const eyebrowSize = Math.max(15, Math.round(theme.textSizes.label * uiScale));
-  const metaSize = Math.max(14, Math.round(theme.textSizes.caption * uiScale));
+  const eyebrowSize = Math.max(MIN_TEXT_PX.caption, Math.round(theme.textSizes.label * uiScale));
+  const metaSize = Math.max(MIN_TEXT_PX.caption, Math.round(theme.textSizes.caption * uiScale));
   const chapterSize = Math.round(titleSize * (variant === 'split-hero' ? 1.05 : 1.25));
 
   const safeInsets = respectSafeArea
@@ -472,7 +471,6 @@ export const VideoTitleCard: React.FC<VideoTitleCardProps> = ({
       <VideoCompositeBackdrop
         preset={backdropPreset}
         quietCenter={backdropQuietCenter}
-        accentColor={accentColor}
         zIndex={STAGE_Z_LAYERS.backdrop}
       />
       <div
