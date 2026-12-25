@@ -11,6 +11,10 @@ export interface HistogramBin {
 }
 
 export interface HistogramData {
+  /** Tên đại lượng ở trục ngang, kèm đơn vị. */
+  readonly xLabel?: string;
+  /** Tên đại lượng ở trục đứng, kèm đơn vị. */
+  readonly yLabel?: string;
   readonly bins: readonly HistogramBin[];
   /** Đường gấp khúc nối trung điểm cạnh trên của các cột. */
   readonly showPolygon?: boolean;

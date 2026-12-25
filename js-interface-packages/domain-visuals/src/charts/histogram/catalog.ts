@@ -1,11 +1,13 @@
 import type { DomainVisualProfile } from '../../contracts/domain-visual.js';
-import { chartCatalogItem, chartUsage } from '../shared/profile-parts.js';
+import { axisNameProps, chartCatalogItem, chartUsage } from '../shared/profile-parts.js';
 import { describeHistogram } from './describe.js';
 import { MAX_BINS } from './model.js';
 import { histogramScienceRules, validateHistogram } from './schema.js';
 import type { HistogramData } from './types.js';
 
 const TYPICAL: HistogramData = {
+  xLabel: 'Thời gian tự học (giờ/tuần)',
+  yLabel: 'Tần số (học sinh)',
   bins: [
     { from: 0, to: 2, count: 3 },
     { from: 2, to: 4, count: 8 },
@@ -16,6 +18,8 @@ const TYPICAL: HistogramData = {
 
 /** Lớp rộng khác nhau, có lớp rỗng, bật cả hai đường và có lớp được nhấn. */
 const EDGE: HistogramData = {
+  xLabel: 'Thời gian đến trường (phút)',
+  yLabel: 'Tần số (học sinh)',
   bins: [
     { from: 0, to: 10, count: 12 },
     { from: 10, to: 15, count: 21 },
@@ -40,6 +44,7 @@ export const histogramProfile: DomainVisualProfile<HistogramData> = {
     purposeVi: 'Thấy số liệu tập trung ở khoảng nào, phân bố cân đối hay lệch, qua diện tích các cột liền nhau.',
   },
   props: {
+    ...axisNameProps,
     bins: {
       descriptionVi: 'Các lớp số liệu, từ trái sang phải.',
       validVi: `Từ 1 đến ${MAX_BINS} lớp liền nhau.`,
@@ -81,10 +86,10 @@ export const histogramProfile: DomainVisualProfile<HistogramData> = {
     },
   },
   reveal: {
-    0: ['axis', 'tick', 'bin-label'],
-    25: ['axis', 'tick', 'bin-label', 'bin'],
-    75: ['axis', 'tick', 'bin-label', 'bin'],
-    100: ['axis', 'tick', 'bin-label', 'bin'],
+    0: ['axis', 'tick', 'axis-title', 'bin-label'],
+    25: ['axis', 'tick', 'axis-title', 'bin-label', 'bin'],
+    75: ['axis', 'tick', 'axis-title', 'bin-label', 'bin'],
+    100: ['axis', 'tick', 'axis-title', 'bin-label', 'bin'],
   },
   describe: describeHistogram,
   usage: chartUsage('HistogramView', TYPICAL, 'Biểu đồ tần số ghép nhóm số giờ tự học mỗi tuần'),

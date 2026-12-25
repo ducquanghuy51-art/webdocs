@@ -19,7 +19,8 @@ export const barChartSchema: readonly DomainFieldSpec[] = [{ name: 'bars', kind:
 export function validateBarChart(input: unknown): readonly ContractIssue[] {
   const issues: IssueList = [];
   if (!expectRecord(issues, input, 'data')) return issues;
-  expectKnownKeys(issues, input, '', ['bars', 'unit']);
+  expectKnownKeys(issues, input, '', ['xLabel', 'yLabel', 'bars', 'unit']);
+  for (const name of ['xLabel', 'yLabel'] as const) optionalText(issues, input[name], name);
   optionalText(issues, input.unit, 'unit');
   if (!expectList(issues, input.bars, 'bars', { max: MAX_BARS })) return issues;
   input.bars.forEach((bar, index) => {

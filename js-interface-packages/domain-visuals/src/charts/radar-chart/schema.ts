@@ -12,7 +12,7 @@ import type { DomainFieldSpec } from '../../schemas/index.js';
 import { boxesOf, centerX, centerY, checkCount, segmentsOf } from '../shared/drawing-checks.js';
 import { optionalNumber, uniqueLabels } from '../shared/optional-checks.js';
 import { formatVi } from '../shared/vi-number.js';
-import { DEFAULT_MAX_VALUE, MAX_AXES, MAX_SERIES, MIN_AXES } from './limits.js';
+import { MAX_AXES, MAX_SERIES, MIN_AXES, scaleTop } from './limits.js';
 import type { RadarChartData } from './types.js';
 
 export const radarChartSchema: readonly DomainFieldSpec[] = [
@@ -44,7 +44,9 @@ export function validateRadarChart(input: unknown): readonly ContractIssue[] {
 }
 
 /** Mỗi đỉnh cách tâm một đoạn tỉ lệ với giá trị, đúng hướng trục của nó. */
-const checkVertices: ScienceRule<RadarChartData>['checkDrawing'] = (drawing, { axes, series, maxValue = DEFAULT_MAX_VALUE }) => {
+const checkVertices: ScienceRule<RadarChartData>['checkDrawing'] = (drawing, data) => {
+  const { axes, series } = data;
+  const maxValue = scaleTop(data);
   const vertices = boxesOf(drawing, 'vertex');
   if (vertices.length === 0) return [];
   const spokes = segmentsOf(drawing, 'spoke');
@@ -61,14 +63,16 @@ const checkVertices: ScienceRule<RadarChartData>['checkDrawing'] = (drawing, { a
   );
 };
 
-const checkRange = ({ series, maxValue = DEFAULT_MAX_VALUE }: RadarChartData): readonly ContractIssue[] =>
-  series.flatMap(({ values }, s) =>
+const checkRange = (data: RadarChartData): readonly ContractIssue[] => {
+  const maxValue = scaleTop(data);
+  return data.series.flatMap(({ values }, s) =>
     values.flatMap((value, i) =>
       value <= maxValue
         ? []
         : [{ path: `series[${s}].values[${i}]`, message: `Giá trị ${formatVi(value)} vượt vành ngoài ${formatVi(maxValue)}; đặt lại maxValue.` }],
     ),
   );
+};
 
 export const radarChartScienceRules: readonly ScienceRule<RadarChartData>[] = [
   { id: 'common-scale', statementVi: 'Mọi trục chung một thang từ 0 ở tâm đến maxValue ở vành ngoài.', check: checkRange, checkDrawing: checkVertices },

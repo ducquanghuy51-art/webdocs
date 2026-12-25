@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { BoxPlotView, boxPlotProfile } from '../../src/charts/box-plot/index.js';
 import { checkDrawnFigure } from '../../src/contracts/index.js';
-import { assertFigureContract, measure, rejectedPaths, render } from './drawn-figure.js';
+import { assertAxisNames, assertFigureContract, measure, rejectedPaths, render } from './drawn-figure.js';
 
 const GROUP = { label: 'Lớp A', min: 3, q1: 6, median: 9, q3: 12, max: 15 };
 
@@ -56,4 +56,8 @@ test('BoxPlot: phép kiểm hình bắt được trung vị vẽ lệch', () => 
   const drawing = measure(render(BoxPlotView, data));
   const segments = drawing.segments.map((line) => (line.part === 'median' ? { ...line, y1: line.y1 + 5, y2: line.y2 + 5 } : line));
   assert.deepEqual(checkDrawnFigure(boxPlotProfile, data, { ...drawing, segments }).map((item) => item.path), ['groups[0].median']);
+});
+
+test('BoxPlot: tên và đơn vị hai trục (K1-07)', () => {
+  assertAxisNames(BoxPlotView, boxPlotProfile);
 });

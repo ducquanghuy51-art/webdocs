@@ -51,3 +51,29 @@ test('SummaryStats: dòng phụ và nhãn công thức vẫn dùng được', ()
   assert.match(html, /n = 120 mẫu/);
   assert.match(html, /dv-katex/);
 });
+
+test('SummaryStats: phép kiểm không phụ thuộc một cách đặt tên (K1-02)', () => {
+  const paths = (label: string, value: number) => rejected(panel(label, value));
+  for (const label of ['Số trung bình', 'x̄', '\\bar{x}', '\\overline{x}', '$\\bar x$', 'Trung bình cộng', 'Giá trị trung bình', 'Trung bình mẫu']) {
+    assert.deepEqual(paths(label, 99), ['stats[0].value'], label);
+    assert.deepEqual(paths(label, 5), [], label);
+  }
+  for (const label of ['s', 's_x', 'σ', '\\sigma', 'Độ lệch chuẩn mẫu', 'Độ lệch chuẩn (s)', 'SD']) {
+    assert.deepEqual(paths(label, -5), ['stats[0].value'], label);
+    assert.deepEqual(paths(label, 2), [], label);
+  }
+  for (const label of ['Phương sai mẫu', 's²', 's^2', '\\sigma^{2}', 'Phương sai của mẫu số liệu']) {
+    assert.deepEqual(paths(label, -3), ['stats[0].value'], label);
+    assert.deepEqual(paths(label, 4), [], label);
+  }
+  for (const [label, value] of [['Me', 4.5], ['M_e', 4.5], ['Số trung vị', 4.5], ['Giá trị nhỏ nhất', 2], ['Giá trị lớn nhất', 9], ['N', 8]] as const) {
+    assert.deepEqual(paths(label, value), [], label);
+    assert.deepEqual(paths(label, value + 40.5), ['stats[0].value'], label);
+  }
+  // Không có số liệu gốc vẫn chặn độ phân tán âm.
+  assert.deepEqual(rejected({ divisor: 'n', stats: [{ label: 's', value: -5 }] }), ['stats[0].value']);
+  // Có số liệu gốc: số nào không nhận ra đại lượng thì phải nói rõ, không được vẽ lặng lẽ.
+  assert.deepEqual(paths('Chỉ số A', 99), ['stats[0].measure']);
+  assert.deepEqual(rejected(panel('Chỉ số A', 99, { stats: [{ label: 'Chỉ số A', value: 99, measure: 'other' }] })), []);
+  assert.deepEqual(rejected(panel('Chỉ số A', 99, { stats: [{ label: 'Chỉ số A', value: 99, measure: 'mean' }] })), ['stats[0].value']);
+});

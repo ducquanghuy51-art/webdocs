@@ -1,5 +1,5 @@
 import { formatVi } from '../shared/vi-number.js';
-import type { ScatterPoint } from './types.js';
+import type { ScatterPoint, ScatterRegressionData } from './types.js';
 
 export interface Regression {
   readonly slope: number;
@@ -38,3 +38,7 @@ export function rSquaredText(rSquared: number): string {
   const text = formatVi(rSquared, 3);
   return text === '1,000' && rSquared < 1 - 1e-9 ? '> 0,999' : `= ${text}`;
 }
+
+/** Có đường hồi quy khi ghi hệ số, hoặc khi yêu cầu một thứ chỉ có nghĩa cùng đường đó; hệ số luôn tính từ các điểm. */
+export const wantsLine = ({ slope, showEquation, showR2, showResiduals }: ScatterRegressionData) =>
+  slope !== undefined || showEquation === true || showR2 === true || showResiduals === true;

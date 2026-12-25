@@ -9,9 +9,9 @@ import {
 import type { ScienceRule } from '../../contracts/domain-visual.js';
 import type { DomainFieldSpec } from '../../schemas/index.js';
 import { boxesOf, centerX, centerY, checkCount, checkLinearScale, segmentsOf } from '../shared/drawing-checks.js';
-import { optionalBoolean, optionalNumber } from '../shared/optional-checks.js';
+import { optionalBoolean, optionalNumber, optionalText } from '../shared/optional-checks.js';
 import { formatVi, roundingTolerance } from '../shared/vi-number.js';
-import { fitLine } from './model.js';
+import { fitLine, wantsLine } from './model.js';
 import type { ScatterRegressionData } from './types.js';
 
 export const scatterRegressionSchema: readonly DomainFieldSpec[] = [{ name: 'points', kind: 'array', required: true }];
@@ -19,7 +19,8 @@ export const scatterRegressionSchema: readonly DomainFieldSpec[] = [{ name: 'poi
 export function validateScatterRegression(input: unknown): readonly ContractIssue[] {
   const issues: IssueList = [];
   if (!expectRecord(issues, input, 'data')) return issues;
-  expectKnownKeys(issues, input, '', ['points', 'slope', 'intercept', 'rSquared', 'showEquation', 'showR2', 'showResiduals']);
+  expectKnownKeys(issues, input, '', ['xLabel', 'yLabel', 'points', 'slope', 'intercept', 'rSquared', 'showEquation', 'showR2', 'showResiduals']);
+  for (const name of ['xLabel', 'yLabel'] as const) optionalText(issues, input[name], name);
   optionalNumber(issues, input.slope, 'slope');
   optionalNumber(issues, input.intercept, 'intercept');
   optionalNumber(issues, input.rSquared, 'rSquared', { min: 0, max: 1 });
@@ -43,8 +44,9 @@ export function validateScatterRegression(input: unknown): readonly ContractIssu
 /** Phần sai lệch của đường, so với bề cao đám điểm, đủ nhỏ để mắt không thấy. */
 const VISIBLE_ERROR = 0.01;
 
-const checkFit: ScienceRule<ScatterRegressionData>['check'] = ({ points, slope, intercept, rSquared }) => {
-  if (slope === undefined && rSquared === undefined) return [];
+const checkFit: ScienceRule<ScatterRegressionData>['check'] = (data) => {
+  const { points, slope, intercept, rSquared, showR2 } = data;
+  if (!wantsLine(data) && rSquared === undefined) return [];
   const fit = fitLine(points);
   if (!fit) {
     return [{ path: 'points', message: 'Cần ít nhất hai điểm có hoành độ khác nhau mới có đường hồi quy.' }];
@@ -64,15 +66,18 @@ const checkFit: ScienceRule<ScatterRegressionData>['check'] = ({ points, slope, 
   } else {
     compare('rSquared', rSquared, fit.rSquared ?? 0, 0.005, 'R²');
   }
+  if (showR2 === true && rSquared === undefined && fit.rSquared === undefined) {
+    issues.push({ path: 'showR2', message: 'Mọi tung độ bằng nhau nên R² không xác định.' });
+  }
   return issues;
 };
 
 const checkPositions: ScienceRule<ScatterRegressionData>['checkDrawing'] = (drawing, data) => {
-  const { points, slope, showResiduals = false } = data;
+  const { points, showResiduals = false } = data;
   const boxes = boxesOf(drawing, 'point');
   const lines = segmentsOf(drawing, 'regression-line');
   const residuals = segmentsOf(drawing, 'residual');
-  const fit = slope === undefined ? undefined : fitLine(points);
+  const fit = wantsLine(data) ? fitLine(points) : undefined;
   const counts = [
     ...checkCount('point', boxes.length, points.length),
     ...checkCount('regression-line', lines.length, fit ? 1 : 0),

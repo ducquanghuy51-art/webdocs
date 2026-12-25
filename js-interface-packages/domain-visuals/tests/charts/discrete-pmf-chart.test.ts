@@ -58,3 +58,17 @@ test('PMF: nhãn công thức KaTeX vẫn dùng được', () => {
   const html = render(DiscretePMFChartView, { points: BASE, expectedValue: 1.7, latexMode: 'svg-foreign-object' });
   assert.match(html, /dv-katex/);
 });
+
+test('PMF: giá trị cùng xác suất được mô tả là bằng nhau (K1-17)', () => {
+  const describe = (...p: number[]) => discretePMFChartProfile.describe({ points: points(...p) });
+  assert.match(describe(0.25, 0.25, 0.25, 0.25), /Mọi giá trị có xác suất bằng nhau/);
+  assert.doesNotMatch(describe(0.25, 0.25, 0.25, 0.25), /lớn nhất/);
+  assert.match(describe(0.1, 0.4, 0.4, 0.1), /lớn nhất là 1 và 2 \(bằng nhau\)/);
+});
+
+test('PMF: không làm tròn hai lần xác suất nhỏ; nửa thì làm tròn lên (K1-19)', () => {
+  const html = render(DiscretePMFChartView, { points: points(0.0025, 0.0225, 0.975) });
+  assert.match(html, />0,0025</);
+  assert.match(html, />0,023</);
+  assert.doesNotMatch(html, />0,003<|>0,022</);
+});

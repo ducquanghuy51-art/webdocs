@@ -18,7 +18,8 @@ export const histogramSchema: readonly DomainFieldSpec[] = [{ name: 'bins', kind
 export function validateHistogram(input: unknown): readonly ContractIssue[] {
   const issues: IssueList = [];
   if (!expectRecord(issues, input, 'data')) return issues;
-  expectKnownKeys(issues, input, '', ['bins', 'showPolygon', 'showOgive', 'highlightBins']);
+  expectKnownKeys(issues, input, '', ['xLabel', 'yLabel', 'bins', 'showPolygon', 'showOgive', 'highlightBins']);
+  for (const name of ['xLabel', 'yLabel'] as const) optionalText(issues, input[name], name);
   optionalBoolean(issues, input.showPolygon, 'showPolygon');
   optionalBoolean(issues, input.showOgive, 'showOgive');
   const { bins, highlightBins } = input;

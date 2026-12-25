@@ -16,7 +16,7 @@ import {
 } from '../shared/plot.js';
 import { formatVi } from '../shared/vi-number.js';
 import { radarChartProfile } from './catalog.js';
-import { DEFAULT_MAX_VALUE } from './limits.js';
+import { scaleTop } from './limits.js';
 import type { RadarChartData } from './types.js';
 
 const RINGS = [0.25, 0.5, 0.75, 1];
@@ -25,9 +25,10 @@ const LABEL_GAP = 8;
 /** Biểu đồ mạng nhện đa trục so sánh nhiều chiều dữ liệu định lượng. */
 export const RadarChartView = defineDomainVisualView<RadarChartData>(
   radarChartProfile,
-  ({ axes, series, maxValue = DEFAULT_MAX_VALUE, theme, progress, width = 500, height = 380, title, className, description }) => {
+  ({ axes, series, maxValue: written, theme, progress, width = 500, height = 380, title, className, description }) => {
     const { colors, stroke, fonts } = theme;
     const size = theme.textSizes.figureLabel;
+    const maxValue = scaleTop({ axes, series, maxValue: written });
     const angle = (index: number) => -Math.PI / 2 + (index / axes.length) * Math.PI * 2;
 
     const legendItems = series.length > 1 ? series : [];

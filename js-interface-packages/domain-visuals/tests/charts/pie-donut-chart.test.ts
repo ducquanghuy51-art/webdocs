@@ -51,3 +51,11 @@ test('Pie: quá sáu nhóm, giá trị âm, tổng bằng 0 đều báo rõ', ()
   assert.deepEqual(rejected({ slices: slices(-5, 10) }), ['slices[0].value']);
   assert.deepEqual(rejected({ slices: slices(0, 0) }), ['slices']);
 });
+
+test('Pie: các lát bằng nhau được mô tả là bằng nhau (K1-17)', () => {
+  const describe = (...values: number[]) => pieDonutChartProfile.describe({ slices: slices(...values) });
+  assert.match(describe(1, 1, 1), /Các thành phần bằng nhau/);
+  assert.doesNotMatch(describe(1, 1, 1), /Lớn nhất/);
+  assert.match(describe(2, 2, 1), /Lớn nhất là N1 và N2 \(bằng nhau\)/);
+  assert.match(describe(3, 2, 1), /Lớn nhất là N1\./);
+});
