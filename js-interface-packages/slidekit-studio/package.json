@@ -14,6 +14,11 @@
     "verify:geometry": "node scripts/verify-slide-geometry.mjs"
   },
   "dependencies": {
+    "@fontsource/eb-garamond": "5.3.0",
+    "@fontsource/inter": "5.3.0",
+    "@fontsource/nunito": "5.3.0",
+    "@fontsource/patrick-hand": "5.3.0",
+    "@fontsource/source-code-pro": "5.3.1",
     "@google/genai": "^2.4.0",
     "@mdx-js/mdx": "^3.1.1",
     "@tailwindcss/vite": "^4.3.3",
@@ -24,8 +29,8 @@
     "@webdocs/studio-shell": "file:../studio-shell",
     "dotenv": "^17.2.3",
     "express": "^4.21.2",
-    "fastcalc": "file:../../js-compute-packages/fastcalc",
     "fastappliedchemistry": "file:../../js-compute-packages/fastappliedchemistry",
+    "fastcalc": "file:../../js-compute-packages/fastcalc",
     "fastelectromagnetics": "file:../../js-compute-packages/fastelectromagnetics",
     "fastgeneralchemistry": "file:../../js-compute-packages/fastgeneralchemistry",
     "fastgeo": "file:../../js-compute-packages/fastgeo",
@@ -47,6 +52,7 @@
     "vite": "^8.3.0"
   },
   "devDependencies": {
+    "@types/express": "^4.17.21",
     "@types/node": "^22.14.0",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
@@ -54,7 +60,6 @@
     "esbuild": "^0.28.0",
     "tailwindcss": "^4.3.3",
     "tsx": "^4.21.0",
-    "typescript": "^7.0.2",
-    "@types/express": "^4.17.21"
+    "typescript": "^7.0.2"
   }
 }
