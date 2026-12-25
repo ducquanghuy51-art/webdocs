@@ -16,7 +16,7 @@ import type { ReactionKineticsPlotData } from './types.js';
 
 const MAX_SERIES = 6;
 
-export const reactionKineticsPlotFieldSpecs: readonly DomainFieldSpec[] = [
+export const reactionKineticsPlotSchema: readonly DomainFieldSpec[] = [
   { name: 'series', kind: 'array', required: true },
   { name: 'rateConstantLabel', kind: 'string', required: false },
   { name: 'order', kind: 'number', required: false },

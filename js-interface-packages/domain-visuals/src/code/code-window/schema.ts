@@ -12,7 +12,7 @@ import type { ScienceRule } from '../../contracts/domain-visual.js';
 import { sourceLines } from './describe.js';
 import type { CodeWindowData } from './types.js';
 
-export const codeWindowFieldSpecs: readonly DomainFieldSpec[] = [{ name: 'code', kind: 'string', required: true }];
+export const codeWindowSchema: readonly DomainFieldSpec[] = [{ name: 'code', kind: 'string', required: true }];
 
 export function validateCodeWindow(input: unknown): readonly ContractIssue[] {
   const issues: IssueList = [];

@@ -11,7 +11,7 @@ import {
 import type { ScienceRule } from '../../contracts/domain-visual.js';
 import type { TraceTableData } from './types.js';
 
-export const traceTableFieldSpecs: readonly DomainFieldSpec[] = [
+export const traceTableSchema: readonly DomainFieldSpec[] = [
   { name: 'columns', kind: 'array', required: true },
   { name: 'steps', kind: 'array', required: true },
 ];

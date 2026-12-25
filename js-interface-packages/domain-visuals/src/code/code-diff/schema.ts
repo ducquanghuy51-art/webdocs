@@ -11,7 +11,7 @@ import {
 import type { ScienceRule } from '../../contracts/domain-visual.js';
 import type { CodeDiffData } from './types.js';
 
-export const codeDiffFieldSpecs: readonly DomainFieldSpec[] = [{ name: 'lines', kind: 'array', required: true }];
+export const codeDiffSchema: readonly DomainFieldSpec[] = [{ name: 'lines', kind: 'array', required: true }];
 
 export function validateCodeDiff(input: unknown): readonly ContractIssue[] {
   const issues: IssueList = [];

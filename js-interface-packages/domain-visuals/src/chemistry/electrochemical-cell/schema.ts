@@ -5,7 +5,7 @@ import { formatNumber, parenthesizeNegative } from '../shared/number.js';
 import { cellPotential, standardPotential } from './model.js';
 import type { ElectrochemicalCellData } from './types.js';
 
-export const electrochemicalCellFieldSpecs: readonly DomainFieldSpec[] = [
+export const electrochemicalCellSchema: readonly DomainFieldSpec[] = [
   { name: 'anodeLabel', kind: 'string', required: true },
   { name: 'cathodeLabel', kind: 'string', required: true },
   { name: 'electrolyteLeft', kind: 'string', required: false },
@@ -19,8 +19,8 @@ export const electrochemicalCellFieldSpecs: readonly DomainFieldSpec[] = [
 export function validateElectrochemicalCell(input: unknown): readonly ContractIssue[] {
   const issues: IssueList = [];
   if (!expectRecord(issues, input, '')) return issues;
-  expectKnownKeys(issues, input, '', electrochemicalCellFieldSpecs.map(({ name }) => name));
-  for (const { name, kind, required } of electrochemicalCellFieldSpecs) {
+  expectKnownKeys(issues, input, '', electrochemicalCellSchema.map(({ name }) => name));
+  for (const { name, kind, required } of electrochemicalCellSchema) {
     if (input[name] === undefined && !required) continue;
     if (kind === 'number') expectNumber(issues, input[name], name, { min: -5, max: 6 });
     else expectText(issues, input[name], name);

@@ -13,20 +13,21 @@ export const DOMAIN_AUDIT_SAMPLES: Readonly<Record<string, Record<string, unknow
     xValues: ['-∞', '1', '3', '+∞'],
     rows: [
       { label: 'x - 1', signs: ['-', '0', '+', '+', '+'] },
-      { label: 'f(x)', signs: ['+', '0', '-', '0', '+'] },
+      { label: 'x - 3', signs: ['-', '-', '-', '0', '+'] },
+      { label: 'f(x)', signs: ['+', '0', '-', '0', '+'], role: 'result' },
     ],
   },
   NumberLineView: {
     min: -5,
     max: 5,
-    intervals: [{ start: -2, end: 3, startInclusive: true, endInclusive: false, label: '[-2, 3)' }],
+    intervals: [{ start: -2, end: 3, startInclusive: true, endInclusive: false, label: '[-2; 3)' }],
   },
   CoordinatePlaneView: {
     xMin: -3,
     xMax: 3,
     yMin: -1,
     yMax: 5,
-    curves: [{ label: 'y = x²', points: [{ x: -2, y: 4 }, { x: 0, y: 0 }, { x: 2, y: 4 }] }],
+    curves: [{ kind: 'curve', label: 'y = x²', expression: 'x^2' }],
   },
   GeometryCanvasView: {
     points: [
@@ -72,17 +73,17 @@ export const DOMAIN_AUDIT_SAMPLES: Readonly<Record<string, Record<string, unknow
   },
   HistogramView: {
     bins: [
-      { label: '0-2', count: 3 },
-      { label: '2-4', count: 8 },
-      { label: '4-6', count: 14 },
-      { label: '6-8', count: 9 },
+      { from: 0, to: 2, count: 3 },
+      { from: 2, to: 4, count: 8 },
+      { from: 4, to: 6, count: 14 },
+      { from: 6, to: 8, count: 9 },
     ],
   },
   ScatterRegressionView: {
     points: [{ x: 1, y: 2.1 }, { x: 2, y: 3.9 }, { x: 3, y: 6.2 }, { x: 4, y: 8.0 }],
-    slope: 1.98,
-    intercept: 0.1,
-    rSquared: 0.996,
+    slope: 2,
+    intercept: 0.05,
+    rSquared: 0.998,
   },
   BarChartView: {
     bars: [
@@ -124,6 +125,7 @@ export const DOMAIN_AUDIT_SAMPLES: Readonly<Record<string, Record<string, unknow
     ],
   },
   SummaryStatsPanelView: {
+    divisor: 'n-1',
     stats: [
       { label: 'n', value: 30 },
       { label: 'Trung bình', value: 4.25 },

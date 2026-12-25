@@ -1,2 +1,3 @@
 export { NumberLineView } from './view.js';
-export type { NumberLineInterval, NumberLineViewProps } from './types.js';
+export { numberLineProfile } from './catalog.js';
+export type { NumberLineData, NumberLineInterval, NumberLinePoint, NumberLineViewProps } from './types.js';

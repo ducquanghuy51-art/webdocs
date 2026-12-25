@@ -25,7 +25,7 @@ import {
 import { countElectrons } from './electrons.js';
 import type { OrbitalBoxData } from './types.js';
 
-export const orbitalBoxFieldSpecs: readonly DomainFieldSpec[] = [
+export const orbitalBoxSchema: readonly DomainFieldSpec[] = [
   { name: 'orbitals', kind: 'array', required: true },
   { name: 'core', kind: 'string', required: false },
   { name: 'atomicNumber', kind: 'number', required: false },

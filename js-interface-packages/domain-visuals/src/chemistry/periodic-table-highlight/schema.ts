@@ -12,7 +12,7 @@ import type { ScienceRule } from '../../contracts/domain-visual.js';
 import { ELEMENT_SYMBOLS, MAX_ATOMIC_NUMBER, elementPosition } from '../shared/elements.js';
 import type { PeriodicTableHighlightData } from './types.js';
 
-export const periodicTableHighlightFieldSpecs: readonly DomainFieldSpec[] = [{ name: 'highlighted', kind: 'array', required: true }];
+export const periodicTableHighlightSchema: readonly DomainFieldSpec[] = [{ name: 'highlighted', kind: 'array', required: true }];
 
 /** Phần chú giải nằm ở khoảng trống phía trên bảng, chỉ đủ chỗ cho bấy nhiêu ghi chú. */
 export const periodicTableLimits = { labels: 6, labelLength: 32 } as const;

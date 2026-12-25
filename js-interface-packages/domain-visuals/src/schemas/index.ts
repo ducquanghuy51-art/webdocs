@@ -9,13 +9,13 @@ import { electricCircuitSchema } from '../physics/electric-circuit/schema.js';
 import { energyLevelSchema } from '../physics/energy-level/schema.js';
 import { rayOpticsBenchSchema } from '../physics/ray-optics-bench/schema.js';
 import { thermoCycleDiagramSchema } from '../physics/thermo-cycle-diagram/schema.js';
-import { bohrAtomFieldSpecs } from '../chemistry/bohr-atom/schema.js';
-import { orbitalBoxFieldSpecs } from '../chemistry/orbital-box/schema.js';
-import { energyProfileFieldSpecs } from '../chemistry/energy-profile/schema.js';
-import { periodicTableHighlightFieldSpecs } from '../chemistry/periodic-table-highlight/schema.js';
-import { moleculeDiagramFieldSpecs } from '../chemistry/molecule-diagram/schema.js';
-import { titrationBenchFieldSpecs } from '../chemistry/titration-bench/schema.js';
-import { electrochemicalCellFieldSpecs } from '../chemistry/electrochemical-cell/schema.js';
+import { bohrAtomSchema } from '../chemistry/bohr-atom/schema.js';
+import { orbitalBoxSchema } from '../chemistry/orbital-box/schema.js';
+import { energyProfileSchema } from '../chemistry/energy-profile/schema.js';
+import { periodicTableHighlightSchema } from '../chemistry/periodic-table-highlight/schema.js';
+import { moleculeDiagramSchema } from '../chemistry/molecule-diagram/schema.js';
+import { titrationBenchSchema } from '../chemistry/titration-bench/schema.js';
+import { electrochemicalCellSchema } from '../chemistry/electrochemical-cell/schema.js';
 import { boxPlotSchema } from '../charts/box-plot/schema.js';
 import { histogramSchema } from '../charts/histogram/schema.js';
 import { scatterRegressionSchema } from '../charts/scatter-regression/schema.js';
@@ -33,16 +33,16 @@ import { vectorField2DSchema } from '../math/vector-field-2d/schema.js';
 import { waveInterferenceSchema } from '../physics/wave-interference/schema.js';
 import { springOscillatorSchema } from '../physics/spring-oscillator/schema.js';
 import { collisionTrackSchema } from '../physics/collision-track/schema.js';
-import { phaseDiagramPTFieldSpecs } from '../chemistry/phase-diagram-pt/schema.js';
-import { reactionKineticsPlotFieldSpecs } from '../chemistry/reaction-kinetics-plot/schema.js';
-import { codeWindowFieldSpecs } from '../code/code-window/schema.js';
-import { codeDiffFieldSpecs } from '../code/code-diff/schema.js';
-import { traceTableFieldSpecs } from '../code/trace-table/schema.js';
+import { phaseDiagramPTSchema } from '../chemistry/phase-diagram-pt/schema.js';
+import { reactionKineticsPlotSchema } from '../chemistry/reaction-kinetics-plot/schema.js';
+import { codeWindowSchema } from '../code/code-window/schema.js';
+import { codeDiffSchema } from '../code/code-diff/schema.js';
+import { traceTableSchema } from '../code/trace-table/schema.js';
 import { probabilityTreeSchema } from '../math/probability-tree/schema.js';
 import { vennProbabilitySchema } from '../math/venn-probability/schema.js';
 import { phasorDiagramSchema } from '../physics/phasor-diagram/schema.js';
 import { nuclearDecayCurveSchema } from '../physics/nuclear-decay-curve/schema.js';
-import { hessCycleDiagramFieldSpecs } from '../chemistry/hess-cycle-diagram/schema.js';
+import { hessCycleDiagramSchema } from '../chemistry/hess-cycle-diagram/schema.js';
 import { heatmapMatrixSchema } from '../charts/heatmap-matrix/schema.js';
 import { radarChartSchema } from '../charts/radar-chart/schema.js';
 import { pieDonutChartSchema } from '../charts/pie-donut-chart/schema.js';
@@ -74,13 +74,13 @@ export const DOMAIN_VISUAL_SCHEMAS: Readonly<Record<string, readonly DomainField
   RayOpticsBenchView: rayOpticsBenchSchema,
   ThermoCycleDiagramView: thermoCycleDiagramSchema,
   // Chemistry (7)
-  BohrAtomView: bohrAtomFieldSpecs,
-  OrbitalBoxView: orbitalBoxFieldSpecs,
-  EnergyProfileView: energyProfileFieldSpecs,
-  PeriodicTableHighlightView: periodicTableHighlightFieldSpecs,
-  MoleculeDiagramView: moleculeDiagramFieldSpecs,
-  TitrationBenchView: titrationBenchFieldSpecs,
-  ElectrochemicalCellView: electrochemicalCellFieldSpecs,
+  BohrAtomView: bohrAtomSchema,
+  OrbitalBoxView: orbitalBoxSchema,
+  EnergyProfileView: energyProfileSchema,
+  PeriodicTableHighlightView: periodicTableHighlightSchema,
+  MoleculeDiagramView: moleculeDiagramSchema,
+  TitrationBenchView: titrationBenchSchema,
+  ElectrochemicalCellView: electrochemicalCellSchema,
   // Charts (5)
   BoxPlotView: boxPlotSchema,
   HistogramView: histogramSchema,
@@ -103,18 +103,18 @@ export const DOMAIN_VISUAL_SCHEMAS: Readonly<Record<string, readonly DomainField
   SpringOscillatorView: springOscillatorSchema,
   CollisionTrackView: collisionTrackSchema,
   // Wave 3 — Chemistry (+2)
-  PhaseDiagramPTView: phaseDiagramPTFieldSpecs,
-  ReactionKineticsPlotView: reactionKineticsPlotFieldSpecs,
+  PhaseDiagramPTView: phaseDiagramPTSchema,
+  ReactionKineticsPlotView: reactionKineticsPlotSchema,
   // Code (3)
-  CodeWindowView: codeWindowFieldSpecs,
-  CodeDiffView: codeDiffFieldSpecs,
-  TraceTableView: traceTableFieldSpecs,
+  CodeWindowView: codeWindowSchema,
+  CodeDiffView: codeDiffSchema,
+  TraceTableView: traceTableSchema,
   // Wave 4 — Math (+2), Physics (+2), Chemistry (+1), Charts (+3)
   ProbabilityTreeView: probabilityTreeSchema,
   VennProbabilityView: vennProbabilitySchema,
   PhasorDiagramView: phasorDiagramSchema,
   NuclearDecayCurveView: nuclearDecayCurveSchema,
-  HessCycleDiagramView: hessCycleDiagramFieldSpecs,
+  HessCycleDiagramView: hessCycleDiagramSchema,
   HeatmapMatrixView: heatmapMatrixSchema,
   RadarChartView: radarChartSchema,
   PieDonutChartView: pieDonutChartSchema,
