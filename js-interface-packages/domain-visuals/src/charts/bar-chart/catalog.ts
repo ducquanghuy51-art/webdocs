@@ -1,15 +1,82 @@
-import type { DomainCatalogItem } from '../../catalog.js';
+import type { DomainVisualProfile } from '../../contracts/domain-visual.js';
+import { chartCatalogItem, chartUsage } from '../shared/profile-parts.js';
+import { describeBarChart } from './describe.js';
+import { MAX_BARS } from './limits.js';
+import { barChartScienceRules, validateBarChart } from './schema.js';
+import type { BarChartData } from './types.js';
 
-export const barChartCatalog: DomainCatalogItem = {
-  id: 'BarChartView',
-  baseName: 'BarChart',
-  domain: 'charts',
-  domainLabelVi: 'Thống kê & Biểu đồ',
-  titleVi: 'Biểu đồ cột',
-  descriptionVi: 'Biểu đồ cột đứng so sánh giá trị rời rạc giữa các hạng mục.',
-  computePackages: ['faststats'],
-  defaultProps: {
-    bars: [{ label: 'Q1', value: 42 }, { label: 'Q2', value: 68 }, { label: 'Q3', value: 55 }],
-  },
-  props: [{ name: 'bars', type: 'readonly BarChartItem[]', required: true, description: 'Các cột dữ liệu.' }],
+const TYPICAL: BarChartData = {
+  bars: [
+    { label: 'Tổ 1', value: 42 },
+    { label: 'Tổ 2', value: 68 },
+    { label: 'Tổ 3', value: 55 },
+  ],
 };
+
+/** Có giá trị âm, giá trị 0 và tên hạng mục dài. */
+const EDGE: BarChartData = {
+  unit: '%',
+  bars: [
+    { label: 'Nông, lâm nghiệp và thủy sản', value: 3.8 },
+    { label: 'Công nghiệp chế biến', value: 8.4 },
+    { label: 'Khai khoáng', value: -7.2 },
+    { label: 'Xây dựng', value: 7.8 },
+    { label: 'Vận tải, kho bãi', value: 10.8 },
+    { label: 'Lưu trú và ăn uống', value: 0 },
+    { label: 'Hoạt động tài chính, ngân hàng', value: 7.1 },
+  ],
+};
+
+export const barChartProfile: DomainVisualProfile<BarChartData> = {
+  identity: {
+    id: 'BarChartView',
+    nameVi: 'Biểu đồ cột',
+    subject: 'charts',
+    topicVi: 'Biểu diễn số liệu rời rạc',
+    purposeVi: 'So sánh giá trị giữa các hạng mục bằng chiều cao cột, thấy ngay hạng mục cao nhất và thấp nhất.',
+  },
+  props: {
+    bars: {
+      descriptionVi: 'Các cột, vẽ từ trái sang phải theo thứ tự đã nhập.',
+      validVi: `Từ 1 đến ${MAX_BARS} cột.`,
+      type: 'danh sách cột',
+      required: true,
+      fields: {
+        label: { descriptionVi: 'Tên hạng mục dưới cột.', validVi: 'Chữ, không trùng nhau.', type: 'chữ', required: true },
+        value: {
+          descriptionVi: 'Giá trị của cột.',
+          validVi: 'Số hữu hạn; số âm vẽ xuống dưới vạch 0.',
+          type: 'số',
+          required: true,
+        },
+      },
+    },
+    unit: {
+      descriptionVi: 'Đơn vị viết sau giá trị trên mỗi cột.',
+      validVi: 'Chữ ngắn, ví dụ "%", "kg", "triệu đồng".',
+      type: 'chữ',
+      required: false,
+    },
+  },
+  validate: validateBarChart,
+  rules: barChartScienceRules,
+  compute: { packages: ['faststats'], noteVi: 'Giá trị do người soạn nhập hoặc lấy từ bảng tần số của faststats; hình không tự tính.' },
+  samples: {
+    typical: TYPICAL,
+    edge: EDGE,
+    invalid: {
+      input: { bars: [{ label: 'Tổ 1', value: '42' }, { label: 'Tổ 1', value: 68, color: 'red' }] },
+      expectedPaths: ['bars[0].value', 'bars[1].label', 'bars[1].color'],
+    },
+  },
+  reveal: {
+    0: ['axis', 'tick', 'zero-line', 'category', 'value'],
+    25: ['axis', 'tick', 'zero-line', 'category', 'value', 'bar'],
+    75: ['axis', 'tick', 'zero-line', 'category', 'value', 'bar'],
+    100: ['axis', 'tick', 'zero-line', 'category', 'value', 'bar'],
+  },
+  describe: describeBarChart,
+  usage: chartUsage('BarChartView', TYPICAL, 'Biểu đồ cột so sánh số sách quyên góp của ba tổ'),
+};
+
+export const barChartCatalog = chartCatalogItem(barChartProfile);
