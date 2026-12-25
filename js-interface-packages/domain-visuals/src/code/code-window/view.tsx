@@ -1,5 +1,5 @@
 import type { FC } from 'react';
-import { clampProgress, resolveVisualTokens } from '../../theme.js';
+import { clampProgress, resolveVisualTheme } from '../../theme.js';
 import { tokenizeCodeLine, tokenStyle } from '../shared/code-tokens.js';
 import type { CodeWindowViewProps } from './types.js';
 
@@ -11,13 +11,14 @@ export const CodeWindowView: FC<CodeWindowViewProps> = ({
   language = 'ts',
   highlightLines = [],
   theme,
-  tokens: tokenOverrides,
+  edition,
+  medium,
   progress,
   width = 640,
   title,
   className,
 }) => {
-  const t = resolveVisualTokens(theme, tokenOverrides);
+  const t = resolveVisualTheme({ theme, edition, medium });
   const p = clampProgress(progress);
   const lines = code.split(/\r?\n/);
   const visibleCount = Math.max(1, Math.round(lines.length * p));
@@ -30,13 +31,13 @@ export const CodeWindowView: FC<CodeWindowViewProps> = ({
       style={{
         width,
         maxWidth: '100%',
-        background: t.surface,
-        border: `1px solid ${t.grid}`,
+        background: t.colors.surface,
+        border: `1px solid ${t.colors.grid}`,
         borderRadius: 12,
         overflow: 'hidden',
-        fontFamily: t.fontMono,
+        fontFamily: t.fonts.mono,
         fontVariantNumeric: 'tabular-nums',
-        color: t.ink,
+        color: t.colors.textPrimary,
       }}
     >
       <div
@@ -45,24 +46,24 @@ export const CodeWindowView: FC<CodeWindowViewProps> = ({
           alignItems: 'center',
           justifyContent: 'space-between',
           padding: '8px 14px',
-          borderBottom: `1px solid ${t.grid}`,
-          background: t.canvas,
-          fontFamily: t.fontSans,
+          borderBottom: `1px solid ${t.colors.grid}`,
+          background: t.colors.background,
+          fontFamily: t.fonts.body,
           fontSize: 12,
-          color: t.muted,
+          color: t.colors.textSecondary,
         }}
       >
-        <span style={{ fontWeight: 700, color: t.ink }}>{title ?? 'Code'}</span>
+        <span style={{ fontWeight: 700, color: t.colors.textPrimary }}>{title ?? 'Code'}</span>
         <span
           style={{
             padding: '1px 8px',
             borderRadius: 999,
-            border: `1px solid ${t.grid}`,
-            fontFamily: t.fontMono,
+            border: `1px solid ${t.colors.grid}`,
+            fontFamily: t.fonts.mono,
             fontSize: 10.5,
             fontWeight: 700,
             textTransform: 'uppercase',
-            color: t.secondary,
+            color: t.colors.secondary,
           }}
         >
           {language}
@@ -80,8 +81,8 @@ export const CodeWindowView: FC<CodeWindowViewProps> = ({
               style={{
                 display: 'flex',
                 padding: '1px 14px 1px 0',
-                background: isHighlighted ? `${t.primary}18` : 'transparent',
-                borderLeft: isHighlighted ? `3px solid ${t.primary}` : '3px solid transparent',
+                background: isHighlighted ? `${t.colors.accent}18` : 'transparent',
+                borderLeft: isHighlighted ? `3px solid ${t.colors.accent}` : '3px solid transparent',
               }}
             >
               <span
@@ -90,9 +91,9 @@ export const CodeWindowView: FC<CodeWindowViewProps> = ({
                   paddingRight: 10,
                   marginRight: 12,
                   textAlign: 'right',
-                  color: isHighlighted ? t.primary : t.muted,
+                  color: isHighlighted ? t.colors.accent : t.colors.textSecondary,
                   fontWeight: isHighlighted ? 700 : 400,
-                  borderRight: `1px solid ${t.grid}`,
+                  borderRight: `1px solid ${t.colors.grid}`,
                   userSelect: 'none',
                   flexShrink: 0,
                   fontVariantNumeric: 'tabular-nums',

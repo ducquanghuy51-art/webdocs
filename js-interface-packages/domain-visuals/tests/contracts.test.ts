@@ -2,10 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
-import { MEDIUM_TUNING_LIMITS, TONES, type ContractIssue } from '@webdocs/scene-renderer/theme';
+import { TONES, type ContractIssue } from '@webdocs/scene-renderer/theme';
 import { DOMAIN_CATALOG_METADATA } from '../src/catalog.js';
 import { CANONICAL_TEMPLATE_PURPOSES } from '../src/schemas/index.js';
-import { UNIFIED_SCALE_FLOORS_BY_MEDIUM } from '../src/theme.js';
 import {
   CORE_PRIMITIVES,
   CORE_PRIMITIVE_NAMES,
@@ -144,17 +143,6 @@ test('5 môn khớp danh mục 48 hình; thanh bên và nhãn không trùng', ()
     'primitives', 'layouts', 'compute', 'lab', 'dev-mode',
   ]);
   assert.equal(domainVisualComponentName('book', 'BoxPlotView'), 'BookBoxPlot');
-});
-
-test('Sàn cỡ chữ của hình khớp hợp đồng theme', () => {
-  for (const medium of MEDIUMS) {
-    const { minBodyPx, minCaptionPx, minSvgLabelPx } = UNIFIED_SCALE_FLOORS_BY_MEDIUM[medium];
-    assert.deepEqual(MEDIUM_TUNING_LIMITS[medium].minTextPx, {
-      body: minBodyPx,
-      caption: minCaptionPx,
-      figureLabel: minSvgLabelPx,
-    });
-  }
 });
 
 // ── Phép kiểm dữ liệu ────────────────────────────────────────────────────

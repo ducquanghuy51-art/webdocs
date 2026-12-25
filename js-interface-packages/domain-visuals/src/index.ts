@@ -14,15 +14,17 @@ export {
   type SvgMathLabelProps,
 } from './math-label.js';
 export * from './geometry-utils.js';
+export * from './label-layout.js';
+export * from './figure-colors.js';
+export { ArrowMarker, SvgFrame, fmtNum, niceTicks, useSvgId, type SvgFrameProps } from './svg-frame.js';
+export { FigureNotice, type FigureNoticeProps } from './figure-notice.js';
+export { FigureErrorBoundary, type FigureErrorBoundaryProps } from './figure-error-boundary.js';
+export { defineDomainVisualView, type DomainVisualDrawProps } from './domain-visual-view.js';
 export {
-  CoreSvgCanvas,
-  resolveRendererContext,
   CORE_RENDERER_REGISTRY,
   getCoreRenderer,
-  type CoreRendererContext,
   type CoreRendererDomain,
   type CoreRendererEntry,
-  type CoreSvgCanvasProps,
 } from './renderers/index.js';
 export {
   CANONICAL_UNIFIED_LESSONS,

@@ -16,12 +16,12 @@
   --ws-brand: #0369a1;
   --ws-brand-soft: rgba(3, 105, 161, 0.07);
   --ws-scrim: #09090b;
-  --ws-ok-ink: #0c6240;
-  --ws-ok-soft: rgba(12, 98, 64, 0.07);
-  --ws-ok-border: rgba(12, 98, 64, 0.4);
-  --ws-danger-ink: #af123c;
-  --ws-danger-soft: rgba(175, 18, 60, 0.07);
-  --ws-danger-border: rgba(175, 18, 60, 0.4);
+  --ws-ok-ink: #305909;
+  --ws-ok-soft: rgba(48, 89, 9, 0.07);
+  --ws-ok-border: rgba(48, 89, 9, 0.4);
+  --ws-danger-ink: #af123e;
+  --ws-danger-soft: rgba(175, 18, 62, 0.07);
+  --ws-danger-border: rgba(175, 18, 62, 0.4);
   --ws-font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --ws-font-mono: "Source Code Pro", ui-monospace, Consolas, monospace;
   --ws-weight-strong: 600;
@@ -51,7 +51,7 @@
   --ws-ok-ink: #2fde85;
   --ws-ok-soft: rgba(47, 222, 133, 0.08);
   --ws-ok-border: rgba(47, 222, 133, 0.4);
-  --ws-danger-ink: #fc7182;
-  --ws-danger-soft: rgba(252, 113, 130, 0.08);
-  --ws-danger-border: rgba(252, 113, 130, 0.4);
+  --ws-danger-ink: #f76c7f;
+  --ws-danger-soft: rgba(247, 108, 127, 0.08);
+  --ws-danger-border: rgba(247, 108, 127, 0.4);
 }

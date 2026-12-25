@@ -1,5 +1,5 @@
 import type { FC } from 'react';
-import { clampProgress, resolveVisualTokens } from '../../theme.js';
+import { clampProgress, resolveVisualTheme } from '../../theme.js';
 import { SvgFrame, fmtNum } from '../../svg-frame.js';
 import type { ContingencyTableViewProps } from './types.js';
 
@@ -12,7 +12,7 @@ export const ContingencyTableView: FC<ContingencyTableViewProps> = ({
   showMarginals = true,
   highlightCell,
   theme,
-  tokens: overrides,
+  edition,
   progress,
   width = 560,
   height,
@@ -20,7 +20,7 @@ export const ContingencyTableView: FC<ContingencyTableViewProps> = ({
   className,
   medium,
 }) => {
-  const t = resolveVisualTokens(theme, overrides);
+  const t = resolveVisualTheme({ theme, edition, medium });
   const p = clampProgress(progress);
   const nR = rowLabels.length;
   const nC = columnLabels.length;
@@ -40,22 +40,22 @@ export const ContingencyTableView: FC<ContingencyTableViewProps> = ({
   const tableBottom = padT + headH + totRows * cellH;
 
   return (
-    <SvgFrame tokens={t} width={width} height={h} title={title} ariaLabel="Contingency table" className={className} medium={medium}>
+    <SvgFrame theme={t} width={width} height={h} title={title} ariaLabel="Contingency table" className={className}>
       {/* Booktabs horizontal rules */}
-      <line x1={20} y1={padT} x2={width - padR} y2={padT} stroke={t.axis} strokeWidth={1.8} />
-      <line x1={20} y1={padT + headH} x2={width - padR} y2={padT + headH} stroke={t.axis} strokeWidth={1.2} />
+      <line x1={20} y1={padT} x2={width - padR} y2={padT} stroke={t.colors.axis} strokeWidth={1.8} />
+      <line x1={20} y1={padT + headH} x2={width - padR} y2={padT + headH} stroke={t.colors.axis} strokeWidth={1.2} />
       {showMarginals ? (
-        <line x1={20} y1={padT + headH + nR * cellH} x2={width - padR} y2={padT + headH + nR * cellH} stroke={t.muted} strokeWidth={1} />
+        <line x1={20} y1={padT + headH + nR * cellH} x2={width - padR} y2={padT + headH + nR * cellH} stroke={t.colors.textSecondary} strokeWidth={1} />
       ) : null}
-      <line x1={20} y1={tableBottom} x2={width - padR} y2={tableBottom} stroke={t.axis} strokeWidth={1.8} />
+      <line x1={20} y1={tableBottom} x2={width - padR} y2={tableBottom} stroke={t.colors.axis} strokeWidth={1.8} />
 
       {columnLabels.map((c, ci) => (
-        <text key={`ch-${ci}`} x={padL + cellW * (ci + 0.5)} y={padT + 22} textAnchor="middle" fill={t.ink} fontSize={12} fontWeight={700}>
+        <text key={`ch-${ci}`} x={padL + cellW * (ci + 0.5)} y={padT + 22} textAnchor="middle" fill={t.colors.textPrimary} fontSize={12} fontWeight={700}>
           {c}
         </text>
       ))}
       {showMarginals ? (
-        <text x={padL + cellW * (nC + 0.5)} y={padT + 22} textAnchor="middle" fill={t.muted} fontSize={12} fontWeight={700}>
+        <text x={padL + cellW * (nC + 0.5)} y={padT + 22} textAnchor="middle" fill={t.colors.textSecondary} fontSize={12} fontWeight={700}>
           Tổng
         </text>
       ) : null}
@@ -63,7 +63,7 @@ export const ContingencyTableView: FC<ContingencyTableViewProps> = ({
         const y = padT + headH + ri * cellH;
         return (
           <g key={`cr-${ri}`}>
-            <text x={padL - 12} y={y + cellH / 2 + 4} textAnchor="end" fill={t.ink} fontSize={12} fontWeight={700}>
+            <text x={padL - 12} y={y + cellH / 2 + 4} textAnchor="end" fill={t.colors.textPrimary} fontSize={12} fontWeight={700}>
               {rl}
             </text>
             {columnLabels.map((_, ci) => {
@@ -78,16 +78,16 @@ export const ContingencyTableView: FC<ContingencyTableViewProps> = ({
                     width={cellW - 4}
                     height={cellH - 4}
                     rx={6}
-                    fill={isHighlighted ? t.accent : t.primary}
+                    fill={isHighlighted ? t.colors.highlight : t.colors.accent}
                     fillOpacity={isHighlighted ? 0.24 : 0.08 + 0.36 * (v / maxCell)}
-                    stroke={isHighlighted ? t.accent : 'none'}
+                    stroke={isHighlighted ? t.colors.highlight : 'none'}
                     strokeWidth={isHighlighted ? 2.4 : 0}
                   />
-                  <text x={x + cellW / 2} y={y + (expected ? 22 : cellH / 2 + 5)} textAnchor="middle" fill={t.ink} fontSize={15} fontWeight={700} fontFamily={t.fontMono}>
+                  <text x={x + cellW / 2} y={y + (expected ? 22 : cellH / 2 + 5)} textAnchor="middle" fill={t.colors.textPrimary} fontSize={15} fontWeight={700} fontFamily={t.fonts.mono}>
                     {v}
                   </text>
                   {expected ? (
-                    <text x={x + cellW / 2} y={y + 40} textAnchor="middle" fill={t.muted} fontSize={10.5} fontFamily={t.fontMono}>
+                    <text x={x + cellW / 2} y={y + 40} textAnchor="middle" fill={t.colors.textSecondary} fontSize={10.5} fontFamily={t.fonts.mono}>
                       E = {fmtNum(expected[ri]?.[ci] ?? 0)}
                     </text>
                   ) : null}
@@ -95,7 +95,7 @@ export const ContingencyTableView: FC<ContingencyTableViewProps> = ({
               );
             })}
             {showMarginals ? (
-              <text x={padL + cellW * (nC + 0.5)} y={y + cellH / 2 + 5} textAnchor="middle" fill={t.secondary} fontSize={14} fontWeight={700} fontFamily={t.fontMono}>
+              <text x={padL + cellW * (nC + 0.5)} y={y + cellH / 2 + 5} textAnchor="middle" fill={t.colors.secondary} fontSize={14} fontWeight={700} fontFamily={t.fonts.mono}>
                 {rowSum[ri]}
               </text>
             ) : null}
@@ -104,15 +104,15 @@ export const ContingencyTableView: FC<ContingencyTableViewProps> = ({
       })}
       {showMarginals ? (
         <g>
-          <text x={padL - 12} y={padT + headH + nR * cellH + cellH / 2 + 4} textAnchor="end" fill={t.muted} fontSize={12} fontWeight={700}>
+          <text x={padL - 12} y={padT + headH + nR * cellH + cellH / 2 + 4} textAnchor="end" fill={t.colors.textSecondary} fontSize={12} fontWeight={700}>
             Tổng
           </text>
           {colSum.map((s, ci) => (
-            <text key={`cs-${ci}`} x={padL + cellW * (ci + 0.5)} y={padT + headH + nR * cellH + cellH / 2 + 5} textAnchor="middle" fill={t.secondary} fontSize={14} fontWeight={700} fontFamily={t.fontMono}>
+            <text key={`cs-${ci}`} x={padL + cellW * (ci + 0.5)} y={padT + headH + nR * cellH + cellH / 2 + 5} textAnchor="middle" fill={t.colors.secondary} fontSize={14} fontWeight={700} fontFamily={t.fonts.mono}>
               {s}
             </text>
           ))}
-          <text x={padL + cellW * (nC + 0.5)} y={padT + headH + nR * cellH + cellH / 2 + 5} textAnchor="middle" fill={t.accent} fontSize={14} fontWeight={700} fontFamily={t.fontMono}>
+          <text x={padL + cellW * (nC + 0.5)} y={padT + headH + nR * cellH + cellH / 2 + 5} textAnchor="middle" fill={t.colors.highlight} fontSize={14} fontWeight={700} fontFamily={t.fonts.mono}>
             {total}
           </text>
         </g>

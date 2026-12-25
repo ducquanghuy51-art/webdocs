@@ -1,5 +1,5 @@
 import type { FC } from 'react';
-import { clampProgress, resolveVisualTokens } from '../../theme.js';
+import { clampProgress, resolveVisualTheme } from '../../theme.js';
 import { SvgMathLabel } from '../../math-label.js';
 import { SvgFrame, fmtNum } from '../../svg-frame.js';
 import type { WaveInterferenceViewProps } from './types.js';
@@ -12,7 +12,7 @@ export const WaveInterferenceView: FC<WaveInterferenceViewProps> = ({
   wavelength2 = 1,
   phaseShift = 0,
   theme,
-  tokens: overrides,
+  edition,
   progress,
   width = 560,
   height = 340,
@@ -21,7 +21,7 @@ export const WaveInterferenceView: FC<WaveInterferenceViewProps> = ({
   medium,
   latexMode = 'none',
 }) => {
-  const t = resolveVisualTokens(theme, overrides);
+  const t = resolveVisualTheme({ theme, edition, medium });
   const p = clampProgress(progress);
   const padL = 28;
   const padR = 24;
@@ -44,13 +44,13 @@ export const WaveInterferenceView: FC<WaveInterferenceViewProps> = ({
     }).join(' ');
   };
   const tags = ['Sóng 1', 'Sóng 2', 'Tổng hợp'];
-  const colors = [t.primary, t.secondary, t.accent];
+  const colors = t.colors.series;
 
   return (
-    <SvgFrame tokens={t} width={width} height={height} title={title} ariaLabel="Wave interference" className={className} medium={medium}>
+    <SvgFrame theme={t} width={width} height={height} title={title} ariaLabel="Wave interference" className={className}>
       {[0, 1, 2].map((b) => (
         <g key={`wi-${b}`}>
-          <line x1={padL} y1={padT + bandH * (b + 0.5)} x2={width - padR} y2={padT + bandH * (b + 0.5)} stroke={t.grid} strokeWidth={1.1} strokeDasharray="4 4" />
+          <line x1={padL} y1={padT + bandH * (b + 0.5)} x2={width - padR} y2={padT + bandH * (b + 0.5)} stroke={t.colors.grid} strokeWidth={1.1} strokeDasharray="4 4" />
           <text x={padL + 4} y={padT + bandH * b + 14} fill={colors[b]} fontSize={11.5} fontWeight={700}>
             {tags[b]}
           </text>
@@ -65,11 +65,11 @@ export const WaveInterferenceView: FC<WaveInterferenceViewProps> = ({
         text={`\\Delta\\varphi = ${fmtNum(phaseShift, 2)}\\,\\mathrm{rad}`}
         textAnchor="end"
         dominantBaseline="middle"
-        fill={t.muted}
+        fill={t.colors.textSecondary}
         fontSize={12}
         fontWeight={600}
         latexMode={latexMode}
-        haloColor={t.canvas}
+        haloColor={t.colors.background}
       />
     </SvgFrame>
   );

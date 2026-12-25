@@ -8,10 +8,10 @@ import {
 import {
   normalizeVisualText,
   resolveMediumProgress,
-  resolveUnifiedVisualTheme,
+  resolveVisualTheme,
   type CanonicalThemeId,
   type InterfaceMedium,
-  type UnifiedVisualTheme,
+  type ResolvedTheme,
 } from '../theme.js';
 
 export interface UnifiedLessonVisualBlock {
@@ -49,7 +49,7 @@ export interface CompiledMediumLesson {
   readonly subject: CoreRendererDomain;
   readonly title: string;
   readonly medium: InterfaceMedium;
-  readonly theme: UnifiedVisualTheme;
+  readonly theme: ResolvedTheme;
   readonly blocks: readonly CompiledLessonBlock[];
 }
 
@@ -324,7 +324,7 @@ export function compileLessonForMedium(
   medium: InterfaceMedium,
   options: CompileMediumOptions = {},
 ): CompiledMediumLesson {
-  const theme = resolveUnifiedVisualTheme(lesson.canonicalTheme, { medium });
+  const theme = resolveVisualTheme({ theme: lesson.canonicalTheme, medium });
   const blocks: CompiledLessonBlock[] = lesson.blocks.map((block) => {
     const progress = options.forceComplete
       ? 1

@@ -59,9 +59,9 @@
     --theme-text-on-accent: #14261c;
     --theme-accent: #facc15;
     --theme-accent-soft: rgba(250, 204, 21, 0.05);
-    --theme-secondary: #86efac;
-    --theme-highlight: #fda4af;
-    --theme-highlight-soft: rgba(253, 164, 175, 0.07);
+    --theme-secondary: #68fa8b;
+    --theme-highlight: #ff77d1;
+    --theme-highlight-soft: rgba(255, 119, 209, 0.07);
     --theme-border: rgba(134, 239, 172, 0.26);
     --theme-border-subtle: rgba(134, 239, 172, 0.13);
     --theme-border-strong: #7d9c8a;
@@ -70,7 +70,7 @@
     --theme-halo: #1b3326;
     --theme-series-1: #facc15;
     --theme-series-2: #3dd0fe;
-    --theme-series-3: #f7a5c9;
+    --theme-series-3: #f7a2d0;
     --theme-series-4: #9bf1b3;
     --theme-series-5: #9f93f1;
     --theme-series-6: #e68e4a;
@@ -80,15 +80,15 @@
     --theme-tone-info-ink: #a3cffd;
     --theme-tone-info-soft: rgba(163, 207, 253, 0.05);
     --theme-tone-info-border: rgba(163, 207, 253, 0.4);
-    --theme-tone-success-ink: #8ee66b;
-    --theme-tone-success-soft: rgba(142, 230, 107, 0.05);
-    --theme-tone-success-border: rgba(142, 230, 107, 0.4);
-    --theme-tone-warning-ink: #fdd0a6;
-    --theme-tone-warning-soft: rgba(253, 208, 166, 0.05);
-    --theme-tone-warning-border: rgba(253, 208, 166, 0.4);
-    --theme-tone-danger-ink: #fe9d8a;
-    --theme-tone-danger-soft: rgba(254, 157, 138, 0.05);
-    --theme-tone-danger-border: rgba(254, 157, 138, 0.4);
+    --theme-tone-success-ink: #8fbf4b;
+    --theme-tone-success-soft: rgba(143, 191, 75, 0.05);
+    --theme-tone-success-border: rgba(143, 191, 75, 0.4);
+    --theme-tone-warning-ink: #ffe9cc;
+    --theme-tone-warning-soft: rgba(255, 233, 204, 0.05);
+    --theme-tone-warning-border: rgba(255, 233, 204, 0.4);
+    --theme-tone-danger-ink: #f9a598;
+    --theme-tone-danger-soft: rgba(249, 165, 152, 0.05);
+    --theme-tone-danger-border: rgba(249, 165, 152, 0.4);
   }
 
   [data-style="chalkboard"][data-theme="paper"],
@@ -103,10 +103,10 @@
     --theme-text-primary: #14261c;
     --theme-text-secondary: #465c4e;
     --theme-text-on-accent: #fffffa;
-    --theme-accent: #765400;
-    --theme-accent-soft: rgba(118, 84, 0, 0.06);
-    --theme-secondary: #1f6239;
-    --theme-highlight: #ad3654;
+    --theme-accent: #825300;
+    --theme-accent-soft: rgba(130, 83, 0, 0.06);
+    --theme-secondary: #0c6f5f;
+    --theme-highlight: #a94293;
     --theme-highlight-soft: rgba(250, 204, 21, 0.24);
     --theme-border: rgba(31, 98, 57, 0.3);
     --theme-border-subtle: rgba(31, 98, 57, 0.15);
@@ -114,9 +114,9 @@
     --theme-grid: rgba(20, 38, 28, 0.14);
     --theme-axis: #465c4e;
     --theme-halo: #fffffa;
-    --theme-series-1: #765400;
+    --theme-series-1: #825300;
     --theme-series-2: #0278c7;
-    --theme-series-3: #892d5c;
+    --theme-series-3: #873061;
     --theme-series-4: #008872;
     --theme-series-5: #433186;
     --theme-series-6: #c5514e;
@@ -126,15 +126,15 @@
     --theme-tone-info-ink: #16558c;
     --theme-tone-info-soft: rgba(22, 85, 140, 0.06);
     --theme-tone-info-border: rgba(22, 85, 140, 0.4);
-    --theme-tone-success-ink: #1c500e;
-    --theme-tone-success-soft: rgba(28, 80, 14, 0.06);
-    --theme-tone-success-border: rgba(28, 80, 14, 0.4);
-    --theme-tone-warning-ink: #462c19;
-    --theme-tone-warning-soft: rgba(70, 44, 25, 0.06);
-    --theme-tone-warning-border: rgba(70, 44, 25, 0.4);
-    --theme-tone-danger-ink: #a90638;
-    --theme-tone-danger-soft: rgba(169, 6, 56, 0.06);
-    --theme-tone-danger-border: rgba(169, 6, 56, 0.4);
+    --theme-tone-success-ink: #014700;
+    --theme-tone-success-soft: rgba(1, 71, 0, 0.06);
+    --theme-tone-success-border: rgba(1, 71, 0, 0.4);
+    --theme-tone-warning-ink: #381e0f;
+    --theme-tone-warning-soft: rgba(56, 30, 15, 0.06);
+    --theme-tone-warning-border: rgba(56, 30, 15, 0.4);
+    --theme-tone-danger-ink: #8f0030;
+    --theme-tone-danger-soft: rgba(143, 0, 48, 0.06);
+    --theme-tone-danger-border: rgba(143, 0, 48, 0.4);
   }
 
   [data-style="chalkboard"][data-theme="sepia"],
@@ -149,10 +149,10 @@
     --theme-text-primary: #1a2a1e;
     --theme-text-secondary: #3f4d3a;
     --theme-text-on-accent: #fffffa;
-    --theme-accent: #694a00;
-    --theme-accent-soft: rgba(105, 74, 0, 0.06);
-    --theme-secondary: #1b5732;
-    --theme-highlight: #ad3654;
+    --theme-accent: #7b4a00;
+    --theme-accent-soft: rgba(123, 74, 0, 0.06);
+    --theme-secondary: #006354;
+    --theme-highlight: #bf0071;
     --theme-highlight-soft: rgba(250, 204, 21, 0.24);
     --theme-border: rgba(31, 98, 57, 0.3);
     --theme-border-subtle: rgba(31, 98, 57, 0.15);
@@ -160,9 +160,9 @@
     --theme-grid: rgba(20, 38, 28, 0.14);
     --theme-axis: #465c4e;
     --theme-halo: #f5f0da;
-    --theme-series-1: #765400;
+    --theme-series-1: #7b4a00;
     --theme-series-2: #0278c7;
-    --theme-series-3: #892d5c;
+    --theme-series-3: #8a2f62;
     --theme-series-4: #008872;
     --theme-series-5: #433186;
     --theme-series-6: #c5514e;
@@ -172,15 +172,15 @@
     --theme-tone-info-ink: #16558c;
     --theme-tone-info-soft: rgba(22, 85, 140, 0.06);
     --theme-tone-info-border: rgba(22, 85, 140, 0.4);
-    --theme-tone-success-ink: #1c500e;
-    --theme-tone-success-soft: rgba(28, 80, 14, 0.06);
-    --theme-tone-success-border: rgba(28, 80, 14, 0.4);
-    --theme-tone-warning-ink: #462c19;
-    --theme-tone-warning-soft: rgba(70, 44, 25, 0.06);
-    --theme-tone-warning-border: rgba(70, 44, 25, 0.4);
-    --theme-tone-danger-ink: #a90638;
-    --theme-tone-danger-soft: rgba(169, 6, 56, 0.06);
-    --theme-tone-danger-border: rgba(169, 6, 56, 0.4);
+    --theme-tone-success-ink: #003c00;
+    --theme-tone-success-soft: rgba(0, 60, 0, 0.06);
+    --theme-tone-success-border: rgba(0, 60, 0, 0.4);
+    --theme-tone-warning-ink: #371100;
+    --theme-tone-warning-soft: rgba(55, 17, 0, 0.06);
+    --theme-tone-warning-border: rgba(55, 17, 0, 0.4);
+    --theme-tone-danger-ink: #840036;
+    --theme-tone-danger-soft: rgba(132, 0, 54, 0.06);
+    --theme-tone-danger-border: rgba(132, 0, 54, 0.4);
   }
 
   [data-style="chalkboard"][data-theme="night"],
@@ -197,9 +197,9 @@
     --theme-text-on-accent: #14261c;
     --theme-accent: #facc15;
     --theme-accent-soft: rgba(250, 204, 21, 0.05);
-    --theme-secondary: #86efac;
-    --theme-highlight: #fda4af;
-    --theme-highlight-soft: rgba(253, 164, 175, 0.07);
+    --theme-secondary: #68fa8b;
+    --theme-highlight: #ff77d1;
+    --theme-highlight-soft: rgba(255, 119, 209, 0.07);
     --theme-border: rgba(134, 239, 172, 0.26);
     --theme-border-subtle: rgba(134, 239, 172, 0.13);
     --theme-border-strong: #7d9c8a;
@@ -208,7 +208,7 @@
     --theme-halo: #122218;
     --theme-series-1: #facc15;
     --theme-series-2: #3dd0fe;
-    --theme-series-3: #f7a5c9;
+    --theme-series-3: #f7a2d0;
     --theme-series-4: #9bf1b3;
     --theme-series-5: #9f93f1;
     --theme-series-6: #e68e4a;
@@ -218,15 +218,15 @@
     --theme-tone-info-ink: #a3cffd;
     --theme-tone-info-soft: rgba(163, 207, 253, 0.05);
     --theme-tone-info-border: rgba(163, 207, 253, 0.4);
-    --theme-tone-success-ink: #8ee66b;
-    --theme-tone-success-soft: rgba(142, 230, 107, 0.05);
-    --theme-tone-success-border: rgba(142, 230, 107, 0.4);
-    --theme-tone-warning-ink: #fdd0a6;
-    --theme-tone-warning-soft: rgba(253, 208, 166, 0.05);
-    --theme-tone-warning-border: rgba(253, 208, 166, 0.4);
-    --theme-tone-danger-ink: #fe9d8a;
-    --theme-tone-danger-soft: rgba(254, 157, 138, 0.05);
-    --theme-tone-danger-border: rgba(254, 157, 138, 0.4);
+    --theme-tone-success-ink: #8fbf4b;
+    --theme-tone-success-soft: rgba(143, 191, 75, 0.05);
+    --theme-tone-success-border: rgba(143, 191, 75, 0.4);
+    --theme-tone-warning-ink: #ffe9cc;
+    --theme-tone-warning-soft: rgba(255, 233, 204, 0.05);
+    --theme-tone-warning-border: rgba(255, 233, 204, 0.4);
+    --theme-tone-danger-ink: #f9a598;
+    --theme-tone-danger-soft: rgba(249, 165, 152, 0.05);
+    --theme-tone-danger-border: rgba(249, 165, 152, 0.4);
   }
 }
 
@@ -244,10 +244,10 @@
     --theme-text-primary: #14261c;
     --theme-text-secondary: #465c4e;
     --theme-text-on-accent: #fffffa;
-    --theme-accent: #765400;
-    --theme-accent-soft: rgba(118, 84, 0, 0.06);
-    --theme-secondary: #1f6239;
-    --theme-highlight: #ad3654;
+    --theme-accent: #825300;
+    --theme-accent-soft: rgba(130, 83, 0, 0.06);
+    --theme-secondary: #0c6f5f;
+    --theme-highlight: #a94293;
     --theme-highlight-soft: rgba(250, 204, 21, 0.24);
     --theme-border: rgba(31, 98, 57, 0.3);
     --theme-border-subtle: rgba(31, 98, 57, 0.15);
@@ -255,9 +255,9 @@
     --theme-grid: rgba(20, 38, 28, 0.14);
     --theme-axis: #465c4e;
     --theme-halo: #fffffa;
-    --theme-series-1: #765400;
+    --theme-series-1: #825300;
     --theme-series-2: #0278c7;
-    --theme-series-3: #892d5c;
+    --theme-series-3: #873061;
     --theme-series-4: #008872;
     --theme-series-5: #433186;
     --theme-series-6: #c5514e;
@@ -267,14 +267,14 @@
     --theme-tone-info-ink: #16558c;
     --theme-tone-info-soft: rgba(22, 85, 140, 0.06);
     --theme-tone-info-border: rgba(22, 85, 140, 0.4);
-    --theme-tone-success-ink: #1c500e;
-    --theme-tone-success-soft: rgba(28, 80, 14, 0.06);
-    --theme-tone-success-border: rgba(28, 80, 14, 0.4);
-    --theme-tone-warning-ink: #462c19;
-    --theme-tone-warning-soft: rgba(70, 44, 25, 0.06);
-    --theme-tone-warning-border: rgba(70, 44, 25, 0.4);
-    --theme-tone-danger-ink: #a90638;
-    --theme-tone-danger-soft: rgba(169, 6, 56, 0.06);
-    --theme-tone-danger-border: rgba(169, 6, 56, 0.4);
+    --theme-tone-success-ink: #014700;
+    --theme-tone-success-soft: rgba(1, 71, 0, 0.06);
+    --theme-tone-success-border: rgba(1, 71, 0, 0.4);
+    --theme-tone-warning-ink: #381e0f;
+    --theme-tone-warning-soft: rgba(56, 30, 15, 0.06);
+    --theme-tone-warning-border: rgba(56, 30, 15, 0.4);
+    --theme-tone-danger-ink: #8f0030;
+    --theme-tone-danger-soft: rgba(143, 0, 48, 0.06);
+    --theme-tone-danger-border: rgba(143, 0, 48, 0.4);
   }
 }

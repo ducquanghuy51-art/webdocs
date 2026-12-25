@@ -1,5 +1,5 @@
 import type { FC } from 'react';
-import { clampProgress, resolveVisualTokens } from '../../theme.js';
+import { clampProgress, resolveVisualTheme } from '../../theme.js';
 import { SvgMathLabel } from '../../math-label.js';
 import { computeLabelPillWidth } from '../../geometry-utils.js';
 import { SvgFrame } from '../../svg-frame.js';
@@ -12,7 +12,7 @@ export const VennProbabilityView: FC<VennProbabilityViewProps> = ({
   universeLabel = 'Ω',
   highlightIntersection = true,
   theme,
-  tokens: overrides,
+  edition,
   progress,
   width = 520,
   height = 340,
@@ -21,7 +21,7 @@ export const VennProbabilityView: FC<VennProbabilityViewProps> = ({
   medium,
   latexMode = 'none',
 }) => {
-  const t = resolveVisualTokens(theme, overrides);
+  const t = resolveVisualTheme({ theme, edition, medium });
   const p = clampProgress(progress);
   const padT = title ? 52 : 20;
   const boxX = 24;
@@ -33,7 +33,7 @@ export const VennProbabilityView: FC<VennProbabilityViewProps> = ({
   const isThree = sets.length >= 3;
   const r = Math.min(boxW, boxH) * (isThree ? 0.28 : 0.33);
   const offset = r * 0.56;
-  const palette = [t.primary, t.secondary, t.accent];
+  const palette = t.colors.series;
 
   const centers = isThree
     ? [
@@ -49,13 +49,12 @@ export const VennProbabilityView: FC<VennProbabilityViewProps> = ({
 
   return (
     <SvgFrame
-      tokens={t}
+      theme={t}
       width={width}
       height={height}
       title={title}
       ariaLabel="Venn probability diagram"
       className={className}
-      medium={medium}
     >
       <rect
         x={boxX}
@@ -63,8 +62,8 @@ export const VennProbabilityView: FC<VennProbabilityViewProps> = ({
         width={boxW}
         height={boxH}
         rx={12}
-        fill={t.surface}
-        stroke={t.grid}
+        fill={t.colors.surface}
+        stroke={t.colors.grid}
         strokeWidth={1.5}
       />
       <SvgMathLabel
@@ -73,7 +72,7 @@ export const VennProbabilityView: FC<VennProbabilityViewProps> = ({
         text={universeLabel === 'Ω' ? '\\Omega' : universeLabel}
         textAnchor="start"
         dominantBaseline="middle"
-        fill={t.muted}
+        fill={t.colors.textSecondary}
         fontSize={13.5}
         fontWeight={700}
         latexMode={latexMode}
@@ -104,19 +103,19 @@ export const VennProbabilityView: FC<VennProbabilityViewProps> = ({
               fontWeight={800}
               dominantBaseline="middle"
               latexMode={latexMode}
-              haloColor={t.surface}
+              haloColor={t.colors.surface}
             />
             {spec.value ? (
               <SvgMathLabel
                 x={lx}
                 y={c.y + (isThree && i === 2 ? r * 0.66 : 6)}
                 text={spec.value}
-                fill={t.ink}
+                fill={t.colors.textPrimary}
                 fontSize={12.5}
                 fontWeight={600}
                 dominantBaseline="middle"
                 latexMode={latexMode}
-                haloColor={t.surface}
+                haloColor={t.colors.surface}
               />
             ) : null}
           </g>
@@ -130,20 +129,20 @@ export const VennProbabilityView: FC<VennProbabilityViewProps> = ({
             width={interPillW}
             height={28}
             rx={7}
-            fill={t.canvas}
-            stroke={t.accent}
+            fill={t.colors.background}
+            stroke={t.colors.highlight}
             strokeWidth={1.6}
           />
           <SvgMathLabel
             x={cx}
             y={cy}
             text={intersectionLabel}
-            fill={t.accent}
+            fill={t.colors.highlight}
             fontSize={12}
             fontWeight={800}
             dominantBaseline="middle"
             latexMode={latexMode}
-            haloColor={t.canvas}
+            haloColor={t.colors.background}
           />
         </g>
       ) : null}

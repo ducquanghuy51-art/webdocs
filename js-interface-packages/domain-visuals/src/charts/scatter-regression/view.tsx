@@ -1,5 +1,5 @@
 import type { FC } from 'react';
-import { UNIFIED_STROKE_SCALE, clampProgress, resolveVisualTokens } from '../../theme.js';
+import { clampProgress, resolveVisualTheme } from '../../theme.js';
 import { SvgFrame, fmtNum } from '../../svg-frame.js';
 import { SvgMathLabel } from '../../math-label.js';
 import { formatScientificText } from '../../geometry-utils.js';
@@ -17,7 +17,7 @@ export const ScatterRegressionView: FC<ScatterRegressionViewProps> = ({
   showR2 = true,
   showResiduals = false,
   theme,
-  tokens: tokenOverrides,
+  edition,
   progress,
   width = 560,
   height = 300,
@@ -26,7 +26,7 @@ export const ScatterRegressionView: FC<ScatterRegressionViewProps> = ({
   medium,
   latexMode = 'none',
 }) => {
-  const t = resolveVisualTokens(theme, tokenOverrides);
+  const t = resolveVisualTheme({ theme, edition, medium });
   const p = clampProgress(progress);
 
   const padL = 52;
@@ -56,25 +56,25 @@ export const ScatterRegressionView: FC<ScatterRegressionViewProps> = ({
   const eqAnchorLeft = hasLine && slope >= 0;
 
   return (
-    <SvgFrame tokens={t} width={width} height={height} title={title} ariaLabel="Scatter regression plot" className={className} medium={medium}>
+    <SvgFrame theme={t} width={width} height={height} title={title} ariaLabel="Scatter regression plot" className={className}>
       {xTicks.map((tx, i) => (
         <g key={`srx-${i}`}>
-          <line x1={toX(tx)} y1={padT} x2={toX(tx)} y2={height - padB} stroke={t.grid} strokeWidth={1} strokeDasharray="3 3" />
-          <text x={toX(tx)} y={height - padB + 16} textAnchor="middle" fill={t.muted} fontSize={10.5} fontFamily={t.fontMono}>
+          <line x1={toX(tx)} y1={padT} x2={toX(tx)} y2={height - padB} stroke={t.colors.grid} strokeWidth={1} strokeDasharray="3 3" />
+          <text x={toX(tx)} y={height - padB + 16} textAnchor="middle" fill={t.colors.textSecondary} fontSize={10.5} fontFamily={t.fonts.mono}>
             {formatScientificText(fmtNum(tx, 1))}
           </text>
         </g>
       ))}
       {yTicks.map((ty, i) => (
         <g key={`sry-${i}`}>
-          <line x1={padL} y1={toY(ty)} x2={width - padR} y2={toY(ty)} stroke={t.grid} strokeWidth={1} strokeDasharray="3 3" />
-          <text x={padL - 8} y={toY(ty) + 4} textAnchor="end" fill={t.muted} fontSize={10.5} fontFamily={t.fontMono}>
+          <line x1={padL} y1={toY(ty)} x2={width - padR} y2={toY(ty)} stroke={t.colors.grid} strokeWidth={1} strokeDasharray="3 3" />
+          <text x={padL - 8} y={toY(ty) + 4} textAnchor="end" fill={t.colors.textSecondary} fontSize={10.5} fontFamily={t.fonts.mono}>
             {formatScientificText(fmtNum(ty, 1))}
           </text>
         </g>
       ))}
-      <line x1={padL} y1={padT} x2={padL} y2={height - padB} stroke={t.axis} strokeWidth={UNIFIED_STROKE_SCALE.axis} />
-      <line x1={padL} y1={height - padB} x2={width - padR} y2={height - padB} stroke={t.axis} strokeWidth={UNIFIED_STROKE_SCALE.axis} />
+      <line x1={padL} y1={padT} x2={padL} y2={height - padB} stroke={t.colors.axis} strokeWidth={t.stroke.axis} />
+      <line x1={padL} y1={height - padB} x2={width - padR} y2={height - padB} stroke={t.colors.axis} strokeWidth={t.stroke.axis} />
 
       {points.map((pt, idx) => (
         <circle
@@ -82,8 +82,8 @@ export const ScatterRegressionView: FC<ScatterRegressionViewProps> = ({
           cx={toX(pt.x)}
           cy={toY(pt.y)}
           r={4.5}
-          fill={t.primary}
-          stroke={t.canvas}
+          fill={t.colors.accent}
+          stroke={t.colors.background}
           strokeWidth={1.2}
           opacity={p > 0.05 ? 0.92 : 0}
         />
@@ -97,7 +97,7 @@ export const ScatterRegressionView: FC<ScatterRegressionViewProps> = ({
               y1={toY(pt.y)}
               x2={toX(pt.x)}
               y2={toY(slope * pt.x + intercept)}
-              stroke={t.highlight}
+              stroke={t.colors.tones.danger.ink}
               strokeWidth={1.4}
               strokeDasharray="3 3"
               opacity={0.75}
@@ -111,7 +111,7 @@ export const ScatterRegressionView: FC<ScatterRegressionViewProps> = ({
           y1={toY(ly1)}
           x2={toX(lx2)}
           y2={toY(ly2)}
-          stroke={t.accent}
+          stroke={t.colors.highlight}
           strokeWidth={2.5}
           strokeLinecap="round"
         />
@@ -128,11 +128,11 @@ export const ScatterRegressionView: FC<ScatterRegressionViewProps> = ({
           }
           textAnchor={eqAnchorLeft ? 'start' : 'end'}
           dominantBaseline="middle"
-          fill={t.accent}
+          fill={t.colors.highlight}
           fontSize={12}
           fontWeight={700}
           latexMode={latexMode}
-          haloColor={t.canvas}
+          haloColor={t.colors.background}
         />
       ) : null}
 
@@ -143,11 +143,11 @@ export const ScatterRegressionView: FC<ScatterRegressionViewProps> = ({
           text={latexMode === 'svg-foreign-object' ? `R^2 = ${rSquared.toFixed(3)}` : `R² = ${rSquared.toFixed(3)}`}
           textAnchor={eqAnchorLeft ? 'start' : 'end'}
           dominantBaseline="middle"
-          fill={t.muted}
+          fill={t.colors.textSecondary}
           fontSize={12}
           fontWeight={600}
           latexMode={latexMode}
-          haloColor={t.canvas}
+          haloColor={t.colors.background}
         />
       ) : null}
     </SvgFrame>

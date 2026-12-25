@@ -1,5 +1,5 @@
 import type { FC } from 'react';
-import { clampProgress, resolveVisualTokens } from '../../theme.js';
+import { clampProgress, resolveVisualTheme } from '../../theme.js';
 import { SvgMathLabel } from '../../math-label.js';
 import { fitBoundsToViewport, trimEndpoint } from '../../geometry-utils.js';
 import { SvgFrame } from '../../svg-frame.js';
@@ -14,7 +14,7 @@ export const GeometryCanvasView: FC<GeometryCanvasViewProps> = ({
   circles = [],
   polygons = [],
   theme,
-  tokens: tokenOverrides,
+  edition,
   progress,
   width = 480,
   height = 320,
@@ -23,7 +23,7 @@ export const GeometryCanvasView: FC<GeometryCanvasViewProps> = ({
   medium,
   latexMode = 'none',
 }) => {
-  const t = resolveVisualTokens(theme, tokenOverrides);
+  const t = resolveVisualTheme({ theme, edition, medium });
   const p = clampProgress(progress);
 
   const worldPts: { x: number; y: number }[] = points.map((pt) => ({ x: pt.x, y: pt.y }));
@@ -62,13 +62,12 @@ export const GeometryCanvasView: FC<GeometryCanvasViewProps> = ({
 
   return (
     <SvgFrame
-      tokens={t}
+      theme={t}
       width={width}
       height={height}
       title={title}
       ariaLabel="Geometry canvas"
       className={className}
-      medium={medium}
     >
       {polygons.map((poly, idx) => {
         const coords = poly.points
@@ -80,9 +79,9 @@ export const GeometryCanvasView: FC<GeometryCanvasViewProps> = ({
           <polygon
             key={`gpoly-${idx}`}
             points={coords}
-            fill={poly.fill ?? t.primary}
+            fill={poly.fill ?? t.colors.accent}
             fillOpacity={0.14}
-            stroke={t.primary}
+            stroke={t.colors.accent}
             strokeWidth={2}
             strokeLinejoin="round"
             opacity={p}
@@ -98,7 +97,7 @@ export const GeometryCanvasView: FC<GeometryCanvasViewProps> = ({
             cy={center.y}
             r={Math.max(0, c.r * fit.scale * p)}
             fill="none"
-            stroke={t.secondary}
+            stroke={t.colors.secondary}
             strokeWidth={2}
           />
         );
@@ -115,7 +114,7 @@ export const GeometryCanvasView: FC<GeometryCanvasViewProps> = ({
             y1={trimmed.start.y}
             x2={trimmed.start.x + (trimmed.end.x - trimmed.start.x) * p}
             y2={trimmed.start.y + (trimmed.end.y - trimmed.start.y) * p}
-            stroke={t.axis}
+            stroke={t.colors.axis}
             strokeWidth={2.2}
             strokeLinecap="round"
             strokeDasharray={seg.dashed ? '6 4' : undefined}
@@ -136,20 +135,20 @@ export const GeometryCanvasView: FC<GeometryCanvasViewProps> = ({
               cx={pt.svg.x}
               cy={pt.svg.y}
               r={4.5}
-              fill={t.primary}
-              stroke={t.canvas}
+              fill={t.colors.accent}
+              stroke={t.colors.background}
               strokeWidth={2}
             />
             <SvgMathLabel
               x={lx}
               y={ly}
               text={pt.label ?? pt.id}
-              fill={t.ink}
+              fill={t.colors.textPrimary}
               fontSize={13}
               fontWeight={700}
               dominantBaseline="middle"
               latexMode={latexMode}
-              haloColor={t.canvas}
+              haloColor={t.colors.background}
             />
           </g>
         );

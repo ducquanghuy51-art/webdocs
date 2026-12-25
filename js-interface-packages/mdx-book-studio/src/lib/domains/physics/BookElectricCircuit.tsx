@@ -10,5 +10,5 @@ import { useResolvedBookDomainTheme, type BookDomainBaseProps } from "../shared/
 export type BookElectricCircuitProps = Omit<BaseElectricCircuitViewProps, "theme"> & BookDomainBaseProps;
 
 export const BookElectricCircuit: FC<BookElectricCircuitProps> = ({ bookTheme, ...rest }) => {
-  return <BaseElectricCircuitView theme={useResolvedBookDomainTheme(bookTheme)} {...rest} />;
+  return <BaseElectricCircuitView {...useResolvedBookDomainTheme(bookTheme)} {...rest} />;
 };

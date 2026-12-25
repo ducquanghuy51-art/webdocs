@@ -10,5 +10,5 @@ import { useResolvedBookDomainTheme, type BookDomainBaseProps } from "../shared/
 export type BookBohrAtomProps = Omit<BaseBohrAtomViewProps, "theme"> & BookDomainBaseProps;
 
 export const BookBohrAtom: FC<BookBohrAtomProps> = ({ bookTheme, ...rest }) => {
-  return <BaseBohrAtomView theme={useResolvedBookDomainTheme(bookTheme)} {...rest} />;
+  return <BaseBohrAtomView {...useResolvedBookDomainTheme(bookTheme)} {...rest} />;
 };
