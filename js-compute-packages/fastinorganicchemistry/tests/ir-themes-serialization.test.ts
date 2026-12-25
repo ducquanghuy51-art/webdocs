@@ -199,3 +199,21 @@ test('standardized 10 ./themes APIs & renderSvg theme override', () => {
   const svg = renderSvg(scene, { themeId: 'blueprint-cad' });
   assert.ok(svg.includes(THEMES['blueprint-cad'].slots.canvas));
 });
+
+test('complex geometry info column is left-aligned and starts right of every atom', () => {
+  const scene = buildComplexGeometryScene(createCoordinationComplex('c_info', {
+    centralMetal: 'Cu',
+    oxidationState: 2,
+    ligands: [{ formula: 'NH3', count: 4 }, { formula: 'H2O', count: 2 }],
+  }));
+  const viewport = toInternalViewport(scene);
+  const primitives = scene.layers.flatMap((layer) => (layer.kind === 'primitives' ? layer.primitives : []));
+  const atomRight = Math.max(...primitives.flatMap((p) =>
+    p.kind === 'circle' ? [toViewportPoint(p.center, viewport)[0] + (p.radiusPx ?? 0)] : []));
+  const info = primitives.filter((p) => p.id.startsWith('complex-'));
+  assert.equal(info.length, 6);
+  for (const p of info) {
+    assert.ok(p.kind === 'text' && p.align === 'start', p.id);
+    assert.ok(toViewportPoint(p.at, viewport)[0] > atomRight, p.id);
+  }
+});
