@@ -10,9 +10,9 @@ export type BookEquationDerivationProps = EquationDerivationProps;
 const STEPS = '[data-block="book-equation-derivation"] [data-part="steps"]';
 const CSS = `
 ${STEPS} { display: grid; grid-template-columns: auto max-content max-content minmax(10em, 1fr); row-gap: var(--theme-space-4); margin: 0; padding: 0; list-style: none; }
-${STEPS} > li { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; align-items: center; margin: 0; padding: var(--theme-space-8); border-left: 3px solid transparent; }
+${STEPS} > li { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; align-items: center; margin: 0; padding: var(--theme-space-8) var(--theme-space-4); border-left: 3px solid transparent; }
 ${STEPS} > li[data-emphasis="true"] { background: var(--theme-accent-soft); border-left-color: var(--theme-accent); }
-${STEPS} [data-part="step-index"] { padding-right: var(--theme-space-12); font-size: ${SMALL_TEXT}; font-weight: 700; color: var(--theme-text-secondary); }
+${STEPS} [data-part="step-index"] { padding-right: var(--theme-space-8); font-size: ${SMALL_TEXT}; font-weight: 700; color: var(--theme-text-secondary); }
 ${STEPS} [data-part="step-left"] { grid-column: 2; justify-self: end; }
 ${STEPS} [data-part="step-right"] { grid-column: 3; }
 ${STEPS} [data-part="step-whole"] { grid-column: 2 / 4; }
@@ -38,7 +38,7 @@ export function BookEquationDerivation({ steps, title, caption, className, style
       title={title}
       caption={caption}
       className={className}
-      style={{ ...FORMULA_SURFACE, color: "var(--theme-text-primary)", ...style }}
+      style={{ ...FORMULA_SURFACE, paddingInline: "var(--theme-space-8)", color: "var(--theme-text-primary)", ...style }}
     >
       <style href="mdx-books-derivation" precedence="mdx-books">
         {CSS}
