@@ -1,7 +1,7 @@
 import type { RayOpticsBenchData } from './types.js';
 
 /** Tỉ số d/|f| mà hình còn đọc được: ngoài khoảng này vật hoặc tiêu điểm dính vào thấu kính. */
-export const DISTANCE_RATIO = { min: 0.15, max: 10 } as const;
+export const DISTANCE_RATIO = { min: 0.3, max: 4 } as const;
 /** Ảnh xa hơn chừng này lần max(d, |f|) thì để ngoài khung. */
 const FAR_IMAGE = 4;
 

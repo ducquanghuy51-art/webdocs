@@ -27,6 +27,7 @@ function RayOpticsBenchDrawing({
   ...data
 }: RayOpticsBenchData & DomainVisualDrawProps) {
   const arrowId = useSvgId('arrow', idPrefix);
+  const imageArrowId = useSvgId('image-arrow', idPrefix);
   const { colors, stroke } = theme;
   const layout = layoutRayOpticsBench(data, theme, width, height, Boolean(title));
   const { axisY, lens } = layout;
@@ -74,9 +75,9 @@ function RayOpticsBenchDrawing({
       </g>
     );
   };
-  const body = (part: 'object' | 'image', [from, to]: Segment, dash?: string) => (
-    <Arrow part={part} from={from} to={to} stroke={ink[part]} strokeWidth={thick} markerId={arrowId} head={markerSize * thick} dash={dash} />
-  );
+  const bodyHead = markerSize * thick;
+  // Ảnh rất nhỏ thì đầu mũi tên nhỏ theo, để còn thấy thân.
+  const imageHead = layout.image ? Math.min(bodyHead, Math.abs(layout.image[1].y - layout.image[0].y) * 0.55) : bodyHead;
   const [f1, f2] = layout.foci;
   const visible = p > 0 ? layout.labels : layout.labels.filter(({ role }) => role === 'object' || role === 'point');
 
@@ -84,6 +85,7 @@ function RayOpticsBenchDrawing({
     <SvgFrame theme={theme} width={width} height={height} title={title} ariaLabel={description} className={className}>
       <defs>
         <ArrowMarker id={arrowId} size={markerSize} />
+        <ArrowMarker id={imageArrowId} size={imageHead / thick} />
       </defs>
 
       <line data-part="axis" x1={12} y1={axisY} x2={width - 12} y2={axisY} stroke={colors.axis} strokeWidth={stroke.axis} />
@@ -114,7 +116,15 @@ function RayOpticsBenchDrawing({
         </g>
       ))}
       <circle cx={lens.x} cy={axisY} r={3} fill={colors.textPrimary} />
-      {body('object', layout.object)}
+      <Arrow
+        part="object"
+        from={layout.object[0]}
+        to={layout.object[1]}
+        stroke={ink.object}
+        strokeWidth={thick}
+        markerId={arrowId}
+        head={bodyHead}
+      />
 
       {p > 0 ? (
         <g opacity={p}>
@@ -134,7 +144,18 @@ function RayOpticsBenchDrawing({
           {ray('ray-parallel', layout.parallelRay[0], 0.5)}
           {ray('ray-parallel', layout.parallelRay[1], 0.45)}
           {ray('ray-central', layout.centralRay, 0.24)}
-          {layout.image ? body('image', layout.image, virtual ? VIRTUAL_DASH : undefined) : null}
+          {layout.image ? (
+            <Arrow
+              part="image"
+              from={layout.image[0]}
+              to={layout.image[1]}
+              stroke={ink.image}
+              strokeWidth={thick}
+              markerId={imageArrowId}
+              head={imageHead}
+              dash={virtual ? VIRTUAL_DASH : undefined}
+            />
+          ) : null}
         </g>
       ) : null}
 

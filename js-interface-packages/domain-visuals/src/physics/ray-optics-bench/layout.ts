@@ -45,7 +45,8 @@ export function layoutRayOpticsBench(
   // Khung theo đơn vị độ dài của bài: gốc ở quang tâm, trục x hướng theo chiều truyền sáng.
   const xMin = -Math.max(reach * 1.06, imageX !== undefined && imageX < 0 ? -imageX * 1.04 : 0, image.far && image.virtual ? reach * 1.8 : 0);
   const xMax = imageX !== undefined && imageX > 0 ? Math.max(imageX * 1.14, Math.abs(f) * 1.2) : Math.max(Math.abs(f) * 1.35, reach * 0.75);
-  const heights = [h, imageH ?? 0];
+  // Tia ló cần chỗ để đi tiếp: quá B′ khi ảnh thật, xòe ra khỏi trục khi thấu kính phân kỳ.
+  const heights = [f < 0 ? h * 1.4 : h, image.virtual ? (imageH ?? 0) : (imageH ?? 0) * 1.14];
   // Vật ở (gần) tiêu điểm: tia ló đi chéo xuống, cần thêm chỗ ở phía bên kia trục chính.
   const other = shown ? 0 : -h * 0.8;
   const highest = Math.max(...heights, other, 0);
@@ -58,7 +59,7 @@ export function layoutRayOpticsBench(
   const noteY = readoutY - row;
   const pad = 26;
   const top = (hasTitle ? 38 : 6) + row;
-  const bottom = (note ? noteY : readoutY) - row / 2 - (lowest < 0 && shown ? row : 8);
+  const bottom = (note ? noteY : readoutY) - row / 2 - (lowest < 0 && shown ? row : 14);
   const scaleX = (width - 2 * pad) / (xMax - xMin);
   const scaleY = (bottom - top) / (up + down);
   const at = (x: number, y: number): Point2D => ({ x: pad + (x - xMin) * scaleX, y: top + (up - y) * scaleY });
@@ -99,7 +100,8 @@ export function layoutRayOpticsBench(
 
   const segments: Segment[] = [
     [{ x: 0, y: axisY }, { x: width, y: axisY }],
-    [{ x: lens.x, y: lens.top }, { x: lens.x, y: lens.bottom }],
+    // Thân thấu kính dày chừng 7 px mỗi bên.
+    ...[-7, 0, 7].map((dx): Segment => [{ x: lens.x + dx, y: lens.top }, { x: lens.x + dx, y: lens.bottom }]),
     [tip, lensTip],
     parallelOut,
     centralRay,
@@ -121,7 +123,7 @@ export function layoutRayOpticsBench(
       : []),
     { text: 'F', role: 'point', at: foci[0], preferredDeg: foot(h), gap: 7 },
     { text: 'F′', role: 'point', at: foci[1], preferredDeg: foot(h), gap: 7 },
-    { text: 'O', role: 'point', at: { x: lens.x, y: axisY }, preferredDeg: h > 0 ? 135 : 225, gap: 5 },
+    { text: 'O', role: 'point', at: { x: lens.x, y: axisY }, preferredDeg: h > 0 ? 135 : 225, gap: 9 },
     { text: '(1)', role: 'ray-parallel', at: middle([tip, lensTip], 0.72), preferredDeg: head(h), gap: 4 },
     { text: '(2)', role: 'ray-central', at: middle([tip, { x: lens.x, y: axisY }], 0.45), preferredDeg: h > 0 ? 135 : 225, gap: 4 },
   ];
