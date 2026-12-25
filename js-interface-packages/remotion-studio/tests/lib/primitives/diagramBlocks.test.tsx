@@ -5,6 +5,8 @@ import {renderToStaticMarkup} from 'react-dom/server';
 import {describe, expect, it} from 'vitest';
 import * as primitives from '../../../src/lib/primitives';
 import {StaticFrameProvider, VIDEO_THEMES, VideoThemeProvider} from '../../../src/lib/core';
+import {CORE_PRIMITIVES} from '@webdocs/domain-visuals/contracts';
+import {SLOT_ITEMS} from '../../../src/app/studio/slots';
 
 const SRC = path.resolve(__dirname, '../../../src/lib/primitives');
 const P = primitives as unknown as Record<string, React.FC<any>>;
@@ -150,5 +152,12 @@ describe('khối đặc thù overlays', () => {
     for (const name of readdirSync(path.join(SRC, 'overlays'))) {
       expect(readFileSync(path.join(SRC, 'overlays', name), 'utf8'), name).not.toMatch(/accentColor\?|backgroundColor\?/);
     }
+  });
+});
+
+describe('danh mục khối trong app', () => {
+  it('khối lõi đứng trước, đúng thứ tự của hợp đồng', () => {
+    const core = SLOT_ITEMS.primitives.map((entry) => entry.name.replace(/^Video/, '')).filter((name) => name in CORE_PRIMITIVES);
+    expect(core).toEqual(Object.keys(CORE_PRIMITIVES));
   });
 });

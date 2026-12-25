@@ -119,7 +119,7 @@ export const VideoFloatingNotice: React.FC<VideoFloatingNoticeProps> = ({
               fontFamily: theme.fonts.display,
               fontSize: type.label,
               fontWeight: theme.fonts.displayWeight,
-              color: ink,
+              color: theme.colors.textPrimary,
               marginBottom: 3,
             }}
           >
