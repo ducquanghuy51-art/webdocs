@@ -73,6 +73,13 @@ export const HistogramView = defineDomainVisualView<HistogramData>(histogramProf
   const rise = (y: number) => rect.bottom + (y - rect.bottom) * progress;
   const middle = (index: number) => toX((bins[index].from + bins[index].to) / 2);
 
+  const casing = { stroke: colors.background, strokeWidth: stroke.primary * 2.2, strokeDasharray: undefined };
+  const polygonPath = toPath(bins.map((_, index) => [middle(index), rise(toY(heights[index]))]));
+  const ogivePath = toPath([
+    [left, rect.bottom],
+    ...bins.map((bin, index) => [toX(bin.to), rise(toPercent(cumulative[index] * 100))] as const),
+  ]);
+
   // Đầu mút nào chạm số bên trái đã ghi thì chỉ còn vạch.
   let filled = -Infinity;
   const shownEdges = edges.map((text, index) => {
@@ -137,15 +144,18 @@ export const HistogramView = defineDomainVisualView<HistogramData>(histogramProf
       {names ? (
         <CategoryAxis theme={theme} labels={names} centers={bins.map((_, index) => middle(index))} top={rect.bottom} fill={colors.textSecondary} part="bin-label" />
       ) : null}
-      {showPolygon ? <path data-part="polygon" d={toPath(bins.map((_, index) => [middle(index), rise(toY(heights[index]))]))} {...polygonLine} /> : null}
+      {/* Viền nền dưới mỗi đường, để đường còn rõ khi đi qua cột và khi in thang xám. */}
+      {showPolygon ? (
+        <>
+          <path d={polygonPath} {...polygonLine} {...casing} />
+          <path data-part="polygon" d={polygonPath} {...polygonLine} />
+        </>
+      ) : null}
       {showOgive ? (
         <>
           <YAxis theme={theme} axis={PERCENT_AXIS} rect={rect} side="right" suffix="%" title="Tần suất tích lũy" />
-          <path
-            data-part="ogive"
-            d={toPath([[left, rect.bottom], ...bins.map((bin, index) => [toX(bin.to), rise(toPercent(cumulative[index] * 100))] as const)])}
-            {...ogiveLine}
-          />
+          <path d={ogivePath} {...ogiveLine} {...casing} />
+          <path data-part="ogive" d={ogivePath} {...ogiveLine} />
         </>
       ) : null}
       {equalWidths

@@ -65,7 +65,7 @@ export const barChartProfile: DomainVisualProfile<BarChartData> = {
     typical: TYPICAL,
     edge: EDGE,
     invalid: {
-      input: { bars: [{ label: 'Tổ 1', value: '42' }, { label: 'Tổ 1', value: 68, color: 'red' }] },
+      input: { bars: [{ label: 'Tổ 1', value: '42' }, { label: 'Tổ 1', value: 68, color: 'accent' }] },
       expectedPaths: ['bars[0].value', 'bars[1].label', 'bars[1].color'],
     },
   },
