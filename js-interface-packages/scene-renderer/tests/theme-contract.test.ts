@@ -60,7 +60,7 @@ const SOURCE: ThemeSource = {
   id: 'editorial',
   labelVi: 'Thử',
   spiritVi: 'Bảng thử',
-  fonts: { display: 'serif', displayWeight: 600, body: 'sans-serif', mono: 'monospace' },
+  fonts: { display: 'serif', displayWeight: 600, body: 'sans-serif', mono: 'monospace', faces: [] },
   letterSpacing: { display: '0em', heading: '0em', body: '0em', code: '0em' },
   radius: { sm: 2, md: 4, lg: 8 },
   stroke: { grid: 1, axis: 1.75, primary: 3, emphasis: 4, cap: 'round', borderStyle: 'solid' },

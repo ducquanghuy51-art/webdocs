@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { contrastRatio } from 'fastcalc/themes';
 import {
   CANONICAL_THEME_IDS,
@@ -188,4 +189,25 @@ test('Khai báo tinh chỉnh của ba studio nằm trong giới hạn', () => {
   assert.deepEqual(validateMediumTuning(MEDIUM_TUNINGS.video), []);
   assert.deepEqual(validateMediumTuning(MEDIUM_TUNINGS.slide), []);
   assert.deepEqual(validateMediumTuning(MEDIUM_TUNINGS.book), []);
+});
+
+test('Phông của theme có gói trong kho và phủ đủ ba danh sách phông', () => {
+  const manifest = JSON.parse(
+    readFileSync(new URL('../../mdx-book-studio/package.json', import.meta.url), 'utf8'),
+  ) as { dependencies: Record<string, string> };
+  for (const id of CANONICAL_THEME_IDS) {
+    const { display, displayWeight, body, mono, faces } = THEME_SOURCES[id].fonts;
+    const has = (stack: string, weight: number, style = 'normal') =>
+      faces.some((face) => stack.startsWith(`"${face.family}"`) && face.weight === weight && face.style === style);
+    assert.ok(has(display, displayWeight), `${id}: tiêu đề`);
+    for (const weight of [400, 600]) {
+      assert.ok(has(body, weight) && has(body, weight, 'italic'), `${id}: thân ${weight}`);
+      assert.ok(has(mono, weight), `${id}: mã ${weight}`);
+    }
+    for (const { css, weight, style } of faces) {
+      assert.ok(css.endsWith(`/${weight}${style === 'italic' ? '-italic' : ''}.css`), css);
+      const name = css.split('/').slice(0, 2).join('/');
+      assert.ok(name in manifest.dependencies, `${id}: thiếu gói ${name}`);
+    }
+  }
 });

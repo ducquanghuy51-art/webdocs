@@ -181,6 +181,17 @@ export interface ReadingVariant {
   readonly colors: Partial<ThemeColors>;
 }
 
+/**
+ * Một kiểu chữ mà theme cần có sẵn trong kho, không tải từ mạng.
+ * `document.fonts.load` nhận được từ `family`, `weight`, `style`; `css` là tệp khai `@font-face` để studio import.
+ */
+export interface ThemeFontFace {
+  readonly family: string;
+  readonly weight: number;
+  readonly style: 'normal' | 'italic';
+  readonly css: `@fontsource/${string}.css`;
+}
+
 /** Hai bản của theme và hai kiểu đọc phụ; sepia và đêm chỉ có ở sách. */
 export const READING_MODES = [...THEME_EDITIONS, 'sepia', 'night'] as const;
 export type ReadingMode = (typeof READING_MODES)[number];
@@ -197,6 +208,8 @@ export interface ThemeSource {
     readonly displayWeight: number;
     readonly body: string;
     readonly mono: string;
+    /** Đủ mọi kiểu chữ của ba danh sách trên; studio chỉ dùng độ đậm có ở đây. */
+    readonly faces: readonly ThemeFontFace[];
   };
   readonly letterSpacing: TextRhythm<string>;
   /** Bo góc, đơn vị px. */
