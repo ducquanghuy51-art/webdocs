@@ -12,9 +12,9 @@ export {
   type BookFootnoteItem,
 } from "./book-footnote-bar.tsx";
 export {
-  BookQuotePullBlock,
-  type BookQuotePullBlockProps,
-} from "./book-quote-pull-block.tsx";
+  BookQuoteBlock,
+  type BookQuoteBlockProps,
+} from "./book-quote-block.tsx";
 export {
   BookTopicPillBar,
   type BookTopicPillBarProps,

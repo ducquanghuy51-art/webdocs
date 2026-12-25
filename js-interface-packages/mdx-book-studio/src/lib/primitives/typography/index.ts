@@ -1,19 +1,5 @@
 export { renderInline, type InlineContext } from "./render-inline.tsx";
-export {
-  BookRichMathText,
-  type BookRichMathTextProps,
-} from "./BookRichMathText.tsx";
-export {
-  BookScientificNumber,
-  type BookScientificNumberProps,
-} from "./BookScientificNumber.tsx";
-export {
-  BookAnnotatedEquation,
-  type BookAnnotatedEquationProps,
-  type BookEquationAnnotation,
-} from "./BookAnnotatedEquation.tsx";
-export {
-  BookEquationDerivation,
-  type BookEquationDerivationProps,
-  type BookDerivationStep,
-} from "./BookEquationDerivation.tsx";
+export { BookRichMathText, type BookRichMathTextProps } from "./book-rich-math-text.tsx";
+export { BookScientificNumber, type BookScientificNumberProps } from "./book-scientific-number.tsx";
+export { BookAnnotatedEquation, type BookAnnotatedEquationProps } from "./book-annotated-equation.tsx";
+export { BookEquationDerivation, type BookEquationDerivationProps } from "./book-equation-derivation.tsx";

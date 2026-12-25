@@ -57,7 +57,7 @@ export function BookPropertyAxiomsSection(props: BookPropertyAxiomsSectionProps)
       ) : (
         <BookAnnotatedEquation
           latex={SAMPLE.formulaLatex ?? ""}
-          annotations={SAMPLE.notations ?? []}
+          annotations={(SAMPLE.notations ?? []).map(({ symbol, ...rest }) => ({ symbolLatex: symbol, ...rest }))}
           style={{
             background: theme.accentSoft,
             borderColor: theme.border,

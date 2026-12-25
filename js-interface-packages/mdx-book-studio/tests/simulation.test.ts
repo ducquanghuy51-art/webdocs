@@ -17,7 +17,7 @@ import { FORMAT_VERSION, type ContentBlock } from "../src/schema/document";
 import { collectIds } from "../src/schema/published";
 import { buildSearchIndex } from "../src/schema/search";
 import { BookLessonView } from "../src/lib/book/stage/view/book-lesson-view";
-import { SIMULATION_SANDBOX, SimulationView } from "../src/lib/primitives/media/simulation-view";
+import { SIMULATION_SANDBOX, BookSimulationView } from "../src/lib/primitives/media/simulation-view";
 import { createReaderGate, localStore, publishBook, PublishError } from "../src/server/index";
 
 let work = "";
@@ -207,12 +207,12 @@ describe("khung cách ly", () => {
     expect(hits.map((f) => path.basename(f)).sort()).toEqual(["simulation-view.tsx", "video-player.tsx"]);
   });
 
-  it("SimulationView độc lập: mô tả chứa ký tự đặc biệt được thoát", () => {
+  it("BookSimulationView độc lập: mô tả chứa ký tự đặc biệt được thoát", () => {
     const block: ContentBlock = {
       type: "block", tag: "Simulation", label: "Mô phỏng", children: [],
       simulation: { file: "a".repeat(32) + ".html", lessonId: "x", description: '<script>alert(1)</script>', height: 300 },
     };
-    const html = renderToStaticMarkup(createElement(SimulationView, { block, title: null, simulationUrl: url, children: null }));
+    const html = renderToStaticMarkup(createElement(BookSimulationView, { block, title: null, simulationUrl: url, children: null }));
     expect(html).not.toContain("<script>");
     expect(html).toContain("&lt;script&gt;");
   });

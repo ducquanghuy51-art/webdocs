@@ -8,16 +8,13 @@ export {
   type BookScientificNumberProps,
   BookAnnotatedEquation,
   type BookAnnotatedEquationProps,
-  type BookEquationAnnotation,
   BookEquationDerivation,
   type BookEquationDerivationProps,
-  type BookDerivationStep,
 } from "./typography/index.ts";
-export { CodeView } from "./code/index.ts";
+export { BookCodeBlock, type BookCodeBlockProps, CodeView } from "./code/index.ts";
 export {
   BookSurfaceCard,
   type BookSurfaceCardProps,
-  type BookSurfaceVariant,
 } from "./surfaces/index.ts";
 export {
   BookCallout,
@@ -27,20 +24,22 @@ export {
   BookFootnoteBar,
   type BookFootnoteBarProps,
   type BookFootnoteItem,
-  BookQuotePullBlock,
-  type BookQuotePullBlockProps,
+  BookQuoteBlock,
+  type BookQuoteBlockProps,
   BookTopicPillBar,
   type BookTopicPillBarProps,
   type BookTopicPillItem,
 } from "./overlays/index.ts";
 export {
   BookImage,
-  AudioView,
-  VideoView,
-  VideoPlayer,
+  BookAudioView,
+  BookVideoView,
+  BookVideoPlayer,
   VIDEO_SANDBOX,
-  SimulationView,
+  BookSimulationView,
   SIMULATION_SANDBOX,
+  BookMediaFrame,
+  type BookMediaFrameProps,
   BookBeforeAfterCompare,
   type BookBeforeAfterCompareProps,
 } from "./media/index.ts";

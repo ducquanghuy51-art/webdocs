@@ -11,7 +11,7 @@ import {
 import {
   BookCallout,
   BookFootnoteBar,
-  BookQuotePullBlock,
+  BookQuoteBlock,
   BookSectionHeader,
   BookTopicPillBar,
 } from "../../../../lib/primitives/overlays/index";
@@ -30,7 +30,7 @@ const CALLOUT_SAMPLES = [
 export const STRUCTURE_PRIMITIVE_DEMOS: Record<string, () => ReactElement> = {
   BookSectionHeader: () => <BookSectionHeader stepBadge="01" kicker="Chương 1" title="Định luật bảo toàn" subtitle="Nền tảng cơ học cổ điển" />,
   BookFootnoteBar: () => <BookFootnoteBar items={[{ marker: "1", text: "Nguồn: SGK Vật lý 10." }]} />,
-  BookQuotePullBlock: () => <BookQuotePullBlock quote="Toán học là ngôn ngữ của tự nhiên." author="Galileo Galilei" />,
+  BookQuoteBlock: () => <BookQuoteBlock quote="Toán học là ngôn ngữ của tự nhiên." author="Galileo Galilei" />,
   BookTopicPillBar: () => <BookTopicPillBar items={[{ label: "Giải tích", highlighted: true }, { label: "Hình học" }]} />,
   BookCallout: () => (
     <div>

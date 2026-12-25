@@ -1,30 +1,25 @@
-import type { CSSProperties, ReactNode } from "react";
+import type { QuoteBlockProps } from "@webdocs/domain-visuals/contracts";
 
-export interface BookQuotePullBlockProps {
-  quote: ReactNode;
-  author?: ReactNode;
-  source?: ReactNode;
-  className?: string;
-  style?: CSSProperties;
-}
+export type BookQuoteBlockProps = QuoteBlockProps;
 
-export function BookQuotePullBlock({
+export function BookQuoteBlock({
   quote,
   author,
   source,
   className,
   style,
-}: BookQuotePullBlockProps) {
+}: BookQuoteBlockProps) {
   return (
     <blockquote
       className={className}
-      data-block="book-quote-pull-block"
+      data-block="book-quote-block"
       style={{
         margin: 0,
         padding: "var(--theme-space-16) var(--theme-space-24)",
         borderLeft: "4px solid var(--theme-accent)",
         background: "var(--theme-surface-elevated)",
-        borderRadius: "0 0.5rem 0.5rem 0",
+        borderRadius: "0 var(--theme-radius-md) var(--theme-radius-md) 0",
+        breakInside: "avoid",
         maxWidth: "var(--theme-measure)",
         ...style,
       }}
