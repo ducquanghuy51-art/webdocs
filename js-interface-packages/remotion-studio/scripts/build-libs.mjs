@@ -4,6 +4,8 @@ import path from 'path';
 import {build} from 'esbuild';
 
 const ROOT_DIR = process.cwd();
+const LIB_ROOT = path.join(ROOT_DIR, 'src', 'lib');
+const OUT_DIR = path.join(ROOT_DIR, 'dist-libs');
 const LIB_DIRS = {
   core: path.join(ROOT_DIR, 'src', 'lib', 'core'),
   primitives: path.join(ROOT_DIR, 'src', 'lib', 'primitives'),
@@ -46,42 +48,21 @@ const EXTERNAL_DEPS = [
   '@webdocs/domain-visuals/theme',
 ];
 
-function emitDeclarations(libName) {
-  const pkgDir = LIB_DIRS[libName];
-  const outDir = path.join(ROOT_DIR, 'dist-libs', libName);
-  const tmpTsconfigPath = path.join(pkgDir, 'tsconfig.build.tmp.json');
-  const relTypes = (targetLib) => {
-    const r = path.relative(pkgDir, path.join(ROOT_DIR, 'dist-libs', targetLib, 'index.d.ts')).replace(/\\/g, '/');
-    return r.startsWith('.') ? r : './' + r;
-  };
-  const coreTypesRel = relTypes('core');
-  const primTypesRel = relTypes('primitives');
-  const videoTypesRel = relTypes('video');
-
-  const isDomainLib = ['math', 'physics', 'chemistry', 'charts', 'code'].includes(libName);
+// One program for every library: video templates import domains, which import
+// primitives, which import video, so per-library declaration builds cannot work.
+function emitDeclarations() {
+  const tmpTsconfigPath = path.join(ROOT_DIR, 'tsconfig.libs.tmp.json');
   const tsconfig = {
+    extends: './tsconfig.json',
     compilerOptions: {
-      target: 'ES2022',
-      module: 'ESNext',
-      moduleResolution: 'bundler',
-      jsx: 'react-jsx',
+      noEmit: false,
       declaration: true,
       emitDeclarationOnly: true,
-      outDir,
-      rootDir: isDomainLib ? path.join(ROOT_DIR, 'src', 'lib', 'domains') : pkgDir,
-      skipLibCheck: true,
-      esModuleInterop: true,
-      paths:
-        libName === 'core'
-          ? {}
-          : {
-              '@lib/core': [coreTypesRel],
-              '@lib/primitives': [primTypesRel],
-              '@lib/video': [videoTypesRel],
-            },
+      outDir: OUT_DIR,
+      rootDir: LIB_ROOT,
     },
-    include: ['**/*.ts', '**/*.tsx'],
-    exclude: ['dist', 'node_modules'],
+    include: ['src/lib/**/*.ts', 'src/lib/**/*.tsx'],
+    exclude: ['src/lib/**/dist', 'node_modules'],
   };
 
   fs.writeFileSync(tmpTsconfigPath, JSON.stringify(tsconfig, null, 2));
@@ -90,23 +71,18 @@ function emitDeclarations(libName) {
       cwd: ROOT_DIR,
       stdio: 'inherit',
     });
-    if (isDomainLib && !fs.existsSync(path.join(outDir, 'index.d.ts'))) {
-      fs.writeFileSync(
-        path.join(outDir, 'index.d.ts'),
-        `export * from './${libName}/index.js';\n`,
-      );
-    }
   } finally {
     fs.rmSync(tmpTsconfigPath, {force: true});
   }
+  console.log('Emitted declarations -> dist-libs/');
 }
 
 async function buildLibrary(libName) {
   const pkgDir = LIB_DIRS[libName];
   const entryFile = path.join(pkgDir, 'index.ts');
-  const distDir = path.join(pkgDir, 'dist');
+  // Outside src/lib, next to the declarations: verify:interface-symmetry forbids dist there.
+  const distDir = path.join(OUT_DIR, path.relative(LIB_ROOT, pkgDir));
 
-  fs.rmSync(distDir, {recursive: true, force: true});
   fs.mkdirSync(distDir, {recursive: true});
 
   const entryPoints =
@@ -137,18 +113,19 @@ async function buildLibrary(libName) {
     logLevel: 'silent',
   });
 
-  emitDeclarations(libName);
   const katexCssSrc = path.join(pkgDir, 'katex.css');
   if (fs.existsSync(katexCssSrc)) {
     fs.copyFileSync(katexCssSrc, path.join(distDir, 'katex.css'));
   }
-  console.log(`Built @lib/${libName} -> ${path.relative(ROOT_DIR, distDir).replace(/\\/g, '/')}/{index.js,index.d.ts}`);
+  console.log(`Built @lib/${libName} -> ${path.relative(ROOT_DIR, distDir).replace(/\\/g, '/')}/index.js`);
 }
 
 async function main() {
+  fs.rmSync(OUT_DIR, {recursive: true, force: true});
   for (const libName of LIB_ORDER) {
     await buildLibrary(libName);
   }
+  emitDeclarations();
 }
 
 main().catch((err) => {
