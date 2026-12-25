@@ -10,9 +10,9 @@ export interface BookAlgorithmTraceSectionProps extends BookSectionTemplateBaseP
 }
 
 const SAMPLE = CANONICAL_TEMPLATE_SAMPLES["algorithm-trace"];
-const PAYLOAD = (SAMPLE.domainPayload ?? {}) as {
-  columns?: readonly string[];
-  steps?: readonly { step: number | string; values: Readonly<Record<string, string | number>> }[];
+const PAYLOAD = SAMPLE.domainPayload as {
+  columns: readonly string[];
+  steps: readonly { step: number | string; values: Readonly<Record<string, string | number>> }[];
 };
 
 export function BookAlgorithmTraceSection(props: BookAlgorithmTraceSectionProps) {
@@ -45,14 +45,8 @@ export function BookAlgorithmTraceSection(props: BookAlgorithmTraceSectionProps)
       </div>
       <div style={{ overflowX: "auto" }}>
         <BookTraceTable
-          columns={PAYLOAD.columns ?? ["lo", "mid", "hi", "arr[mid]"]}
-          steps={
-            PAYLOAD.steps ?? [
-              { step: 1, values: { lo: 0, mid: 3, hi: 7, "arr[mid]": 12 } },
-              { step: 2, values: { lo: 4, mid: 5, hi: 7, "arr[mid]": 24 } },
-              { step: 3, values: { lo: 5, mid: 5, hi: 5, "arr[mid]": 24 } },
-            ]
-          }
+          columns={PAYLOAD.columns}
+          steps={PAYLOAD.steps}
           width={580}
         />
       </div>
