@@ -1,6 +1,6 @@
 /** Năm nhóm layout và tên vùng nội dung (guide-008, mục 7). Mã vẽ vẫn riêng ở mỗi studio. */
 import type { CSSProperties, ReactNode } from 'react';
-import type { SpacingStep } from '@webdocs/scene-renderer/theme';
+import type { SpacingStep, Tone } from '@webdocs/scene-renderer/theme';
 import type { InterfaceMedium } from './naming.js';
 
 export interface LayoutBaseProps {
@@ -16,30 +16,44 @@ export interface ShellLayoutProps extends LayoutBaseProps {
   readonly footer?: ReactNode;
 }
 
-/** Phần chia của `primary` và `secondary`. */
-export type SplitRatio = '1:1' | '3:2' | '2:3' | '2:1' | '1:2';
-
 export interface SplitLayoutProps extends LayoutBaseProps {
   readonly primary: ReactNode;
   readonly secondary: ReactNode;
-  readonly ratio?: SplitRatio;
+  /** Phần chia của `primary` và `secondary`, ví dụ `[3, 2]`. */
+  readonly ratio?: readonly [number, number];
 }
 
 export interface GridLayoutItem {
   readonly id: string;
+  readonly eyebrow?: ReactNode;
+  readonly title?: ReactNode;
+  readonly badge?: ReactNode;
   readonly content: ReactNode;
-  readonly columnSpan?: number;
+  readonly footer?: ReactNode;
+  readonly colSpan?: number;
   readonly rowSpan?: number;
 }
 
 export interface GridLayoutProps extends LayoutBaseProps {
   readonly items: readonly GridLayoutItem[];
-  readonly columns?: 1 | 2 | 3 | 4;
+  readonly columns?: number;
+}
+
+/** Một phương án trong phép đối chiếu. */
+export interface ComparisonSide {
+  readonly title?: ReactNode;
+  readonly subtitle?: ReactNode;
+  readonly badge?: ReactNode;
+  readonly tone?: Tone;
+  readonly content: ReactNode;
+  readonly summary?: ReactNode;
 }
 
 export interface ComparisonLayoutProps extends LayoutBaseProps {
-  readonly left: ReactNode;
-  readonly right: ReactNode;
+  readonly left: ComparisonSide;
+  readonly right: ComparisonSide;
+  /** Phương án thứ ba trở đi, đặt sau `right`. */
+  readonly others?: readonly ComparisonSide[];
   readonly verdict?: ReactNode;
 }
 
@@ -85,7 +99,7 @@ export const LAYOUT_GROUPS: { readonly [G in LayoutGroupId]: LayoutGroupSpec<G> 
   comparison: {
     labelVi: 'Đối chiếu',
     roleVi: 'Đặt hai phương án cạnh nhau và kết luận',
-    regions: { left: 'Bên trái', right: 'Bên phải', verdict: 'Kết luận' },
+    regions: { left: 'Bên trái', right: 'Bên phải', others: 'Phương án khác', verdict: 'Kết luận' },
   },
   focus: {
     labelVi: 'Tiêu điểm',
@@ -120,3 +134,111 @@ export const LAYOUT_COMPONENTS = {
     focus: 'FocusBlockLayout',
   },
 } as const satisfies Readonly<Record<InterfaceMedium, Readonly<Record<LayoutGroupId, string>>>>;
+
+/**
+ * Tham số đặc thù (mức C) của layout ở từng studio, kèm lý do. Kiểu nằm ở component của studio;
+ * tham số ngoài bảng này và ngoài `LayoutPropsMap` là sai hợp đồng.
+ */
+export const LAYOUT_NATIVE_PROPS: Readonly<
+  Record<InterfaceMedium, Readonly<Partial<Record<LayoutGroupId, Readonly<Record<string, string>>>>>>
+> = {
+  video: {
+    shell: {
+      backdropPreset: 'Nền chuyển động phía sau cả cảnh.',
+      backdropQuietCenter: 'Làm dịu nền ở giữa để chữ dễ đọc.',
+      contentAlign: 'Nội dung ngắn dài khác nhau trong khung cố định.',
+      step: 'Người xem không tua được nên cần biết đang ở bước nào.',
+      slideNumber: 'Như `step`: số thứ tự cảnh.',
+      totalSlides: 'Như `step`: tổng số cảnh.',
+      showProgressBar: 'Báo thời lượng còn lại của cảnh.',
+      density: 'Cảnh nhiều nội dung cần thu khoảng cách.',
+      padding: 'Lề khác nhau theo khổ dọc và ngang.',
+      respectSafeArea: 'Tránh vùng bị giao diện mạng xã hội che.',
+      delayFrames: 'Phần đầu vào theo khung hình.',
+      durationFrames: 'Phần đầu vào theo khung hình.',
+      animate: 'Tắt chuyển động vào.',
+    },
+    split: {
+      header: 'Cảnh dùng thẳng layout này, không có khung ngoài.',
+      footer: 'Cảnh dùng thẳng layout này, không có khung ngoài.',
+      portraitRatio: 'Khổ dọc xếp chồng và cần tỷ lệ khác.',
+      direction: 'Ép hướng xếp khi đổi khổ.',
+      swapOnPortrait: 'Khổ dọc đưa hình lên trên chữ.',
+      divider: 'Vạch ngăn được vẽ dần.',
+      paneSurface: 'Tách vùng khỏi nền chuyển động.',
+      verticalAlign: 'Hai vùng cao thấp khác nhau trong khung cố định.',
+      primaryAlign: 'Như `verticalAlign`, cho riêng vùng chính.',
+      secondaryAlign: 'Như `verticalAlign`, cho riêng vùng phụ.',
+      density: 'Cảnh nhiều nội dung cần thu khoảng cách.',
+      padding: 'Lề khác nhau theo khổ dọc và ngang.',
+      respectSafeArea: 'Tránh vùng bị giao diện mạng xã hội che.',
+      delayFrames: 'Hai vùng vào theo khung hình.',
+      durationFrames: 'Hai vùng vào theo khung hình.',
+      staggerFrames: 'Hai vùng vào lệch nhau.',
+      animate: 'Tắt chuyển động vào.',
+    },
+    grid: {
+      header: 'Cảnh dùng thẳng layout này, không có khung ngoài.',
+      portraitColumns: 'Khổ dọc cần số cột khác.',
+      itemSurface: 'Tách ô khỏi nền chuyển động; đặt chung hoặc riêng từng ô.',
+      maxStaggerWindowFrames: 'Lưới nhiều ô vẫn hiện xong đúng lúc.',
+      density: 'Cảnh nhiều nội dung cần thu khoảng cách.',
+      padding: 'Lề khác nhau theo khổ dọc và ngang.',
+      respectSafeArea: 'Tránh vùng bị giao diện mạng xã hội che.',
+      delayFrames: 'Các ô vào theo khung hình.',
+      durationFrames: 'Các ô vào theo khung hình.',
+      staggerFrames: 'Các ô vào lệch nhau.',
+      animate: 'Tắt chuyển động vào.',
+    },
+    comparison: {
+      header: 'Cảnh dùng thẳng layout này, không có khung ngoài.',
+      connector: 'Ký hiệu giữa hai cột: "vs", mũi tên, khác.',
+      columnSurface: 'Tách cột khỏi nền chuyển động.',
+      density: 'Cảnh nhiều nội dung cần thu khoảng cách.',
+      padding: 'Lề khác nhau theo khổ dọc và ngang.',
+      respectSafeArea: 'Tránh vùng bị giao diện mạng xã hội che.',
+      delayFrames: 'Các cột vào theo khung hình.',
+      durationFrames: 'Các cột vào theo khung hình.',
+      staggerFrames: 'Các cột vào lệch nhau.',
+      animate: 'Tắt chuyển động vào.',
+    },
+    focus: {
+      header: 'Cảnh dùng thẳng layout này, không có khung ngoài.',
+      mode: 'Phần bên nằm ở lề hoặc nổi trong góc hình.',
+      side: 'Phần bên ở trái hoặc phải.',
+      ratio: 'Bề rộng của phần bên.',
+      pipCorner: 'Góc đặt khung hình nhỏ.',
+      pipWidthPct: 'Bề rộng khung hình nhỏ.',
+      pipMarginPx: 'Khoảng cách từ khung hình nhỏ tới mép.',
+      asideSurface: 'Tách phần bên khỏi nền chuyển động.',
+      asideTitle: 'Tên của khung hình nhỏ.',
+      density: 'Cảnh nhiều nội dung cần thu khoảng cách.',
+      padding: 'Lề khác nhau theo khổ dọc và ngang.',
+      respectSafeArea: 'Tránh vùng bị giao diện mạng xã hội che.',
+      delayFrames: 'Phần bên vào theo khung hình.',
+      durationFrames: 'Phần bên vào theo khung hình.',
+      animate: 'Tắt chuyển động vào.',
+    },
+  },
+  slide: {
+    shell: { padding: 'Khung slide cố định, cần chỉnh lề cho vừa nội dung.' },
+    split: { align: 'Hai vùng cao thấp khác nhau trên cùng slide.' },
+    grid: { align: 'Các ô cao thấp khác nhau trên cùng slide.' },
+    comparison: { align: 'Hai cột cao thấp khác nhau trên cùng slide.', connector: 'Ký hiệu đặt giữa hai cột.' },
+    focus: {
+      mode: 'Phần bên nằm ở lề hoặc nổi trong hình.',
+      side: 'Phần bên ở trái hoặc phải.',
+      ratio: 'Bề rộng của phần bên.',
+    },
+  },
+  book: {
+    split: { align: 'Đoạn chữ và hình cao thấp khác nhau.' },
+    grid: { align: 'Các ô cao thấp khác nhau.' },
+    comparison: { align: 'Hai cột cao thấp khác nhau.', connector: 'Ký hiệu đặt giữa hai cột.' },
+    focus: {
+      mode: 'Phần bên nằm ở lề hoặc trong dòng chảy của bài.',
+      side: 'Phần bên ở trái hoặc phải.',
+      ratio: 'Bề rộng của phần bên.',
+    },
+  },
+};

@@ -13,10 +13,14 @@ import {
   LAYOUT_COMPONENTS,
   LAYOUT_GROUPS,
   LAYOUT_GROUP_IDS,
+  LAYOUT_NATIVE_PROPS,
   MEDIUMS,
   NATIVE_PRIMITIVES,
+  PRIMITIVE_MEDIUM_PROPS,
+  PRIMITIVE_NATIVE_PROPS,
   PRIMITIVE_GROUPS,
   STUDIO_NAV_ITEMS,
+  TEMPLATE_BASE_PROP_NAMES,
   TEMPLATE_DATA_FIELDS,
   TEMPLATE_FIELDS,
   TEMPLATE_GROUPS,
@@ -30,6 +34,7 @@ import {
   expectRecord,
   expectText,
   listTemplatesInGroup,
+  nativePropNames,
   primitiveComponentName,
   templateComponentName,
   templateFieldNames,
@@ -60,11 +65,15 @@ test('Từ điển thuộc tính: không khai hai lần, không có tên thừa,
   const used = new Set<string>();
   for (const id of TEMPLATE_IDS) {
     for (const medium of MEDIUMS) {
-      const { required, optional } = templateFieldNames(medium, id);
-      assertUnique([...required, ...optional], `${medium}/${id}`);
+      const { required, optional, anyOf } = templateFieldNames(medium, id);
+      assertUnique([...TEMPLATE_BASE_PROP_NAMES[medium], ...required, ...optional], `${medium}/${id}`);
       [...required, ...optional].forEach((name) => used.add(name));
+      assert.ok(required.length + anyOf.length > 0, `${medium}/${id} chưa có dữ liệu cốt lõi`);
     }
-    assert.ok(TEMPLATE_DATA_FIELDS[id].required.length > 0, `${id} chưa có dữ liệu cốt lõi`);
+    const native: object = 'native' in TEMPLATE_DATA_FIELDS[id] ? TEMPLATE_DATA_FIELDS[id].native : {};
+    for (const reason of Object.values(native).flatMap((fields) => Object.values(fields as object))) {
+      assert.match(reason as string, /^.{10,}\.$/u, `${id}: lý do phải là một câu`);
+    }
   }
   assert.deepEqual([...used].sort(), Object.keys(TEMPLATE_FIELDS).sort());
   for (const [name, field] of Object.entries(TEMPLATE_FIELDS)) {
@@ -76,7 +85,14 @@ test('Từ điển thuộc tính: không khai hai lần, không có tên thừa,
 test('5 nhóm layout, mỗi studio đủ component', () => {
   assert.deepEqual([...LAYOUT_GROUP_IDS], ['shell', 'split', 'grid', 'comparison', 'focus']);
   assert.deepEqual(Object.keys(LAYOUT_GROUPS.split.regions), ['primary', 'secondary', 'ratio']);
-  for (const medium of MEDIUMS) assert.deepEqual(Object.keys(LAYOUT_COMPONENTS[medium]), [...LAYOUT_GROUP_IDS]);
+  for (const medium of MEDIUMS) {
+    assert.deepEqual(Object.keys(LAYOUT_COMPONENTS[medium]), [...LAYOUT_GROUP_IDS]);
+    for (const group of LAYOUT_GROUP_IDS) {
+      const native = LAYOUT_NATIVE_PROPS[medium][group] ?? {};
+      assertUnique([...Object.keys(LAYOUT_GROUPS[group].regions), 'gap', ...Object.keys(native)], `${medium}/${group}`);
+      for (const reason of Object.values(native)) assert.match(reason, /^.{10,}\.$/u);
+    }
+  }
 });
 
 test('18 khối lõi, 5 sắc thái, khối đặc thù không trùng lõi và đều có lý do', () => {
@@ -94,6 +110,20 @@ test('18 khối lõi, 5 sắc thái, khối đặc thù không trùng lõi và �
     }
   }
   assert.equal(primitiveComponentName('video', 'Callout'), 'VideoCallout');
+});
+
+test('Thuộc tính đặc thù của khối lõi: có lý do, không trùng thuộc tính chung và thuộc tính nhịp', () => {
+  for (const medium of MEDIUMS) {
+    for (const [name, reasons] of Object.entries(PRIMITIVE_NATIVE_PROPS[medium])) {
+      const core = Object.keys(CORE_PRIMITIVES[name as keyof typeof CORE_PRIMITIVES].props);
+      // AnnotatedEquation của video mở rộng từng mục trong `annotations`, nên trùng tên là chủ ý.
+      const native = nativePropNames(medium, name as keyof typeof CORE_PRIMITIVES).filter((prop) => prop !== 'annotations');
+      assertUnique([...core, ...PRIMITIVE_MEDIUM_PROPS[medium], ...native], `${medium}/${name}`);
+      for (const reason of Object.values(reasons as object)) assert.match(reason as string, /^.{10,}\.$/u);
+    }
+  }
+  assert.ok(nativePropNames('slide', 'CodeBlock').includes('stepHighlightMap'));
+  assert.deepEqual(nativePropNames('book', 'Callout'), []);
 });
 
 test('5 môn khớp danh mục 48 hình; thanh bên và nhãn không trùng', () => {
@@ -249,7 +279,7 @@ const AXIOMS_PROFILE: TemplateProfile<'video', 'property-axioms'> = {
   medium: 'video',
   purposeVi: 'Nắm các tính chất của phép cộng.',
   rules: { enterFrames: 30, holdFrames: 60, exitFrames: 15, reducedMotion: 'final-frame' },
-  fields: { axioms: 'Các tính chất', statement: 'Phát biểu chung' },
+  fields: { axioms: 'Các tính chất', statement: 'Phát biểu chung', activeIndex: 'Tính chất đang nói tới' },
   capacity: {
     title: { characters: { min: 4, ideal: 24, max: 48 } },
     axioms: { items: { min: 1, ideal: 3, max: 4 }, characters: { min: 4, ideal: 16, max: 40 } },
@@ -299,6 +329,14 @@ test('Props template: bắt tên cũ, thiếu trường, dấu $ trong LaTeX; kh
   ]);
   // Trường chỉ có ở slide thì video không nhận.
   assert.deepEqual(paths(checkTemplateProps('video', 'system-architecture', { title: 'x', layers: [AXIOM], nodes: [] })), ['nodes']);
+  // Phải có hình, theo bất kỳ cách nào studio đó nhận.
+  const lesson = { title: 'Hàm bậc ba', formulaLatex: 'x^3' };
+  assert.deepEqual(paths(checkTemplateProps('slide', 'function-analysis', lesson)), ['variationTable']);
+  assert.deepEqual(checkTemplateProps('slide', 'function-analysis', { ...lesson, fastCalcExpression: 'x^3' }), []);
+  assert.deepEqual(paths(checkTemplateProps('book', 'function-analysis', { ...lesson, anchorId: 'a', fastCalcExpression: 'x^3' })), [
+    'variationTable',
+    'fastCalcExpression',
+  ]);
   const code = { title: 'x', code: 'a\nb\nc\n', language: 'ts', codeNotes: [{ lines: '1', title: 'x' }] };
   assert.deepEqual(
     checkTemplateProps('video', 'code-walkthrough', code, { code: { lines: { min: 1, ideal: 2, max: 2 } } }),

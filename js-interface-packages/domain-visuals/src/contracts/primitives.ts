@@ -1,6 +1,6 @@
 /** Primitives: 18 khối lõi dùng ở cả ba studio và các khối đặc thù (guide-008, mục 8). */
 import type { CSSProperties, ReactNode } from 'react';
-import type { Tone } from '@webdocs/scene-renderer/theme';
+import type { TextSizes, ThemeSource, Tone } from '@webdocs/scene-renderer/theme';
 import type { ScientificNumberMode } from '../typography/index.js';
 import { MEDIUM_PREFIX, type InterfaceMedium, type MediumPrefix } from './naming.js';
 
@@ -12,12 +12,14 @@ export interface PrimitiveBaseProps {
 /** Khối có tiêu đề và chú thích. */
 export interface CaptionedPrimitiveProps extends PrimitiveBaseProps {
   readonly title?: string;
-  readonly caption?: string;
+  readonly caption?: ReactNode;
 }
 
 /** Mục con dùng chung của các sơ đồ. */
 export interface PrimitiveItem {
   readonly id?: string;
+  /** Nhãn ngắn đi kèm: số thứ tự, mã, giai đoạn. */
+  readonly marker?: string;
   readonly title: string;
   readonly detail?: string;
   readonly emphasis?: boolean;
@@ -106,32 +108,33 @@ export interface VennOverlapDiagramProps extends CaptionedPrimitiveProps {
   readonly intersectionLabel?: string;
 }
 
-/** `from` và `to` tính bằng phần trăm của khung chứa, từ 0 đến 100. */
+/** `from` và `to` tính theo hệ tọa độ rộng `width`, cao `height`. */
 export interface ConnectorAnnotationProps extends PrimitiveBaseProps {
   readonly from: PrimitivePoint;
   readonly to: PrimitivePoint;
-  readonly title: string;
-  readonly shape?: 'straight' | 'curved' | 'elbow';
+  readonly title?: string;
+  readonly width?: number;
+  readonly height?: number;
   readonly tone?: Tone;
 }
 
 export interface CalloutProps extends PrimitiveBaseProps {
-  readonly title?: string;
+  readonly title?: ReactNode;
   /** Mặc định `neutral`. */
   readonly tone?: Tone;
   readonly children: ReactNode;
 }
 
 export interface QuoteBlockProps extends PrimitiveBaseProps {
-  readonly quote: string;
-  readonly author?: string;
-  readonly source?: string;
+  readonly quote: ReactNode;
+  readonly author?: ReactNode;
+  readonly source?: ReactNode;
 }
 
 export interface SectionHeaderProps extends PrimitiveBaseProps {
-  readonly eyebrow?: string;
-  readonly title: string;
-  readonly subtitle?: string;
+  readonly eyebrow?: ReactNode;
+  readonly title: ReactNode;
+  readonly subtitle?: ReactNode;
   readonly badge?: string;
   readonly align?: 'left' | 'center';
 }
@@ -146,8 +149,8 @@ export interface BeforeAfterCompareProps extends CaptionedPrimitiveProps {
 export interface CodeBlockProps extends CaptionedPrimitiveProps {
   readonly code: string;
   readonly language?: string;
-  /** Số dòng bắt đầu từ 1. */
-  readonly highlightLines?: readonly number[];
+  /** Số dòng bắt đầu từ 1: danh sách số, hoặc chuỗi như "1,3-5". */
+  readonly highlightLines?: readonly number[] | string;
   readonly showLineNumbers?: boolean;
 }
 
@@ -155,7 +158,7 @@ export interface MediaFrameBaseProps extends CaptionedPrimitiveProps {
   readonly source?: string;
   /** Tỷ lệ theo cú pháp CSS, ví dụ "16 / 9". */
   readonly aspectRatio?: string;
-  readonly fit?: 'contain' | 'cover';
+  readonly fit?: 'contain' | 'cover' | 'fill';
 }
 
 /** Ảnh phải có mô tả thay thế; hoặc đặt nội dung tùy ý qua `children`. */
@@ -254,7 +257,7 @@ export const CORE_PRIMITIVES: { readonly [N in CorePrimitiveName]: CorePrimitive
   ConnectorAnnotation: {
     group: 'diagram',
     labelVi: 'Mũi tên chú thích',
-    props: { from: true, to: true, title: true, shape: false, tone: false },
+    props: { from: true, to: true, title: false, width: false, height: false, tone: false },
   },
   Callout: { group: 'emphasis', labelVi: 'Hộp ghi chú', props: { title: false, tone: false, children: true } },
   QuoteBlock: { group: 'emphasis', labelVi: 'Trích dẫn', props: { quote: true, author: false, source: false } },
@@ -288,9 +291,15 @@ export const CORE_PRIMITIVES: { readonly [N in CorePrimitiveName]: CorePrimitive
 
 export const CORE_PRIMITIVE_NAMES = Object.keys(CORE_PRIMITIVES) as readonly CorePrimitiveName[];
 
-/** Thuộc tính về nhịp mà mỗi studio được thêm vào khối lõi. Ngoài danh sách này là sai hợp đồng. */
+/** Thuộc tính về nhịp mà mỗi studio thêm vào mọi khối lõi. */
 export interface PrimitiveMediumPropsMap {
-  readonly video: { readonly delayFrames?: number; readonly durationFrames?: number; readonly staggerFrames?: number };
+  readonly video: {
+    readonly delayFrames?: number;
+    readonly durationFrames?: number;
+    readonly staggerFrames?: number;
+    /** `false` để hình đứng yên ngay từ đầu. */
+    readonly animate?: boolean;
+  };
   readonly slide: {
     /** Hiện dần theo bước của slide. */
     readonly stepSync?: boolean;
@@ -305,15 +314,245 @@ export interface PrimitiveMediumPropsMap {
 }
 
 export const PRIMITIVE_MEDIUM_PROPS = {
-  video: ['delayFrames', 'durationFrames', 'staggerFrames'],
+  video: ['delayFrames', 'durationFrames', 'staggerFrames', 'animate'],
   slide: ['stepSync', 'activeStep', 'printMode', 'morphId'],
   book: [],
 } as const satisfies { readonly [M in InterfaceMedium]: readonly (keyof PrimitiveMediumPropsMap[M])[] };
 
+/** Cỡ chữ và góc chọn theo bậc của theme, không nhập số tùy ý. */
+export type TextSizeName = keyof TextSizes;
+export type RadiusName = keyof ThemeSource['radius'];
+
+interface SizedText {
+  readonly textSize?: TextSizeName;
+}
+
+/** Hiệu ứng vật liệu và chuyển động của khối nền video. */
+interface VideoSurfaceEffects {
+  readonly intensity?: number;
+  readonly quality?: 'fast' | 'balanced' | 'high';
+  readonly rimLight?: boolean;
+  readonly rimIntensity?: number;
+  readonly frostNoiseOpacity?: number;
+  readonly sheen?: boolean;
+  readonly sheenMode?: 'loop' | 'impulse';
+}
+
+export type VideoEasing =
+  | 'spring'
+  | 'linear'
+  | 'easeInOut'
+  | 'easeOutCubic'
+  | 'easeInCubic'
+  | 'easeOutExpo'
+  | 'editorialOut'
+  | 'emphasizedDecelerate'
+  | 'emphasizedAccelerate'
+  | 'easeOutBack'
+  | 'anticipate'
+  | ((progress: number) => number);
+
+/**
+ * Thuộc tính đặc thù (mức C) của khối lõi ở từng studio: khả năng mà studio khác không cần.
+ * Lý do của từng thuộc tính nằm ở `PRIMITIVE_NATIVE_PROPS`.
+ */
+export interface PrimitiveNativePropsMap {
+  readonly video: {
+    readonly RichMathText: SizedText & {
+      readonly animation?: 'none' | 'fade' | 'mask-up';
+      readonly lineHeight?: number;
+    };
+    readonly ScientificNumber: SizedText & {
+      readonly from?: number;
+      readonly uncertaintyFrom?: number;
+      readonly easing?: VideoEasing;
+    };
+    readonly AnnotatedEquation: SizedText & {
+      /** Thay `annotations` của lõi: thêm chỗ đặt và thời điểm hiện của từng chú thích. */
+      readonly annotations: readonly (EquationAnnotationItem & {
+        readonly offsetPercent?: number;
+        readonly position?: 'top' | 'bottom';
+        readonly delayFrames?: number;
+      })[];
+    };
+    readonly EquationDerivation: SizedText;
+    readonly CycleRadialDiagram: { readonly size?: number };
+    readonly VennOverlapDiagram: { readonly width?: number; readonly height?: number };
+    readonly Callout: { readonly variant?: 'accent-bar' | 'subtle' | 'outline'; readonly showIcon?: boolean };
+    readonly SectionHeader: SizedText & { readonly showAccentRule?: boolean };
+    readonly CodeBlock: SizedText;
+    readonly SurfaceCard: VideoSurfaceEffects & {
+      readonly material?: 'solid' | 'glass';
+      readonly elevation?: 'flat' | 'sm' | 'md' | 'lg' | 'floating';
+      readonly radius?: RadiusName;
+      readonly padding?: number;
+    };
+  };
+  readonly slide: {
+    readonly RichMathText: SizedText & { readonly lineHeight?: number };
+    readonly EquationDerivation: { readonly revealMode?: 'dim' | 'reveal'; readonly showStepIndex?: boolean };
+    readonly CycleRadialDiagram: { readonly centerDetail?: string };
+    readonly HierarchyTreeGraph: { readonly edgeStyle?: 'bezier' | 'orthogonal' };
+    readonly MatrixQuadrant2x2: { readonly points?: readonly (PrimitiveItem & PrimitivePoint)[] };
+    readonly VennOverlapDiagram: { readonly intersectionDetail?: string };
+    readonly ConnectorAnnotation: {
+      readonly shape?: 'straight' | 'curved' | 'elbow' | 'brace';
+      readonly labelPosition?: 'start' | 'mid' | 'end';
+      readonly arrowEnd?: boolean;
+      readonly dotStart?: boolean;
+      readonly step?: number;
+      readonly children?: ReactNode;
+    };
+    readonly Callout: { readonly reference?: string };
+    readonly QuoteBlock: { readonly align?: 'left' | 'center' };
+    readonly BeforeAfterCompare: { readonly initialPosition?: number };
+    readonly CodeBlock: {
+      readonly stepHighlightMap?: Readonly<Record<number, readonly number[] | string>>;
+      readonly startLine?: number;
+      readonly dimInactiveLines?: boolean;
+      readonly enableSpotlight?: boolean;
+      readonly syntaxHighlight?: boolean;
+      readonly headerClassName?: string;
+      readonly highlightLineClassName?: string;
+    };
+    readonly MediaFrame: {
+      readonly shape?: 'rounded' | 'arch' | 'diagonal' | 'circle' | 'chamfer';
+      readonly zoom?: number;
+    };
+    readonly SurfaceCard: {
+      readonly material?: 'solid' | 'glass';
+      readonly sheen?: boolean;
+      readonly meta?: string;
+    };
+  };
+  readonly book: {
+    readonly CycleRadialDiagram: { readonly size?: number };
+    readonly VennOverlapDiagram: { readonly width?: number; readonly height?: number };
+    readonly SectionHeader: { readonly showAccentRule?: boolean };
+    readonly MediaFrame: { readonly eager?: boolean };
+    readonly SurfaceCard: { readonly radius?: RadiusName; readonly padding?: number };
+  };
+}
+
+type NativePropsOf<M extends InterfaceMedium, N extends CorePrimitiveName> = N extends keyof PrimitiveNativePropsMap[M]
+  ? PrimitiveNativePropsMap[M][N]
+  : unknown;
+type OmitEach<T, K extends PropertyKey> = T extends unknown ? Omit<T, K> : never;
+
+const TEXT_SIZE = 'Chữ đặt tự do trong khung nên cần chọn bậc cỡ chữ của theme.';
+const LIGHT = 'Ánh sáng trên mặt kính thay đổi theo khung hình.';
+const FIGURE_SIZE = 'Hình có kích thước cố định theo chỗ đặt trong khung.';
+
+/** Lý do của từng thuộc tính đặc thù; thiếu một dòng là lỗi biên dịch. */
+export const PRIMITIVE_NATIVE_PROPS: {
+  readonly [M in InterfaceMedium]: {
+    readonly [N in keyof PrimitiveNativePropsMap[M]]: Readonly<Record<keyof PrimitiveNativePropsMap[M][N], string>>;
+  };
+} = {
+  video: {
+    RichMathText: {
+      textSize: TEXT_SIZE,
+      lineHeight: 'Lời đọc ngắn dài khác nhau, cần giãn dòng theo cảnh.',
+      animation: 'Chữ vào theo khung hình.',
+    },
+    ScientificNumber: {
+      textSize: TEXT_SIZE,
+      from: 'Số chạy từ giá trị đầu tới giá trị cuối.',
+      uncertaintyFrom: 'Sai số thu hẹp dần khi số chạy.',
+      easing: 'Nhịp chạy của số.',
+    },
+    AnnotatedEquation: {
+      textSize: TEXT_SIZE,
+      annotations: 'Chú thích đặt đúng trên hoặc dưới ký hiệu và hiện theo lời đọc.',
+    },
+    EquationDerivation: { textSize: TEXT_SIZE },
+    CycleRadialDiagram: { size: FIGURE_SIZE },
+    VennOverlapDiagram: { width: FIGURE_SIZE, height: FIGURE_SIZE },
+    Callout: {
+      variant: 'Hộp ghi chú đè lên nhiều loại nền khác nhau trong cảnh.',
+      showIcon: 'Biểu tượng giúp nhận ra loại ghi chú khi xem lướt.',
+    },
+    SectionHeader: { textSize: TEXT_SIZE, showAccentRule: 'Nét nhấn được vẽ dần cùng tiêu đề.' },
+    CodeBlock: { textSize: TEXT_SIZE },
+    SurfaceCard: {
+      material: 'Thẻ kính nổi trên nền chuyển động.',
+      elevation: 'Độ nổi tách thẻ khỏi các lớp phía sau.',
+      radius: 'Thẻ to nhỏ khác nhau trong cùng cảnh.',
+      padding: 'Thẻ to nhỏ khác nhau trong cùng cảnh.',
+      intensity: LIGHT,
+      quality: 'Chọn mức vẽ nhanh khi kết xuất video dài.',
+      rimLight: LIGHT,
+      rimIntensity: LIGHT,
+      frostNoiseOpacity: 'Hạt trên mặt kính chống sọc màu khi nén.',
+      sheen: LIGHT,
+      sheenMode: LIGHT,
+    },
+  },
+  slide: {
+    RichMathText: { textSize: TEXT_SIZE, lineHeight: 'Khung slide cố định, cần giãn dòng cho vừa.' },
+    EquationDerivation: {
+      revealMode: 'Chọn làm mờ hay ẩn các bước chưa tới.',
+      showStepIndex: 'Người nói gọi bước theo số.',
+    },
+    CycleRadialDiagram: { centerDetail: 'Tâm hình đủ rộng cho dòng thứ hai.' },
+    HierarchyTreeGraph: { edgeStyle: 'Cây sâu cần đường vuông góc, cây nông hợp đường cong.' },
+    MatrixQuadrant2x2: { points: 'Từng điểm hiện trên ma trận theo bước bấm.' },
+    VennOverlapDiagram: { intersectionDetail: 'Phần giao được giải thích khi tới bước.' },
+    ConnectorAnnotation: {
+      shape: 'Nhiều đường nối trên một slide cần tránh nhau.',
+      labelPosition: 'Như trên: nhãn dời chỗ để không đè.',
+      arrowEnd: 'Ngoặc và gạch nối không có đầu mũi tên.',
+      dotStart: 'Đánh dấu điểm gốc trên hình.',
+      step: 'Đường nối hiện theo bước bấm.',
+      children: 'Đường nối phủ lên hình bên dưới.',
+    },
+    Callout: { reference: 'Số hiệu để người nói gọi lại, ví dụ "ĐN 2.1".' },
+    QuoteBlock: { align: 'Câu trích đứng một mình trên slide có thể căn giữa.' },
+    BeforeAfterCompare: { initialPosition: 'Người trình bày kéo vạch so sánh từ vị trí cho trước.' },
+    CodeBlock: {
+      stepHighlightMap: 'Mỗi bước bấm làm nổi một nhóm dòng.',
+      startLine: 'Trích một đoạn giữa tệp, giữ đúng số dòng.',
+      dimInactiveLines: 'Hướng mắt vào dòng đang nói.',
+      enableSpotlight: 'Dải sáng chạy theo dòng đang nói.',
+      syntaxHighlight: 'Tắt tô màu khi chỉ cần nhìn dòng được nhấn.',
+      headerClassName: 'Ghép khối mã liền với khung chứa của template.',
+      highlightLineClassName: 'Ghép khối mã liền với khung chứa của template.',
+    },
+    MediaFrame: {
+      shape: 'Ảnh trên slide thường được cắt theo khuôn trình bày.',
+      zoom: 'Phóng nhẹ vào chi tiết cần nói.',
+    },
+    SurfaceCard: {
+      material: 'Thẻ kính trên nền ảnh.',
+      sheen: 'Ánh lướt khi thẻ xuất hiện.',
+      meta: 'Mã ngắn ở góc thẻ để người nói gọi lại.',
+    },
+  },
+  book: {
+    CycleRadialDiagram: { size: FIGURE_SIZE },
+    VennOverlapDiagram: { width: FIGURE_SIZE, height: FIGURE_SIZE },
+    SectionHeader: { showAccentRule: 'Phân cấp tiêu đề khi in đen trắng.' },
+    MediaFrame: { eager: 'Ảnh đầu trang tải ngay, ảnh dưới trang tải khi cuộn tới.' },
+    SurfaceCard: {
+      radius: 'Thẻ lồng nhau trong bài đọc cần góc nhỏ dần.',
+      padding: 'Thẻ chứa bảng hoặc hình cần lề khác thẻ chữ.',
+    },
+  },
+};
+
+/** Tên mọi thuộc tính đặc thù của một khối ở một studio. */
+export function nativePropNames(medium: InterfaceMedium, name: CorePrimitiveName): readonly string[] {
+  const byName: Readonly<Partial<Record<CorePrimitiveName, object>>> = PRIMITIVE_NATIVE_PROPS[medium];
+  return Object.keys(byName[name] ?? {});
+}
+
 /** Props công khai của một khối lõi, ví dụ `CorePrimitiveProps<'slide', 'Callout'>`. */
-export type CorePrimitiveProps<M extends InterfaceMedium, N extends CorePrimitiveName> = M extends 'book'
-  ? CorePrimitivePropsMap[N]
-  : CorePrimitivePropsMap[N] & PrimitiveMediumPropsMap[M];
+export type CorePrimitiveProps<M extends InterfaceMedium, N extends CorePrimitiveName> = OmitEach<
+  CorePrimitivePropsMap[N],
+  keyof NativePropsOf<M, N>
+> &
+  NativePropsOf<M, N> &
+  (M extends 'book' ? unknown : PrimitiveMediumPropsMap[M]);
 
 export function primitiveComponentName<N extends string>(medium: InterfaceMedium, name: N): `${MediumPrefix}${N}` {
   return `${MEDIUM_PREFIX[medium]}${name}`;

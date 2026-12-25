@@ -4,11 +4,21 @@
  * Bảng `TEMPLATE_DATA_FIELDS` là nơi duy nhất quyết định template nào nhận thuộc tính nào.
  * Kiểu props của từng template và phép kiểm khi chạy đều suy ra từ bảng này.
  *
+ * Dữ liệu có cấu trúc (biểu đồ, bảng biến thiên, phân tử…) giữ nguyên cấu trúc; template vẽ bằng
+ * hình trong `domain-visuals`. `visual` là lựa chọn thêm khi người soạn muốn tự đưa hình vào.
+ *
  * Quy ước nội dung: trường chữ nhận chữ thường, được xen công thức `$…$` và từ nhấn `==…==`;
  * trường có hậu tố `Latex` (và `latex`) chỉ chứa mã LaTeX, không có dấu `$`.
  */
-import type { ReactNode } from 'react';
-import type { CanonicalThemeId } from '@webdocs/scene-renderer/theme';
+import type { CSSProperties, ReactNode } from 'react';
+import type { CanonicalThemeId, Tone } from '@webdocs/scene-renderer/theme';
+import type { BohrAtomViewProps } from '../chemistry/bohr-atom/types.js';
+import type { EnergyProfileViewProps } from '../chemistry/energy-profile/types.js';
+import type { MoleculeAtomNode, MoleculeBondEdge } from '../chemistry/molecule-diagram/types.js';
+import type { TraceTableViewProps } from '../code/trace-table/types.js';
+import type { VariationTableViewProps } from '../math/variation-table/types.js';
+import type { ElectricCircuitViewProps } from '../physics/electric-circuit/types.js';
+import type { DomainVisualBaseProps } from '../theme.js';
 import { CANONICAL_TEMPLATE_PURPOSES } from '../schemas/index.js';
 import type { ContractIssue } from './checks.js';
 import type { LayoutGroupId } from './layouts.js';
@@ -18,6 +28,9 @@ import { MEDIUM_PREFIX, type InterfaceMedium } from './naming.js';
 
 /** Mục có tiêu đề. `emphasis` đánh dấu mục được nhấn; mỗi khung chỉ nên có một. */
 export interface TitledItem {
+  readonly id?: string;
+  /** Nhãn ngắn đi kèm: số thứ tự, mã chú thích, giai đoạn. */
+  readonly marker?: string;
   readonly title: string;
   readonly detail?: string;
   readonly emphasis?: boolean;
@@ -48,12 +61,143 @@ export interface FactItem {
   readonly detail?: string;
 }
 
+/** Số liệu chính, có thể kèm biến động. */
+export interface MetricItem extends FactItem {
+  readonly delta?: string;
+  readonly trend?: 'up' | 'down' | 'neutral';
+  readonly sparkline?: readonly number[];
+  readonly emphasis?: boolean;
+}
+
+/** Hàng của bảng thông số. */
+export interface SpecItem extends FactItem {
+  readonly code?: string;
+  readonly tolerance?: string;
+  readonly emphasis?: boolean;
+}
+
+// ── Dữ liệu có cấu trúc cho hình ─────────────────────────────────────────
+
+/** Phần dữ liệu của một hình trong `domain-visuals`, bỏ thuộc tính khung chung. */
+type FigureData<TViewProps> = Omit<TViewProps, keyof DomainVisualBaseProps>;
+
+export interface ChartData {
+  readonly title?: string;
+  readonly subtitle?: string;
+  readonly unit?: string;
+  readonly categories: readonly string[];
+  readonly series: readonly { readonly label: string; readonly values: readonly number[] }[];
+  readonly baseline?: { readonly value: number; readonly label?: string };
+}
+
+export interface ScatterPlotData {
+  readonly title?: string;
+  readonly subtitle?: string;
+  readonly xLabel?: string;
+  readonly yLabel?: string;
+  readonly xUnit?: string;
+  readonly yUnit?: string;
+  readonly points: readonly {
+    readonly x: number;
+    readonly y: number;
+    readonly label?: string;
+    readonly group?: string;
+    readonly size?: number;
+    readonly emphasis?: boolean;
+  }[];
+}
+
+export interface DataTableData {
+  readonly title?: string;
+  readonly columns: readonly {
+    readonly key: string;
+    readonly label: string;
+    readonly unit?: string;
+    readonly align?: 'left' | 'right' | 'center';
+    readonly numeric?: boolean;
+    readonly width?: string;
+    /** Giá trị tối đa của thanh vẽ trong ô; bỏ trống thì không vẽ thanh. */
+    readonly inlineBarMax?: number;
+  }[];
+  readonly rows: readonly {
+    readonly id: string;
+    readonly cells: Readonly<Record<string, string | number>>;
+    readonly emphasis?: boolean;
+  }[];
+}
+
+export interface FunctionPlotData {
+  readonly preset: 'cubic-extrema' | 'sine-damped' | 'gaussian-bell' | 'rational-asymptote';
+  readonly xMin: number;
+  readonly xMax: number;
+  readonly yMin: number;
+  readonly yMax: number;
+  readonly xLabel?: string;
+  readonly yLabel?: string;
+  readonly integralRange?: readonly [number, number];
+  readonly verticalAsymptoteX?: number;
+  readonly keyPoints: readonly {
+    readonly id: string;
+    readonly x: number;
+    readonly y: number;
+    readonly label: string;
+    readonly kind: 'extremum' | 'root' | 'inflection' | 'anchor';
+  }[];
+}
+
+export interface ForceDiagramData {
+  readonly bodyLabel?: string;
+  /** Góc mặt phẳng nghiêng (độ); bỏ trống thì vẽ vật tự do. */
+  readonly inclineAngleDeg?: number;
+  readonly vectors: readonly {
+    readonly label: string;
+    readonly angleDeg: number;
+    readonly magnitude: number;
+    /** Chữ số in cạnh ký hiệu, ví dụ "42.4". */
+    readonly valueLabel?: string;
+    readonly unit?: string;
+    readonly tone?: Tone;
+  }[];
+}
+
+export interface EnergyProfileData extends FigureData<EnergyProfileViewProps> {
+  readonly transitionLabel?: string;
+  readonly activationLabel?: string;
+  /** Năng lượng hoạt hóa khi có xúc tác; vẽ thêm đường thứ hai. */
+  readonly catalyzedActivationEnergy?: number;
+  readonly unit?: string;
+}
+
+export interface MoleculeAtom extends MoleculeAtomNode {
+  readonly polarity?: 'delta+' | 'delta-';
+}
+
+export interface MoleculeBond extends MoleculeBondEdge {
+  readonly label?: string;
+  readonly dashed?: boolean;
+}
+
+/** Trạng thái của mảng ở một bước chạy thuật toán. */
+export interface AlgorithmFrame {
+  readonly stepLabel: string;
+  /** Dòng mã đang chạy, viết như "3" hoặc "3-5". */
+  readonly lines: string;
+  readonly detail: string;
+  readonly values: readonly (number | string)[];
+  readonly pointers: readonly { readonly index: number; readonly label: string; readonly tone?: Tone }[];
+  readonly cellStates: readonly ('default' | 'active' | 'sorted' | 'eliminated')[];
+  readonly invariant: string;
+}
+
 export interface TemplateFieldTypes {
   // Bài học
   readonly courseLabel: string;
+  readonly subject: string;
+  readonly level: string;
   readonly lessonNumber: string;
   readonly sectionNumber: string;
   readonly instructor: string;
+  readonly instructorRole: string;
   readonly contact: string;
   readonly durationLabel: string;
   readonly lead: string;
@@ -69,7 +213,9 @@ export interface TemplateFieldTypes {
   readonly theoremLabel: string;
   readonly proofMethod: 'direct' | 'induction' | 'contradiction';
   readonly proofSteps: readonly ReasoningStep[];
-  readonly marginNotes: readonly TitledItem[];
+  readonly marginNotes: readonly (TitledItem & { readonly latex?: string })[];
+  /** Mục đang được làm nổi, tính từ 0; các mục khác mờ đi. */
+  readonly activeIndex: number;
   readonly corollaries: readonly TitledItem[];
   readonly counterexample: string;
   readonly axioms: readonly (TitledItem & { readonly latex: string })[];
@@ -95,7 +241,7 @@ export interface TemplateFieldTypes {
   readonly stages: readonly TitledItem[];
   readonly principle: TitledItem;
   readonly limitation: TitledItem;
-  readonly metrics: readonly FactItem[];
+  readonly metrics: readonly MetricItem[];
   readonly insight: string;
   // Luyện tập
   readonly problem: string;
@@ -109,45 +255,98 @@ export interface TemplateFieldTypes {
   readonly filename: string;
   /** `lines` viết như "3" hoặc "3-5". */
   readonly codeNotes: readonly (TitledItem & { readonly lines: string })[];
-  readonly complexity: string;
+  readonly complexityNote: string;
   readonly checklist: readonly TitledItem[];
   readonly nextAction: string;
   readonly nextLesson: string;
   readonly reading: string;
   readonly questions: readonly { readonly question: string; readonly hint?: string }[];
-  readonly layers: readonly TitledItem[];
+  readonly layers: readonly (TitledItem & { readonly metric?: string })[];
   /** `layer` là số thứ tự trong `layers`, bắt đầu từ 0. */
   readonly nodes: readonly (TitledItem & { readonly id: string; readonly layer: number })[];
-  readonly edges: readonly { readonly from: string; readonly to: string; readonly label?: string }[];
-  readonly specs: readonly FactItem[];
+  readonly edges: readonly {
+    readonly from: string;
+    readonly to: string;
+    readonly label?: string;
+    readonly dashed?: boolean;
+    /** Bước hiện liên kết, tính từ 1. */
+    readonly step?: number;
+  }[];
+  readonly specs: readonly SpecItem[];
+  readonly terminalEntries: readonly {
+    readonly kind: 'command' | 'stdout' | 'stderr' | 'success' | 'info';
+    readonly text: string;
+    readonly prompt?: string;
+    readonly step?: number;
+  }[];
   // Hình và thực nghiệm
   readonly visual: ReactNode;
-  readonly supportingVisual: ReactNode;
   readonly figureNumber: string;
-  readonly caption: string;
+  readonly figureCaption: string;
+  readonly chart: ChartData;
+  readonly scatterPlot: ScatterPlotData;
+  readonly dataTable: DataTableData;
+  readonly plot: FunctionPlotData;
+  readonly variationTable: FigureData<VariationTableViewProps>;
+  readonly forceDiagram: ForceDiagramData;
+  readonly circuit: FigureData<ElectricCircuitViewProps>;
+  readonly energyProfile: EnergyProfileData;
+  readonly atoms: readonly MoleculeAtom[];
+  readonly bonds: readonly MoleculeBond[];
+  readonly bohrAtom: FigureData<BohrAtomViewProps>;
+  readonly traceTable: FigureData<TraceTableViewProps>;
+  readonly frames: readonly AlgorithmFrame[];
   readonly domainLatex: string;
   readonly keyPoints: readonly FactItem[];
+  /** Công thức chia thành phần; `termId` nối phần với mục cùng `id` trong `formulaTerms`. */
+  readonly formulaParts: readonly { readonly latex: string; readonly termId?: string }[];
+  readonly formulaTerms: readonly {
+    readonly id: string;
+    readonly symbolLatex: string;
+    readonly title: string;
+    readonly detail: string;
+    readonly seriesIndex?: 1 | 2 | 3 | 4 | 5 | 6;
+  }[];
   readonly hypothesis: string;
   readonly apparatus: string;
   readonly measurements: readonly FactItem[];
   readonly enthalpyLatex: string;
   readonly mechanismSteps: readonly TitledItem[];
+  readonly moleculeName: string;
   readonly geometry: string;
-  readonly properties: readonly FactItem[];
+  readonly properties: readonly SpecItem[];
+  readonly targetLabel: string;
+  readonly timeComplexity: string;
+  readonly spaceComplexity: string;
   readonly invariant: string;
+  // Tính trực tiếp bằng gói `fast*`
+  readonly fastCalcExpression: string;
+  readonly fastCalcPreset: 'riemann-rectangles' | 'signed-area-sine' | 'two-curves-area';
+  readonly fastGeoPreset: 'euler-line' | 'circumcircle' | 'cube-3d';
+  readonly fastGeoStepIndex: number;
+  readonly fastStatsValues: readonly number[];
+  readonly fastStatsCsv: string;
+  readonly fastGraphDemo: boolean;
+  readonly fastGraphSource: string;
+  readonly fastGraphTarget: string;
+  readonly diagramPreset: 'vector-projection' | 'gradient-descent' | 'dp-dag';
 }
 export type TemplateFieldName = keyof TemplateFieldTypes;
 
-export type TemplateFieldKind = 'text' | 'latex' | 'list' | 'item' | 'visual';
+export type TemplateFieldKind = 'text' | 'latex' | 'list' | 'item' | 'data' | 'option' | 'visual';
 type KindFor<K extends TemplateFieldName> = K extends `${string}Latex`
   ? 'latex'
-  : TemplateFieldTypes[K] extends readonly unknown[]
-    ? 'list'
-    : TemplateFieldTypes[K] extends string
-      ? 'text'
-      : TemplateFieldTypes[K] extends TitledItem | FactItem
-        ? 'item'
-        : 'visual';
+  : ReactNode extends TemplateFieldTypes[K]
+    ? 'visual'
+    : TemplateFieldTypes[K] extends readonly unknown[]
+      ? 'list'
+      : TemplateFieldTypes[K] extends string
+        ? string extends TemplateFieldTypes[K]
+          ? 'text'
+          : 'option'
+        : TemplateFieldTypes[K] extends TitledItem | FactItem
+          ? 'item'
+          : 'data';
 
 /** Từ điển tên thuộc tính: một khái niệm chỉ có một tên ở cả ba studio. */
 export const TEMPLATE_FIELDS: {
@@ -156,7 +355,10 @@ export const TEMPLATE_FIELDS: {
   courseLabel: { labelVi: 'Môn học, lớp', kind: 'text' },
   lessonNumber: { labelVi: 'Số bài', kind: 'text' },
   sectionNumber: { labelVi: 'Số chương mục', kind: 'text' },
+  subject: { labelVi: 'Lĩnh vực', kind: 'text' },
+  level: { labelVi: 'Trình độ', kind: 'text' },
   instructor: { labelVi: 'Người giảng', kind: 'text' },
+  instructorRole: { labelVi: 'Vai trò người giảng', kind: 'text' },
   contact: { labelVi: 'Liên hệ', kind: 'text' },
   durationLabel: { labelVi: 'Thời lượng', kind: 'text' },
   lead: { labelVi: 'Lời dẫn', kind: 'text' },
@@ -169,9 +371,10 @@ export const TEMPLATE_FIELDS: {
   quantities: { labelVi: 'Đại lượng và giá trị', kind: 'list' },
   conditions: { labelVi: 'Điều kiện', kind: 'list' },
   theoremLabel: { labelVi: 'Loại và số định lý', kind: 'text' },
-  proofMethod: { labelVi: 'Cách chứng minh', kind: 'text' },
+  proofMethod: { labelVi: 'Cách chứng minh', kind: 'option' },
   proofSteps: { labelVi: 'Các bước chứng minh', kind: 'list' },
   marginNotes: { labelVi: 'Ghi chú bên lề', kind: 'list' },
+  activeIndex: { labelVi: 'Mục đang làm nổi', kind: 'data' },
   corollaries: { labelVi: 'Hệ quả', kind: 'list' },
   counterexample: { labelVi: 'Phản ví dụ', kind: 'text' },
   axioms: { labelVi: 'Tiên đề, tính chất', kind: 'list' },
@@ -207,7 +410,7 @@ export const TEMPLATE_FIELDS: {
   language: { labelVi: 'Ngôn ngữ lập trình', kind: 'text' },
   filename: { labelVi: 'Tên tệp', kind: 'text' },
   codeNotes: { labelVi: 'Giải thích dòng mã', kind: 'list' },
-  complexity: { labelVi: 'Độ phức tạp', kind: 'text' },
+  complexityNote: { labelVi: 'Nhận xét độ phức tạp', kind: 'text' },
   checklist: { labelVi: 'Danh sách kiểm', kind: 'list' },
   nextAction: { labelVi: 'Việc cần làm tiếp', kind: 'text' },
   nextLesson: { labelVi: 'Bài sau', kind: 'text' },
@@ -215,22 +418,51 @@ export const TEMPLATE_FIELDS: {
   questions: { labelVi: 'Câu hỏi thảo luận', kind: 'list' },
   layers: { labelVi: 'Các tầng', kind: 'list' },
   nodes: { labelVi: 'Các khối', kind: 'list' },
-  edges: { labelVi: 'Các liên kết', kind: 'list' },
+  edges: { labelVi: 'Các đường nối', kind: 'list' },
   specs: { labelVi: 'Thông số', kind: 'list' },
+  terminalEntries: { labelVi: 'Nhật ký lệnh', kind: 'list' },
   visual: { labelVi: 'Hình chính', kind: 'visual' },
-  supportingVisual: { labelVi: 'Hình bổ trợ', kind: 'visual' },
   figureNumber: { labelVi: 'Số hình', kind: 'text' },
-  caption: { labelVi: 'Chú thích hình', kind: 'text' },
+  figureCaption: { labelVi: 'Chú thích hình', kind: 'text' },
+  chart: { labelVi: 'Biểu đồ cột', kind: 'data' },
+  scatterPlot: { labelVi: 'Đồ thị phân tán', kind: 'data' },
+  dataTable: { labelVi: 'Bảng số liệu', kind: 'data' },
+  plot: { labelVi: 'Đồ thị hàm số', kind: 'data' },
+  variationTable: { labelVi: 'Bảng biến thiên', kind: 'data' },
+  forceDiagram: { labelVi: 'Sơ đồ lực', kind: 'data' },
+  circuit: { labelVi: 'Mạch điện', kind: 'data' },
+  energyProfile: { labelVi: 'Giản đồ năng lượng', kind: 'data' },
+  atoms: { labelVi: 'Các nguyên tử', kind: 'list' },
+  bonds: { labelVi: 'Các liên kết hóa học', kind: 'list' },
+  bohrAtom: { labelVi: 'Mô hình nguyên tử Bohr', kind: 'data' },
+  traceTable: { labelVi: 'Bảng chạy từng bước', kind: 'data' },
+  frames: { labelVi: 'Trạng thái từng bước', kind: 'list' },
   domainLatex: { labelVi: 'Tập xác định', kind: 'latex' },
   keyPoints: { labelVi: 'Điểm đặc biệt', kind: 'list' },
+  formulaParts: { labelVi: 'Các phần của công thức', kind: 'list' },
+  formulaTerms: { labelVi: 'Ý nghĩa từng phần', kind: 'list' },
   hypothesis: { labelVi: 'Giả thuyết', kind: 'text' },
   apparatus: { labelVi: 'Dụng cụ và bố trí', kind: 'text' },
   measurements: { labelVi: 'Số đo', kind: 'list' },
   enthalpyLatex: { labelVi: 'Biến thiên enthalpy', kind: 'latex' },
   mechanismSteps: { labelVi: 'Các bước cơ chế', kind: 'list' },
+  moleculeName: { labelVi: 'Tên phân tử', kind: 'text' },
   geometry: { labelVi: 'Dạng hình học', kind: 'text' },
   properties: { labelVi: 'Tính chất phân tử', kind: 'list' },
+  targetLabel: { labelVi: 'Mục tiêu tìm kiếm', kind: 'text' },
+  timeComplexity: { labelVi: 'Độ phức tạp thời gian', kind: 'text' },
+  spaceComplexity: { labelVi: 'Độ phức tạp bộ nhớ', kind: 'text' },
   invariant: { labelVi: 'Bất biến', kind: 'text' },
+  fastCalcExpression: { labelVi: 'Biểu thức tính bằng fastcalc', kind: 'text' },
+  fastCalcPreset: { labelVi: 'Hình tích phân có sẵn', kind: 'option' },
+  fastGeoPreset: { labelVi: 'Hình học có sẵn', kind: 'option' },
+  fastGeoStepIndex: { labelVi: 'Bước dựng hình', kind: 'data' },
+  fastStatsValues: { labelVi: 'Dãy số thống kê', kind: 'list' },
+  fastStatsCsv: { labelVi: 'Dãy số thống kê dạng CSV', kind: 'text' },
+  fastGraphDemo: { labelVi: 'Dùng đồ thị mẫu', kind: 'data' },
+  fastGraphSource: { labelVi: 'Đỉnh xuất phát', kind: 'text' },
+  fastGraphTarget: { labelVi: 'Đỉnh đích', kind: 'text' },
+  diagramPreset: { labelVi: 'Sơ đồ có sẵn', kind: 'option' },
 };
 
 // ── Thuộc tính riêng của từng template ───────────────────────────────────
@@ -240,24 +472,43 @@ interface TemplateFieldSpec {
   readonly required: readonly TemplateFieldName[];
   /** Không bắt buộc, có ở cả ba studio. */
   readonly optional: readonly TemplateFieldName[];
-  /** Không bắt buộc, chỉ có ở studio được nêu. */
-  readonly only?: Readonly<Partial<Record<InterfaceMedium, readonly TemplateFieldName[]>>>;
+  /** Phải có ít nhất một trong các trường này (chỉ tính trường mà studio nhận). */
+  readonly anyOf?: readonly TemplateFieldName[];
+  /** Thuộc tính đặc thù của một studio, kèm một câu lý do. Không bắt buộc. */
+  readonly native?: Readonly<
+    Partial<Record<InterfaceMedium, Readonly<Partial<Record<TemplateFieldName, string>>>>>
+  >;
 }
+
+const LIVE_COMPUTE = 'Người trình bày đổi dữ liệu và thấy kết quả tính ngay trên slide.';
 
 /** Khóa theo đúng thứ tự của `CANONICAL_TEMPLATE_PURPOSES`. */
 export const TEMPLATE_DATA_FIELDS = {
   'lesson-intro': {
     required: ['objectives'],
     optional: ['courseLabel', 'lessonNumber', 'instructor', 'durationLabel'],
-    only: { book: ['lead'] },
+    native: {
+      slide: {
+        subject: 'Slide mở đầu có dải thông tin buổi học, tách khỏi mã môn.',
+        level: 'Người nghe cần biết trình độ của buổi học.',
+      },
+      book: { lead: 'Trang mở chương có đoạn dẫn để đọc.' },
+    },
   },
   'agenda-roadmap': { required: ['agenda'], optional: ['durationLabel'] },
-  'section-divider': { required: ['sectionNumber'], optional: ['lead', 'durationLabel'] },
+  'section-divider': {
+    required: ['sectionNumber'],
+    optional: ['lead', 'durationLabel'],
+    native: { slide: { courseLabel: 'Slide chuyển mục nhắc lại tên bài giảng ở góc.' } },
+  },
   'narrative-hook': { required: ['question'], optional: ['lead', 'statistic'] },
   'concept-definition': {
     required: ['statement'],
     optional: ['formulaLatex', 'notations', 'conditions', 'visual'],
-    only: { slide: ['equationNumber'], book: ['equationNumber'] },
+    native: {
+      slide: { equationNumber: 'Để người nói gọi lại công thức ở slide sau.' },
+      book: { equationNumber: 'Để dẫn chiếu công thức trong sách.' },
+    },
   },
   'intuition-analogy': {
     required: ['analogy', 'formal'],
@@ -266,57 +517,142 @@ export const TEMPLATE_DATA_FIELDS = {
   'key-takeaway-quote': { required: ['quote'], optional: ['author', 'source', 'context', 'takeaways'] },
   'theorem-proof': {
     required: ['statement', 'proofSteps'],
-    optional: ['formulaLatex', 'theoremLabel', 'proofMethod', 'visual'],
-    only: { slide: ['marginNotes'], book: ['marginNotes'] },
+    optional: ['formulaLatex', 'theoremLabel', 'lead', 'proofMethod', 'visual'],
+    native: {
+      video: {
+        corollaries: 'Video kể liền mạch từ chứng minh sang hệ quả trong một cảnh.',
+        counterexample: 'Như hệ quả: phản ví dụ khép lại cảnh chứng minh.',
+        activeIndex: 'Lời đọc chỉ vào một bước, các bước khác mờ đi.',
+      },
+      slide: {
+        marginNotes: 'Slide có cột lề để người nói ghi thêm.',
+        fastGeoPreset: LIVE_COMPUTE,
+        fastGeoStepIndex: LIVE_COMPUTE,
+      },
+      book: { marginNotes: 'Sách có lề để đặt ghi chú.' },
+    },
   },
   'theorem-corollary-edge': {
     required: ['statement', 'corollaries'],
     optional: ['formulaLatex', 'conditions', 'counterexample', 'visual'],
   },
-  'property-axioms': { required: ['axioms'], optional: ['statement'] },
+  'property-axioms': {
+    required: ['axioms'],
+    optional: ['statement'],
+    native: { video: { activeIndex: 'Lời đọc chỉ vào một tính chất, các tính chất khác mờ đi.' } },
+  },
   'split-comparison': { required: ['left', 'right', 'rows'], optional: ['verdict'] },
   'pillar-grid': { required: ['pillars'], optional: [] },
   'visual-spotlight': {
-    required: ['visual', 'annotations'],
-    optional: ['caption'],
-    only: { slide: ['figureNumber'], book: ['figureNumber'] },
+    required: ['annotations'],
+    optional: ['visual', 'figureCaption'],
+    anyOf: ['visual', 'diagramPreset', 'fastGeoPreset', 'fastCalcPreset'],
+    native: {
+      slide: {
+        figureNumber: 'Để người nói gọi lại hình ở slide sau.',
+        diagramPreset: 'Ba sơ đồ dựng sẵn, chọn được ngay khi soạn.',
+        fastGeoPreset: LIVE_COMPUTE,
+        fastCalcPreset: LIVE_COMPUTE,
+      },
+      book: { figureNumber: 'Để dẫn chiếu hình trong sách.' },
+    },
   },
   'timeline-evolution': { required: ['milestones'], optional: [] },
-  'data-story-chart': { required: ['visual', 'insight'], optional: ['metrics', 'source'] },
+  'data-story-chart': {
+    required: ['insight'],
+    optional: ['chart', 'visual', 'metrics', 'source'],
+    anyOf: ['chart', 'visual', 'fastStatsValues', 'fastStatsCsv'],
+    native: { slide: { fastStatsValues: LIVE_COMPUTE, fastStatsCsv: LIVE_COMPUTE } },
+  },
   'process-framework': { required: ['stages'], optional: ['principle', 'limitation'] },
-  'step-derivation': { required: ['steps'], optional: ['problem', 'givenLatex', 'conclusion'] },
-  'code-walkthrough': { required: ['code', 'language', 'codeNotes'], optional: ['filename', 'complexity'] },
+  'step-derivation': {
+    required: ['steps'],
+    optional: ['problem', 'givenLatex', 'conclusion'],
+    native: { slide: { fastCalcExpression: LIVE_COMPUTE } },
+  },
+  'code-walkthrough': { required: ['code', 'language', 'codeNotes'], optional: ['filename', 'complexityNote'] },
   'worked-example': {
-    required: ['problem', 'steps', 'answer'],
-    optional: ['givenLatex', 'strategy', 'insight', 'visual'],
+    required: ['problem', 'answer'],
+    optional: ['steps', 'givenLatex', 'strategy', 'insight', 'visual'],
+    native: { slide: { fastCalcExpression: LIVE_COMPUTE } },
   },
   'summary-checklist': { required: ['checklist'], optional: ['nextAction', 'nextLesson', 'reading'] },
-  'closing-qa': { required: ['questions'], optional: ['lead', 'instructor', 'contact'] },
-  'system-architecture': { required: ['layers'], optional: ['specs'], only: { slide: ['nodes', 'edges'] } },
-  'function-analysis': {
-    required: ['formulaLatex', 'visual'],
-    optional: ['domainLatex', 'keyPoints', 'notations'],
-    only: { slide: ['supportingVisual'], book: ['supportingVisual'] },
+  'closing-qa': { required: ['questions'], optional: ['lead', 'instructor', 'instructorRole', 'contact'] },
+  'system-architecture': {
+    required: ['layers'],
+    optional: ['specs'],
+    native: {
+      slide: {
+        nodes: 'Slide đủ rộng để vẽ sơ đồ khối và cho tín hiệu chạy theo bước.',
+        edges: 'Đi cùng `nodes`.',
+        terminalEntries: 'Người trình bày chạy thử lệnh ngay cạnh sơ đồ.',
+      },
+    },
   },
-  'physics-force-diagram': { required: ['visual', 'quantities'], optional: ['steps', 'conditions'] },
+  'function-analysis': {
+    required: ['formulaLatex'],
+    optional: ['domainLatex', 'keyPoints', 'notations', 'variationTable', 'visual'],
+    anyOf: ['variationTable', 'visual', 'plot', 'fastCalcExpression'],
+    native: {
+      slide: {
+        plot: 'Đồ thị vẽ dần khi trình bày, có diện tích và tiệm cận.',
+        fastCalcExpression: LIVE_COMPUTE,
+        equationNumber: 'Để người nói gọi lại công thức ở slide sau.',
+        formulaParts: 'Người trình bày rê vào từng phần của công thức.',
+        formulaTerms: 'Đi cùng `formulaParts`.',
+      },
+    },
+  },
+  'physics-force-diagram': {
+    required: ['quantities'],
+    optional: ['forceDiagram', 'visual', 'figureCaption', 'steps', 'conditions'],
+    anyOf: ['forceDiagram', 'visual'],
+  },
   'physics-experiment-lab': {
-    required: ['visual', 'conclusion'],
-    optional: ['formulaLatex', 'hypothesis', 'apparatus', 'measurements'],
-    only: { slide: ['supportingVisual'], book: ['supportingVisual'] },
+    required: ['conclusion'],
+    optional: [
+      'visual',
+      'formulaLatex',
+      'hypothesis',
+      'apparatus',
+      'measurements',
+      'scatterPlot',
+      'dataTable',
+      'circuit',
+    ],
+    anyOf: ['visual', 'scatterPlot', 'dataTable', 'circuit'],
   },
   'chemistry-reaction': {
-    required: ['formulaLatex', 'visual'],
-    optional: ['conditions', 'enthalpyLatex', 'mechanismSteps'],
+    required: ['formulaLatex'],
+    optional: ['energyProfile', 'visual', 'conditions', 'enthalpyLatex', 'mechanismSteps'],
+    anyOf: ['energyProfile', 'visual'],
   },
   'chemistry-molecular': {
-    required: ['formulaLatex', 'visual'],
-    optional: ['geometry', 'properties', 'insight'],
-    only: { slide: ['supportingVisual'], book: ['supportingVisual'] },
+    required: ['formulaLatex'],
+    optional: ['atoms', 'bonds', 'bohrAtom', 'visual', 'moleculeName', 'geometry', 'properties', 'insight'],
+    anyOf: ['atoms', 'bohrAtom', 'visual'],
   },
   'algorithm-trace': {
-    required: ['visual'],
-    optional: ['lead', 'complexity', 'invariant'],
-    only: { slide: ['code', 'language', 'filename'], book: ['code', 'language', 'filename'] },
+    required: [],
+    optional: ['traceTable', 'visual', 'lead', 'timeComplexity', 'spaceComplexity', 'invariant'],
+    anyOf: ['traceTable', 'visual', 'frames', 'fastGraphDemo', 'fastGraphSource'],
+    native: {
+      slide: {
+        frames: 'Mỗi bước bấm hiện một trạng thái của mảng, khớp dòng mã.',
+        targetLabel: 'Đi cùng `frames`.',
+        code: 'Slide đủ rộng để đặt mã cạnh hình.',
+        language: 'Đi cùng `code`.',
+        filename: 'Đi cùng `code`.',
+        fastGraphDemo: LIVE_COMPUTE,
+        fastGraphSource: LIVE_COMPUTE,
+        fastGraphTarget: LIVE_COMPUTE,
+      },
+      book: {
+        code: 'Người đọc tự đối chiếu mã với bảng.',
+        language: 'Đi cùng `code`.',
+        filename: 'Đi cùng `code`.',
+      },
+    },
   },
 } as const satisfies Readonly<Record<string, TemplateFieldSpec>>;
 
@@ -324,14 +660,14 @@ export type TemplateId = keyof typeof TEMPLATE_DATA_FIELDS;
 export const TEMPLATE_IDS = Object.keys(TEMPLATE_DATA_FIELDS) as readonly TemplateId[];
 
 type RequiredField<Id extends TemplateId> = (typeof TEMPLATE_DATA_FIELDS)[Id]['required'][number];
-type OnlyField<M extends InterfaceMedium, Id extends TemplateId> = (typeof TEMPLATE_DATA_FIELDS)[Id] extends {
-  readonly only: { readonly [K in M]: readonly (infer F)[] };
+type NativeField<M extends InterfaceMedium, Id extends TemplateId> = (typeof TEMPLATE_DATA_FIELDS)[Id] extends {
+  readonly native: { readonly [K in M]: infer F };
 }
-  ? F
+  ? keyof F
   : never;
 type OptionalField<M extends InterfaceMedium, Id extends TemplateId> =
   | (typeof TEMPLATE_DATA_FIELDS)[Id]['optional'][number]
-  | OnlyField<M, Id>;
+  | NativeField<M, Id>;
 export type TemplateFieldOf<M extends InterfaceMedium, Id extends TemplateId> = Extract<
   RequiredField<Id> | OptionalField<M, Id>,
   TemplateFieldName
@@ -347,9 +683,15 @@ export type TemplateData<M extends InterfaceMedium, Id extends TemplateId> = {
 export function templateFieldNames(
   medium: InterfaceMedium,
   id: TemplateId,
-): { readonly required: readonly TemplateFieldName[]; readonly optional: readonly TemplateFieldName[] } {
+): {
+  readonly required: readonly TemplateFieldName[];
+  readonly optional: readonly TemplateFieldName[];
+  readonly anyOf: readonly TemplateFieldName[];
+} {
   const spec: TemplateFieldSpec = TEMPLATE_DATA_FIELDS[id];
-  return { required: spec.required, optional: [...spec.optional, ...(spec.only?.[medium] ?? [])] };
+  const native = Object.keys(spec.native?.[medium] ?? {}) as TemplateFieldName[];
+  const optional = [...spec.optional, ...native];
+  return { required: spec.required, optional, anyOf: (spec.anyOf ?? []).filter((name) => optional.includes(name)) };
 }
 
 // ── Kiểu gốc ─────────────────────────────────────────────────────────────
@@ -365,22 +707,50 @@ export interface TemplateBaseProps {
 }
 
 export interface VideoTemplateBaseProps extends TemplateBaseProps {
+  /** Các ý ngắn hiện lần lượt ở chân khung. */
+  readonly highlights?: readonly string[];
+  /** Một dòng ghi chú ở chân khung. */
+  readonly caption?: string;
+  readonly showProgressBar?: boolean;
+  /** Chỉ hiện từng này mục; phần còn lại ghi "+n". */
+  readonly maxItems?: number;
+  /** Nền của vùng nội dung: `read` trong suốt, `operate` thẻ nổi, `persuade` thẻ viền nhấn. */
+  readonly surfaceMode?: 'read' | 'operate' | 'persuade';
+  /** `minimal` ẩn dòng nhỏ và thanh tiến độ; `immersive` ẩn cả đầu và chân khung. */
+  readonly chromeVariant?: 'standard' | 'minimal' | 'immersive';
+  readonly density?: 'dense' | 'standard' | 'spacious';
+  /** `center` căn giữa phần đầu và nâng nội dung lên tâm thị giác. */
+  readonly headerAlign?: 'left' | 'center';
+  /** Nâng nội dung lên tâm thị giác mà không căn giữa phần đầu. */
+  readonly opticalCenterLift?: boolean;
   /** Số khung hình chờ trước khi vào. */
   readonly delayFrames?: number;
   /** Số khung hình lệch nhau giữa hai mục kế tiếp. */
   readonly staggerFrames?: number;
   /** Số khung hình giữ yên ở cuối; không dưới `MIN_HOLD_FRAMES`. */
   readonly holdFrames?: number;
+  readonly style?: CSSProperties;
+  /** Nội dung thêm bên dưới phần chính. */
+  readonly children?: ReactNode;
 }
 
 export interface SlideTemplateBaseProps extends TemplateBaseProps {
   /** Đổi theme cho riêng slide này; bỏ trống thì theo cả bộ slide. */
   readonly theme?: CanonicalThemeId;
+  /** Mã mục ở góc trên bên phải, đối diện `eyebrow`. */
+  readonly sectionCode?: string;
+  /** Nhãn chủ đề ở chân slide, đối diện nguồn trích dẫn. */
+  readonly sectionTag?: string;
 }
 
 export interface BookTemplateBaseProps extends TemplateBaseProps {
   /** Mã neo để liên kết tới mục này; duy nhất trong một trang. */
   readonly anchorId: string;
+  /** Các ý ngắn ở chân mục. */
+  readonly highlights?: readonly string[];
+  /** Một dòng ghi chú ở chân mục. */
+  readonly caption?: string;
+  readonly style?: CSSProperties;
   /** Nội dung viết tiếp bên trong mục. */
   readonly children?: ReactNode;
 }
@@ -391,15 +761,44 @@ export interface TemplateBasePropsMap {
   readonly book: BookTemplateBaseProps;
 }
 
-const BASE_PROP_NAMES: { readonly [M in InterfaceMedium]: Readonly<Record<keyof TemplateBasePropsMap[M], true>> } = {
-  video: { eyebrow: true, title: true, subtitle: true, footer: true, delayFrames: true, staggerFrames: true, holdFrames: true },
-  slide: { eyebrow: true, title: true, subtitle: true, footer: true, theme: true },
-  book: { eyebrow: true, title: true, subtitle: true, footer: true, anchorId: true, children: true },
+/** Đổi nhãn của từng khối trên slide, ví dụ `{ objectives: 'Sau buổi học' }`. */
+export type SlideHeadings<Id extends TemplateId> = Readonly<Partial<Record<TemplateFieldOf<'slide', Id>, string>>>;
+
+const COMMON_BASE = { eyebrow: true, title: true, subtitle: true, footer: true } as const;
+
+const BASE_PROPS: { readonly [M in InterfaceMedium]: Readonly<Record<keyof TemplateBasePropsMap[M], true>> } = {
+  video: {
+    ...COMMON_BASE,
+    highlights: true,
+    caption: true,
+    showProgressBar: true,
+    maxItems: true,
+    surfaceMode: true,
+    chromeVariant: true,
+    density: true,
+    headerAlign: true,
+    opticalCenterLift: true,
+    delayFrames: true,
+    staggerFrames: true,
+    holdFrames: true,
+    style: true,
+    children: true,
+  },
+  slide: { ...COMMON_BASE, theme: true, sectionCode: true, sectionTag: true },
+  book: { ...COMMON_BASE, anchorId: true, highlights: true, caption: true, style: true, children: true },
+};
+
+/** Thuộc tính kiểu gốc của từng studio. */
+export const TEMPLATE_BASE_PROP_NAMES: Readonly<Record<InterfaceMedium, readonly string[]>> = {
+  video: Object.keys(BASE_PROPS.video),
+  slide: [...Object.keys(BASE_PROPS.slide), 'headings'],
+  book: Object.keys(BASE_PROPS.book),
 };
 
 /** Props công khai của một template, ví dụ `TemplateProps<'video', 'concept-definition'>`. */
 export type TemplateProps<M extends InterfaceMedium, Id extends TemplateId> = TemplateBasePropsMap[M] &
-  TemplateData<M, Id>;
+  TemplateData<M, Id> &
+  (M extends 'slide' ? { readonly headings?: SlideHeadings<Id> } : unknown);
 
 const TEMPLATE_SUFFIX = { video: 'Scene', slide: 'Template', book: 'Section' } as const;
 
@@ -519,7 +918,7 @@ function longestText(value: unknown): number {
 }
 
 /**
- * Kiểm props truyền vào một template: tên lạ, thiếu trường bắt buộc, dấu `$` trong trường LaTeX.
+ * Kiểm props truyền vào một template: tên lạ, thiếu trường bắt buộc, thiếu hình, dấu `$` trong trường LaTeX.
  * Truyền thêm `capacity` để kiểm sức chứa.
  */
 export function checkTemplateProps(
@@ -529,7 +928,7 @@ export function checkTemplateProps(
   capacity: Readonly<Record<string, FieldCapacity | undefined>> = {},
 ): readonly ContractIssue[] {
   const issues: ContractIssue[] = [];
-  const { required, optional } = templateFieldNames(medium, id);
+  const { required, optional, anyOf } = templateFieldNames(medium, id);
   const dataFields: readonly string[] = [...required, ...optional];
   const isMissing = (value: unknown) =>
     value === undefined || value === null || value === '' || (Array.isArray(value) && value.length === 0);
@@ -537,8 +936,11 @@ export function checkTemplateProps(
   for (const name of ['title', ...(medium === 'book' ? ['anchorId'] : []), ...required]) {
     if (isMissing(props[name])) issues.push({ path: name, message: 'Trường bắt buộc đang thiếu hoặc trống.' });
   }
+  if (anyOf.length > 0 && anyOf.every((name) => isMissing(props[name]))) {
+    issues.push({ path: anyOf[0], message: `Cần ít nhất một trong: ${anyOf.join(', ')}.` });
+  }
   for (const [name, value] of Object.entries(props)) {
-    if (!dataFields.includes(name) && !Object.hasOwn(BASE_PROP_NAMES[medium], name)) {
+    if (!dataFields.includes(name) && !TEMPLATE_BASE_PROP_NAMES[medium].includes(name)) {
       issues.push({ path: name, message: `Template "${id}" ở ${medium} không có thuộc tính này.` });
       continue;
     }

@@ -81,3 +81,41 @@ export const threeCells: CorePrimitiveProps<'video', 'MatrixQuadrant2x2'> = {
 
 // @ts-expect-error Vùng cũ `left` và `right` của split.
 export const oldSplit: LayoutPropsMap['split'] = { left: 'a', right: 'b' };
+
+export const headings: TemplateProps<'slide', 'lesson-intro'> = {
+  title: 'x',
+  objectives: [{ title: 'y' }],
+  headings: { objectives: 'Sau buổi học' },
+};
+
+export const wrongHeading: TemplateProps<'slide', 'lesson-intro'> = {
+  title: 'x',
+  objectives: [{ title: 'y' }],
+  // @ts-expect-error Template này không có khối `steps`.
+  headings: { steps: 'Các bước' },
+};
+
+export const live: TemplateProps<'slide', 'theorem-proof'> = {
+  title: 'x',
+  statement: 'y',
+  proofSteps: [{ title: 'z' }],
+  fastGeoPreset: 'euler-line',
+};
+
+export const placedLabels: CorePrimitiveProps<'video', 'AnnotatedEquation'> = {
+  latex: 'E = mc^2',
+  annotations: [{ symbolLatex: 'm', meaning: 'khối lượng', offsetPercent: 40, position: 'top' }],
+  textSize: 'display',
+};
+
+export const stepCode: CorePrimitiveProps<'slide', 'CodeBlock'> = {
+  code: 'x',
+  stepHighlightMap: { 1: '1-3', 2: [4] },
+  startLine: 10,
+};
+
+export const freeSize: CorePrimitiveProps<'video', 'RichMathText'> = {
+  content: 'x',
+  // @ts-expect-error Cỡ chữ theo bậc của theme, không nhập số.
+  textSize: 72,
+};
