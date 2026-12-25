@@ -94,3 +94,20 @@ export function expectList(
   }
   return true;
 }
+
+/** Khóa lạ thường là tên cũ hoặc gõ nhầm; nếu bỏ qua thì dữ liệu mất mà không ai biết. */
+export function expectKnownKeys(
+  issues: IssueList,
+  value: Readonly<Record<string, unknown>>,
+  path: string,
+  known: readonly string[],
+): boolean {
+  const unknown = Object.keys(value).filter((key) => !known.includes(key));
+  issues.push(
+    ...unknown.map((key) => ({
+      path: path ? `${path}.${key}` : key,
+      message: `Không có thuộc tính này. Các thuộc tính nhận: ${known.join(', ')}.`,
+    })),
+  );
+  return unknown.length === 0;
+}
