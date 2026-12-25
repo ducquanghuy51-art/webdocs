@@ -1,6 +1,6 @@
 import type { CanonicalShellThemeId } from '@webdocs/studio-shell';
 import { PRIMITIVE_REGISTRY } from '../../../lib/primitives/shared/registry';
-import { SlideThemeProvider } from '../../../lib/core/tokens';
+import { SlideThemeProvider, useSlideTheme } from '../../../lib/core/tokens';
 import { PrimitiveRenderer } from '../../components/PrimitivesLab/PrimitiveRenderer';
 
 export interface PrimitiveStageProps {
@@ -9,11 +9,13 @@ export interface PrimitiveStageProps {
 }
 
 export function PrimitiveStage({ itemId, activeThemeId }: PrimitiveStageProps) {
+  const { colors } = useSlideTheme(activeThemeId);
   const prim = PRIMITIVE_REGISTRY.find((p) => p.id === itemId);
   if (prim) {
     return (
       <SlideThemeProvider theme={activeThemeId}>
-        <div className="p-4">
+        {/* Chữ của thành phần theo theme, nên nền xem thử cũng phải là nền của theme đó. */}
+        <div className="p-4" style={{ backgroundColor: colors.background, color: colors.textPrimary }}>
           <PrimitiveRenderer
             entry={prim}
             datasetPreset="ml-eval"

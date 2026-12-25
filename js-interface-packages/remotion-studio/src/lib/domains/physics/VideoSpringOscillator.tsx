@@ -16,5 +16,5 @@ export const VideoSpringOscillator: React.FC<VideoSpringOscillatorProps> = ({
   ...rest
 }) => {
   const ctx = useResolvedVideoDomainContext({startFrame, durationFrames, progress, theme});
-  return <BaseSpringOscillatorView {...rest} progress={ctx.progress} theme={ctx.theme} />;
+  return <BaseSpringOscillatorView {...ctx} {...rest} />;
 };

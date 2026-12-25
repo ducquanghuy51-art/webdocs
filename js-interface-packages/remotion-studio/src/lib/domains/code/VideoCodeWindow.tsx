@@ -16,5 +16,5 @@ export const VideoCodeWindow: React.FC<VideoCodeWindowProps> = ({
   ...rest
 }) => {
   const ctx = useResolvedVideoDomainContext({startFrame, durationFrames, progress, theme});
-  return <BaseCodeWindowView {...rest} progress={ctx.progress} theme={ctx.theme} />;
+  return <BaseCodeWindowView {...ctx} {...rest} />;
 };

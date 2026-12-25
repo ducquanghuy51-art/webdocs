@@ -27,11 +27,5 @@ export const VideoVennProbability: React.FC<VideoVennProbabilityProps> = ({
     progress,
     theme,
   });
-  return (
-    <BaseVennProbabilityView
-      {...rest}
-      progress={ctx.progress}
-      theme={ctx.theme}
-    />
-  );
+  return <BaseVennProbabilityView {...ctx} {...rest} />;
 };

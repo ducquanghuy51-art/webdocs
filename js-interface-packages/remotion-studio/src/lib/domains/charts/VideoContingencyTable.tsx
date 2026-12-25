@@ -16,5 +16,5 @@ export const VideoContingencyTable: React.FC<VideoContingencyTableProps> = ({
   ...rest
 }) => {
   const ctx = useResolvedVideoDomainContext({startFrame, durationFrames, progress, theme});
-  return <BaseContingencyTableView {...rest} progress={ctx.progress} theme={ctx.theme} />;
+  return <BaseContingencyTableView {...ctx} {...rest} />;
 };

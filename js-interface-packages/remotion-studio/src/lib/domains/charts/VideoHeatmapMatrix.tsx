@@ -27,11 +27,5 @@ export const VideoHeatmapMatrix: React.FC<VideoHeatmapMatrixProps> = ({
     progress,
     theme,
   });
-  return (
-    <BaseHeatmapMatrixView
-      {...rest}
-      progress={ctx.progress}
-      theme={ctx.theme}
-    />
-  );
+  return <BaseHeatmapMatrixView {...ctx} {...rest} />;
 };

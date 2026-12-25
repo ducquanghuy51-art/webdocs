@@ -72,6 +72,7 @@ export const CalcUnitCircle: React.FC<CalcUnitCircleProps> = ({
         height={height}
         theme={theme.id}
         medium="video"
+        latexMode="svg-foreign-object"
       />
     </div>
   );

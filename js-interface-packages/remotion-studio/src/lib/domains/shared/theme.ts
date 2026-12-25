@@ -27,6 +27,7 @@ export function useResolvedVideoDomainContext(props: VideoDomainVisualProps): {
   progress: number;
   theme: VisualThemeInput;
   medium: 'video';
+  latexMode: 'svg-foreign-object';
 } {
   const frame = useSafeFrame();
   const videoTheme = useVideoTheme();
@@ -37,5 +38,5 @@ export function useResolvedVideoDomainContext(props: VideoDomainVisualProps): {
     startFrame: (props.startFrame ?? 0) + (props.beatDelayFrames ?? 0),
     durationFrames: props.durationFrames ?? 24,
   });
-  return {progress, theme: props.theme ?? videoTheme.id, medium: 'video'};
+  return {progress, theme: props.theme ?? videoTheme.id, medium: 'video', latexMode: 'svg-foreign-object'};
 }

@@ -16,5 +16,5 @@ export const VideoScatterRegression: React.FC<VideoScatterRegressionProps> = ({
   ...rest
 }) => {
   const ctx = useResolvedVideoDomainContext({startFrame, durationFrames, progress, theme});
-  return <BaseScatterRegressionView {...rest} progress={ctx.progress} theme={ctx.theme} />;
+  return <BaseScatterRegressionView {...ctx} {...rest} />;
 };

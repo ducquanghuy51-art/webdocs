@@ -27,11 +27,5 @@ export const VideoPhasorDiagram: React.FC<VideoPhasorDiagramProps> = ({
     progress,
     theme,
   });
-  return (
-    <BasePhasorDiagramView
-      {...rest}
-      progress={ctx.progress}
-      theme={ctx.theme}
-    />
-  );
+  return <BasePhasorDiagramView {...ctx} {...rest} />;
 };
