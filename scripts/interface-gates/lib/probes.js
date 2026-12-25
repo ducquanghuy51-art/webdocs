@@ -66,7 +66,7 @@
   }
 
   /** Chữ nhìn thấy cùng vị trí, để so với dữ liệu đưa vào. */
-  const texts = (root) => textRuns(root).map(({ text, rect }) => ({ text, x: rect.left, y: rect.top + rect.height / 2 }));
+  const texts = (root) => textRuns(root).map(({ element, text, rect }) => ({ text, part: element.closest('[data-part]')?.dataset.part ?? null, x: rect.left, y: rect.top + rect.height / 2 }));
 
   /** Màn hình còn đang nạp nội dung không. */
   const loading = () => Boolean(document.querySelector('[data-studio-state="loading"]')) || textRuns(document.body).some((run) => /^Đang (tải|mở|dựng)/.test(run.text) && !run.element.closest(CODE));

@@ -46,8 +46,8 @@ const MUTATIONS = [
     title: 'Bảng xét dấu đảo mọi dấu',
     studio: 'remotion',
     alsoRun: ['domain-visuals'],
-    file: (dir) => findSign(path.join(dir, 'domain-visuals/src')),
-    change: (text) => text.replace(SIGN_CELL, "{sign === '-' ? '+' : '−'}"),
+    file: (dir) => path.join(dir, 'domain-visuals/src/math/sign-table/view.tsx'),
+    change: (text) => text.replace('text={sign}', "text={sign === '-' ? '+' : '-'}"),
     gate: ['open', '--mode', 'dev'],
     expect: { check: 'fidelity', item: 'domain:SignTableView' },
   },
@@ -122,21 +122,11 @@ const MUTATIONS = [
     title: 'Chữ 3 px trong template Remotion',
     studio: 'remotion',
     file: (dir) => findFile(path.join(dir, 'remotion-studio/src/lib/video/templates'), 'VideoConceptDefinitionScene'),
-    change: (text) => text.replaceAll('fontSize={theme.typography.captionSize}', 'fontSize={3}'),
+    change: (text) => text.replaceAll('fontSize={theme.textSizes.caption}', 'fontSize={3}'),
     gate: ['geometry'],
     expect: { check: /^font-/, item: 'template:concept-definition', detail: ': 3.0px' },
   },
 ];
-
-const SIGN_CELL = "{sign === '-' ? '−' : sign}";
-function findSign(dir) {
-  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    const full = path.join(dir, entry.name);
-    const found = entry.isDirectory() ? findSign(full) : fs.readFileSync(full, 'utf8').includes(SIGN_CELL) ? full : null;
-    if (found) return found;
-  }
-  return null;
-}
 
 const execute = (command, args, options) =>
   new Promise((resolve) => {
