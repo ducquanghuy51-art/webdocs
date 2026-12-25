@@ -119,3 +119,14 @@ export const freeSize: CorePrimitiveProps<'video', 'RichMathText'> = {
   // @ts-expect-error Cỡ chữ theo bậc của theme, không nhập số.
   textSize: 72,
 };
+
+export const numberedQuestion: TemplateProps<'slide', 'closing-qa'> = {
+  title: 'x',
+  questions: [{ marker: '01', question: 'y', hint: 'z' }],
+};
+
+export const quantityNote: TemplateProps<'slide', 'physics-force-diagram'> = {
+  title: 'x',
+  forceDiagram: { inclineAngleDeg: 30, vectors: [{ label: 'P', angleDeg: 270, magnitude: 40 }] },
+  quantities: [{ symbolLatex: 'm', meaning: 'khối lượng', value: '2', unit: 'kg', detail: 'đo bằng cân' }],
+};

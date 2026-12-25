@@ -51,6 +51,7 @@ export interface NotationItem {
 /** Đại lượng có giá trị, ví dụ `m`, "khối lượng vật", "2", "kg". */
 export interface QuantityItem extends NotationItem {
   readonly value?: string;
+  readonly detail?: string;
 }
 
 /** Cặp nhãn và giá trị. */
@@ -260,7 +261,7 @@ export interface TemplateFieldTypes {
   readonly nextAction: string;
   readonly nextLesson: string;
   readonly reading: string;
-  readonly questions: readonly { readonly question: string; readonly hint?: string }[];
+  readonly questions: readonly { readonly marker?: string; readonly question: string; readonly hint?: string }[];
   readonly layers: readonly (TitledItem & { readonly metric?: string })[];
   /** `layer` là số thứ tự trong `layers`, bắt đầu từ 0. */
   readonly nodes: readonly (TitledItem & { readonly id: string; readonly layer: number })[];
