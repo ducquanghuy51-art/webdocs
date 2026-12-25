@@ -9,7 +9,7 @@ import {
   VideoStageLayout,
 } from '@lib/video';
 import {SplitFrame} from '@lib/general';
-import {TitleCard} from '@lib/primitives';
+import {VideoTitleCard} from '@lib/primitives';
 import {
   GeoAngle,
   GeoPolygon,
@@ -120,7 +120,7 @@ const ThcsPythagoreScene: React.FC = () => {
 export const ThcsTriangleQuadrilateral: React.FC = () => (
   <VideoStageLayout>
     <Sequence from={0} durationInFrames={50}>
-      <TitleCard
+      <VideoTitleCard
         title="Định lý Pythagore (Thuận & Đảo)"
         subtitle="Trong tam giác vuông c² = a² + b² và dấu hiệu nhận biết tam giác vuông"
         fadeInFrames={15}

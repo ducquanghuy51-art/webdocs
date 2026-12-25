@@ -9,7 +9,7 @@ import {
   VideoStageLayout,
 } from '@lib/video';
 import {SplitFrame} from '@lib/general';
-import {TitleCard} from '@lib/primitives';
+import {VideoTitleCard} from '@lib/primitives';
 import {
   GeoPolygon,
   GeoVector,
@@ -119,7 +119,7 @@ const ThptCentroidVectorScene: React.FC = () => {
 export const ThptCentroidVector: React.FC = () => (
   <VideoStageLayout>
     <Sequence from={0} durationInFrames={50}>
-      <TitleCard
+      <VideoTitleCard
         title="Quy tắc trọng tâm (Vector)"
         subtitle="GA + GB + GC = 0 & MA + MB + MC = 3MG"
         fadeInFrames={15}

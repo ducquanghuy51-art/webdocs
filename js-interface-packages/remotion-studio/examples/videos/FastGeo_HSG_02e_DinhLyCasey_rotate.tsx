@@ -9,7 +9,7 @@ import {
   VideoStageLayout,
 } from '@lib/video';
 import {SplitFrame} from '@lib/general';
-import {TitleCard} from '@lib/primitives';
+import {VideoTitleCard} from '@lib/primitives';
 import {
   GeoCircle,
   GeometryCanvas,
@@ -128,7 +128,7 @@ const HsgCaseyScene: React.FC = () => {
 export const HsgCasey: React.FC = () => (
   <VideoStageLayout>
     <Sequence from={0} durationInFrames={50}>
-      <TitleCard title="Định lý Casey" subtitle="t₁₂t₃₄ + t₂₃t₄₁ = t₁₃t₂₄ cho 4 đường tròn tiếp xúc (O)" fadeInFrames={15} outFrames={10} totalFrames={50} />
+      <VideoTitleCard title="Định lý Casey" subtitle="t₁₂t₃₄ + t₂₃t₄₁ = t₁₃t₂₄ cho 4 đường tròn tiếp xúc (O)" fadeInFrames={15} outFrames={10} totalFrames={50} />
     </Sequence>
     <Sequence from={50} durationInFrames={HSG_CASEY_DURATION_FRAMES - 50}>
       <HsgCaseyScene />

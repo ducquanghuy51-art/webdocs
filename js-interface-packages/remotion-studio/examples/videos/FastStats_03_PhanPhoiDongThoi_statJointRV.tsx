@@ -1,6 +1,6 @@
 import React, {useMemo} from 'react';
 import {Sequence} from 'remotion';
-import {TitleCard} from '@lib/primitives';
+import {VideoTitleCard} from '@lib/primitives';
 import {VideoStageLayout} from '@lib/video';
 import {SplitFrame} from '@lib/general';
 import {
@@ -63,7 +63,7 @@ export const FastStatsJointRVVideo: React.FC = () => {
   return (
     <VideoStageLayout>
       <Sequence from={0} durationInFrames={70}>
-        <TitleCard
+        <VideoTitleCard
           title="Phân phối Đồng thời & Ngoại lai"
           subtitle="Tích hợp statJointRV · hàng rào Tukey · statEmpiricalProb"
           fadeInFrames={16}

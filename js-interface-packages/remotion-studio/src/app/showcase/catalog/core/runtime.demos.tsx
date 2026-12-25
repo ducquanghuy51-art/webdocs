@@ -20,11 +20,11 @@ import {
 } from '@lib/core';
 import {
   SvgLatex,
-  ParticleField,
+  VideoParticleField,
   VideoCallout,
   Latex,
   VideoTiltCard3D,
-  PulseWave,
+  VideoPulseWave,
 } from '@lib/primitives';
 import {
   VideoStageLayout,
@@ -254,7 +254,7 @@ export const SeedProviderDemo: React.FC = () => {
   }}
             >
               <SeedProvider seed={scopeSeed}>
-                <ParticleField preset="electrons" count={18} />
+                <VideoParticleField preset="electrons" count={18} />
                 <div style={{position: 'relative',
   zIndex: STAGE_Z_LAYERS.content}}>
                   <VideoStepBadge
@@ -546,7 +546,7 @@ const RenderCapabilitiesTile: React.FC<{title: string; badgeBg: string}> = ({
           <ScalePop durationSec={0.8} fromScale={0.8}>
             <Latex latex="F = m \cdot a" fontSize={32} />
           </ScalePop>
-          <PulseWave size={96} maxRadius={42} periodSec={1.5} />
+          <VideoPulseWave size={96} maxRadius={42} periodSec={1.5} />
         </div>
       </div>
     </VideoTiltCard3D>

@@ -13,7 +13,7 @@ import {
   VideoStageLayout,
 } from '@lib/video';
 import {VideoFrame} from '@lib/general';
-import {TitleCard} from '@lib/primitives';
+import {VideoTitleCard} from '@lib/primitives';
 import {CalcVariationTable} from '@lib/math';
 import {computeDomain} from 'fastcalc';
 
@@ -83,7 +83,7 @@ const VariationRadicalLogScene: React.FC = () => {
 export const VariationTableRadicalLogFastCalc: React.FC = () => (
   <VideoStageLayout>
     <Sequence from={0} durationInFrames={50}>
-      <TitleCard
+      <VideoTitleCard
         title="CalcVariationTable · Căn thức & Lôgarit"
         subtitle="Gạch chéo miền cấm và tách gạch đôi y' tại biên"
         fadeInFrames={14}

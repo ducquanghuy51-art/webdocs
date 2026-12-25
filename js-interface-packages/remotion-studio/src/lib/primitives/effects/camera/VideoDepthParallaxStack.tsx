@@ -41,7 +41,7 @@ const DepthParallaxContext =
 export const useDepthParallaxContext = (): DepthParallaxContextValue =>
   useContext(DepthParallaxContext);
 
-export interface DepthParallaxStackProps extends BaseEffectProps {
+export interface VideoDepthParallaxStackProps extends BaseEffectProps {
   children: React.ReactNode;
   /** Focal perspective distance in px (default 1200). */
   perspectivePx?: number;
@@ -61,7 +61,7 @@ export interface DepthParallaxStackProps extends BaseEffectProps {
   dofBlurMaxPx?: number;
   /** Distance scaling constant in px before reaching max DoF blur (default 450). */
   dofScale?: number;
-  /** Couples automatically to parent CameraRig pan offset when true (default true). */
+  /** Couples automatically to parent VideoCameraRig pan offset when true (default true). */
   linkCamera?: boolean;
   /** Clips child parallax overflow to stage frame (default true). */
   overflowHidden?: boolean;
@@ -69,7 +69,7 @@ export interface DepthParallaxStackProps extends BaseEffectProps {
   height?: number | string;
 }
 
-export const DepthParallaxStack: React.FC<DepthParallaxStackProps> = ({
+export const VideoDepthParallaxStack: React.FC<VideoDepthParallaxStackProps> = ({
   children,
   perspectivePx = 1200,
   cameraOffsetX = 0,

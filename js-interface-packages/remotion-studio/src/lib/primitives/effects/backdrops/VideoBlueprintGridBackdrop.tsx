@@ -14,7 +14,7 @@ import {projectHorizonFloorGrid} from './backdropMath';
 
 export type BlueprintGridVariant = 'graph-paper' | 'polar' | 'horizon-3d';
 
-export interface BlueprintGridBackdropProps extends BaseEffectProps {
+export interface VideoBlueprintGridBackdropProps extends BaseEffectProps {
   /** Blueprint geometry mode ('graph-paper' dual-scale drafting grid, 'polar' radar circles, or 'horizon-3d' perspective plane). */
   variant?: BlueprintGridVariant;
   /** Major grid cell pitch in px at 1080p reference (default 120). */
@@ -41,7 +41,7 @@ export interface BlueprintGridBackdropProps extends BaseEffectProps {
 const clamp = (v: number, min: number, max: number): number =>
   !Number.isFinite(v) ? min : Math.max(min, Math.min(max, v));
 
-export const BlueprintGridBackdrop: React.FC<BlueprintGridBackdropProps> = ({
+export const VideoBlueprintGridBackdrop: React.FC<VideoBlueprintGridBackdropProps> = ({
   variant = 'graph-paper',
   majorStepPx = 120,
   subdivisions = 5,

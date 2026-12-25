@@ -9,7 +9,7 @@ import {
   VideoStageLayout,
 } from '@lib/video';
 import {SplitFrame} from '@lib/general';
-import {TitleCard} from '@lib/primitives';
+import {VideoTitleCard} from '@lib/primitives';
 import {
   GeoLine,
   GeoPoint,
@@ -108,7 +108,7 @@ const CevaScene: React.FC = () => {
 export const HSGCevaGeometry: React.FC = () => (
   <VideoStageLayout>
     <Sequence from={0} durationInFrames={60}>
-      <TitleCard title="Hình học HSG · Định lý Ceva" subtitle="Tích ba tỉ số cạnh và tính đồng quy của các đường cevian" fadeInFrames={16} outFrames={10} totalFrames={60} />
+      <VideoTitleCard title="Hình học HSG · Định lý Ceva" subtitle="Tích ba tỉ số cạnh và tính đồng quy của các đường cevian" fadeInFrames={16} outFrames={10} totalFrames={60} />
     </Sequence>
     <Sequence from={60} durationInFrames={HSG_CEVA_DURATION_FRAMES - 60}>
       <CevaScene />

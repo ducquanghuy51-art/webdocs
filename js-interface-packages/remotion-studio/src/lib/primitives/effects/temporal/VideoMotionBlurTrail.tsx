@@ -11,7 +11,7 @@ import {BaseEffectProps} from '@lib/core';
 
 export type MotionBlurTintMode = 'neutral' | 'chromatic' | 'accent';
 
-export interface MotionBlurTrailProps extends BaseEffectProps {
+export interface VideoMotionBlurTrailProps extends BaseEffectProps {
   children: React.ReactNode;
   ghostCount?: number;
   stepFrames?: number;
@@ -30,7 +30,7 @@ export interface MotionBlurTrailProps extends BaseEffectProps {
   tintMode?: MotionBlurTintMode;
 }
 
-export const MotionBlurTrail: React.FC<MotionBlurTrailProps> = ({
+export const VideoMotionBlurTrail: React.FC<VideoMotionBlurTrailProps> = ({
   children,
   ghostCount = 4,
   stepFrames,

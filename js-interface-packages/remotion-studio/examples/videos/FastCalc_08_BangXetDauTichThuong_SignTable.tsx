@@ -13,7 +13,7 @@ import {
   VideoStageLayout,
 } from '@lib/video';
 import {VideoFrame} from '@lib/general';
-import {TitleCard} from '@lib/primitives';
+import {VideoTitleCard} from '@lib/primitives';
 import {CalcSignTable} from '@lib/math';
 import {solveEquation} from 'fastcalc';
 
@@ -73,7 +73,7 @@ const SignRationalScene: React.FC = () => {
 export const SignTableRationalFastCalc: React.FC = () => (
   <VideoStageLayout>
     <Sequence from={0} durationInFrames={50}>
-      <TitleCard
+      <VideoTitleCard
         title="CalcSignTable · Tích – Thương"
         subtitle="Xét dấu đa nhân tử và nghiệm phân số trong fastcalc"
         fadeInFrames={14}

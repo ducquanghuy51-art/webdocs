@@ -18,7 +18,7 @@ import {
 
 export type ConstellationVariant = 'network' | 'flow-streams';
 
-export interface ConstellationBackdropProps extends BaseEffectProps {
+export interface VideoConstellationBackdropProps extends BaseEffectProps {
   /** Visualization mode ('network' dynamic node-link constellation or 'flow-streams' RK2 curl streamlines). */
   variant?: ConstellationVariant;
   /** Node or streamline count (strictly capped by RenderCapabilities.quality). */
@@ -41,7 +41,7 @@ export interface ConstellationBackdropProps extends BaseEffectProps {
 const clamp = (v: number, min: number, max: number): number =>
   !Number.isFinite(v) ? min : Math.max(min, Math.min(max, v));
 
-export const ConstellationBackdrop: React.FC<ConstellationBackdropProps> = ({
+export const VideoConstellationBackdrop: React.FC<VideoConstellationBackdropProps> = ({
   variant = 'network',
   count,
   connectRadiusPx = 210,

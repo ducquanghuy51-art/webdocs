@@ -11,7 +11,7 @@ import {
   VideoStageLayout,
 } from '@lib/video';
 import {SplitFrame} from '@lib/general';
-import {TitleCard} from '@lib/primitives';
+import {VideoTitleCard} from '@lib/primitives';
 import {
   GeoAngle,
   GeoLine,
@@ -157,7 +157,7 @@ const ThcsAngleSumScene: React.FC = () => {
 export const ThcsTriangleAngleSum: React.FC = () => (
   <VideoStageLayout>
     <Sequence from={0} durationInFrames={50}>
-      <TitleCard
+      <VideoTitleCard
         title="Tổng ba góc trong tam giác"
         subtitle="Tổng 3 góc bằng 180° & Tính chất góc ngoài"
         fadeInFrames={15}

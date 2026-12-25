@@ -6,12 +6,12 @@ import {
   type MotionTimingProps,
 } from '@lib/core';
 
-export type SpeechBubbleTail = 'top' | 'bottom' | 'left' | 'right' | 'none';
+export type VideoSpeechBubbleTail = 'top' | 'bottom' | 'left' | 'right' | 'none';
 
-export interface SpeechBubbleProps extends MotionTimingProps {
+export interface VideoSpeechBubbleProps extends MotionTimingProps {
   speaker?: string;
   children: React.ReactNode;
-  tail?: SpeechBubbleTail;
+  tail?: VideoSpeechBubbleTail;
   accentColor?: string;
   backgroundColor?: string;
   maxWidth?: number | string;
@@ -21,7 +21,7 @@ export interface SpeechBubbleProps extends MotionTimingProps {
 /**
  * Directional speech/note bubble with a 4-way pointer tail for annotating diagrams or characters.
  */
-export const SpeechBubble: React.FC<SpeechBubbleProps> = ({
+export const VideoSpeechBubble: React.FC<VideoSpeechBubbleProps> = ({
   speaker,
   children,
   tail = 'bottom',

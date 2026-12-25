@@ -9,7 +9,7 @@ import {
   VideoStageLayout,
 } from '@lib/video';
 import {SplitFrame} from '@lib/general';
-import {TitleCard} from '@lib/primitives';
+import {VideoTitleCard} from '@lib/primitives';
 import {
   GeoSegment,
   GeometryCanvas,
@@ -157,7 +157,7 @@ const ThptVolumeRatioScene: React.FC = () => {
 export const ThptVolumeRatio: React.FC = () => (
   <VideoStageLayout>
     <Sequence from={0} durationInFrames={50}>
-      <TitleCard
+      <VideoTitleCard
         title="Công thức tỉ số thể tích"
         subtitle="V(S.A'B'C') / V(S.ABC) = (SA'/SA)·(SB'/SB)·(SC'/SC)"
         fadeInFrames={15}

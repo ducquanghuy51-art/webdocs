@@ -12,7 +12,7 @@ import {
   VideoStageLayout,
 } from '@lib/video';
 import {SplitFrame} from '@lib/general';
-import {TitleCard} from '@lib/primitives';
+import {VideoTitleCard} from '@lib/primitives';
 import {createCarnotCycle} from 'fastthermodynamics';
 import {FastSceneView, buildFastThermoCarnotScene} from '../../src/lib/compute';
 
@@ -69,7 +69,7 @@ const ThermoCarnotScene: React.FC = () => {
 export const ThermoCarnotCycle: React.FC = () => (
   <VideoStageLayout>
     <Sequence from={0} durationInFrames={60}>
-      <TitleCard
+      <VideoTitleCard
         title="Chu trình Carnot"
         subtitle="Tính toán trực tiếp bằng fastthermodynamics + FastSceneView"
       />

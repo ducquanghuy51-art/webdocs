@@ -8,7 +8,7 @@ import {
   useMotionProgress,
 } from '@lib/core';
 
-export interface AtmosphericVignetteProps extends BaseEffectProps {
+export interface VideoAtmosphericVignetteProps extends BaseEffectProps {
   /** Focal clear center [x%, y%] allowing asymmetrical framing around SplitFrame subjects (default [50, 50]). */
   focusCenter?: [number, number];
   /** Inner clear radius percentage before peripheral vignette falloff starts (default 42). */
@@ -25,7 +25,7 @@ export interface AtmosphericVignetteProps extends BaseEffectProps {
   zIndex?: number;
 }
 
-export const AtmosphericVignette: React.FC<AtmosphericVignetteProps> = ({
+export const VideoAtmosphericVignette: React.FC<VideoAtmosphericVignetteProps> = ({
   focusCenter = [50, 50],
   innerRadiusPct = 42,
   outerRadiusPct = 98,

@@ -10,9 +10,9 @@ import {
   CALLOUT_TONE_LABELS,
   VideoCallout,
   SectionHeader,
-  FloatingNotice,
-  SpeechBubble,
-  TopicPillBar,
+  VideoFloatingNotice,
+  VideoSpeechBubble,
+  VideoTopicPillBar,
 } from '../../../src/lib/primitives/index';
 
 const wrap = (node: React.ReactNode, frame = 24) =>
@@ -32,11 +32,11 @@ describe('primitives/overlays atomic primitives', () => {
           Mẹo giải nhanh
         </VideoCallout>
         <SectionHeader stepBadge="01" kicker="Kicker" title="Tiêu đề mục" />
-        <FloatingNotice message="Thông báo nổi" delayFrames={0} holdFrames={60} />
-        <SpeechBubble speaker="GV" tail="bottom">
+        <VideoFloatingNotice message="Thông báo nổi" delayFrames={0} holdFrames={60} />
+        <VideoSpeechBubble speaker="GV" tail="bottom">
           Ghi chú nhanh
-        </SpeechBubble>
-        <TopicPillBar items={[{label: 'Toán 12', highlighted: true}]} />
+        </VideoSpeechBubble>
+        <VideoTopicPillBar items={[{label: 'Toán 12', highlighted: true}]} />
       </div>
     );
     expect(html).toContain('Mẹo giải nhanh');
@@ -45,10 +45,10 @@ describe('primitives/overlays atomic primitives', () => {
     expect(html).toContain('Toán 12');
   });
 
-  it('auto-dismisses FloatingNotice outside its active frame window', () => {
-    const before = wrap(<FloatingNotice message="Hidden" delayFrames={20} holdFrames={30} />, 5);
-    const during = wrap(<FloatingNotice message="Visible" delayFrames={20} holdFrames={30} />, 35);
-    const after = wrap(<FloatingNotice message="Gone" delayFrames={20} holdFrames={30} />, 90);
+  it('auto-dismisses VideoFloatingNotice outside its active frame window', () => {
+    const before = wrap(<VideoFloatingNotice message="Hidden" delayFrames={20} holdFrames={30} />, 5);
+    const during = wrap(<VideoFloatingNotice message="Visible" delayFrames={20} holdFrames={30} />, 35);
+    const after = wrap(<VideoFloatingNotice message="Gone" delayFrames={20} holdFrames={30} />, 90);
     expect(before).not.toContain('Hidden');
     expect(during).toContain('Visible');
     expect(after).not.toContain('Gone');

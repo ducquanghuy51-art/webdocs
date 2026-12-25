@@ -12,7 +12,7 @@ import {
   VideoStageLayout,
 } from '@lib/video';
 import {SplitFrame} from '@lib/general';
-import {TitleCard} from '@lib/primitives';
+import {VideoTitleCard} from '@lib/primitives';
 import {
   CalcAnimatedCurve,
   CalcAsymptoteLine,
@@ -96,7 +96,7 @@ const RationalSurveyScene: React.FC = () => {
 export const RationalSurveyFastCalc: React.FC = () => (
   <VideoStageLayout>
     <Sequence from={0} durationInFrames={60}>
-      <TitleCard
+      <VideoTitleCard
         title="Khảo sát Hàm phân thức"
         subtitle="buildVariationModel + computeAsymptotes + Auto Bounding Box"
         fadeInFrames={16}

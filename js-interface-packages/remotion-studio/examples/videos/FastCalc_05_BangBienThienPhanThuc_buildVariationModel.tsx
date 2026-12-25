@@ -13,7 +13,7 @@ import {
   VideoStageLayout,
 } from '@lib/video';
 import {VideoFrame} from '@lib/general';
-import {TitleCard} from '@lib/primitives';
+import {VideoTitleCard} from '@lib/primitives';
 import {CalcVariationTable} from '@lib/math';
 import {buildVariationModel, createFunction} from 'fastcalc';
 import {fromFastCalcVariation} from '../../src/lib/compute';
@@ -107,7 +107,7 @@ const VariationRationalScene: React.FC = () => {
 export const VariationTableRationalFastCalc: React.FC = () => (
   <VideoStageLayout>
     <Sequence from={0} durationInFrames={50}>
-      <TitleCard
+      <VideoTitleCard
         title="CalcVariationTable · Hàm Phân thức"
         subtitle="Xử lý vạch đôi tiệm cận đứng và giới hạn trái/phải"
         fadeInFrames={14}

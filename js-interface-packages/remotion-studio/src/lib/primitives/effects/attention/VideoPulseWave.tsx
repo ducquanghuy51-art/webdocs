@@ -12,17 +12,17 @@ import {
   NonSpringEasingPreset,
 } from '@lib/core';
 
-export type PulseWaveMode = 'loop' | 'impulse';
-export type PulseWaveShape = 'circle' | 'rect' | 'pill' | 'crosshair';
+export type VideoPulseWaveMode = 'loop' | 'impulse';
+export type VideoPulseWaveShape = 'circle' | 'rect' | 'pill' | 'crosshair';
 
-export interface SvgPulseWaveProps extends BaseEffectProps {
+export interface VideoSvgPulseWaveProps extends BaseEffectProps {
   cx: number;
   cy: number;
   rings?: number;
   minRadius?: number;
   maxRadius?: number;
   /** Ring geometry shape (circle, rect border ripple, pill border ripple, or crosshair radar lock). */
-  shape?: PulseWaveShape;
+  shape?: VideoPulseWaveShape;
   /** Optional base box width for 'rect' / 'pill' shapes (defaults to minRadius * 2). */
   boxWidth?: number;
   /** Optional base box height for 'rect' / 'pill' shapes (defaults to minRadius * 2). */
@@ -33,13 +33,13 @@ export interface SvgPulseWaveProps extends BaseEffectProps {
   strokeWidth?: number;
   fillCenterDot?: boolean;
   centerDotRadius?: number;
-  mode?: PulseWaveMode;
+  mode?: VideoPulseWaveMode;
   easing?: NonSpringEasingPreset | ((t: number) => number);
   periodFrames?: number;
   periodSec?: number;
 }
 
-export interface PulseWaveProps extends Omit<SvgPulseWaveProps, 'cx' | 'cy'> {
+export interface VideoPulseWaveProps extends Omit<VideoSvgPulseWaveProps, 'cx' | 'cy'> {
   children?: React.ReactNode;
   cx?: number | string;
   cy?: number | string;
@@ -48,7 +48,7 @@ export interface PulseWaveProps extends Omit<SvgPulseWaveProps, 'cx' | 'cy'> {
 
 const clamp01 = (v: number): number => Math.max(0, Math.min(1, v));
 
-export const SvgPulseWave: React.FC<SvgPulseWaveProps> = ({
+export const VideoSvgPulseWave: React.FC<VideoSvgPulseWaveProps> = ({
   cx,
   cy,
   rings = 3,
@@ -222,7 +222,7 @@ export const SvgPulseWave: React.FC<SvgPulseWaveProps> = ({
   );
 };
 
-export const PulseWave: React.FC<PulseWaveProps> = ({
+export const VideoPulseWave: React.FC<VideoPulseWaveProps> = ({
   children,
   cx = '50%',
   cy = '50%',
@@ -271,7 +271,7 @@ export const PulseWave: React.FC<PulseWaveProps> = ({
             zIndex: 0,
           }}
         >
-          <SvgPulseWave
+          <VideoSvgPulseWave
             cx={boxSizeW / 2}
             cy={boxSizeH / 2}
             maxRadius={maxRadius}
@@ -298,7 +298,7 @@ export const PulseWave: React.FC<PulseWaveProps> = ({
         ...style,
       }}
     >
-      <SvgPulseWave
+      <VideoSvgPulseWave
         cx={boxSizeW / 2}
         cy={boxSizeH / 2}
         maxRadius={maxRadius}

@@ -4,23 +4,23 @@ import {
   useSafeFrame,
 } from '@lib/core';
 import {
-  DepthParallaxStack,
+  VideoDepthParallaxStack,
   ParallaxLayer,
-  AuroraMeshBackdrop,
-  DotGridBackdrop,
+  VideoAuroraMeshBackdrop,
+  VideoDotGridBackdrop,
   VideoSurfaceCard,
   Latex,
-  CameraRig,
-  AtmosphericVignette,
-  MotionBlurTrail,
+  VideoCameraRig,
+  VideoAtmosphericVignette,
+  VideoMotionBlurTrail,
 } from '@lib/primitives';
 import {VideoStageLayout} from '@lib/video';
 
-export const DepthParallaxStackDemo: React.FC = () => {
+export const VideoDepthParallaxStackDemo: React.FC = () => {
   const theme = useVideoTheme();
   return (
     <VideoStageLayout padding={0}>
-      <DepthParallaxStack
+      <VideoDepthParallaxStack
         perspectivePx={1200}
         driftPx={{x: 56,
   y: 28}}
@@ -33,8 +33,8 @@ export const DepthParallaxStackDemo: React.FC = () => {
           <div style={{width: '100%',
   height: '100%',
   position: 'relative'}}>
-            <AuroraMeshBackdrop intensity={0.9} periodFrames={180} />
-            <DotGridBackdrop variant="pattern" spacing={48} intensity={0.7} />
+            <VideoAuroraMeshBackdrop intensity={0.9} periodFrames={180} />
+            <VideoDotGridBackdrop variant="pattern" spacing={48} intensity={0.7} />
           </div>
         </ParallaxLayer>
 
@@ -61,7 +61,7 @@ export const DepthParallaxStackDemo: React.FC = () => {
                 <div style={{fontSize: 42,
   fontWeight: 600,
   color: theme.colors.textPrimary}}>
-                  DepthParallaxStack &amp; ParallaxLayer
+                  VideoDepthParallaxStack &amp; ParallaxLayer
                 </div>
                 <Latex
                   latex="\Delta x(z) = \Delta x_{\text{cam}} \cdot \frac{f}{f - z}"
@@ -109,16 +109,16 @@ export const DepthParallaxStackDemo: React.FC = () => {
             </div>
           </div>
         </ParallaxLayer>
-      </DepthParallaxStack>
+      </VideoDepthParallaxStack>
     </VideoStageLayout>
   );
 };
 
-export const CameraRigDemo: React.FC = () => {
+export const VideoCameraRigDemo: React.FC = () => {
   const theme = useVideoTheme();
   return (
     <VideoStageLayout padding={0}>
-      <CameraRig
+      <VideoCameraRig
         unit="percent"
         keyframes={[
           {atSec: 0,
@@ -146,13 +146,13 @@ export const CameraRigDemo: React.FC = () => {
   0]},
   ]}
       >
-        <DepthParallaxStack linkCamera perspectivePx={1200}>
+        <VideoDepthParallaxStack linkCamera perspectivePx={1200}>
           <ParallaxLayer z={-380} atmosphericFade={0.22}>
             <div style={{width: '100%',
   height: '100%',
   position: 'relative'}}>
-              <AuroraMeshBackdrop intensity={0.95} periodFrames={240} />
-              <DotGridBackdrop variant="pattern" spacing={48} intensity={0.6} />
+              <VideoAuroraMeshBackdrop intensity={0.95} periodFrames={240} />
+              <VideoDotGridBackdrop variant="pattern" spacing={48} intensity={0.6} />
             </div>
           </ParallaxLayer>
           <ParallaxLayer z={0}>
@@ -166,7 +166,7 @@ export const CameraRigDemo: React.FC = () => {
                   <div style={{fontSize: 30,
   fontWeight: 600,
   color: theme.colors.textPrimary}}>
-                    CameraRig · Pan,
+                    VideoCameraRig · Pan,
   Zoom &amp; Impact Shake
                   </div>
                 </VideoSurfaceCard>
@@ -213,9 +213,9 @@ export const CameraRigDemo: React.FC = () => {
               </div>
             </div>
           </ParallaxLayer>
-        </DepthParallaxStack>
-      </CameraRig>
-      <AtmosphericVignette focusCenter={[50,
+        </VideoDepthParallaxStack>
+      </VideoCameraRig>
+      <VideoAtmosphericVignette focusCenter={[50,
   50]} innerRadiusPct={48} outerRadiusPct={98} />
     </VideoStageLayout>
   );
@@ -254,7 +254,7 @@ const OrbitingOrb: React.FC = () => {
   );
 };
 
-export const MotionBlurTrailDemo: React.FC = () => {
+export const VideoMotionBlurTrailDemo: React.FC = () => {
   const theme = useVideoTheme();
   return (
     <VideoStageLayout>
@@ -268,9 +268,9 @@ export const MotionBlurTrailDemo: React.FC = () => {
   zIndex: 5,
   }}
       >
-        MotionBlurTrail v2 (chromatic tintMode · activeStart/End gating)
+        VideoMotionBlurTrail v2 (chromatic tintMode · activeStart/End gating)
       </div>
-      <MotionBlurTrail
+      <VideoMotionBlurTrail
         ghostCount={4}
         stepFrames={2}
         maxOpacity={0.44}
@@ -281,7 +281,7 @@ export const MotionBlurTrailDemo: React.FC = () => {
   inset: 0}}
       >
         <OrbitingOrb />
-      </MotionBlurTrail>
+      </VideoMotionBlurTrail>
     </VideoStageLayout>
   );
 };

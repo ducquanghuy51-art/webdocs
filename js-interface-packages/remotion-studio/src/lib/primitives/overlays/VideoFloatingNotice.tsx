@@ -10,7 +10,7 @@ import {
 import type {Tone} from '@webdocs/scene-renderer/theme';
 import {CALLOUT_TONE_LABELS, CalloutToneIcon} from './calloutTone';
 
-export type FloatingNoticePosition =
+export type VideoFloatingNoticePosition =
   | 'top-left'
   | 'top-center'
   | 'top-right'
@@ -18,11 +18,11 @@ export type FloatingNoticePosition =
   | 'bottom-center'
   | 'bottom-right';
 
-export interface FloatingNoticeProps extends MotionTimingProps {
+export interface VideoFloatingNoticeProps extends MotionTimingProps {
   title?: React.ReactNode;
   message: React.ReactNode;
   tone?: Tone;
-  position?: FloatingNoticePosition;
+  position?: VideoFloatingNoticePosition;
   /** Frames the toast stays visible after entering before exiting (default `60`). */
   holdFrames?: number;
   inFrames?: number;
@@ -36,7 +36,7 @@ export interface FloatingNoticeProps extends MotionTimingProps {
 /**
  * Timed slide-in / auto-dismiss floating notice toast anchored to safe screen corners.
  */
-export const FloatingNotice: React.FC<FloatingNoticeProps> = ({
+export const VideoFloatingNotice: React.FC<VideoFloatingNoticeProps> = ({
   title,
   message,
   tone = 'info',

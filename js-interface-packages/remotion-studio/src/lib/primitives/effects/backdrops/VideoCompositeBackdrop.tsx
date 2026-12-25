@@ -4,14 +4,14 @@ import {STAGE_Z_LAYERS} from '@lib/video';
 import {useVideoTheme} from '@lib/core';
 import {getRelativeLuminance, toRgba} from '@lib/core';
 import {BaseEffectProps} from '@lib/core';
-import {AtmosphericVignette} from '../atmosphere/AtmosphericVignette';
-import {AuroraMeshBackdrop} from './AuroraMeshBackdrop';
-import {BlueprintGridBackdrop} from './BlueprintGridBackdrop';
-import {ConstellationBackdrop} from './ConstellationBackdrop';
-import {ContourWaveBackdrop} from './ContourWaveBackdrop';
-import {DotGridBackdrop} from './DotGridBackdrop';
-import {FilmGrainOverlay} from '../atmosphere/FilmGrainOverlay';
-import {ParticleField} from './ParticleField';
+import {VideoAtmosphericVignette} from '../atmosphere/VideoAtmosphericVignette';
+import {VideoAuroraMeshBackdrop} from './VideoAuroraMeshBackdrop';
+import {VideoBlueprintGridBackdrop} from './VideoBlueprintGridBackdrop';
+import {VideoConstellationBackdrop} from './VideoConstellationBackdrop';
+import {VideoContourWaveBackdrop} from './VideoContourWaveBackdrop';
+import {VideoDotGridBackdrop} from './VideoDotGridBackdrop';
+import {VideoFilmGrainOverlay} from '../atmosphere/VideoFilmGrainOverlay';
+import {VideoParticleField} from './VideoParticleField';
 
 export type BackdropStagePreset =
   | 'studio-aurora'
@@ -24,14 +24,14 @@ export type BackdropStagePreset =
 
 export type BackdropQuietLevel = 'none' | 'subtle' | 'strong';
 
-export interface CompositeBackdropProps extends BaseEffectProps {
+export interface VideoCompositeBackdropProps extends BaseEffectProps {
   /** Curated STEM multi-layer backdrop composition calibrated for all 4 video themes. */
   preset?: BackdropStagePreset;
   /** Central figure-ground contrast protection ('none' | 'subtle' | 'strong', default 'subtle'). */
   quietCenter?: BackdropQuietLevel;
-  /** Adds subtle AtmosphericVignette edge framing (default true). */
+  /** Adds subtle VideoAtmosphericVignette edge framing (default true). */
   withVignette?: boolean;
-  /** Adds micro-texture FilmGrainOverlay matching theme polarity (default true). */
+  /** Adds micro-texture VideoFilmGrainOverlay matching theme polarity (default true). */
   withGrain?: boolean;
   /** Focal center [x%, y%] passed to vignette and quiet-zone attenuation (default [50, 50]). */
   focusCenter?: [number, number];
@@ -47,7 +47,7 @@ const QUIET_STRENGTH_MAP: Record<BackdropQuietLevel, number> = {
   strong: 0.76,
 };
 
-export const CompositeBackdrop: React.FC<CompositeBackdropProps> = ({
+export const VideoCompositeBackdrop: React.FC<VideoCompositeBackdropProps> = ({
   preset = 'studio-aurora',
   quietCenter = 'subtle',
   withVignette = true,
@@ -96,7 +96,7 @@ export const CompositeBackdrop: React.FC<CompositeBackdropProps> = ({
       case 'engineering-blueprint':
         return (
           <>
-            <BlueprintGridBackdrop
+            <VideoBlueprintGridBackdrop
               {...sharedTiming}
               variant="graph-paper"
               majorStepPx={120}
@@ -107,7 +107,7 @@ export const CompositeBackdrop: React.FC<CompositeBackdropProps> = ({
               accentColor={accentColor}
               zIndex={1}
             />
-            <DotGridBackdrop
+            <VideoDotGridBackdrop
               {...sharedTiming}
               variant="pattern"
               shape="cross"
@@ -123,7 +123,7 @@ export const CompositeBackdrop: React.FC<CompositeBackdropProps> = ({
       case 'academic-notebook':
         return (
           <>
-            <BlueprintGridBackdrop
+            <VideoBlueprintGridBackdrop
               {...sharedTiming}
               variant="graph-paper"
               majorStepPx={96}
@@ -136,7 +136,7 @@ export const CompositeBackdrop: React.FC<CompositeBackdropProps> = ({
               zIndex={1}
             />
             {withGrain && (
-              <FilmGrainOverlay
+              <VideoFilmGrainOverlay
                 {...sharedTiming}
                 variant="paper-fibers"
                 tiled
@@ -156,7 +156,7 @@ export const CompositeBackdrop: React.FC<CompositeBackdropProps> = ({
       case 'quantum-mesh':
         return (
           <>
-            <AuroraMeshBackdrop
+            <VideoAuroraMeshBackdrop
               {...sharedTiming}
               variant="orbs"
               palette={customPalette}
@@ -164,7 +164,7 @@ export const CompositeBackdrop: React.FC<CompositeBackdropProps> = ({
               intensity={clampedIntensity * 0.78}
               zIndex={1}
             />
-            <DotGridBackdrop
+            <VideoDotGridBackdrop
               {...sharedTiming}
               variant="ripple"
               shape="dot"
@@ -175,7 +175,7 @@ export const CompositeBackdrop: React.FC<CompositeBackdropProps> = ({
               intensity={clampedIntensity * 0.85}
               zIndex={2}
             />
-            <ParticleField
+            <VideoParticleField
               {...sharedTiming}
               preset="electrons"
               count={24}
@@ -189,7 +189,7 @@ export const CompositeBackdrop: React.FC<CompositeBackdropProps> = ({
       case 'topographic-zen':
         return (
           <>
-            <AuroraMeshBackdrop
+            <VideoAuroraMeshBackdrop
               {...sharedTiming}
               variant="spotlight-wash"
               palette={customPalette}
@@ -197,7 +197,7 @@ export const CompositeBackdrop: React.FC<CompositeBackdropProps> = ({
               intensity={clampedIntensity * 0.55}
               zIndex={1}
             />
-            <ContourWaveBackdrop
+            <VideoContourWaveBackdrop
               {...sharedTiming}
               variant="topographic"
               levels={7}
@@ -210,7 +210,7 @@ export const CompositeBackdrop: React.FC<CompositeBackdropProps> = ({
       case 'cyber-constellation':
         return (
           <>
-            <AuroraMeshBackdrop
+            <VideoAuroraMeshBackdrop
               {...sharedTiming}
               variant="spotlight-wash"
               palette={customPalette}
@@ -218,7 +218,7 @@ export const CompositeBackdrop: React.FC<CompositeBackdropProps> = ({
               intensity={clampedIntensity * 0.52}
               zIndex={1}
             />
-            <ConstellationBackdrop
+            <VideoConstellationBackdrop
               {...sharedTiming}
               variant="network"
               quietCenter={quietStrength}
@@ -231,7 +231,7 @@ export const CompositeBackdrop: React.FC<CompositeBackdropProps> = ({
       case 'horizon-stage':
         return (
           <>
-            <AuroraMeshBackdrop
+            <VideoAuroraMeshBackdrop
               {...sharedTiming}
               variant="spotlight-wash"
               palette={customPalette}
@@ -239,7 +239,7 @@ export const CompositeBackdrop: React.FC<CompositeBackdropProps> = ({
               intensity={clampedIntensity * 0.68}
               zIndex={1}
             />
-            <BlueprintGridBackdrop
+            <VideoBlueprintGridBackdrop
               {...sharedTiming}
               variant="horizon-3d"
               radialDivisions={14}
@@ -247,7 +247,7 @@ export const CompositeBackdrop: React.FC<CompositeBackdropProps> = ({
               accentColor={accentColor}
               zIndex={2}
             />
-            <ParticleField
+            <VideoParticleField
               {...sharedTiming}
               preset="flow"
               shape="streak"
@@ -264,14 +264,14 @@ export const CompositeBackdrop: React.FC<CompositeBackdropProps> = ({
       default:
         return (
           <>
-            <AuroraMeshBackdrop
+            <VideoAuroraMeshBackdrop
               {...sharedTiming}
               variant="ribbons"
               palette={customPalette}
               quietCenter={quietStrength}
               zIndex={1}
             />
-            <AuroraMeshBackdrop
+            <VideoAuroraMeshBackdrop
               {...sharedTiming}
               variant="spotlight-wash"
               palette={customPalette}
@@ -322,7 +322,7 @@ export const CompositeBackdrop: React.FC<CompositeBackdropProps> = ({
         />
       )}
       {shouldRenderGlobalGrain && (
-        <FilmGrainOverlay
+        <VideoFilmGrainOverlay
           {...sharedTiming}
           variant={theme.mode === 'light' ? 'paper-fibers' : 'silver-halide'}
           tiled
@@ -332,7 +332,7 @@ export const CompositeBackdrop: React.FC<CompositeBackdropProps> = ({
         />
       )}
       {withVignette && (
-        <AtmosphericVignette
+        <VideoAtmosphericVignette
           focusCenter={focusCenter}
           cornerGlowColor={accentColor}
           intensity={

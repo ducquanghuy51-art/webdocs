@@ -13,7 +13,7 @@ import {
   VideoStageLayout,
 } from '@lib/video';
 import {VideoFrame} from '@lib/general';
-import {TitleCard} from '@lib/primitives';
+import {VideoTitleCard} from '@lib/primitives';
 import {CalcSignTable} from '@lib/math';
 import {computeDomain} from 'fastcalc';
 
@@ -68,7 +68,7 @@ const SignRadicalScene: React.FC = () => {
 export const SignTableRadicalFastCalc: React.FC = () => (
   <VideoStageLayout>
     <Sequence from={0} durationInFrames={50}>
-      <TitleCard
+      <VideoTitleCard
         title="CalcSignTable · Căn thức & Miền cấm"
         subtitle="Gạch chéo miền không xác định và phân số đồng bộ"
         fadeInFrames={14}

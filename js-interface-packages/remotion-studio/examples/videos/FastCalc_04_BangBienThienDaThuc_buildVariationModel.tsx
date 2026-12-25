@@ -13,7 +13,7 @@ import {
   VideoStageLayout,
 } from '@lib/video';
 import {VideoFrame} from '@lib/general';
-import {TitleCard} from '@lib/primitives';
+import {VideoTitleCard} from '@lib/primitives';
 import {CalcVariationTable} from '@lib/math';
 import {buildVariationModel, createFunction} from 'fastcalc';
 import {fromFastCalcVariation} from '../../src/lib/compute';
@@ -69,7 +69,7 @@ const VariationPolyScene: React.FC = () => {
 export const VariationTablePolyFastCalc: React.FC = () => (
   <VideoStageLayout>
     <Sequence from={0} durationInFrames={50}>
-      <TitleCard
+      <VideoTitleCard
         title="CalcVariationTable · Hàm Đa thức"
         subtitle="Hàm bậc 3 và bậc 4 trùng phương từ fastcalc"
         fadeInFrames={14}

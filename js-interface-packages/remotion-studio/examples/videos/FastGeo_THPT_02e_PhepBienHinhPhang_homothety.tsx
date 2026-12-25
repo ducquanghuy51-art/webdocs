@@ -9,7 +9,7 @@ import {
   VideoStageLayout,
 } from '@lib/video';
 import {SplitFrame} from '@lib/general';
-import {TitleCard} from '@lib/primitives';
+import {VideoTitleCard} from '@lib/primitives';
 import {
   GeoPolygon,
   GeometryCanvas,
@@ -146,7 +146,7 @@ const ThptTransformationsScene: React.FC = () => {
 export const ThptPlaneTransformations: React.FC = () => (
   <VideoStageLayout>
     <Sequence from={0} durationInFrames={50}>
-      <TitleCard
+      <VideoTitleCard
         title="Các phép biến hình phẳng"
         subtitle="Tịnh tiến, Phép quay, Đối xứng & Phép vị tự"
         fadeInFrames={15}

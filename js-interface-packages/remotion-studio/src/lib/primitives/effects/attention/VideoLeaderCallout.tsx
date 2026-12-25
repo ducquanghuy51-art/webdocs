@@ -22,7 +22,7 @@ import {
 export type CalloutAnchorMarker = 'dot' | 'ring' | 'arrow' | 'crosshair' | 'none';
 export type CalloutBadgeVariant = 'glass' | 'solid' | 'minimal';
 
-export interface LeaderCalloutBaseProps extends BaseEffectProps {
+export interface VideoLeaderCalloutBaseProps extends BaseEffectProps {
   /** Anchor coordinate on the diagram/chart/code target. */
   anchorX: number;
   anchorY: number;
@@ -56,14 +56,14 @@ export interface LeaderCalloutBaseProps extends BaseEffectProps {
   exitEasing?: NonSpringEasingPreset | ((t: number) => number);
 }
 
-export interface LeaderCalloutProps extends LeaderCalloutBaseProps {
+export interface VideoLeaderCalloutProps extends VideoLeaderCalloutBaseProps {
   unit?: 'px' | 'percent';
   width?: number;
   height?: number;
   zIndex?: number;
 }
 
-export interface SvgLeaderCalloutProps extends LeaderCalloutBaseProps {
+export interface VideoSvgLeaderCalloutProps extends VideoLeaderCalloutBaseProps {
   badgeWidth?: number;
   badgeHeight?: number;
   boundsWidth?: number;
@@ -171,7 +171,7 @@ const AnchorMarkerSvg: React.FC<AnchorMarkerSvgProps> = ({
   );
 };
 
-export const SvgLeaderCallout: React.FC<SvgLeaderCalloutProps> = ({
+export const VideoSvgLeaderCallout: React.FC<VideoSvgLeaderCalloutProps> = ({
   anchorX,
   anchorY,
   labelX,
@@ -402,7 +402,7 @@ export const SvgLeaderCallout: React.FC<SvgLeaderCalloutProps> = ({
   );
 };
 
-export const LeaderCallout: React.FC<LeaderCalloutProps> = ({
+export const VideoLeaderCallout: React.FC<VideoLeaderCalloutProps> = ({
   anchorX,
   anchorY,
   labelX,
@@ -692,9 +692,9 @@ export const LeaderCallout: React.FC<LeaderCalloutProps> = ({
   );
 };
 
-export interface LeaderCalloutGroupItem
+export interface VideoLeaderCalloutGroupItem
   extends Omit<
-    LeaderCalloutBaseProps,
+    VideoLeaderCalloutBaseProps,
     'delayFrames' | 'delaySec'
   > {
   id: string;
@@ -702,8 +702,8 @@ export interface LeaderCalloutGroupItem
   delaySec?: number;
 }
 
-export interface LeaderCalloutGroupProps {
-  items: LeaderCalloutGroupItem[];
+export interface VideoLeaderCalloutGroupProps {
+  items: VideoLeaderCalloutGroupItem[];
   unit?: 'px' | 'percent';
   width?: number;
   height?: number;
@@ -718,7 +718,7 @@ export interface LeaderCalloutGroupProps {
   style?: React.CSSProperties;
 }
 
-export const LeaderCalloutGroup: React.FC<LeaderCalloutGroupProps> = ({
+export const VideoLeaderCalloutGroup: React.FC<VideoLeaderCalloutGroupProps> = ({
   items,
   unit = 'px',
   width,
@@ -810,7 +810,7 @@ export const LeaderCalloutGroup: React.FC<LeaderCalloutGroupProps> = ({
             : baseDelay + idx * resolvedStagger;
 
         return (
-          <LeaderCallout
+          <VideoLeaderCallout
             key={item.id}
             {...item}
             unit="px"

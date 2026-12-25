@@ -18,7 +18,7 @@ import {
 export type ParticlePreset = 'dust' | 'sparks' | 'confetti' | 'electrons' | 'flow';
 export type ParticleShape = 'circle' | 'rect' | 'streak' | 'star' | 'hexagon';
 
-export interface ParticleFieldProps extends BaseEffectProps {
+export interface VideoParticleFieldProps extends BaseEffectProps {
   preset?: ParticlePreset;
   shape?: ParticleShape;
   count?: number;
@@ -45,7 +45,7 @@ const wrapModulo = (v: number, max: number): number => {
   return ((v % max) + max) % max;
 };
 
-export const ParticleField: React.FC<ParticleFieldProps> = ({
+export const VideoParticleField: React.FC<VideoParticleFieldProps> = ({
   preset = 'dust',
   shape,
   count = 36,

@@ -13,7 +13,7 @@ import {
   VideoStageLayout,
 } from '@lib/video';
 import {VideoFrame} from '@lib/general';
-import {TitleCard} from '@lib/primitives';
+import {VideoTitleCard} from '@lib/primitives';
 import {CalcSignTable} from '@lib/math';
 import {buildSignTable, createFunction, solveEquation} from 'fastcalc';
 import {fromFastCalcSignTable} from '../../src/lib/compute';
@@ -81,7 +81,7 @@ const SignQuadraticScene: React.FC = () => {
 export const SignTableQuadraticFastCalc: React.FC = () => (
   <VideoStageLayout>
     <Sequence from={0} durationInFrames={50}>
-      <TitleCard
+      <VideoTitleCard
         title="CalcSignTable · Tam thức bậc hai"
         subtitle="Nghiệm vô tỷ và tập nghiệm bất phương trình bậc hai"
         fadeInFrames={14}

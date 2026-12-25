@@ -9,7 +9,7 @@ import {
   VideoStageLayout,
 } from '@lib/video';
 import {SplitFrame} from '@lib/general';
-import {TitleCard} from '@lib/primitives';
+import {VideoTitleCard} from '@lib/primitives';
 import {
   GeoLine,
   GeoPolygon,
@@ -132,7 +132,7 @@ const HsgCarnotScene: React.FC = () => {
 export const HsgCarnot: React.FC = () => (
   <VideoStageLayout>
     <Sequence from={0} durationInFrames={50}>
-      <TitleCard title="Định lý Carnot" subtitle="Điều kiện đồng quy của ba đường thẳng vuông góc" fadeInFrames={15} outFrames={10} totalFrames={50} />
+      <VideoTitleCard title="Định lý Carnot" subtitle="Điều kiện đồng quy của ba đường thẳng vuông góc" fadeInFrames={15} outFrames={10} totalFrames={50} />
     </Sequence>
     <Sequence from={50} durationInFrames={HSG_CARNOT_DURATION_FRAMES - 50}>
       <HsgCarnotScene />

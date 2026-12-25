@@ -13,7 +13,7 @@ import {
   useSafeVideoConfig,
   useVideoTheme,
 } from '@lib/core';
-import {CompositeBackdrop} from '../effects';
+import {VideoCompositeBackdrop} from '../effects';
 import {type BackdropQuietLevel, type BackdropStagePreset} from '../effects';
 import {VideoSurfaceCard} from '../surfaces';
 import {VideoKineticText} from '../typography';
@@ -27,16 +27,16 @@ import {
   computeTitleMeasurePx,
 } from '@lib/core';
 
-export type TitleCardVariant =
+export type VideoTitleCardVariant =
   | 'centered'
   | 'editorial'
   | 'chapter'
   | 'split-hero'
   | 'glass-card';
 
-export type TitleCardMotionPreset = 'spring-slide' | 'masked-rise' | 'kinetic';
+export type VideoTitleCardMotionPreset = 'spring-slide' | 'masked-rise' | 'kinetic';
 
-export interface TitleCardProps extends MotionTimingProps {
+export interface VideoTitleCardProps extends MotionTimingProps {
   /** Main display title (supports plain string, JSX, or <Latex />). */
   title: React.ReactNode;
   /** Optional subtitle displayed below the main title. */
@@ -48,14 +48,14 @@ export interface TitleCardProps extends MotionTimingProps {
   /** Optional metadata footer line (author, course, duration). */
   meta?: React.ReactNode;
   /** Visual composition archetype (default `'centered'`). */
-  variant?: TitleCardVariant;
+  variant?: VideoTitleCardVariant;
   /** Text alignment override (defaults to `'left'` for `'editorial'` / `'split-hero'`, `'center'` otherwise). */
   align?: 'center' | 'left';
   /** Entrance animation style for text lines (default `'spring-slide'`). */
-  motionPreset?: TitleCardMotionPreset;
+  motionPreset?: VideoTitleCardMotionPreset;
   /** Draws an animated accent hairline between title and metadata. */
   showAccentRule?: boolean;
-  /** Optional CompositeBackdrop preset layered beneath the title card. */
+  /** Optional VideoCompositeBackdrop preset layered beneath the title card. */
   backdropPreset?: BackdropStagePreset;
   /** Central figure-ground scrim intensity when `backdropPreset` is enabled (default `'strong'`). */
   backdropQuietCenter?: BackdropQuietLevel;
@@ -69,7 +69,7 @@ export interface TitleCardProps extends MotionTimingProps {
   style?: React.CSSProperties;
 }
 
-export const TitleCard: React.FC<TitleCardProps> = ({
+export const VideoTitleCard: React.FC<VideoTitleCardProps> = ({
   title,
   subtitle,
   eyebrow,
@@ -469,7 +469,7 @@ export const TitleCard: React.FC<TitleCardProps> = ({
 
   const innerLayer = backdropPreset ? (
     <>
-      <CompositeBackdrop
+      <VideoCompositeBackdrop
         preset={backdropPreset}
         quietCenter={backdropQuietCenter}
         accentColor={accentColor}

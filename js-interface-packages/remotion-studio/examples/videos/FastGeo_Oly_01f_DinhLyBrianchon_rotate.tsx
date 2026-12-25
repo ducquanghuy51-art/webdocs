@@ -9,7 +9,7 @@ import {
   VideoStageLayout,
 } from '@lib/video';
 import {SplitFrame} from '@lib/general';
-import {TitleCard} from '@lib/primitives';
+import {VideoTitleCard} from '@lib/primitives';
 import {
   GeoCircle,
   GeoSegment,
@@ -125,7 +125,7 @@ const OlyBrianchonScene: React.FC = () => {
 export const OlyBrianchon: React.FC = () => (
   <VideoStageLayout>
     <Sequence from={0} durationInFrames={50}>
-      <TitleCard title="Định lý Brianchon" subtitle="Ba đường chéo chính của lục giác ngoại tiếp đồng quy" fadeInFrames={15} outFrames={10} totalFrames={50} />
+      <VideoTitleCard title="Định lý Brianchon" subtitle="Ba đường chéo chính của lục giác ngoại tiếp đồng quy" fadeInFrames={15} outFrames={10} totalFrames={50} />
     </Sequence>
     <Sequence from={50} durationInFrames={OLY_BRIANCHON_DURATION_FRAMES - 50}>
       <OlyBrianchonScene />

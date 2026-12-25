@@ -11,7 +11,7 @@ export interface TopicPillItem {
   highlighted?: boolean;
 }
 
-export interface TopicPillBarProps extends MotionTimingProps {
+export interface VideoTopicPillBarProps extends MotionTimingProps {
   items: readonly TopicPillItem[];
   /** Optional right-side badge (e.g. `"THPT · 12 phút"`). */
   metaBadge?: string;
@@ -23,7 +23,7 @@ export interface TopicPillBarProps extends MotionTimingProps {
 /**
  * Compact breadcrumb/context pill bar for keeping multi-scene lessons oriented.
  */
-export const TopicPillBar: React.FC<TopicPillBarProps> = ({
+export const VideoTopicPillBar: React.FC<VideoTopicPillBarProps> = ({
   items,
   metaBadge,
   separator = '›',
