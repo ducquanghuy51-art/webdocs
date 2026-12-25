@@ -11,8 +11,8 @@ const SHELL_PARTS = {
 };
 /** Số đếm đủ kiểu "48/48"; không nhầm lớp Tailwind `bg-indigo-50/50`. */
 const TALLY = /(?<![\w-])([1-9]\d+)\/\1(?![\w/])/g;
-/** Thẻ Tổng quan: app đã chuyển sang khung chung (plan-087 A3) dùng StudioOverview; A2, A4 xong thì xóa bảng này. */
-const OVERVIEW = { 'slidekit-studio': 'StudioOverview' };
+/** Thẻ Tổng quan: app đã chuyển sang khung chung (plan-087 A3, A4) dùng StudioOverview; A2 xong thì xóa bảng này. */
+const OVERVIEW = { 'slidekit-studio': 'StudioOverview', 'mdx-book-studio': 'StudioOverview' };
 const MIN_LAB_ITEMS = 3;
 const MIN_VIDEO_TRANSITIONS = 16;
 

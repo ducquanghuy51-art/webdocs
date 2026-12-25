@@ -1,7 +1,4 @@
 {
-  "js-interface-packages/mdx-book-studio/src/app/BookStudioApp.tsx": {"số đếm examplesCount viết tay: 7":1},
-  "js-interface-packages/mdx-book-studio/src/app/catalog/primitives/index.ts": {"nhãn \"synced-100\" viết tay":1},
-  "js-interface-packages/mdx-book-studio/src/app/catalog/workbench-items.ts": {"nhãn \"synced-100\" viết tay":3},
   "js-interface-packages/remotion-studio/src/App.tsx": {"số đếm ngăn compute viết tay: 2":1},
   "js-interface-packages/remotion-studio/src/app/domains/canonical-domains.tsx": {"nhãn \"synced-100\" viết tay":1},
   "js-interface-packages/remotion-studio/src/app/lab/motionRegistry.ts": {"số đếm \"16/16\" viết tay":1},
