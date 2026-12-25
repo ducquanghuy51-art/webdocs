@@ -12,13 +12,45 @@ export function functionOf(text: string): ((x: number) => number) | undefined {
   return (x) => compiled.evaluate({ x });
 }
 
-export function pointsOf(curve: CoordinateCurveItem, { xMin, xMax }: CoordinatePlaneData): readonly PlotPoint[] {
+/** Giới hạn hai phía tại `x` khi hàm không xác định ở đó nhưng hai bên tiến về cùng một giá trị. */
+function limitAt(valueAt: (x: number) => number, x: number, { yMin, yMax }: CoordinatePlaneData): number | undefined {
+  if (Number.isFinite(valueAt(x))) return undefined;
+  const step = 1e-7 * Math.max(1, Math.abs(x));
+  const [left, right] = [valueAt(x - step), valueAt(x + step)];
+  const y = (left + right) / 2;
+  return Math.abs(left - right) <= (yMax - yMin) * 1e-4 && y >= yMin && y <= yMax ? y : undefined;
+}
+
+export function pointsOf(curve: CoordinateCurveItem, data: CoordinatePlaneData): readonly PlotPoint[] {
   if (curve.expression === undefined) return curve.points;
+  const { xMin, xMax } = data;
   const valueAt = functionOf(curve.expression)!;
   return Array.from({ length: SAMPLE_STEPS + 1 }, (_, step) => {
     const x = xMin + ((xMax - xMin) * step) / SAMPLE_STEPS;
-    return { x, y: valueAt(x) };
+    // Ở chỗ khuyết, nét vẽ đi liền tới chấm rỗng đánh dấu chỗ đó.
+    return { x, y: limitAt(valueAt, x, data) ?? valueAt(x) };
   });
+}
+
+/** Mẫu số thường triệt tiêu ở số đẹp: bội của 1/12 và của π/12. */
+const HOLE_STEPS = [1 / 12, Math.PI / 12];
+
+/** Các điểm khuyết của đồ thị, ví dụ (1; 2) của `y = (x^2-1)/(x-1)`. */
+export function holesOf(curve: CoordinateCurveItem, data: CoordinatePlaneData): readonly PlotPoint[] {
+  if (curve.expression === undefined) return [];
+  const { xMin, xMax } = data;
+  const valueAt = functionOf(curve.expression)!;
+  const holes: PlotPoint[] = [];
+  for (const unit of HOLE_STEPS) {
+    const [from, to] = [Math.ceil(xMin / unit), Math.floor(xMax / unit)];
+    if (to - from > 2000) continue;
+    for (let k = from; k <= to; k += 1) {
+      const x = unit < 0.1 ? k / 12 : k * unit;
+      const y = limitAt(valueAt, x, data);
+      if (y !== undefined && !holes.some((hole) => Math.abs(hole.x - x) < 1e-9)) holes.push({ x, y });
+    }
+  }
+  return holes;
 }
 
 /** Phần của đoạn thẳng nằm trong khung nhìn (cắt theo Liang–Barsky). */

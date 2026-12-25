@@ -78,4 +78,39 @@ export const vennProbabilityRules: readonly ScienceRule<VennProbabilityData>[] =
           ];
     },
   },
+  {
+    id: 'union-consistent',
+    statementVi: 'P(A∪B) ghi trên hình không nhỏ hơn biến cố lớn nhất, không lớn hơn tổng hai biến cố (và 1).',
+    check: (data) => {
+      const { sets, union, universe, probabilities } = vennNumbers(data);
+      const [a, b] = sets;
+      if (union === undefined || data.sets.length !== 2 || a === undefined || b === undefined) return [];
+      const [low, high] = [Math.max(a, b), Math.min(a + b, probabilities ? 1 : (universe ?? Infinity))];
+      return union >= low - TOLERANCE && union <= high + TOLERANCE
+        ? []
+        : [{ path: 'intersectionLabel', message: `Phần hợp ${n(union)} phải nằm trong đoạn [${n(low)}; ${n(high)}].` }];
+    },
+  },
+  {
+    id: 'no-conditional-in-intersection',
+    statementVi: 'Chỗ ghi phần giao không ghi xác suất có điều kiện.',
+    check: ({ intersectionLabel }) =>
+      intersectionLabel !== undefined && /P\s*\([^()]*(?:\||\\mid)/.test(intersectionLabel)
+        ? [{ path: 'intersectionLabel', message: 'P(A|B) không phải phần nào của biểu đồ Venn; hãy ghi P(A∩B).' }]
+        : [],
+  },
+  {
+    id: 'counts-fit-universe',
+    statementVi: 'Số phần tử của các biến cố và của phần hợp không vượt không gian mẫu.',
+    check: (data) => {
+      const { sets, intersection, universe, probabilities } = vennNumbers(data);
+      if (probabilities || universe === undefined) return [];
+      const [a, b] = sets;
+      const union = data.sets.length === 2 && a !== undefined && b !== undefined && intersection !== undefined ? a + b - intersection : 0;
+      const most = Math.max(union, ...sets.filter((value): value is number => value !== undefined));
+      return most <= universe + TOLERANCE
+        ? []
+        : [{ path: 'universeLabel', message: `Các biến cố cần ít nhất ${n(most)} phần tử, không gian mẫu chỉ có ${n(universe)}.` }];
+    },
+  },
 ];

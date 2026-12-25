@@ -3,6 +3,7 @@ import type { ScienceRule } from '../../contracts/domain-visual.js';
 import type { DrawnSegment } from '../../contracts/science.js';
 import type { DomainFieldSpec } from '../../schemas/index.js';
 import { formatNumberVi } from '../shared/math-text.js';
+import { pointLabelError } from '../shared/point-label.js';
 import type { UnitCircleData } from './types.js';
 import { MAX_ANGLE } from './limits.js';
 import { labelDegrees, normalizeDeg, trigValue } from './values.js';
@@ -31,6 +32,15 @@ const lengthOf = ({ x1, y1, x2, y2 }: DrawnSegment) => Math.hypot(x2 - x1, y2 - 
 const near = (a: number, b: number) => Math.abs(a - b) < 0.6;
 
 export const unitCircleRules: readonly ScienceRule<UnitCircleData>[] = [
+  {
+    id: 'point-label-matches-angle',
+    statementVi: 'Tọa độ ghi ở nhãn điểm M là (cos θ; sin θ).',
+    check: ({ angleDeg, pointLabel }) => {
+      if (pointLabel === undefined) return [];
+      const message = pointLabelError(pointLabel, trigValue('cos', angleDeg)!, trigValue('sin', angleDeg)!);
+      return message ? [{ path: 'pointLabel', message }] : [];
+    },
+  },
   {
     id: 'angle-label-matches-angle',
     statementVi: 'Nhãn góc viết số đo (độ hoặc radian) phải đúng với góc được vẽ.',

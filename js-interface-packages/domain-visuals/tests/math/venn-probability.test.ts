@@ -70,3 +70,25 @@ test('Nhãn không đè, không tràn ở mọi mốc, 4 theme và 3 phương ti
     }
   }
 });
+
+test('rev-120 K1-09: số phần tử kèm đơn vị và nhãn phép hợp đều được kiểm', () => {
+  const counts = (a: string, b: string, both: string) => ({ sets: [{ label: 'Toán', value: a }, { label: 'Văn', value: b }], intersectionLabel: both });
+  assert.deepEqual(pathsOf(counts('25 học sinh', '20 học sinh', '30 học sinh')), ['intersectionLabel']);
+  assert.deepEqual(pathsOf({ ...counts('25 em', '20 em', '2 em'), universeLabel: '40 HS' }), ['universeLabel']);
+  assert.deepEqual(pathsOf({ ...counts('25', '20', '10'), universeLabel: 'n(Ω) = 40' }), []);
+  assert.deepEqual(pathsOf(two('P(A)=0,5', 'P(B)=0,4', 'P(A∪B)=0,99')), ['intersectionLabel']);
+  assert.deepEqual(pathsOf(two('P(A)=0,5', 'P(B)=0,4', 'P(A \\cup B) = 0,3')), ['intersectionLabel']);
+  assert.deepEqual(pathsOf(two('P(A)=0,5', 'P(B)=0,4', 'P(A|B)=0,3')), ['intersectionLabel']);
+});
+
+test('rev-120 K1-10: biến cố con được vẽ nằm trọn trong biến cố chứa nó', () => {
+  for (const data of [two('P(A)=0,3', 'P(B)=0,4', 'P(A∩B)=0,3'), two('P(A)=0,4', 'P(B)=0,3', 'P(A∩B)=0,3'), two('25 em', '10 em', '10 em')]) {
+    const found = circles(render(data));
+    assert.equal(found.length, 2);
+    const [big, small] = [...found].sort((a, b) => b.r - a.r);
+    assert.ok(Math.hypot(big.x - small.x, big.y - small.y) + small.r < big.r - 2, JSON.stringify(found));
+    assert.match(vennProbabilityProfile.describe(data), /nằm trong/);
+  }
+  const [a, b] = circles(render(two('P(A)=0,3', 'P(B)=0,4', 'P(A∩B)=0,2')));
+  assert.ok(Math.hypot(a.x - b.x, a.y - b.y) + Math.min(a.r, b.r) > Math.max(a.r, b.r));
+});

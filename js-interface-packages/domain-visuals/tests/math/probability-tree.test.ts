@@ -76,3 +76,19 @@ test('Xác suất viết bằng dấu phẩy; mô tả nêu xác suất đồng 
   assert.match(probabilityTreeProfile.describe(typical), /A rồi .*0,42/);
   for (const progress of [0, 0.25, 0.75, 1]) assert.doesNotMatch(render({ ...typical, progress }), /NaN|Infinity|undefined/);
 });
+
+test('rev-120 K1-06: mọi nhánh ghi tên biến cố; xác suất đồng thời ở lá ghi bằng outcome', () => {
+  assert.deepEqual(pathsOf(tree(node('A', '0.6', { label: 'P(A∩B)=0.6' }), node('B', '0.4', { label: '0,4' }))), [
+    'root.children[0].label',
+    'root.children[1].label',
+  ]);
+  assert.deepEqual(pathsOf(tree(node('A', '0.6', { children: [node('x', '0.7', { outcome: 'P(A∩B)=0.40' }), node('y', '0.3')] }), node('Ā', '0.4'))), [
+    'root.children[0].children[0].outcome',
+  ]);
+  const svg = render(typical);
+  const labels = readFigure(svg).boxes.flatMap((box) => (box.part === 'node-label' ? [box.text] : []));
+  assert.equal(labels.filter((text) => text === 'B').length, 2);
+  assert.equal(labels.filter((text) => text === 'Bˉ').length, 2);
+  assert.equal(readFigure(svg).boxes.filter((box) => box.part === 'outcome').length, 4);
+  assert.match(probabilityTreeProfile.describe(typical), /A rồi B̄: 0,18/);
+});
