@@ -281,8 +281,8 @@ export const ProbabilityStatisticsPresentation: React.FC = () => {
           <SplitFrame
             ratio={[1.12, 1]}
             padding={72}
-            gap={52}
-            left={
+            gap={32}
+            primary={
               <StatVennDiagram
                 width={840}
                 height={560}
@@ -302,7 +302,7 @@ export const ProbabilityStatisticsPresentation: React.FC = () => {
                 durationFrames={34}
               />
             }
-            right={
+            secondary={
               <div style={rightColumnStyle}>
                 <VideoStepBadge
                   step={1}
@@ -354,8 +354,8 @@ export const ProbabilityStatisticsPresentation: React.FC = () => {
           <SplitFrame
             ratio={[1.12, 1]}
             padding={68}
-            gap={44}
-            left={
+            gap={32}
+            primary={
               <StatProbabilityTree
                 rootLabel="\Omega"
                 branches={bayesBranches}
@@ -365,7 +365,7 @@ export const ProbabilityStatisticsPresentation: React.FC = () => {
                 staggerFrames={24}
               />
             }
-            right={
+            secondary={
               <div style={rightColumnStyle}>
                 <VideoStepBadge
                   step={2}
@@ -424,8 +424,8 @@ export const ProbabilityStatisticsPresentation: React.FC = () => {
           <SplitFrame
             ratio={[1.4, 1]}
             padding={68}
-            gap={48}
-            left={
+            gap={32}
+            primary={
               <StatHistogram
                 bins={SCORE_HISTOGRAM_BINS}
                 title="Phân bố điểm thi Toán (n = 100 sinh viên)"
@@ -441,7 +441,7 @@ export const ProbabilityStatisticsPresentation: React.FC = () => {
                 staggerFrames={6}
               />
             }
-            right={
+            secondary={
               <div style={rightColumnStyle}>
                 <VideoStepBadge
                   step={3}
@@ -502,8 +502,8 @@ export const ProbabilityStatisticsPresentation: React.FC = () => {
           <SplitFrame
             ratio={[1.35, 1]}
             padding={68}
-            gap={48}
-            left={
+            gap={32}
+            primary={
               <StatBoxPlot
                 groups={CLASS_BOXPLOT_GROUPS}
                 domain={[3.5, 10]}
@@ -520,7 +520,7 @@ export const ProbabilityStatisticsPresentation: React.FC = () => {
                 staggerFrames={14}
               />
             }
-            right={
+            secondary={
               <div style={rightColumnStyle}>
                 <VideoStepBadge
                   step={4}
@@ -561,8 +561,8 @@ export const ProbabilityStatisticsPresentation: React.FC = () => {
           <SplitFrame
             ratio={[1.35, 1]}
             padding={68}
-            gap={48}
-            left={
+            gap={32}
+            primary={
               <CalcCoordinatePlane
                 xDomain={[-3.6, 3.6]}
                 yDomain={[-0.06, 0.48]}
@@ -612,7 +612,7 @@ export const ProbabilityStatisticsPresentation: React.FC = () => {
                 />
               </CalcCoordinatePlane>
             }
-            right={
+            secondary={
               <div style={rightColumnStyle}>
                 <VideoStepBadge
                   step={5}
@@ -653,8 +653,8 @@ export const ProbabilityStatisticsPresentation: React.FC = () => {
           <SplitFrame
             ratio={[1.38, 1]}
             padding={68}
-            gap={48}
-            left={
+            gap={32}
+            primary={
               <StatScatterRegression
                 points={STUDY_SCORE_POINTS}
                 regression="linear"
@@ -674,7 +674,7 @@ export const ProbabilityStatisticsPresentation: React.FC = () => {
                 durationFrames={30}
               />
             }
-            right={
+            secondary={
               <div style={rightColumnStyle}>
                 <VideoStepBadge
                   step={6}

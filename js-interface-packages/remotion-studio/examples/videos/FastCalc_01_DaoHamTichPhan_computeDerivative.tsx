@@ -41,7 +41,7 @@ const CalculusFastCalcScene: React.FC = () => {
   return (
     <SplitFrame
       ratio={[1.25, 1]}
-      left={
+      primary={
         <Fade inFrames={12}>
           <CalcCoordinatePlane
             targets={[{fn: result.f, fromX: -0.35, toX: 2.45}]}
@@ -72,7 +72,7 @@ const CalculusFastCalcScene: React.FC = () => {
           </CalcCoordinatePlane>
         </Fade>
       }
-      right={
+      secondary={
         <div style={{display: 'flex', flexDirection: 'column', gap: 22, paddingRight: 24}}>
           <div style={{display: 'flex', flexDirection: 'column', gap: 8}}>
             <div style={{color: theme.colors.textSecondary, fontSize: 21}}>Hàm số</div>

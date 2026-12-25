@@ -1,466 +1,240 @@
 import React from 'react';
-import {
-  type MotionTimingProps,
-  resolveSpacing,
-  resolveTimingFrames,
-  ScalePop,
-  toRgba,
-  useRenderCapabilities,
-  useSafeVideoConfig,
-  useVideoTheme,
-  type VideoThemeDensityMode,
-} from '@lib/core';
-import {
-  GlassSurface,
-} from '@lib/primitives';
-import {
-  STAGE_Z_LAYERS,
-  useStageContext,
-} from '@lib/video';
-import {clampLayoutValue, computeLayoutScale} from '../math/layoutMath';
+import type {FocusLayoutProps} from '@webdocs/domain-visuals/contracts';
+import {useStageContext} from '../../video/stage/shell/VideoStageLayout';
+import {clampLayoutValue} from '../math/layoutMath';
+import {LayoutFit} from '../shell/LayoutFit';
+import {LayoutHeader} from '../shell/LayoutHeader';
+import {LayoutReveal} from '../shell/LayoutReveal';
+import {LayoutSurface, type LayoutSurfaceVariant} from '../shell/LayoutSurface';
+import {insetPadding, useLayoutFrame, type LayoutFrameProps} from '../shell/useLayoutFrame';
 
 export type FocusInsetMode = 'marginalia' | 'pip';
-export type FocusPipCorner =
-  | 'top-left'
-  | 'top-right'
-  | 'bottom-left'
-  | 'bottom-right';
-export type FocusMarginaliaSide = 'left' | 'right';
-export type FocusInsetSurface = 'glass' | 'card' | 'subtle';
+export type FocusPipCorner = 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right';
 
-export interface FocusInsetFrameProps extends MotionTimingProps {
-  /** Primary focal stage content (graph, simulation, diagram, code editor). */
-  primary: React.ReactNode;
-  /** Secondary reference rail or floating Picture-in-Picture inset content. */
-  inset: React.ReactNode;
-  /** Layout mode: `'marginalia'` (Tufte ~70/30 rail) or `'pip'` (100% stage + corner overlay). */
-  mode?: FocusInsetMode;
-  /** Side placement for the marginalia rail in `'marginalia'` mode (default `'right'`). */
-  marginaliaSide?: FocusMarginaliaSide;
-  /** Width fraction (`0.22..0.42`) allocated to the marginalia rail on landscape stages (default `0.30`). */
-  marginaliaRatio?: number;
-  /** Corner anchor for the floating inset card in `'pip'` mode (default `'bottom-right'`). */
-  pipCorner?: FocusPipCorner;
-  /** Width percentage (`18..65`) of the floating PiP card (defaults to `30` landscape, `36` square, `46` portrait). */
-  pipWidthPct?: number;
-  /** Additional margin in pixels from `StageContext.safeInsets` in `'pip'` mode (default `28`). */
-  pipMarginPx?: number;
-  /** Visual container surface for the inset slot (defaults to `'glass'` in `'pip'`, `'card'` in `'marginalia'`). */
-  insetSurface?: FocusInsetSurface;
-  /** Optional small header title rendered inside the inset panel. */
-  insetTitle?: React.ReactNode;
-  /** Optional header strip placed above the frame. */
+export interface FocusInsetFrameProps extends FocusLayoutProps, LayoutFrameProps {
   header?: React.ReactNode;
-  /** Gap in pixels in `'marginalia'` mode. */
-  gap?: number;
-  /** Density multiplier applied to default spacing tokens (`'spacious' | 'standard' | 'dense'`). */
-  density?: VideoThemeDensityMode;
-  /** Outer padding in pixels in `'marginalia'` mode. */
-  padding?: number;
-  /** Animates the inset card appearance (default `true`). */
-  animateInset?: boolean;
-  /** Respects `StageContext.safeInsets` (default `true`). */
-  respectSafeArea?: boolean;
-  /** Accent tint for borders and inset header. */
-  accentColor?: string;
-  style?: React.CSSProperties;
+  /** `marginalia`: phần bên nằm ở lề. `pip`: phần bên nổi trong góc, tâm điểm tràn khung. */
+  mode?: FocusInsetMode;
+  side?: 'left' | 'right';
+  /** Phần bề rộng dành cho phần bên, trong khoảng 0,22 đến 0,46. */
+  ratio?: number;
+  pipCorner?: FocusPipCorner;
+  /** Bề rộng khung hình nhỏ theo phần trăm sân khấu, trong khoảng 18 đến 65. */
+  pipWidthPct?: number;
+  pipMarginPx?: number;
+  asideSurface?: LayoutSurfaceVariant;
+  asideTitle?: React.ReactNode;
 }
 
+const PIP_WIDTH_PCT = {landscape: 30, square: 38, portrait: 54} as const;
+
+/** Một tâm điểm lớn; phần bên lùi lại ở lề hoặc trong góc. */
 export const FocusInsetFrame: React.FC<FocusInsetFrameProps> = ({
-  primary,
-  inset,
+  focus,
+  aside,
+  gap = 48,
+  header,
   mode = 'marginalia',
-  marginaliaSide = 'right',
-  marginaliaRatio = 0.3,
+  side = 'right',
+  ratio = 0.34,
   pipCorner = 'bottom-right',
   pipWidthPct,
   pipMarginPx = 28,
-  insetSurface,
-  insetTitle,
-  header,
-  gap,
-  density = 'standard',
-  padding = 0,
-  animateInset = true,
-  respectSafeArea = true,
-  accentColor,
-  delayFrames,
-  delaySec,
-  durationFrames,
-  durationSec,
+  asideSurface = mode === 'pip' ? 'glass' : 'none',
+  asideTitle,
+  density,
+  padding,
+  respectSafeArea,
+  delayFrames = 0,
+  durationFrames = 18,
+  animate,
+  className,
   style,
 }) => {
-  const theme = useVideoTheme();
-  const capabilities = useRenderCapabilities();
-  const {fps} = useSafeVideoConfig();
-  const stage = useStageContext();
+  const frame = useLayoutFrame(useStageContext(), {density, padding, respectSafeArea, animate});
+  const {theme, stage, type, unit, space, insets} = frame;
+  const isPip = mode === 'pip';
+  const isStacked = stage.isPortrait;
 
-  const {uiScale} = computeLayoutScale({
-    width: stage.width,
-    height: stage.height,
-    orientation: stage.orientation,
-  });
-
-  const resolvedDelay = resolveTimingFrames({
-    frames: delayFrames,
-    seconds: delaySec,
-    fps,
-    fallbackFrames: 0,
-  });
-  const resolvedDuration = resolveTimingFrames({
-    frames: durationFrames,
-    seconds: durationSec,
-    fps,
-    fallbackFrames: 18,
-  });
-
-  const resolvedAccent = accentColor ?? theme.colors.accent;
-  const resolvedSurface: FocusInsetSurface =
-    insetSurface ?? (mode === 'pip' ? 'glass' : 'card');
-  const safeInsets = respectSafeArea
-    ? stage.safeInsets
-    : {top: 0, right: 0, bottom: 0, left: 0};
-
-  const insetPad = Math.round(
-    theme.spacing[24] * (stage.isPortrait ? 0.8 : 0.9)
-  );
-  const insetTitleSize = Math.max(
-    14,
-    Math.round(theme.textSizes.caption * uiScale * 0.95)
-  );
-  const isAcademicInkTheme =
-    theme.mode === 'light' && theme.radius.lg <= 10;
-
-  const renderInsetInner = (): React.ReactNode => {
-    const innerContent = (
-      <div
-        style={{
-          width: '100%',
-          height: mode === 'marginalia' && !stage.isPortrait ? '100%' : undefined,
-          display: 'flex',
-          flexDirection: 'column',
-          gap: Math.round(12 * uiScale),
-          boxSizing: 'border-box',
-        }}
+  const asideNode = aside ? (
+    <LayoutReveal
+      frame={frame}
+      delayFrames={delayFrames + 8}
+      durationFrames={durationFrames}
+      style={{width: '100%'}}
+    >
+      <LayoutSurface
+        frame={frame}
+        variant={asideSurface}
+        floating={isPip}
+        style={{gap: space(12)}}
       >
-        {insetTitle && (
+        {asideTitle ? (
           <div
-            data-focus-inset-title="true"
+            data-focus-aside-title="true"
             style={{
-              fontFamily: theme.fonts.display,
-              fontSize: insetTitleSize,
-              fontWeight: theme.fonts.displayWeight,
-              letterSpacing: '0.09em',
-              textTransform: 'uppercase',
-              color: resolvedAccent,
-              paddingBottom: Math.round(8 * uiScale),
-              borderBottom: `1px solid ${theme.colors.borderSubtle}`,
-              flexShrink: 0,
+              fontSize: type.label,
+              fontWeight: 600,
+              lineHeight: theme.lineHeights.heading,
+              color: theme.colors.textSecondary,
             }}
           >
-            {insetTitle}
+            {asideTitle}
           </div>
-        )}
-        <div
-          style={{
-            flex: mode === 'marginalia' && !stage.isPortrait ? '1 1 0%' : undefined,
-            minHeight: 0,
-            display: 'flex',
-            flexDirection: 'column',
-            justifyContent: 'center',
-          }}
-        >
-          {inset}
-        </div>
-      </div>
-    );
+        ) : null}
+        {aside}
+      </LayoutSurface>
+    </LayoutReveal>
+  ) : null;
 
-    if (resolvedSurface === 'glass') {
-      return (
-        <GlassSurface
-          elevation={mode === 'pip' ? 'floating' : 'md'}
-          rimLight
-          sheen={mode === 'pip' && !capabilities.reducedMotion}
-          sheenMode="impulse"
-          delayFrames={resolvedDelay + 6}
-          borderRadius={theme.radius.lg}
-          padding={insetPad}
-          borderColor={accentColor ? toRgba(accentColor, 0.34) : undefined}
-          style={{
-            width: '100%',
-            height: mode === 'marginalia' && !stage.isPortrait ? '100%' : undefined,
-            boxSizing: 'border-box',
-          }}
-        >
-          {innerContent}
-        </GlassSurface>
-      );
-    }
-
-    const isCard = resolvedSurface === 'card';
-    return (
-      <div
-        style={{
-          width: '100%',
-          height: mode === 'marginalia' && !stage.isPortrait ? '100%' : undefined,
-          borderRadius: theme.radius.lg,
-          backgroundColor: isCard
-            ? theme.colors.surface
-            : theme.colors.surfaceElevated,
-          border: `1px solid ${isCard ? theme.colors.border : theme.colors.borderSubtle}`,
-          boxShadow:
-            isCard && !isAcademicInkTheme
-              ? theme.effects.elevationShadows[mode === 'pip' ? 'lg' : 'sm']
-              : undefined,
-          padding: insetPad,
-          boxSizing: 'border-box',
-          display: 'flex',
-          flexDirection: 'column',
-        }}
-      >
-        {innerContent}
-      </div>
-    );
+  const box: React.CSSProperties = {
+    position: 'relative',
+    width: '100%',
+    height: '100%',
+    boxSizing: 'border-box',
+    display: 'flex',
+    flexDirection: 'column',
+    fontFamily: theme.fonts.body,
+    fontSize: type.body,
+    lineHeight: theme.lineHeights.body,
+    color: theme.colors.textPrimary,
   };
 
-  const animatedInset =
-    animateInset && !capabilities.reducedMotion ? (
-      <ScalePop
-        delayFrames={resolvedDelay + 6}
-        durationFrames={resolvedDuration}
-        fromScale={0.93}
-        fromOpacity={0}
-        springPreset="snappy"
-        style={{
-          width: '100%',
-          height: mode === 'marginalia' && !stage.isPortrait ? '100%' : undefined,
-          display: 'flex',
-        }}
-      >
-        {renderInsetInner()}
-      </ScalePop>
-    ) : (
-      renderInsetInner()
-    );
-
-  if (mode === 'pip') {
-    const defaultPct =
-      stage.orientation === 'portrait'
-        ? 46
-        : stage.orientation === 'square'
-          ? 36
-          : 30;
-    const effectivePipPct = clampLayoutValue(
-      pipWidthPct ?? defaultPct,
-      18,
-      65
-    );
-    const scaledMargin = Math.round(pipMarginPx * uiScale);
-
-    const isTop = pipCorner === 'top-left' || pipCorner === 'top-right';
-    const isLeft = pipCorner === 'top-left' || pipCorner === 'bottom-left';
-
-    const topOffset = isTop ? safeInsets.top + scaledMargin : undefined;
-    const bottomOffset = !isTop ? safeInsets.bottom + scaledMargin : undefined;
-    const leftOffset = isLeft ? safeInsets.left + scaledMargin : undefined;
-    const rightOffset = !isLeft ? safeInsets.right + scaledMargin : undefined;
-    const maxPipWidthPx = Math.max(
-      180,
-      stage.width - safeInsets.left - safeInsets.right - scaledMargin * 2
-    );
-
+  if (isPip) {
+    const margin = Math.round(pipMarginPx * unit);
+    const [vertical, horizontal] = pipCorner.split('-') as ['top' | 'bottom', 'left' | 'right'];
+    const offsetY = insets[vertical] + margin;
+    const offsetX = insets[horizontal] + margin;
+    const widthPct = clampLayoutValue(pipWidthPct ?? PIP_WIDTH_PCT[stage.orientation], 18, 65);
     return (
       <div
         data-focus-frame="true"
         data-focus-mode="pip"
         data-focus-pip-corner={pipCorner}
-        data-focus-inset-surface={resolvedSurface}
-        style={{
-          position: 'relative',
-          width: '100%',
-          height: '100%',
-          display: 'flex',
-          flexDirection: 'column',
-          fontFamily: theme.fonts.body,
-          boxSizing: 'border-box',
-          ...style,
-        }}
+        data-focus-aside-surface={asideSurface}
+        className={className}
+        style={{...box, ...style}}
       >
-        {header && (
+        {header ? (
           <div
-            data-focus-header="true"
             style={{
               position: 'relative',
-              zIndex: STAGE_Z_LAYERS.hud,
-              paddingTop: safeInsets.top + Math.round(16 * uiScale),
-              paddingRight: safeInsets.right + Math.round(24 * uiScale),
-              paddingLeft: safeInsets.left + Math.round(24 * uiScale),
-              flexShrink: 0,
+              zIndex: stage.zLayers.hud,
+              paddingTop: insets.top + margin,
+              paddingLeft: insets.left + margin,
+              paddingRight: insets.right + margin,
             }}
           >
-            {header}
+            <LayoutHeader frame={frame}>{header}</LayoutHeader>
           </div>
-        )}
-
+        ) : null}
         <div
-          data-focus-primary="true"
+          data-focus-region="true"
           style={{
-            position: 'relative',
             flex: '1 1 0%',
             minHeight: 0,
             width: '100%',
-            height: '100%',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
           }}
         >
-          {primary}
+          {focus}
         </div>
-
-        <div
-          data-focus-pip="true"
-          data-focus-pip-top={topOffset !== undefined ? String(topOffset) : undefined}
-          data-focus-pip-bottom={bottomOffset !== undefined ? String(bottomOffset) : undefined}
-          data-focus-pip-left={leftOffset !== undefined ? String(leftOffset) : undefined}
-          data-focus-pip-right={rightOffset !== undefined ? String(rightOffset) : undefined}
-          style={{
-            position: 'absolute',
-            zIndex: STAGE_Z_LAYERS.hud,
-            top: topOffset,
-            bottom: bottomOffset,
-            left: leftOffset,
-            right: rightOffset,
-            width: `${effectivePipPct.toFixed(1)}%`,
-            maxWidth: maxPipWidthPx,
-            boxSizing: 'border-box',
-          }}
-        >
-          {animatedInset}
-        </div>
+        {asideNode ? (
+          <div
+            data-focus-pip="true"
+            {...{[`data-focus-pip-${vertical}`]: offsetY, [`data-focus-pip-${horizontal}`]: offsetX}}
+            style={{
+              position: 'absolute',
+              zIndex: stage.zLayers.hud,
+              [vertical]: offsetY,
+              [horizontal]: offsetX,
+              width: `${widthPct.toFixed(1)}%`,
+              maxWidth: stage.width - insets.left - insets.right - 2 * margin,
+            }}
+          >
+            {asideNode}
+          </div>
+        ) : null}
       </div>
     );
   }
 
-  // 'marginalia' mode (Tufte / MIT 70/30 rail, reflows to stacked on portrait)
-  const isStacked = stage.orientation === 'portrait';
-  const clampedRatio = clampLayoutValue(
-    stage.orientation === 'square'
-      ? Math.max(0.32, marginaliaRatio)
-      : marginaliaRatio,
-    0.22,
-    0.42
-  );
-  const resolvedGap =
-    gap ?? resolveSpacing(theme, isStacked ? 16 : 24, density, uiScale);
-
-  const primaryPane = (
+  const share = clampLayoutValue(stage.isSquare ? Math.max(0.36, ratio) : ratio, 0.22, 0.46);
+  const cell: React.CSSProperties = {
+    minWidth: 0,
+    minHeight: 0,
+    display: 'flex',
+    flexDirection: 'column',
+    justifyContent: 'center',
+  };
+  const regions = [
     <div
-      key="primary"
-      data-focus-primary="true"
-      style={{
-        flex: isStacked ? '0 0 auto' : 1 - clampedRatio,
-        minWidth: 0,
-        minHeight: 0,
-        width: isStacked ? '100%' : undefined,
-        display: 'flex',
-        flexDirection: 'column',
-        justifyContent: 'center',
-      }}
+      key="focus"
+      data-focus-region="true"
+      style={{...cell, flex: isStacked ? '0 0 auto' : `${1 - share} 1 0%`}}
     >
-      {primary}
-    </div>
-  );
-
-  const dividerHairline = (
-    <div
-      key="rail-divider"
-      aria-hidden="true"
-      data-focus-marginalia-divider="true"
-      style={
-        isStacked
-          ? {
-              height: 1,
-              width: '100%',
-              backgroundColor: theme.colors.borderSubtle,
-              flexShrink: 0,
-            }
-          : {
-              width: 1,
-              alignSelf: 'stretch',
-              backgroundColor: theme.colors.borderSubtle,
-              flexShrink: 0,
-            }
-      }
-    />
-  );
-
-  const insetPane = (
-    <div
-      key="inset"
-      data-focus-marginalia="true"
-      data-focus-inset-surface={resolvedSurface}
-      style={{
-        flex: isStacked ? '0 0 auto' : clampedRatio,
-        minWidth: 0,
-        minHeight: 0,
-        width: isStacked ? '100%' : undefined,
-        display: 'flex',
-        flexDirection: 'column',
-        justifyContent: 'center',
-      }}
-    >
-      {animatedInset}
-    </div>
-  );
-
-  const orderedPanes =
-    !isStacked && marginaliaSide === 'left'
-      ? [insetPane, dividerHairline, primaryPane]
-      : [primaryPane, dividerHairline, insetPane];
+      {focus}
+    </div>,
+  ];
+  if (asideNode) {
+    const asideRegion = [
+      asideSurface === 'none' ? (
+        <div
+          key="rule"
+          aria-hidden="true"
+          data-focus-rule="true"
+          style={{
+            flexShrink: 0,
+            alignSelf: 'stretch',
+            [isStacked ? 'height' : 'width']: Math.max(1, theme.stroke.axis),
+            background: theme.colors.border,
+          }}
+        />
+      ) : null,
+      <div
+        key="aside"
+        data-focus-marginalia="true"
+        data-focus-aside-surface={asideSurface}
+        style={{...cell, flex: isStacked ? '0 0 auto' : `${share} 1 0%`}}
+      >
+        {asideNode}
+      </div>,
+    ];
+    if (!isStacked && side === 'left') regions.unshift(...asideRegion.reverse().filter((n) => n !== null));
+    else regions.push(...asideRegion.filter((n) => n !== null));
+  }
 
   return (
     <div
       data-focus-frame="true"
       data-focus-mode="marginalia"
       data-focus-direction={isStacked ? 'column' : 'row'}
-      data-focus-marginalia-side={marginaliaSide}
+      data-focus-side={side}
+      className={className}
       style={{
-        position: 'relative',
-        width: '100%',
-        height: '100%',
-        display: 'flex',
-        flexDirection: 'column',
-        gap: Math.round(resolvedGap * 0.75),
-        paddingTop: padding + safeInsets.top,
-        paddingRight: padding + safeInsets.right,
-        paddingBottom: padding + safeInsets.bottom,
-        paddingLeft: padding + safeInsets.left,
-        fontFamily: theme.fonts.body,
-        boxSizing: 'border-box',
+        ...box,
+        ...insetPadding(insets),
         ...style,
       }}
     >
-      {header && (
-        <div data-focus-header="true" style={{width: '100%', flexShrink: 0}}>
-          {header}
+      <LayoutFit frame={frame} gap={space(32)}>
+        {header ? <LayoutHeader frame={frame}>{header}</LayoutHeader> : null}
+        <div
+          style={{
+            flexShrink: 0,
+            width: '100%',
+            display: 'flex',
+            flexDirection: isStacked ? 'column' : 'row',
+            alignItems: 'stretch',
+            justifyContent: 'center',
+            gap: space(gap),
+          }}
+        >
+          {regions}
         </div>
-      )}
-      <div
-        style={{
-          flex: '1 1 0%',
-          minHeight: 0,
-          minWidth: 0,
-          width: '100%',
-          display: 'flex',
-          flexDirection: isStacked ? 'column' : 'row',
-          alignItems: isStacked ? 'stretch' : 'stretch',
-          justifyContent: 'center',
-          gap: Math.round(resolvedGap * 0.65),
-        }}
-      >
-        {orderedPanes}
-      </div>
+      </LayoutFit>
     </div>
   );
 };

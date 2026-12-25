@@ -71,7 +71,7 @@ const CevaScene: React.FC = () => {
   return (
     <SplitFrame
       ratio={[1.2, 1]}
-      left={
+      primary={
         <Fade inFrames={12}>
           <GeometryCanvas entities={model.bounds} width={920} height={720} ariaLabel="Minh họa định lý Ceva với ba đường cevian đồng quy">
             <GeoSegment from={model.A} to={model.B} color={theme.colors.textPrimary} strokeWidth={2.5} delayFrames={4} />
@@ -86,7 +86,7 @@ const CevaScene: React.FC = () => {
           </GeometryCanvas>
         </Fade>
       }
-      right={
+      secondary={
         <div style={{display: 'flex', flexDirection: 'column', gap: 24, paddingRight: 24}}>
           <AlgStepDerivation steps={steps} fontSize={24} alignRelations={false} focusMode="active-bright" />
           <Fade delayFrames={132} inFrames={18}>

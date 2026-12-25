@@ -82,7 +82,7 @@ const MiquelScene: React.FC = () => {
   return (
     <SplitFrame
       ratio={[1.25, 1]}
-      left={
+      primary={
         <Fade inFrames={12}>
           <GeometryCanvas
             entities={data.entities}
@@ -132,7 +132,7 @@ const MiquelScene: React.FC = () => {
           </GeometryCanvas>
         </Fade>
       }
-      right={
+      secondary={
         <div style={{display: 'flex', flexDirection: 'column', gap: 24, paddingRight: 24}}>
           <AlgStepDerivation steps={steps} fontSize={25} alignRelations={false} focusMode="active-bright" />
           <Fade delayFrames={100} inFrames={16}>

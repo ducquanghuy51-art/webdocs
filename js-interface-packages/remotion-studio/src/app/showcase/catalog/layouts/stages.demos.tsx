@@ -130,15 +130,15 @@ export const SafeAreaBoxDemo: React.FC = () => {
                 <VideoSafeAreaBox justify="center">
                   <SplitFrame
                     padding={24}
-                    gap={28}
-                    left={
+                    gap={24}
+                    primary={
                       <VideoStepBadge
                         step="9:16"
                         label="Auto Portrait Stack"
                         description="Avoids Shorts/Reels HUD"
                       />
                     }
-                    right={
+                    secondary={
                       <CalloutBox label="Vertical Safe">
                         <Latex latex="\int_a^b f(x)\,
   dx = F(b) - F(a)" fontSize={36} />

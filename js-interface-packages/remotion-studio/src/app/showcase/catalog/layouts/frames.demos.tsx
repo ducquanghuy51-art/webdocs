@@ -1,93 +1,66 @@
 import React from 'react';
+import {useSafeVideoConfig, useVideoTheme} from '@lib/core';
 import {
-  useVideoTheme,
-  useSafeVideoConfig,
-} from '@lib/core';
-import {Latex} from '@lib/primitives';
-import {
-  VideoStageLayout,
-  VideoStepBadge,
-} from '@lib/video';
-import {
-  SplitFrame,
-  VideoFrame,
   BentoGridFrame,
   ComparisonFrame,
   FocusInsetFrame,
+  SplitFrame,
+  VideoFrame,
+  computeStageType,
 } from '@lib/general';
-import {
-  CalcCoordinatePlane,
-  CalcShadedArea,
-  CalcAnimatedCurve,
-} from '@lib/math';
+import {CalcAnimatedCurve, CalcCoordinatePlane, CalcShadedArea} from '@lib/math';
+import {Latex} from '@lib/primitives';
+import {VideoStageLayout} from '@lib/video';
+
+/** Cỡ chữ của khổ hình đang xem, và vùng an toàn ứng với khổ đó. */
+function useDemoStage() {
+  const theme = useVideoTheme();
+  const {width, height} = useSafeVideoConfig();
+  const isPortrait = height > width * 1.05;
+  const isWide = width > height * 1.05;
+  const type = computeStageType(width, height, theme.textSizes);
+  return {
+    isPortrait,
+    isWide,
+    type,
+    /** Công thức trong một ô: vừa bề rộng ô ở khổ hẹp. */
+    formulaSize: isWide ? type.title : isPortrait ? type.subtitle : type.body,
+    safeArea: isPortrait && height / width > 1.5 ? 'social-vertical' : 'broadcast-action',
+  } as const;
+}
+
+/** Diện tích dưới parabol y = x² trên đoạn [0; 2], bằng 8/3. */
+const ParabolaArea: React.FC<{width: number; height: number}> = ({width, height}) => (
+  <CalcCoordinatePlane xDomain={[-0.4, 2.5]} yDomain={[-0.4, 4.6]} width={width} height={height}>
+    <CalcShadedArea fn={(x) => x * x} fromX={0} toX={2} delayFrames={20} durationFrames={28} />
+    <CalcAnimatedCurve
+      fn={(x) => x * x}
+      fromX={-0.3}
+      toX={2}
+      delayFrames={4}
+      durationFrames={24}
+      label="y = x^2"
+      labelOffset={{x: -72, y: -8}}
+    />
+  </CalcCoordinatePlane>
+);
 
 export const SplitFrameDemo: React.FC = () => {
-  const theme = useVideoTheme();
-  const {width,
-  height} = useSafeVideoConfig();
-  const isPortrait = height > width;
+  const {isPortrait, isWide, formulaSize, safeArea} = useDemoStage();
   return (
-    <VideoStageLayout safeArea={isPortrait ? 'social-vertical' : 'broadcast-action'} showSafeGuides={isPortrait}>
+    <VideoStageLayout safeArea={safeArea}>
       <SplitFrame
-        ratio={[1.2,
-  1]}
-        respectSafeArea={isPortrait}
-        divider="gradient"
-        paneSurface="glass"
-        verticalAlign="stretch"
-        animatePanes
-        staggerFrames={8}
-        header={
-          <div style={{display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'space-between'}}>
-            <VideoStepBadge step={1} label="Khung chia ngăn SplitFrame v2" />
-            <span style={{fontSize: 22,
-  color: theme.colors.textSecondary}}>
-              {isPortrait ? 'Xếp dọc 9:16 (intrinsic)' : 'Chia đôi ngang 16:9'}
-            </span>
-          </div>
-        }
-        left={
-          <div
-            style={{
-              width: '100%',
-  height: isPortrait ? 320 : 380,
-  borderRadius: theme.radius.md,
-  border: `${theme.stroke.axis}px solid ${theme.colors.border}`,
-  backgroundColor: theme.colors.surfaceElevated,
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'center',
-  flexDirection: 'column',
-  gap: 12,
-  fontSize: 32,
-  fontWeight: 600,
-  color: theme.colors.accent,
-  }}
-          >
-            <span>Visual Pane (ratio 1.2)</span>
-            <Latex latex="y = x^2 \implies \int_0^2 x^2\,
-  dx = \frac{8}{3}" fontSize={28} />
-          </div>
-        }
-        right={
-          <div style={{display: 'flex',
-  flexDirection: 'column',
-  gap: 16}}>
-            <div style={{fontSize: 40,
-  fontWeight: 600,
-  color: theme.colors.textPrimary}}>
-              Adaptive SplitFrame v2
-            </div>
-            <div style={{fontSize: 26,
-  color: theme.colors.textSecondary,
-  lineHeight: theme.lineHeights.body}}>
-              Hỗ trợ header/footer,
-  đường chia gradient,
-  bề mặt glass/card,
-  swapOnPortrait và tự co ôm chiều cao nội dung trên 9:16.
-            </div>
+        ratio={[1.3, 1]}
+        divider="hairline"
+        animate
+        header="Diện tích dưới đường cong"
+        primary={<ParabolaArea width={isWide ? 880 : isPortrait ? 760 : 460} height={isWide ? 600 : 480} />}
+        secondary={
+          <div style={{display: 'grid', gap: 24}}>
+            <p style={{margin: 0}}>
+              Tích phân xác định đo phần diện tích giữa đồ thị và trục hoành.
+            </p>
+            <Latex latex="\int_0^2 x^2\,dx = \frac{8}{3}" mathStyle="display" fontSize={formulaSize} />
           </div>
         }
       />
@@ -95,300 +68,103 @@ export const SplitFrameDemo: React.FC = () => {
   );
 };
 
-export const SlideFrameDemo: React.FC = () => {
-  const theme = useVideoTheme();
-  const {width,
-  height} = useSafeVideoConfig();
-  const isPortrait = height > width;
+export const VideoFrameDemo: React.FC = () => {
+  const {isWide, type, safeArea} = useDemoStage();
   return (
-    <VideoStageLayout safeArea={isPortrait ? 'social-vertical' : 'broadcast-action'} showSafeGuides={isPortrait}>
+    <VideoStageLayout safeArea={safeArea}>
       <VideoFrame
-        kicker="PHẦN 2 · GIẢI TÍCH HÀM SỐ"
-        title={
-          <span>
-            Định lý Cơ bản của Giải tích <Latex latex="\int_a^b f(x)\,
-  dx" fontSize={isPortrait ? 32 : 42} />
-          </span>
-        }
-        subtitle="Master presentation container kết hợp CompositeBackdrop, VideoSafeAreaBox và progress bar"
+        header="Định lý cơ bản của giải tích"
+        footer="Toán 12, chương Nguyên hàm và tích phân"
         step={2}
         slideNumber={2}
         totalSlides={6}
-        showProgressBar
         backdropPreset="topographic-zen"
         backdropQuietCenter="strong"
-        footerLeft="Khóa học Toán 12 · Chương Nguyên hàm & Tích phân"
-        footerRight="30 fps · Studio Layout"
+        contentAlign="center"
       >
-        <div
-          style={{
-            flex: 1,
-  display: 'flex',
-  flexDirection: isPortrait ? 'column' : 'row',
-  gap: isPortrait ? 20 : 32,
-  alignItems: 'stretch',
-  justifyContent: 'center',
-  minHeight: 0,
-  }}
-        >
-          <div
-            style={{
-              flex: isPortrait ? '0 0 auto' : 1.2,
-  borderRadius: theme.radius.lg,
-  border: `1px solid ${theme.colors.border}`,
-  backgroundColor: theme.colors.surfaceOverlay,
-  padding: 32,
-  display: 'flex',
-  flexDirection: 'column',
-  justifyContent: 'center',
-  alignItems: 'center',
-  gap: 14,
-  }}
-          >
-            <span style={{fontSize: 22,
-  fontWeight: 600,
-  color: theme.colors.accent}}>
-              CÔNG THỨC NEWTON – LEIBNIZ
-            </span>
-            <Latex latex="\int_a^b f(x)\,
-  dx = F(b) - F(a)" fontSize={isPortrait ? 36 : 48} />
-          </div>
-          <div
-            style={{
-              flex: isPortrait ? '0 0 auto' : 1,
-  borderRadius: theme.radius.lg,
-  border: `1px solid ${theme.colors.borderSubtle}`,
-  backgroundColor: theme.colors.surfaceElevated,
-  padding: 32,
-  display: 'flex',
-  flexDirection: 'column',
-  justifyContent: 'center',
-  gap: 12,
-  fontSize: isPortrait ? 22 : 26,
-  color: theme.colors.textSecondary,
-  lineHeight: theme.lineHeights.body,
-  }}
-          >
-            <strong style={{color: theme.colors.textPrimary}}>Tự động lo trọn bộ khung slide:</strong>
-            <span>• Header có VideoStepBadge,
-  kicker,
-  tiêu đề và bộ đếm 02 / 06</span>
-            <span>• VideoSafeAreaBox bảo vệ lề trên 16:9 và 9:16</span>
-            <span>• Thanh tiến độ ở đáy khớp slideNumber / totalSlides</span>
-          </div>
-        </div>
+        <Latex
+          latex="\int_a^b f(x)\,dx = F(b) - F(a)"
+          mathStyle="display"
+          fontSize={isWide ? type.display : type.title}
+        />
+        <p style={{margin: 0, textAlign: 'center'}}>
+          F là một nguyên hàm của hàm số f liên tục trên đoạn [a; b].
+        </p>
       </VideoFrame>
     </VideoStageLayout>
   );
 };
 
 export const BentoGridFrameDemo: React.FC = () => {
-  const theme = useVideoTheme();
-  const {width,
-  height} = useSafeVideoConfig();
-  const isPortrait = height > width;
+  const {formulaSize, safeArea} = useDemoStage();
+  const formula = (latex: string) => <Latex latex={latex} fontSize={formulaSize} />;
   return (
-    <VideoStageLayout safeArea={isPortrait ? 'social-vertical' : 'broadcast-action'} showSafeGuides={isPortrait}>
-      <VideoFrame
-        kicker="TỔNG HỢP KIẾN THỨC"
-        title="Các hằng đẳng thức & Đạo hàm Trọng tâm"
-        slideNumber={4}
-        totalSlides={6}
-        showProgressBar
-      >
-        <BentoGridFrame
-          columns={3}
-          portraitColumns={1}
-          defaultSurface="glass"
-          animateItems
-          staggerFrames={6}
-          items={[
-            {
-              id: 'bento-main',
-  colSpan: 2,
-  eyebrow: 'ĐỊNH LÝ CHÍNH',
-  title: 'Tổng Riemann giới hạn',
-  accentColor: theme.colors.accent,
-  content: (
-                <div style={{display: 'flex',
-  flexDirection: 'column',
-  gap: 12}}>
-                  <Latex
-                    latex="\lim_{n \to \infty} \sum_{i=1}^n f(x_i^*)\,
-  \Delta x = \int_a^b f(x)\,
-  dx"
-                    fontSize={isPortrait ? 28 : 40}
-                  />
-                  <span style={{fontSize: 22,
-  color: theme.colors.textSecondary}}>
-                    Chiếm colSpan = 2 trên màn hình ngang,
-  tự thu về 1 cột trên 9:16.
-                  </span>
-                </div>
-              ),
-  footer: 'Định nghĩa giải tích cổ điển',
-  },
-  {
-              id: 'bento-power',
-  eyebrow: 'LŨY THỪA',
-  title: 'Hàm đa thức',
-  accentColor: theme.colors.tones.success.ink,
-  surface: 'card',
-  content: <Latex latex="\int x^n\,
-  dx = \frac{x^{n+1}}{n+1} + C" fontSize={30} />, footer: 'Điều kiện: n ≠ -1', }, {
-              id: 'bento-exp',
-  eyebrow: 'MŨ TỰ NHIÊN',
-  title: 'Bất biến đạo hàm',
-  accentColor: theme.colors.tones.warning.ink,
-  surface: 'muted',
-  content: <Latex latex="\int e^x\,
-  dx = e^x + C" fontSize={30} />, }, {
-              id: 'bento-trig',
-  eyebrow: 'LƯỢNG GIÁC',
-  title: 'Dao động điều hòa',
-  accentColor: theme.colors.tones.danger.ink,
-  surface: 'outline',
-  content: <Latex latex="\int \sin x\,
-  dx = -\cos x + C" fontSize={28} />, }, {
-              id: 'bento-area',
-  eyebrow: 'ỨNG DỤNG',
-  title: 'Thể tích tròn xoay',
-  content: <Latex latex="V = \pi \int_a^b [f(x)]^2\,
-  dx" fontSize={28} />, }, ]}
-        />
-      </VideoFrame>
+    <VideoStageLayout safeArea={safeArea}>
+      <BentoGridFrame
+        header="Bốn nguyên hàm cần nhớ"
+        columns={2}
+        items={[
+          {
+            id: 'power',
+            title: 'Lũy thừa',
+            content: formula('\\int x^n\\,dx = \\frac{x^{n+1}}{n+1} + C'),
+            footer: 'Với n khác −1',
+          },
+          {id: 'exp', title: 'Hàm mũ', content: formula('\\int e^x\\,dx = e^x + C')},
+          {id: 'sin', title: 'Hàm sin', content: formula('\\int \\sin x\\,dx = -\\cos x + C')},
+          {
+            id: 'inverse',
+            title: 'Nghịch đảo',
+            content: formula('\\int \\frac{dx}{x} = \\ln|x| + C'),
+            footer: 'Với x khác 0',
+          },
+        ]}
+      />
     </VideoStageLayout>
   );
 };
 
 export const ComparisonFrameDemo: React.FC = () => {
-  const theme = useVideoTheme();
-  const {width,
-  height} = useSafeVideoConfig();
-  const isPortrait = height > width;
+  const {formulaSize, safeArea} = useDemoStage();
   return (
-    <VideoStageLayout safeArea={isPortrait ? 'social-vertical' : 'broadcast-action'} showSafeGuides={isPortrait}>
-      <VideoFrame
-        kicker="SO SÁNH PHƯƠNG PHÁP GIẢI"
-        title="Tìm Diện tích Giới hạn bởi Hai Đường cong"
-        slideNumber={5}
-        totalSlides={6}
-        showProgressBar
-      >
-        <ComparisonFrame
-          connector="vs"
-          surface="glass"
-          animateColumns
-          staggerFrames={10}
-          columns={[
-            {
-              id: 'method-classic',
-  badge: 'CÁCH 1 · HÌNH HỌC CỔ ĐIỂN',
-  title: 'Chia nhỏ Tam giác & Hình thang',
-  tone: 'warning',
-  content: (
-                <div style={{display: 'flex',
-  flexDirection: 'column',
-  gap: 14}}>
-                  <Latex latex="S \approx \sum_{i=1}^n f(x_i^*)\,
-  \Delta x" fontSize={isPortrait ? 26 : 34} />
-                  <span style={{fontSize: isPortrait ? 20 : 24,
-  color: theme.colors.textSecondary,
-  lineHeight: theme.lineHeights.body}}>
-                    Cần dựng đường phụ và chỉ xấp xỉ được với đường cong phi tuyến.
-                  </span>
-                </div>
-              ),
-  summary: 'Phức tạp khi đường biên cong bậc cao',
-  },
-  {
-              id: 'method-calculus',
-  badge: 'CÁCH 2 · TÍCH PHÂN XÁC ĐỊNH',
-  title: 'Áp dụng Newton – Leibniz',
-  tone: 'positive',
-  content: (
-                <div style={{display: 'flex',
-  flexDirection: 'column',
-  gap: 14}}>
-                  <Latex latex="S = \int_a^b \big|f(x) - g(x)\big|\,
-  dx" fontSize={isPortrait ? 26 : 34} />
-                  <span style={{fontSize: isPortrait ? 20 : 24,
-  color: theme.colors.textSecondary,
-  lineHeight: theme.lineHeights.body}}>
-                    Tính chính xác tuyệt đối chỉ qua hai giá trị nguyên hàm tại cận.
-                  </span>
-                </div>
-              ),
-  summary: 'Tối ưu · Chính xác · Mở rộng lên 3D',
-  },
-  ]}
-        />
-      </VideoFrame>
+    <VideoStageLayout safeArea={safeArea}>
+      <ComparisonFrame
+        header="Hai cách tính diện tích"
+        left={{
+          badge: 'Gần đúng',
+          tone: 'warning',
+          title: 'Chia thành hình chữ nhật',
+          content: <Latex latex="S \approx \sum_{i=1}^{n} f(x_i)\,\Delta x" fontSize={formulaSize} />,
+          summary: 'Sai số giảm khi n tăng',
+        }}
+        right={{
+          badge: 'Chính xác',
+          tone: 'success',
+          title: 'Dùng nguyên hàm',
+          content: <Latex latex="S = F(b) - F(a)" fontSize={formulaSize} />,
+          summary: 'Chỉ cần hai giá trị của F',
+        }}
+        verdict="Khi tìm được nguyên hàm, hãy dùng cách thứ hai."
+      />
     </VideoStageLayout>
   );
 };
 
 export const FocusInsetFrameDemo: React.FC = () => {
-  const theme = useVideoTheme();
-  const {width,
-  height} = useSafeVideoConfig();
-  const isPortrait = height > width;
+  const {isWide, type, safeArea} = useDemoStage();
   return (
-    <VideoStageLayout safeArea={isPortrait ? 'social-vertical' : 'broadcast-action'} showSafeGuides={isPortrait}>
+    <VideoStageLayout safeArea={safeArea}>
       <FocusInsetFrame
-        mode={isPortrait ? 'marginalia' : 'pip'}
-        pipCorner="bottom-right"
-        pipWidthPct={32}
-        insetSurface="glass"
-        insetTitle="Công thức Trọng tâm"
-        respectSafeArea
-        primary={
-          <div
-            style={{
-              width: '100%',
-  height: '100%',
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'center',
-  padding: isPortrait ? 12 : 36,
-  boxSizing: 'border-box',
-  }}
-          >
-            <CalcCoordinatePlane
-              xDomain={[-0.4,
-  2.5]}
-              yDomain={[-0.4,
-  4.6]}
-              width={isPortrait ? 920 : 1480}
-              height={isPortrait ? 640 : 880}
-            >
-              <CalcShadedArea fn={(x) => x * x} fromX={0} toX={2} delayFrames={16} durationFrames={32} />
-              <CalcAnimatedCurve
-                fn={(x) => x * x}
-                fromX={-0.3}
-                toX={2.3}
-                delayFrames={4}
-                durationFrames={28}
-                label="f(x) = x^2"
-                labelOffset={{x: -20,
-  y: -24}}
-              />
-            </CalcCoordinatePlane>
+        mode={isWide ? 'pip' : 'marginalia'}
+        pipCorner="top-left"
+        pipWidthPct={26}
+        asideTitle="Diện tích phần tô màu"
+        focus={
+          <div style={{paddingLeft: isWide ? 480 : 0}}>
+            <ParabolaArea width={isWide ? 1280 : 620} height={isWide ? 880 : 600} />
           </div>
         }
-        inset={
-          <div style={{display: 'flex',
-  flexDirection: 'column',
-  gap: 12}}>
-            <Latex latex="\int_0^2 x^2\,
-  dx = \left[\frac{x^3}{3}\right]_0^2 = \frac{8}{3}" fontSize={isPortrait ? 28 : 30} />
-            <span style={{fontSize: isPortrait ? 20 : 22,
-  color: theme.colors.textSecondary,
-  lineHeight: 1.4}}>
-              Chế độ PiP giữ đồ thị 100% sân khấu và neo góc tôn trọng safeInsets; chuyển sang marginalia gọn trên 9:16.
-            </span>
-          </div>
-        }
+        aside={<Latex latex="\int_0^2 x^2\,dx = \frac{8}{3}" fontSize={type.subtitle} />}
       />
     </VideoStageLayout>
   );
