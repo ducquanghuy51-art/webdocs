@@ -53,17 +53,18 @@ function layoutAt({ data, hasTitle, latex, width, height }: LayoutInput, labelSi
     const corner = { x: vertex.x + (u.x + v.x) * size, y: vertex.y + (u.y + v.y) * size };
     const sweep = u.x * v.y - u.y * v.x > 0 ? 1 : 0;
     const xy = ({ x, y }: Point2D) => `${x.toFixed(2)} ${y.toFixed(2)}`;
+    const outline: readonly Segment[] = right ? [[start, corner], [corner, end]] : [[start, middle], [middle, end]];
     return {
       path: right ? `M ${xy(start)} L ${xy(corner)} L ${xy(end)}` : `M ${xy(start)} A ${size.toFixed(2)} ${size.toFixed(2)} 0 0 ${sweep} ${xy(end)}`,
       tip: right ? corner : middle,
       heading: headingOf(bisector.x, bisector.y),
-      outline: right ? [[start, corner], [corner, end]] : [[start, middle], [middle, end]],
+      outline,
     };
   });
 
   const obstacles: readonly Segment[] = [
     ...sides.map(({ start, end }): Segment => [start, end]),
-    ...marks.flatMap(({ outline }) => outline as Segment[]),
+    ...marks.flatMap(({ outline }) => outline),
     ...rings.flatMap(({ x, y, r }) => {
       const on = (i: number) => ({ x: x + r * Math.cos((i * 2 * Math.PI) / CIRCLE_SIDES), y: y + r * Math.sin((i * 2 * Math.PI) / CIRCLE_SIDES) });
       return Array.from({ length: CIRCLE_SIDES }, (_, i): Segment => [on(i), on(i + 1)]);
@@ -85,7 +86,11 @@ function layoutAt({ data, hasTitle, latex, width, height }: LayoutInput, labelSi
   const segmentLabels = segments.flatMap(({ from, to, label }) => {
     if (!label) return [];
     const [a, b] = [at(from), at(to)];
-    const middle = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+    // Giữa đoạn đã có điểm khác thì nhãn dịch dọc đoạn, để không bị đọc nhầm thành tên điểm.
+    const spotAt = (part: number) => ({ x: a.x + (b.x - a.x) * part, y: a.y + (b.y - a.y) * part });
+    const nearest = (spot: Point2D) => Math.min(...spots.map((other) => Math.hypot(other.x - spot.x, other.y - spot.y)));
+    const candidates = [0.5, 0.38, 0.62, 0.28, 0.72].map(spotAt);
+    const middle = candidates.find((spot) => nearest(spot) > labelSize * 1.6) ?? candidates[0];
     const normal = { x: a.y - b.y, y: b.x - a.x };
     const side = normal.x * (middle.x - center.x) + normal.y * (middle.y - center.y) >= 0 ? 1 : -1;
     return [place(label, middle, 5, headingOf(normal.x * side, normal.y * side))];
