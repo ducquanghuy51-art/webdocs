@@ -120,7 +120,7 @@ export function MdxCompilerLab({ initialSource }: MdxCompilerLabProps = {}) {
     <div className="flex-1 min-w-0 min-h-0 h-full overflow-hidden">
       <style>{`.sk-compiler-stage .slidekit-deck-container, .sk-compiler-stage [style*="background: black"], .sk-compiler-stage [style*="background-color: rgb(0, 0, 0)"], .sk-compiler-stage .bg-black, .sk-compiler-stage .bg-zinc-950 { background: transparent !important; background-color: transparent !important; }`}</style>
       <StudioCompilerWorkbench
-        title="SlideKit Compiler"
+        title="Biên dịch MDX"
         statusText={
           activeTab === 'nextjs'
             ? 'Next.js Adapter'

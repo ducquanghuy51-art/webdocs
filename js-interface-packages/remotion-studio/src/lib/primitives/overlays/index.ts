@@ -1,5 +1,5 @@
-export {CalloutBox} from './CalloutBox';
-export type {CalloutBoxProps, CalloutBoxVariant} from './CalloutBox';
+export {VideoCallout} from './VideoCallout';
+export type {VideoCalloutProps, VideoCalloutVariant} from './VideoCallout';
 export {TitleCard} from './TitleCard';
 export type {
   TitleCardMotionPreset,
@@ -7,10 +7,9 @@ export type {
   TitleCardVariant,
 } from './TitleCard';
 export {
+  CALLOUT_TONE_LABELS,
   CalloutToneIcon,
-  resolveCalloutToneStyle,
-  type CalloutTone,
-  type ResolvedCalloutTone,
+  type CalloutToneIconProps,
 } from './calloutTone';
 export {SectionHeader} from './SectionHeader';
 export type {SectionHeaderProps} from './SectionHeader';

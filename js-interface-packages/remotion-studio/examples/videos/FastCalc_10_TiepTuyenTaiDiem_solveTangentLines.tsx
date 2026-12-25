@@ -36,7 +36,7 @@ const TangentAtPointScene: React.FC = () => {
   return (
     <SplitFrame
       ratio={[1.25, 1]}
-      left={
+      primary={
         <Fade inFrames={10}>
           <CalcCoordinatePlane
             targets={[{fn: data.f, fromX: -2.3, toX: 2.6}]}
@@ -68,7 +68,7 @@ const TangentAtPointScene: React.FC = () => {
           </CalcCoordinatePlane>
         </Fade>
       }
-      right={
+      secondary={
         <div style={{display: 'flex', flexDirection: 'column', gap: 20, paddingRight: 24}}>
           <Latex latex="y = x^3 - 3x + 1" mathStyle="display" fontSize={36} color={theme.colors.textPrimary} />
           <div style={{padding: '16px 20px', borderRadius: 14, border: `1px solid ${theme.colors.border}`, background: theme.colors.surface}}>

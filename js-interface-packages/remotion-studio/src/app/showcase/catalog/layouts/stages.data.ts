@@ -63,7 +63,7 @@ export const Example = () => (
   <VideoStageLayout safeArea="social-vertical" showSafeGuides>
     <AuroraMeshBackdrop />
     <VideoSafeAreaBox>
-      <SplitFrame left={<div>Visual</div>} right={<div>Auto portrait stack</div>} />
+      <SplitFrame primary={<div>Visual</div>} secondary={<div>Auto portrait stack</div>} />
     </VideoSafeAreaBox>
   </VideoStageLayout>
 );`,
@@ -209,7 +209,7 @@ export const Example = () => (
     width: 1920,
     height: 1080,
     loadDemo: () => demos().then((m) => m.VideoYoutubeStageDemo),
-    usageCode: `<VideoYoutubeStage platform="youtube-16x9">\n  <SplitFrame left={<div />} right={<div />} />\n</VideoYoutubeStage>`,
+    usageCode: `<VideoYoutubeStage platform="youtube-16x9">\n  <SplitFrame primary={<div />} secondary={<div />} />\n</VideoYoutubeStage>`,
     props: [{name: 'platform', type: "'youtube-16x9' | 'facebook-video-16x9'", defaultValue: "'youtube-16x9'", description: 'Target landscape profile.'}],
   },
   {
@@ -226,7 +226,7 @@ export const Example = () => (
     width: 1080,
     height: 1920,
     loadDemo: () => demos().then((m) => m.VideoVerticalShortStageDemo),
-    usageCode: `<VideoVerticalShortStage platform="tiktok-9x16" hookBanner="Hook">\n  <SplitFrame left={<div />} right={<div />} />\n</VideoVerticalShortStage>`,
+    usageCode: `<VideoVerticalShortStage platform="tiktok-9x16" hookBanner="Hook">\n  <SplitFrame primary={<div />} secondary={<div />} />\n</VideoVerticalShortStage>`,
     props: [
       {name: 'platform', type: "'tiktok-9x16' | 'youtube-shorts-9x16' | 'facebook-reels-9x16'", defaultValue: "'tiktok-9x16'", description: 'Target vertical short profile.'},
       {name: 'hookBanner', type: 'React.ReactNode', defaultValue: 'undefined', description: 'Optional top hook pill below safeInsets.top.'},

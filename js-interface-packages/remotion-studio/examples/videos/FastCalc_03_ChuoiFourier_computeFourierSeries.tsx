@@ -29,7 +29,7 @@ const FourierFastCalcScene: React.FC = () => {
   return (
     <SplitFrame
       ratio={[1.25, 1]}
-      left={
+      primary={
         <Fade inFrames={12}>
           <CalcCoordinatePlane
             targets={[{fn: (x) => x, fromX: -Math.PI, toX: Math.PI}, {fn: series.s8, fromX: -Math.PI, toX: Math.PI}]}
@@ -70,7 +70,7 @@ const FourierFastCalcScene: React.FC = () => {
           </CalcCoordinatePlane>
         </Fade>
       }
-      right={
+      secondary={
         <div style={{display: 'flex', flexDirection: 'column', gap: 20, paddingRight: 24}}>
           <div>
             <div style={{color: theme.colors.textSecondary, fontSize: 20, marginBottom: 6}}>Khai triển chuỗi Fourier · fastcalc</div>

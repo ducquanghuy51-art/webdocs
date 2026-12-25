@@ -1,417 +1,219 @@
 import React from 'react';
-import {
-  AbsoluteFill} from 'remotion';
-import {
-  Fade,
-  MaskedRise,
-  type MotionTimingProps,
-  resolveSpacing,
-  resolveTimingFrames,
-  toRgba,
-  useRenderCapabilities,
-  useSafeVideoConfig,
-  useVideoTheme,
-  type VideoThemeDensityMode,
-} from '@lib/core';
-import {
-  GlassSurface,
-} from '@lib/primitives';
-import {
-  useStageContext,
-} from '@lib/video';
+import {AbsoluteFill} from 'remotion';
+import type {SplitLayoutProps} from '@webdocs/domain-visuals/contracts';
+import {toRgba, useSafeVideoConfig} from '@lib/core';
+import {useStageContext} from '../../video/stage/shell/VideoStageLayout';
 import {computeSplitLayoutMetrics} from '../math/layoutMath';
+import {LayoutFit} from '../shell/LayoutFit';
+import {LayoutHeader} from '../shell/LayoutHeader';
+import {LayoutReveal} from '../shell/LayoutReveal';
+import {LayoutSurface, type LayoutSurfaceVariant} from '../shell/LayoutSurface';
+import {insetPadding, useLayoutFrame, type LayoutFrameProps} from '../shell/useLayoutFrame';
 
 export type SplitDividerVariant = 'none' | 'hairline' | 'gradient';
-export type SplitPaneSurface = 'none' | 'subtle' | 'card' | 'glass';
 export type SplitVerticalAlign = 'center' | 'start' | 'stretch';
 export type SplitPaneAlign = 'center' | 'start' | 'end';
 
+/** Tỷ lệ hay dùng, truyền cho `ratio`. */
 export const SPLIT_RATIO_PRESETS = {
-  '50/50': [1, 1] as [number, number],
-  '60/40': [1.5, 1] as [number, number],
-  '70/30': [2.33, 1] as [number, number],
-  golden: [1.618, 1] as [number, number],
-} as const;
+  '50/50': [1, 1],
+  '60/40': [1.5, 1],
+  '70/30': [2.33, 1],
+  golden: [1.618, 1],
+} as const satisfies Record<string, readonly [number, number]>;
 
-export type SplitRatioPreset = keyof typeof SPLIT_RATIO_PRESETS;
-
-export interface SplitFrameProps extends MotionTimingProps {
-  /** Primary visual, diagram, or code pane. */
-  left: React.ReactNode;
-  /** Secondary explanation, derivation, or formula pane. */
-  right: React.ReactNode;
-  /** Optional shared header strip spanning above both panes. */
+export interface SplitFrameProps extends SplitLayoutProps, LayoutFrameProps {
   header?: React.ReactNode;
-  /** Optional shared footer strip spanning below both panes. */
   footer?: React.ReactNode;
-  /** Horizontal flex ratio between `[left, right]` panes (default `[1.3, 1]`). */
-  ratio?: [number, number];
-  /** Named proportional preset from design-001 v2.0 (`'50/50' | '60/40' | '70/30' | 'golden'`). */
-  ratioPreset?: SplitRatioPreset;
-  /** Density multiplier applied to default spacing tokens (`'spacious' | 'standard' | 'dense'`). */
-  density?: VideoThemeDensityMode;
-  /** Optional height ratio when stacked vertically on portrait (`undefined` uses intrinsic height sizing). */
-  portraitRatio?: [number, number];
-  /** Space between panes in pixels (defaults to `64` landscape, `36` portrait). */
-  gap?: number;
-  /** Outer padding in pixels. */
-  padding?: number;
-  /** Explicit stack direction override (`portrait` -> `'column'`, otherwise `'row'`). */
+  /** Tỷ lệ chiều cao khi xếp chồng. Bỏ trống để mỗi vùng cao theo nội dung. */
+  portraitRatio?: readonly [number, number];
+  /** Ép hướng xếp. Mặc định: khổ dọc xếp chồng, khổ khác đặt cạnh nhau. */
   direction?: 'row' | 'column';
-  /** Swaps visual & DOM order (`right` first, `left` second) when stacked vertically on portrait. */
+  /** Khi xếp chồng, đưa `secondary` lên trước. */
   swapOnPortrait?: boolean;
-  /** Visual divider rendered cleanly between the two panes (default `'none'`). */
   divider?: SplitDividerVariant;
-  /** Optional container surface wrapping each pane (default `'none'`). */
-  paneSurface?: SplitPaneSurface;
-  /** Cross-axis alignment across the split row (default `'center'`). */
+  paneSurface?: LayoutSurfaceVariant;
   verticalAlign?: SplitVerticalAlign;
-  /** Horizontal alignment inside the `left` pane (default `'center'`). */
-  leftAlign?: SplitPaneAlign;
-  /** Horizontal alignment inside the `right` pane (default `'start'` in row, `'center'` in column). */
-  rightAlign?: SplitPaneAlign;
-  /** Staggers entrance reveal across panes by `staggerFrames` (default `false`). */
-  animatePanes?: boolean;
-  /** Delay stagger in frames between first and second pane when `animatePanes` is enabled (default `8`). */
+  primaryAlign?: SplitPaneAlign;
+  secondaryAlign?: SplitPaneAlign;
   staggerFrames?: number;
-  /** Adds `StageContext.safeInsets` to outer padding (default `false`). */
-  respectSafeArea?: boolean;
-  /** Optional accent tint for gradient dividers and elevated borders. */
-  accentColor?: string;
-  style?: React.CSSProperties;
 }
 
-const mapFlexAlign = (align: SplitPaneAlign | SplitVerticalAlign): string => {
-  if (align === 'start') return 'flex-start';
-  if (align === 'end') return 'flex-end';
-  if (align === 'stretch') return 'stretch';
-  return 'center';
-};
+const FLEX = {center: 'center', start: 'flex-start', end: 'flex-end', stretch: 'stretch'} as const;
 
+/** Hai vùng cạnh nhau; khổ dọc xếp chồng. */
 export const SplitFrame: React.FC<SplitFrameProps> = ({
-  left,
-  right,
+  primary,
+  secondary,
+  ratio = [1.3, 1],
+  gap,
   header,
   footer,
-  ratio = [1.3, 1],
-  ratioPreset,
-  density = 'standard',
   portraitRatio,
-  gap,
-  padding,
   direction,
   swapOnPortrait = false,
   divider = 'none',
   paneSurface = 'none',
   verticalAlign = 'center',
-  leftAlign = 'center',
-  rightAlign,
-  animatePanes = false,
-  staggerFrames = 3,
-  delayFrames,
-  delaySec,
-  durationFrames,
-  durationSec,
+  primaryAlign = 'center',
+  secondaryAlign = 'start',
+  density,
+  padding,
   respectSafeArea,
-  accentColor,
+  delayFrames = 0,
+  durationFrames = 18,
+  staggerFrames = 6,
+  animate = false,
+  className,
   style,
 }) => {
-  const theme = useVideoTheme();
-  const {fps, isStatic} = useSafeVideoConfig();
-  const {reducedMotion} = useRenderCapabilities();
-  const shouldAnimatePanes = animatePanes && !reducedMotion;
-  const stage = useStageContext();
-  const effectiveRespectSafeArea = respectSafeArea ?? stage.safeArea !== 'none';
-  const effectiveRatio: [number, number] = ratioPreset
-    ? [...SPLIT_RATIO_PRESETS[ratioPreset]] as [number, number]
-    : ratio;
-  const effectiveGap =
-    gap ??
-    resolveSpacing(
-      theme,
-      stage.isPortrait ? 32 : 48,
-      density,
-      stage.scaleFrom1080p,
-    );
+  const {isStatic} = useSafeVideoConfig();
+  const frame = useLayoutFrame(useStageContext(), {density, padding, respectSafeArea, animate});
+  const {theme, stage, type, space, insets} = frame;
 
   const metrics = computeSplitLayoutMetrics({
     width: stage.width,
     height: stage.height,
     orientation: stage.orientation,
-    safeInsets: stage.safeInsets,
-    ratio: effectiveRatio,
+    safeInsets: insets,
+    respectSafeArea: true,
+    ratio,
     portraitRatio,
     direction,
     swapOnPortrait,
-    respectSafeArea: effectiveRespectSafeArea,
-    gap: effectiveGap,
-    padding,
-    panelPadding: theme.spacing[24],
+    gap: space(gap ?? (stage.isPortrait ? 32 : 48)),
+    padding: 0,
   });
+  const {isHorizontal, paneOrder} = metrics;
+  const panes = {
+    primary: {node: primary, align: primaryAlign, flex: metrics.primaryFlex},
+    secondary: {
+      node: secondary,
+      align: secondaryAlign,
+      flex: metrics.secondaryFlex,
+    },
+  } as const;
+  const fill = isHorizontal && verticalAlign === 'stretch' ? '100%' : undefined;
 
-  const resolvedDelay = resolveTimingFrames({
-    frames: delayFrames,
-    seconds: delaySec,
-    fps,
-    fallbackFrames: 0,
-  });
-  const resolvedDuration = resolveTimingFrames({
-    frames: durationFrames,
-    seconds: durationSec,
-    fps,
-    fallbackFrames: 18,
-  });
-
-  const resolvedRightAlign: SplitPaneAlign =
-    rightAlign ?? (metrics.isHorizontal ? 'start' : 'center');
-  const resolvedAccent = accentColor ?? theme.colors.border;
-
-  const containerStyle: React.CSSProperties = {
-    display: 'flex',
-    flexDirection: 'column',
-    alignItems: 'stretch',
-    justifyContent: header || footer ? 'space-between' : 'center',
-    paddingTop: metrics.padding.top,
-    paddingRight: metrics.padding.right,
-    paddingBottom: metrics.padding.bottom,
-    paddingLeft: metrics.padding.left,
-    gap: header || footer ? Math.round(metrics.gap * 0.55) : 0,
-    fontFamily: theme.fonts.body,
-    boxSizing: 'border-box',
-    ...style,
-  };
-
-  const panesRowStyle: React.CSSProperties = {
-    display: 'flex',
-    flexDirection: metrics.isHorizontal ? 'row' : 'column',
-    flex: header || footer ? '1 1 auto' : '0 1 auto',
-    minHeight: 0,
-    minWidth: 0,
-    width: '100%',
-    alignItems: metrics.isHorizontal ? mapFlexAlign(verticalAlign) : 'stretch',
-    justifyContent: 'center',
-    gap: divider === 'none' ? metrics.gap : Math.round(metrics.gap * 0.5),
-  };
-
-  const wrapPaneContent = (
-    node: React.ReactNode,
-    paneKey: 'left' | 'right',
-    paneAlign: SplitPaneAlign,
-    orderIdx: number
-  ): React.ReactNode => {
-    const flexVal = paneKey === 'left' ? metrics.leftFlex : metrics.rightFlex;
-    const basePaneStyle: React.CSSProperties = {
-      flex: flexVal,
-      display: 'flex',
-      flexDirection: 'column',
-      alignItems: mapFlexAlign(paneAlign),
-      justifyContent: 'center',
-      minWidth: 0,
-      minHeight: 0,
-      width: metrics.isHorizontal ? 'auto' : '100%',
-    };
-
-    let surfaceInner: React.ReactNode = node;
-
-    if (paneSurface === 'glass') {
-      surfaceInner = (
-        <GlassSurface
-          elevation="md"
-          rimLight
-          borderRadius={theme.radius.lg}
-          padding={theme.spacing[24]}
-          borderColor={accentColor ? toRgba(accentColor, 0.28) : undefined}
-          style={{
-            width: '100%',
-            height: verticalAlign === 'stretch' && metrics.isHorizontal ? '100%' : undefined,
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: mapFlexAlign(paneAlign),
-            justifyContent: 'center',
-            boxSizing: 'border-box',
-          }}
-        >
-          {node}
-        </GlassSurface>
-      );
-    } else if (paneSurface === 'card' || paneSurface === 'subtle') {
-      const isCard = paneSurface === 'card';
-      surfaceInner = (
-        <div
-          style={{
-            width: '100%',
-            height: verticalAlign === 'stretch' && metrics.isHorizontal ? '100%' : undefined,
-            borderRadius: theme.radius.lg,
-            backgroundColor: isCard
-              ? theme.colors.surface
-              : theme.colors.surfaceElevated,
-            border: `1px solid ${isCard ? theme.colors.border : theme.colors.borderSubtle}`,
-            boxShadow: isCard ? theme.effects.elevationShadows.sm : undefined,
-            padding: isCard
-              ? theme.spacing[24]
-              : Math.round(theme.spacing[24] * 0.85),
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: mapFlexAlign(paneAlign),
-            justifyContent: 'center',
-            boxSizing: 'border-box',
-          }}
-        >
-          {node}
-        </div>
-      );
-    }
-
-    const animatedInner = shouldAnimatePanes ? (
-      <Fade
-        delayFrames={resolvedDelay + orderIdx * staggerFrames}
-        inFrames={resolvedDuration}
-        style={{width: '100%', display: 'flex', justifyContent: mapFlexAlign(paneAlign)}}
-      >
-        <MaskedRise
-          delayFrames={resolvedDelay + orderIdx * staggerFrames}
-          durationFrames={resolvedDuration}
-          distancePct={24}
-          overflowPadding="0.12em"
-          style={{width: '100%'}}
-        >
-          <div
-            style={{
-              width: '100%',
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: mapFlexAlign(paneAlign),
-              justifyContent: 'center',
-            }}
-          >
-            {surfaceInner}
-          </div>
-        </MaskedRise>
-      </Fade>
-    ) : (
-      surfaceInner
-    );
-
+  const renderPane = (name: 'primary' | 'secondary', index: number) => {
+    const {node, align, flex} = panes[name];
     return (
       <div
-        key={paneKey}
-        data-split-pane={paneKey}
+        key={name}
+        data-split-pane={name}
         data-split-surface={paneSurface}
-        style={basePaneStyle}
-      >
-        {animatedInner}
-      </div>
-    );
-  };
-
-  const renderDivider = (): React.ReactNode => {
-    if (divider === 'none') return null;
-
-    const isGradient = divider === 'gradient';
-    const background = isGradient
-      ? metrics.isHorizontal
-        ? `linear-gradient(180deg, transparent 0%, ${toRgba(resolvedAccent, 0.72)} 50%, transparent 100%)`
-        : `linear-gradient(90deg, transparent 0%, ${toRgba(resolvedAccent, 0.72)} 50%, transparent 100%)`
-      : theme.colors.border;
-
-    return (
-      <div
-        aria-hidden="true"
-        data-split-divider={divider}
-        style={
-          metrics.isHorizontal
-            ? {
-                width: Math.max(1, Math.round(theme.stroke.axis)),
-                alignSelf: 'stretch',
-                minHeight: 80,
-                background,
-                flexShrink: 0,
-              }
-            : {
-                height: Math.max(1, Math.round(theme.stroke.axis)),
-                width: '100%',
-                background,
-                flexShrink: 0,
-              }
-        }
-      />
-    );
-  };
-
-  const firstKey = metrics.paneOrder[0];
-  const secondKey = metrics.paneOrder[1];
-
-  const firstPane = wrapPaneContent(
-    firstKey === 'left' ? left : right,
-    firstKey,
-    firstKey === 'left' ? leftAlign : resolvedRightAlign,
-    0
-  );
-  const secondPane = wrapPaneContent(
-    secondKey === 'left' ? left : right,
-    secondKey,
-    secondKey === 'left' ? leftAlign : resolvedRightAlign,
-    1
-  );
-
-  const innerContent = (
-    <>
-      {header && (
-        <div
-          data-split-header="true"
-          style={{width: '100%', flexShrink: 0}}
-        >
-          {shouldAnimatePanes ? (
-            <Fade delayFrames={resolvedDelay} inFrames={Math.max(10, resolvedDuration - 4)}>
-              {header}
-            </Fade>
-          ) : (
-            header
-          )}
-        </div>
-      )}
-      <div
-        data-split-direction={metrics.isHorizontal ? 'row' : 'column'}
-        data-split-vertical-sizing={metrics.verticalSizing}
-        data-split-order={metrics.paneOrder.join(',')}
-        style={panesRowStyle}
-      >
-        {firstPane}
-        {renderDivider()}
-        {secondPane}
-      </div>
-      {footer && (
-        <div
-          data-split-footer="true"
-          style={{width: '100%', flexShrink: 0}}
-        >
-          {shouldAnimatePanes ? (
-            <Fade delayFrames={resolvedDelay + staggerFrames} inFrames={Math.max(10, resolvedDuration - 4)}>
-              {footer}
-            </Fade>
-          ) : (
-            footer
-          )}
-        </div>
-      )}
-    </>
-  );
-
-  if (isStatic) {
-    return (
-      <div
         style={{
-          position: 'relative',
-          width: '100%',
-          height: '100%',
-          boxSizing: 'border-box',
-          ...containerStyle,
+          flex,
+          minWidth: 0,
+          minHeight: 0,
+          width: isHorizontal ? 'auto' : '100%',
+          display: 'flex',
+          flexDirection: 'column',
+          justifyContent: 'center',
         }}
       >
-        {innerContent}
+        <LayoutReveal
+          frame={frame}
+          delayFrames={delayFrames + index * staggerFrames}
+          durationFrames={durationFrames}
+          style={{width: '100%', height: fill}}
+        >
+          <LayoutSurface
+            frame={frame}
+            variant={paneSurface}
+            style={{height: fill, alignItems: FLEX[align], justifyContent: 'center'}}
+          >
+            {node}
+          </LayoutSurface>
+        </LayoutReveal>
       </div>
     );
-  }
+  };
 
-  return <AbsoluteFill style={containerStyle}>{innerContent}</AbsoluteFill>;
+  const line = theme.colors.border;
+  const thickness = Math.max(1, theme.stroke.axis);
+  const content = (
+    <LayoutFit
+      frame={frame}
+      gap={space(32)}
+      style={{height: metrics.verticalSizing === 'weighted' ? '100%' : undefined}}
+    >
+      {header ? (
+        <div data-split-header="true" style={{flexShrink: 0}}>
+          <LayoutReveal frame={frame} delayFrames={delayFrames} durationFrames={durationFrames}>
+            <LayoutHeader frame={frame}>{header}</LayoutHeader>
+          </LayoutReveal>
+        </div>
+      ) : null}
+      <div
+        data-split-direction={isHorizontal ? 'row' : 'column'}
+        data-split-vertical-sizing={metrics.verticalSizing}
+        data-split-order={paneOrder.join(',')}
+        style={{
+          flex: metrics.verticalSizing === 'weighted' ? '1 1 0%' : '0 0 auto',
+          minWidth: 0,
+          minHeight: 0,
+          width: '100%',
+          display: 'flex',
+          flexDirection: isHorizontal ? 'row' : 'column',
+          alignItems: isHorizontal ? FLEX[verticalAlign] : 'stretch',
+          justifyContent: 'center',
+          gap: metrics.gap,
+        }}
+      >
+        {renderPane(paneOrder[0], 0)}
+        {divider === 'none' ? null : (
+          <div
+            aria-hidden="true"
+            data-split-divider={divider}
+            style={{
+              flexShrink: 0,
+              alignSelf: 'stretch',
+              [isHorizontal ? 'width' : 'height']: thickness,
+              background:
+                divider === 'gradient'
+                  ? `linear-gradient(${isHorizontal ? 180 : 90}deg, ${toRgba(line, 0)}, ${line}, ${toRgba(line, 0)})`
+                  : line,
+            }}
+          />
+        )}
+        {renderPane(paneOrder[1], 1)}
+      </div>
+      {footer ? (
+        <div
+          data-split-footer="true"
+          style={{flexShrink: 0, fontSize: type.caption, color: theme.colors.textSecondary}}
+        >
+          <LayoutReveal
+            frame={frame}
+            delayFrames={delayFrames + 2 * staggerFrames}
+            durationFrames={durationFrames}
+          >
+            {footer}
+          </LayoutReveal>
+        </div>
+      ) : null}
+    </LayoutFit>
+  );
+
+  const box: React.CSSProperties = {
+    boxSizing: 'border-box',
+    display: 'flex',
+    flexDirection: 'column',
+    ...insetPadding(metrics.padding),
+    fontFamily: theme.fonts.body,
+    fontSize: type.body,
+    lineHeight: theme.lineHeights.body,
+    color: theme.colors.textPrimary,
+    ...style,
+  };
+  return isStatic ? (
+    <div className={className} style={{position: 'relative', width: '100%', height: '100%', ...box}}>
+      {content}
+    </div>
+  ) : (
+    <AbsoluteFill className={className} style={box}>
+      {content}
+    </AbsoluteFill>
+  );
 };

@@ -50,7 +50,15 @@ describe('Danh mục Showcase tách theo nhóm', () => {
 
   it('mục template khớp danh sách template của thư viện', () => {
     const items = SHOWCASE_ITEMS.filter((item) => item.libraryId === 'templates');
-    expect(items.map((item) => [item.id, item.name, item.filePath])).toEqual(
+    // Template làm theo hợp đồng nằm trong thư mục mang tên mục đích của nó.
+    const flatPath = (path: string, purpose: string) => path.replace(`/${purpose}/`, '/');
+    expect(
+      items.map((item) => [
+        item.id,
+        item.name,
+        flatPath(item.filePath, item.id.replace('video-template-', '')),
+      ]),
+    ).toEqual(
       VIDEO_TEMPLATE_REGISTRY.map((entry) => [
         `video-template-${entry.purpose}`,
         entry.componentName,

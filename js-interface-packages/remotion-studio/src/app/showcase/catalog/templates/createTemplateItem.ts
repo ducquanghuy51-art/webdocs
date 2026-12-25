@@ -6,6 +6,8 @@ export interface TemplateItemSpec {
   componentName: string;
   order: number;
   loadDemo: RawShowcaseItem['loadDemo'];
+  /** Tài liệu của template làm theo hợp đồng. Bỏ trống với template chưa làm lại. */
+  contract?: Pick<RawShowcaseItem, 'summary' | 'durationInFrames' | 'usageCode' | 'props'>;
 }
 
 export function createTemplateItem({
@@ -13,11 +15,13 @@ export function createTemplateItem({
   componentName,
   order,
   loadDemo,
+  contract,
 }: TemplateItemSpec): RawShowcaseItem {
   const spec = CANONICAL_TEMPLATE_PURPOSES.find((item) => item.id === purpose);
   if (!spec) {
     throw new Error(`Không có mục đích template "${purpose}" trong danh mục chung.`);
   }
+  const folder = contract ? `${spec.group}/${purpose}` : spec.group;
   return {
     id: `video-template-${purpose}`,
     order,
@@ -25,12 +29,13 @@ export function createTemplateItem({
     libraryLabel: 'Video Templates',
     packageName: '@remotion-studio/video-templates',
     name: componentName,
-    filePath: `src/lib/video/templates/${spec.group}/${componentName}.tsx`,
+    filePath: `src/lib/video/templates/${folder}/${componentName}.tsx`,
     summary: `Template ${spec.labelVi} (${spec.group}) tương thích 4 theme chuẩn.`,
     durationInFrames: 90,
     fps: 30,
-    width: 1280,
-    height: 720,
+    width: contract ? 1920 : 1280,
+    height: contract ? 1080 : 720,
+    supportsMultiAspect: Boolean(contract),
     loadDemo,
     usageCode: `<${componentName} />`,
     props: [
@@ -38,5 +43,6 @@ export function createTemplateItem({
       { name: 'subtitle', type: 'string', defaultValue: 'optional', description: 'Phụ đề mô tả.' },
       { name: 'eyebrow', type: 'string', defaultValue: 'optional', description: 'Nhãn dẫn đầu.' },
     ],
+    ...contract,
   };
 }
