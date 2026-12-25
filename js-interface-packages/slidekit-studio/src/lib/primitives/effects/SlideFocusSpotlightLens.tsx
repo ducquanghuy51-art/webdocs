@@ -1,10 +1,11 @@
 'use client';
 
-import { useEffect, useId, useMemo, type ReactNode } from 'react';
+import { useEffect, useMemo, type ReactNode } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { useSlideStep } from '../../core/state/StepContext';
 import { SlideMorphElement } from '../../core/motion/SlideMorphElement';
 import { useSlideTheme } from '../../core/tokens';
+import { withAlpha } from '@webdocs/scene-renderer/theme';
 import type { SpotlightRegion } from './types';
 import { resolveSpotlightCallout } from './utils';
 
@@ -49,7 +50,6 @@ export function SlideFocusSpotlightLens({
   const effectivePrintMode = Boolean(printModeProp ?? contextPrintMode);
   const disableMotion = effectivePrintMode || prefersReducedMotion;
   const theme = useSlideTheme();
-  const maskId = useId();
 
   useEffect(() => {
     if (!stepSync || !isWithinDeck) return;
@@ -123,37 +123,20 @@ export function SlideFocusSpotlightLens({
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 w-full h-full"
             >
-              <defs>
-                <mask id={maskId}>
-                  <rect x="0" y="0" width="100" height="100" fill="white" />
-                  <motion.rect
-                    initial={false}
-                    animate={{
-                      x: callout.clamped.x,
-                      y: callout.clamped.y,
-                      width: callout.clamped.width,
-                      height: callout.clamped.height,
-                    }}
-                    transition={
-                      disableMotion
-                        ? { duration: 0 }
-                        : { type: 'spring', stiffness: 260, damping: 28 }
-                    }
-                    rx="2.4"
-                    ry="3.2"
-                    fill="black"
-                  />
-                </mask>
-              </defs>
-
-              <rect
-                x="0"
-                y="0"
-                width="100"
-                height="100"
-                fill={theme.mode === 'dark' ? '#030508' : '#0F172A'}
+              {/* Màn tối phủ cả hình, chừa lỗ đúng vùng đang soi. */}
+              <motion.path
+                initial={false}
+                animate={{
+                  d: `M 0 0 H 100 V 100 H 0 Z M ${callout.clamped.x} ${callout.clamped.y} h ${callout.clamped.width} v ${callout.clamped.height} h ${-callout.clamped.width} Z`,
+                }}
+                transition={
+                  disableMotion
+                    ? { duration: 0 }
+                    : { type: 'spring', stiffness: 260, damping: 28 }
+                }
+                fillRule="evenodd"
+                fill={theme.colors.scrim}
                 fillOpacity={clampedDim}
-                mask={`url(#${maskId})`}
               />
 
               {/* Crisp Illuminated Aperture Frame */}
@@ -197,7 +180,7 @@ export function SlideFocusSpotlightLens({
                       : callout.calloutSide === 'right'
                         ? 'translate(0%, -50%)'
                         : 'translate(-100%, -50%)',
-                backgroundColor: theme.mode === 'dark' ? 'rgba(12, 16, 26, 0.94)' : 'rgba(255, 255, 255, 0.96)',
+                backgroundColor: withAlpha(theme.colors.surfaceElevated, 0.96),
                 borderColor: theme.colors.accent,
                 borderRadius: '6px',
               }}
