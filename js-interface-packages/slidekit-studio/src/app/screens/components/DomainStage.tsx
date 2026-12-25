@@ -1,7 +1,7 @@
 import { DOMAIN_CATALOG_METADATA } from '@webdocs/domain-visuals/catalog';
 import type { CanonicalShellThemeId } from '@webdocs/studio-shell';
 import { SlideCoreRendererShell } from '../../../lib/domains/shared/slide-shell';
-import { SlideThemeProvider } from '../../../lib/slide/themes';
+import { SlideThemeProvider } from '../../../lib/core/tokens';
 import { renderDiagramPreview } from '../../components/DomainCatalog/DomainCatalogStudio';
 
 export interface DomainStageProps {

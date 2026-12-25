@@ -3,8 +3,8 @@
 import { useMemo, type CSSProperties } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import type { CanonicalThemeId } from '@webdocs/scene-renderer';
-import { useSlideTheme } from '../../../themes';
-import { buildSlideThemeCssVars } from '../../../../core/tokens';
+import { themeCssVars } from '@webdocs/scene-renderer/theme';
+import { SlideThemeProvider, useSlideTheme } from '../../../../core/tokens';
 import { useSlideStep } from '../../../../core/state/StepContext';
 import type { ChemAtomNode, ChemBondEdge } from '../../../../core/types';
 import { BlueprintSpecSheet, FootnoteReferenceBar, type SpecSheetRow } from '../../../../primitives';
@@ -19,7 +19,7 @@ export interface SlideChemistryMolecularTemplateProps {
   readonly moleculeName?: string;
   readonly iupacFormula?: string;
   readonly geometryNote?: string;
-  readonly bohrAtom?: Omit<SlideBohrAtomProps, 'slideStyle'>;
+  readonly bohrAtom?: Omit<SlideBohrAtomProps, 'theme'>;
   readonly atoms?: ChemAtomNode[];
   readonly bonds?: ChemBondEdge[];
   readonly specTitle?: string;
@@ -79,8 +79,8 @@ export function buildSlideChemistryMolecularJsx(props: SlideChemistryMolecularTe
 }
 
 export function SlideChemistryMolecularTemplate(props: SlideChemistryMolecularTemplateProps) {
-  const ctxTheme = useSlideTheme();
-  const activeId = props.theme ?? ctxTheme.id;
+  const theme = useSlideTheme(props.theme);
+  const activeId = theme.id;
   const prefersReduced = Boolean(useReducedMotion());
   const { printMode } = useSlideStep();
   const instant = prefersReduced || printMode;
@@ -90,156 +90,154 @@ export function SlideChemistryMolecularTemplate(props: SlideChemistryMolecularTe
     () => computeMoleculeBondLines(merged.atoms, merged.bonds, 24),
     [merged.atoms, merged.bonds],
   );
-  const isEditorial = activeId === 'editorial';
   const isBlueprint = activeId === 'blueprint';
-  const surfaceKind = activeId === 'editorial' ? 'editorial' : activeId === 'blueprint' ? 'blueprint' : 'kinetic';
-  const cssVars = buildSlideThemeCssVars(activeId) as CSSProperties;
+  const cssVars = themeCssVars(theme) as CSSProperties;
 
   return (
-    <section
-      data-slide-theme={activeId}
-      aria-label={merged.title}
-      style={{ ...cssVars, backgroundColor: 'var(--slide-bg)', color: 'var(--slide-text)' }}
-      className={`w-full h-full relative overflow-hidden flex flex-col justify-between px-[64px] pt-[40px] pb-[34px] ${
-        isBlueprint ? 'blueprint-grid' : ''
-      }`}
-    >
-      <header className="flex flex-col gap-1.5 border-b pb-3.5" style={{ borderColor: 'var(--slide-border)' }}>
-        <div className="flex items-baseline justify-between">
-          <span
-            className="font-sans text-[12px] font-semibold uppercase tracking-[0.18em]"
-            style={{ color: 'var(--slide-accent)' }}
-          >
-            {merged.eyebrow}
-          </span>
-          <span
-            className="font-mono text-[11px] uppercase tracking-[0.14em] tabular-nums"
-            style={{ color: 'var(--slide-muted)' }}
-          >
-            {merged.sectionCode}
-          </span>
-        </div>
-        <h1
-          className={`${isEditorial ? 'font-serif' : 'font-sans'} text-[32px] leading-[1.16] tracking-[-0.02em] font-semibold`}
-          style={{ color: 'var(--slide-text)', textWrap: 'balance' }}
-        >
-          {merged.title}
-        </h1>
-      </header>
-
-      <div className="grid grid-cols-12 gap-7 items-center flex-1 py-4">
-        <motion.div
-          initial={instant ? false : { opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: instant ? 0 : 0.5, ease: [0.22, 1, 0.36, 1] }}
-          className="col-span-6 border p-5 flex flex-col gap-3"
-          style={{ backgroundColor: 'var(--slide-surface)', borderColor: 'var(--slide-border)' }}
-        >
-          <div
-            className="flex items-baseline justify-between border-b pb-2.5"
-            style={{ borderColor: 'var(--slide-border)' }}
-          >
+    <SlideThemeProvider theme={activeId}>
+      <section
+        data-slide-theme={activeId}
+        aria-label={merged.title}
+        style={{ ...cssVars, backgroundColor: 'var(--theme-background)', color: 'var(--theme-text-primary)', fontFamily: 'var(--theme-font-body)' }}
+        className={`w-full h-full relative overflow-hidden flex flex-col justify-between px-[64px] pt-[40px] pb-[34px] ${
+          isBlueprint ? 'blueprint-grid' : ''
+        }`}
+      >
+        <header className="flex flex-col gap-1.5 border-b pb-3.5" style={{ borderColor: 'var(--theme-border)' }}>
+          <div className="flex items-baseline justify-between">
             <span
-              className={`${isEditorial ? 'font-serif' : 'font-sans'} text-[18px] font-semibold`}
-              style={{ color: 'var(--slide-text)' }}
+              className="font-sans text-[12px] font-semibold uppercase tracking-[0.18em]"
+              style={{ color: 'var(--theme-accent)' }}
             >
-              {merged.moleculeName}
+              {merged.eyebrow}
             </span>
-            <span className="font-mono text-[12px] font-semibold" style={{ color: 'var(--slide-accent)' }}>
-              {merged.iupacFormula}
+            <span
+              className="font-mono text-[11px] uppercase tracking-[0.14em] tabular-nums"
+              style={{ color: 'var(--theme-text-secondary)' }}
+            >
+              {merged.sectionCode}
             </span>
           </div>
+          <h1
+            className="font-display text-[32px] leading-[1.16] tracking-[-0.02em] font-semibold"
+            style={{ color: 'var(--theme-text-primary)', textWrap: 'balance' }}
+          >
+            {merged.title}
+          </h1>
+        </header>
 
-          {props.bohrAtom ? (
-            <SlideBohrAtom slideStyle={ctxTheme.legacyStyle} {...props.bohrAtom} />
-          ) : (
-            <svg viewBox="0 0 460 270" className="w-full h-auto overflow-visible" role="img" aria-label={`Cấu trúc phân tử ${merged.moleculeName}`}>
-              {bondLines.map((bond) => (
-                <g key={bond.id}>
-                  {bond.segments.map((seg, sIdx) => (
-                    <line
-                      key={`${bond.id}-${sIdx}`}
-                      x1={seg.x1}
-                      y1={seg.y1}
-                      x2={seg.x2}
-                      y2={seg.y2}
-                      stroke="var(--slide-muted)"
-                      strokeWidth="2.6"
-                      strokeLinecap="round"
-                      strokeDasharray={bond.dashed ? '5 4' : undefined}
-                    />
-                  ))}
-                  {bond.label && (
-                    <text x={bond.labelX} y={bond.labelY} textAnchor="middle" fill="var(--slide-muted)" fontSize="10.5" fontFamily="JetBrains Mono, monospace">
-                      {bond.label}
-                    </text>
-                  )}
-                </g>
-              ))}
-              {merged.atoms.map((atom) => {
-                const stroke = atom.highlight ? '#9F1239' : 'var(--slide-accent)';
-                const fill = 'var(--slide-bg)';
-                return (
-                  <g key={atom.id}>
-                    <circle cx={atom.x} cy={atom.y} r="23" fill={fill} stroke={stroke} strokeWidth="2.2" />
-                    <text x={atom.x} y={atom.y + 5} textAnchor="middle" fill="var(--slide-text)" fontSize="13.5" fontWeight="700" fontFamily="JetBrains Mono, monospace">
-                      {atom.element}
-                    </text>
-                    {atom.polarity && (
-                      <text
-                        x={atom.x + 22}
-                        y={atom.y - 18}
-                        fill={atom.polarity === 'delta-' ? '#9F1239' : 'var(--slide-accent)'}
-                        fontSize="12"
-                        fontWeight="700"
-                        fontFamily="JetBrains Mono, monospace"
-                      >
-                        {atom.polarity === 'delta-' ? 'δ−' : 'δ+'}
+        <div className="grid grid-cols-12 gap-7 items-center flex-1 py-4">
+          <motion.div
+            initial={instant ? false : { opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: instant ? 0 : 0.5, ease: [0.22, 1, 0.36, 1] }}
+            className="col-span-6 border p-5 flex flex-col gap-3"
+            style={{ backgroundColor: 'var(--theme-surface)', borderColor: 'var(--theme-border)' }}
+          >
+            <div
+              className="flex items-baseline justify-between border-b pb-2.5"
+              style={{ borderColor: 'var(--theme-border)' }}
+            >
+              <span
+                className="font-display text-[18px] font-semibold"
+                style={{ color: 'var(--theme-text-primary)' }}
+              >
+                {merged.moleculeName}
+              </span>
+              <span className="font-mono text-[12px] font-semibold" style={{ color: 'var(--theme-accent)' }}>
+                {merged.iupacFormula}
+              </span>
+            </div>
+
+            {props.bohrAtom ? (
+              <SlideBohrAtom theme={activeId} {...props.bohrAtom} />
+            ) : (
+              <svg viewBox="0 0 460 270" className="w-full h-auto overflow-visible" role="img" aria-label={`Cấu trúc phân tử ${merged.moleculeName}`}>
+                {bondLines.map((bond) => (
+                  <g key={bond.id}>
+                    {bond.segments.map((seg, sIdx) => (
+                      <line
+                        key={`${bond.id}-${sIdx}`}
+                        x1={seg.x1}
+                        y1={seg.y1}
+                        x2={seg.x2}
+                        y2={seg.y2}
+                        stroke="var(--theme-text-secondary)"
+                        strokeWidth="2.6"
+                        strokeLinecap="round"
+                        strokeDasharray={bond.dashed ? '5 4' : undefined}
+                      />
+                    ))}
+                    {bond.label && (
+                      <text x={bond.labelX} y={bond.labelY} textAnchor="middle" fill="var(--theme-text-secondary)" fontSize="10.5" fontFamily="var(--theme-font-mono)">
+                        {bond.label}
                       </text>
                     )}
                   </g>
-                );
-              })}
-            </svg>
-          )}
+                ))}
+                {merged.atoms.map((atom) => {
+                  const stroke = atom.highlight ? '#9F1239' : 'var(--theme-accent)';
+                  const fill = 'var(--theme-background)';
+                  return (
+                    <g key={atom.id}>
+                      <circle cx={atom.x} cy={atom.y} r="23" fill={fill} stroke={stroke} strokeWidth="2.2" />
+                      <text x={atom.x} y={atom.y + 5} textAnchor="middle" fill="var(--theme-text-primary)" fontSize="13.5" fontWeight="700" fontFamily="var(--theme-font-mono)">
+                        {atom.element}
+                      </text>
+                      {atom.polarity && (
+                        <text
+                          x={atom.x + 22}
+                          y={atom.y - 18}
+                          fill={atom.polarity === 'delta-' ? '#9F1239' : 'var(--theme-accent)'}
+                          fontSize="12"
+                          fontWeight="700"
+                          fontFamily="var(--theme-font-mono)"
+                        >
+                          {atom.polarity === 'delta-' ? 'δ−' : 'δ+'}
+                        </text>
+                      )}
+                    </g>
+                  );
+                })}
+              </svg>
+            )}
 
-          <p
-            className="font-mono text-[11.5px] border-t pt-2.5"
-            style={{ borderColor: 'var(--slide-border)', color: 'var(--slide-muted)' }}
-          >
-            {merged.geometryNote}
-          </p>
-        </motion.div>
-
-        <motion.div
-          initial={instant ? false : { opacity: 0, x: 14 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: instant ? 0 : 0.52, delay: instant ? 0 : 0.12, ease: [0.22, 1, 0.36, 1] }}
-          className="col-span-6 flex flex-col gap-4"
-        >
-          <BlueprintSpecSheet
-            title={merged.specTitle}
-            drawingCode={merged.sectionCode}
-            revision="IUPAC"
-            dimensionLabel={merged.iupacFormula}
-            rows={merged.specRows}
-            surface={surfaceKind}
-            printMode={printMode}
-          />
-
-          <div className="border-t pt-3" style={{ borderColor: 'var(--slide-border)' }}>
-            <p className="font-sans text-[13.5px] leading-[1.6]" style={{ color: 'var(--slide-muted)' }}>
-              {merged.polaritySummary}
+            <p
+              className="font-mono text-[11.5px] border-t pt-2.5"
+              style={{ borderColor: 'var(--theme-border)', color: 'var(--theme-text-secondary)' }}
+            >
+              {merged.geometryNote}
             </p>
-          </div>
-        </motion.div>
-      </div>
+          </motion.div>
 
-      <FootnoteReferenceBar
-        surface={surfaceKind}
-        sectionTag={merged.sectionTag}
-        references={[{ id: 'ref-1', marker: '[1]', text: merged.sourceCitation }]}
-      />
-    </section>
+          <motion.div
+            initial={instant ? false : { opacity: 0, x: 14 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: instant ? 0 : 0.52, delay: instant ? 0 : 0.12, ease: [0.22, 1, 0.36, 1] }}
+            className="col-span-6 flex flex-col gap-4"
+          >
+            <BlueprintSpecSheet
+              title={merged.specTitle}
+              drawingCode={merged.sectionCode}
+              revision="IUPAC"
+              dimensionLabel={merged.iupacFormula}
+              rows={merged.specRows}
+              printMode={printMode}
+            />
+
+            <div className="border-t pt-3" style={{ borderColor: 'var(--theme-border)' }}>
+              <p className="font-sans text-[13.5px] leading-[1.6]" style={{ color: 'var(--theme-text-secondary)' }}>
+                {merged.polaritySummary}
+              </p>
+            </div>
+          </motion.div>
+        </div>
+
+        <FootnoteReferenceBar
+          sectionTag={merged.sectionTag}
+          references={[{ id: 'ref-1', marker: '[1]', text: merged.sourceCitation }]}
+        />
+      </section>
+    </SlideThemeProvider>
   );
 }

@@ -6,7 +6,7 @@ import {
   type DiscretePMFChartViewProps as BaseDiscretePMFChartViewProps,
 } from '@webdocs/domain-visuals/charts';
 import {
-  resolveSlideDomainTheme,
+  useSlideDomainTheme,
   useSlideDomainProgress,
   type SlideDomainBaseProps,
 } from '../shared/theme';
@@ -14,15 +14,16 @@ import {
 export type SlideDiscretePMFChartProps = Omit<BaseDiscretePMFChartViewProps, 'theme' | 'progress'> & SlideDomainBaseProps;
 
 export const SlideDiscretePMFChart: React.FC<SlideDiscretePMFChartProps> = ({
-  slideStyle,
+  theme,
   animateOnStep,
   step,
   ...rest
 }) => {
   const progress = useSlideDomainProgress(animateOnStep, step);
+  const visualTheme = useSlideDomainTheme(theme);
   return (
     <BaseDiscretePMFChartView
-      theme={resolveSlideDomainTheme(slideStyle)}
+      theme={visualTheme}
       progress={progress}
       {...rest}
     />

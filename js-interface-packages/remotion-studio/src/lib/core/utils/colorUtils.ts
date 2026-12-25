@@ -1,4 +1,4 @@
-import {DARK_THEME, LIGHT_THEME} from '../tokens/tokens';
+import {VIDEO_THEMES} from '../tokens';
 
 const clampByte = (value: number): number =>
   Math.max(0, Math.min(255, Math.round(value)));
@@ -136,8 +136,8 @@ export const getContrastRatio = (fg: string, bg: string): number => {
  */
 export const pickReadableTextColor = (
   bg: string,
-  lightText: string = DARK_THEME.colors.textPrimary,
-  darkText: string = LIGHT_THEME.colors.textPrimary
+  lightText: string = VIDEO_THEMES.modern.colors.textPrimary,
+  darkText: string = VIDEO_THEMES.editorial.colors.textPrimary
 ): string => {
   if (!parseRgbColor(bg)) {
     return lightText;

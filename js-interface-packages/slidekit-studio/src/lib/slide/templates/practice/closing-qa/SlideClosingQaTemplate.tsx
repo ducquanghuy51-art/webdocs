@@ -3,8 +3,8 @@
 import type { CSSProperties } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import type { CanonicalThemeId } from '@webdocs/scene-renderer';
-import { useSlideTheme } from '../../../themes';
-import { buildSlideThemeCssVars } from '../../../../core/tokens';
+import { themeCssVars } from '@webdocs/scene-renderer/theme';
+import { SlideThemeProvider, useSlideTheme } from '../../../../core/tokens';
 import { Step, useSlideStep } from '../../../../core/state/StepContext';
 import type { DiscussionQuestionItem } from '../../../../core/types';
 import { FootnoteReferenceBar } from '../../../../primitives';
@@ -77,8 +77,8 @@ export function buildSlideClosingQaJsx(props: SlideClosingQaTemplateProps): stri
 }
 
 export function SlideClosingQaTemplate(props: SlideClosingQaTemplateProps) {
-  const ctxTheme = useSlideTheme();
-  const activeId = props.theme ?? ctxTheme.id;
+  const theme = useSlideTheme(props.theme);
+  const activeId = theme.id;
   const prefersReduced = Boolean(useReducedMotion());
   const { printMode } = useSlideStep();
   const instant = prefersReduced || printMode;
@@ -86,126 +86,126 @@ export function SlideClosingQaTemplate(props: SlideClosingQaTemplateProps) {
   const merged = { ...slideClosingQaSampleProps, ...props };
   const isEditorial = activeId === 'editorial';
   const isBlueprint = activeId === 'blueprint';
-  const surfaceKind = activeId === 'editorial' ? 'editorial' : activeId === 'blueprint' ? 'blueprint' : 'kinetic';
-  const cssVars = buildSlideThemeCssVars(activeId) as CSSProperties;
+  const cssVars = themeCssVars(theme) as CSSProperties;
 
   return (
-    <section
-      data-slide-theme={activeId}
-      aria-label={merged.eyebrow}
-      style={{ ...cssVars, backgroundColor: 'var(--slide-bg)', color: 'var(--slide-text)' }}
-      className={`w-full h-full relative overflow-hidden flex flex-col justify-between px-[68px] pt-[50px] pb-[36px] ${
-        isBlueprint ? 'blueprint-grid' : ''
-      }`}
-    >
-      <div
-        className="pointer-events-none absolute top-0 left-[68px] right-[68px] h-[3px]"
-        style={{ backgroundColor: 'var(--slide-accent)' }}
-      />
-
-      <header
-        className="flex items-baseline justify-between border-b pb-3.5"
-        style={{ borderColor: 'var(--slide-border)' }}
+    <SlideThemeProvider theme={activeId}>
+      <section
+        data-slide-theme={activeId}
+        aria-label={merged.eyebrow}
+        style={{ ...cssVars, backgroundColor: 'var(--theme-background)', color: 'var(--theme-text-primary)', fontFamily: 'var(--theme-font-body)' }}
+        className={`w-full h-full relative overflow-hidden flex flex-col justify-between px-[68px] pt-[50px] pb-[36px] ${
+          isBlueprint ? 'blueprint-grid' : ''
+        }`}
       >
-        <span
-          className="font-sans text-[12px] font-semibold uppercase tracking-[0.18em]"
-          style={{ color: 'var(--slide-accent)' }}
-        >
-          {merged.eyebrow}
-        </span>
-        <span
-          className="font-mono text-[11px] uppercase tracking-[0.14em] tabular-nums"
-          style={{ color: 'var(--slide-muted)' }}
-        >
-          {merged.sectionCode}
-        </span>
-      </header>
-
-      <div className="grid grid-cols-12 gap-12 items-start flex-1 py-7">
-        <motion.div
-          initial={instant ? false : { opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: instant ? 0 : 0.55, ease: [0.22, 1, 0.36, 1] }}
-          className="col-span-6 flex flex-col justify-between h-full pr-4"
-        >
-          <div className="flex flex-col gap-5">
-            <span
-              className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em]"
-              style={{ color: 'var(--slide-accent)' }}
-            >
-              THÔNG ĐIỆP ĐỌNG LẠI
-            </span>
-            <h1
-              className={`${isEditorial ? 'font-serif' : 'font-sans'} text-[34px] leading-[1.24] tracking-[-0.015em] font-semibold`}
-              style={{ color: 'var(--slide-text)', textWrap: 'balance' }}
-            >
-              “{merged.closingThesis}”
-            </h1>
-            <p className="font-sans text-[15px] leading-[1.62]" style={{ color: 'var(--slide-muted)' }}>
-              {merged.closingNote}
-            </p>
-          </div>
-
-          <div className="pt-5 border-t flex flex-col gap-1" style={{ borderColor: 'var(--slide-border)' }}>
-            <div
-              className={`${isEditorial ? 'font-serif' : 'font-sans'} text-[20px] font-semibold`}
-              style={{ color: 'var(--slide-text)' }}
-            >
-              {merged.speakerName}
-            </div>
-            <div className="font-sans text-[13.5px]" style={{ color: 'var(--slide-muted)' }}>
-              {merged.speakerRole}
-            </div>
-            <div className="font-mono text-[12px] mt-1" style={{ color: 'var(--slide-accent)' }}>
-              {merged.contactInfo}
-            </div>
-          </div>
-        </motion.div>
-
         <div
-          className="col-span-6 border-l pl-10 flex flex-col gap-4"
-          style={{ borderColor: 'var(--slide-border)' }}
+          className="pointer-events-none absolute top-0 left-[68px] right-[68px] h-[3px]"
+          style={{ backgroundColor: 'var(--theme-accent)' }}
+        />
+
+        <header
+          className="flex items-baseline justify-between border-b pb-3.5"
+          style={{ borderColor: 'var(--theme-border)' }}
         >
-          <div
-            className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em]"
-            style={{ color: 'var(--slide-muted)' }}
+          <span
+            className="font-sans text-[12px] font-semibold uppercase tracking-[0.18em]"
+            style={{ color: 'var(--theme-accent)' }}
           >
-            {merged.questionsHeading}
-          </div>
+            {merged.eyebrow}
+          </span>
+          <span
+            className="font-mono text-[11px] uppercase tracking-[0.14em] tabular-nums"
+            style={{ color: 'var(--theme-text-secondary)' }}
+          >
+            {merged.sectionCode}
+          </span>
+        </header>
 
-          <ol className="flex flex-col divide-y border-t" style={{ borderColor: 'var(--slide-border)' }}>
-            {merged.questions.map((item, idx) => (
-              <Step key={item.id} order={idx + 1}>
-                <li className="py-4 flex items-start gap-4" style={{ borderColor: 'var(--slide-border)' }}>
-                  <span
-                    className={`${isEditorial ? 'font-serif' : 'font-mono'} text-[24px] leading-none font-bold tabular-nums w-9 shrink-0 pt-0.5`}
-                    style={{ color: 'var(--slide-accent)' }}
-                  >
-                    {item.index}
-                  </span>
-                  <div className="flex flex-col gap-1.5">
-                    <p
-                      className="font-sans text-[15.5px] leading-[1.48] font-semibold"
-                      style={{ color: 'var(--slide-text)' }}
+        <div className="grid grid-cols-12 gap-12 items-start flex-1 py-7">
+          <motion.div
+            initial={instant ? false : { opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: instant ? 0 : 0.55, ease: [0.22, 1, 0.36, 1] }}
+            className="col-span-6 flex flex-col justify-between h-full pr-4"
+          >
+            <div className="flex flex-col gap-5">
+              <span
+                className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em]"
+                style={{ color: 'var(--theme-accent)' }}
+              >
+                THÔNG ĐIỆP ĐỌNG LẠI
+              </span>
+              <h1
+                className="font-display text-[34px] leading-[1.24] tracking-[-0.015em] font-semibold"
+                style={{ color: 'var(--theme-text-primary)', textWrap: 'balance' }}
+              >
+                “{merged.closingThesis}”
+              </h1>
+              <p className="font-sans text-[15px] leading-[1.62]" style={{ color: 'var(--theme-text-secondary)' }}>
+                {merged.closingNote}
+              </p>
+            </div>
+
+            <div className="pt-5 border-t flex flex-col gap-1" style={{ borderColor: 'var(--theme-border)' }}>
+              <div
+                className="font-display text-[20px] font-semibold"
+                style={{ color: 'var(--theme-text-primary)' }}
+              >
+                {merged.speakerName}
+              </div>
+              <div className="font-sans text-[13.5px]" style={{ color: 'var(--theme-text-secondary)' }}>
+                {merged.speakerRole}
+              </div>
+              <div className="font-mono text-[12px] mt-1" style={{ color: 'var(--theme-accent)' }}>
+                {merged.contactInfo}
+              </div>
+            </div>
+          </motion.div>
+
+          <div
+            className="col-span-6 border-l pl-10 flex flex-col gap-4"
+            style={{ borderColor: 'var(--theme-border)' }}
+          >
+            <div
+              className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em]"
+              style={{ color: 'var(--theme-text-secondary)' }}
+            >
+              {merged.questionsHeading}
+            </div>
+
+            <ol className="flex flex-col divide-y border-t" style={{ borderColor: 'var(--theme-border)' }}>
+              {merged.questions.map((item, idx) => (
+                <Step key={item.id} order={idx + 1}>
+                  <li className="py-4 flex items-start gap-4" style={{ borderColor: 'var(--theme-border)' }}>
+                    <span
+                      className={`${isEditorial ? 'font-display' : 'font-mono'} text-[24px] leading-none font-bold tabular-nums w-9 shrink-0 pt-0.5`}
+                      style={{ color: 'var(--theme-accent)' }}
                     >
-                      {item.question}
-                    </p>
-                    <p className="font-sans text-[13px] leading-[1.5]" style={{ color: 'var(--slide-muted)' }}>
-                      {item.hint}
-                    </p>
-                  </div>
-                </li>
-              </Step>
-            ))}
-          </ol>
+                      {item.index}
+                    </span>
+                    <div className="flex flex-col gap-1.5">
+                      <p
+                        className="font-sans text-[15.5px] leading-[1.48] font-semibold"
+                        style={{ color: 'var(--theme-text-primary)' }}
+                      >
+                        {item.question}
+                      </p>
+                      <p className="font-sans text-[13px] leading-[1.5]" style={{ color: 'var(--theme-text-secondary)' }}>
+                        {item.hint}
+                      </p>
+                    </div>
+                  </li>
+                </Step>
+              ))}
+            </ol>
+          </div>
         </div>
-      </div>
 
-      <FootnoteReferenceBar
-        surface={surfaceKind}
-        sectionTag={merged.sectionTag}
-        references={[{ id: 'ref-1', marker: '[1]', text: merged.referenceText }]}
-      />
-    </section>
+        <FootnoteReferenceBar
+          sectionTag={merged.sectionTag}
+          references={[{ id: 'ref-1', marker: '[1]', text: merged.referenceText }]}
+        />
+      </section>
+    </SlideThemeProvider>
   );
 }

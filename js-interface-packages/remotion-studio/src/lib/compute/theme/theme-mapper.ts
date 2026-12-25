@@ -1,12 +1,9 @@
-import {
-  INTERFACE_TO_FAST_THEME,
-  type InterfaceThemeName,
-} from '@webdocs/scene-renderer';
+import type {VideoTheme} from '@lib/core';
 
-export function resolveVideoUnifiedTheme(mode: 'light' | 'dark'): InterfaceThemeName {
-  return mode === 'light' ? 'remotion-light' : 'remotion-dark';
-}
-
-export function resolveVideoFastThemeId(mode: 'light' | 'dark'): string {
-  return INTERFACE_TO_FAST_THEME[resolveVideoUnifiedTheme(mode)];
+/**
+ * Lựa chọn theme trao cho khung xem của `@webdocs/scene-renderer`: đúng theme của video,
+ * cỡ chữ và nét của phương tiện `video`.
+ */
+export function videoViewTheme({id}: Pick<VideoTheme, 'id'>): object {
+  return {theme: id, medium: 'video'};
 }

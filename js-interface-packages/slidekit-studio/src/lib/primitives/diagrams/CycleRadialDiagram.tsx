@@ -4,9 +4,8 @@ import { useEffect, useMemo } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { useSlideStep } from '../../core/state/StepContext';
 import { SlideMorphElement } from '../../slide/navigation/transitions/SlideMorphElement';
-import { getEffectivePrimitiveTokens } from '../shared/tokens';
+import { useSlideTheme } from '../../core/tokens';
 import type { CycleStageItem } from './types';
-import type { PrimitiveSurface } from '../shared/types';
 import { computeRadialNodes } from './utils';
 import { describeSvgArc, polarToCartesian } from '../shared/utils';
 
@@ -25,8 +24,6 @@ export interface CycleRadialDiagramProps {
   stepSync?: boolean;
   /** Explicit 1-based active stage override. */
   activeStep?: number;
-  /** Visual surface preset (`editorial` | `kinetic` | `blueprint` | `inherit`). Defaults to `'editorial'`. */
-  surface?: PrimitiveSurface;
   /** Optional Magic Move identifier for `SlideMorphElement`. */
   morphId?: string;
   /** Forces full static render for PDF/print export. */
@@ -46,7 +43,6 @@ export function CycleRadialDiagram({
   subtitle,
   stepSync = false,
   activeStep: activeStepProp,
-  surface = 'editorial',
   morphId,
   printMode: printModeProp,
   className = '',
@@ -55,7 +51,7 @@ export function CycleRadialDiagram({
   const prefersReducedMotion = Boolean(useReducedMotion());
   const effectivePrintMode = Boolean(printModeProp ?? contextPrintMode);
   const disableMotion = effectivePrintMode || prefersReducedMotion;
-  const tokens = getEffectivePrimitiveTokens(surface, 'editorial');
+  const theme = useSlideTheme();
 
   useEffect(() => {
     if (!stepSync || !isWithinDeck) return;
@@ -88,13 +84,12 @@ export function CycleRadialDiagram({
     <div
       data-testid="cycle-radial-diagram"
       data-primitive="cycle-radial-diagram"
-      data-surface={tokens.surface}
       style={{
-        backgroundColor: tokens.panelBg,
-        borderColor: tokens.border,
-        color: tokens.inkPrimary,
-        borderRadius: `${tokens.radiusPx}px`,
-        fontFamily: tokens.fontBody,
+        backgroundColor: theme.colors.surface,
+        borderColor: theme.colors.border,
+        color: theme.colors.textPrimary,
+        borderRadius: `${theme.radius.md}px`,
+        fontFamily: theme.fonts.body,
       }}
       className={`w-full border px-4 py-3.5 flex flex-col gap-2 ${className}`}
     >
@@ -103,20 +98,20 @@ export function CycleRadialDiagram({
           <div className="min-w-0">
             {title && (
               <div
-                style={{ color: tokens.inkPrimary }}
+                style={{ color: theme.colors.textPrimary }}
                 className="text-[13.5px] font-semibold tracking-[-0.01em] truncate"
               >
                 {title}
               </div>
             )}
             {subtitle && (
-              <div style={{ color: tokens.inkMuted }} className="text-[11.5px] truncate">
+              <div style={{ color: theme.colors.textSecondary }} className="text-[11.5px] truncate">
                 {subtitle}
               </div>
             )}
           </div>
           <span
-            style={{ color: tokens.inkMuted, fontFamily: tokens.fontMono }}
+            style={{ color: theme.colors.textSecondary, fontFamily: theme.fonts.mono }}
             className="text-[11px] tabular-nums shrink-0"
           >
             {stages.length} pha tuần hoàn
@@ -138,7 +133,7 @@ export function CycleRadialDiagram({
             cy={cy}
             r={orbitR}
             fill="none"
-            stroke={tokens.gridLine}
+            stroke={theme.colors.grid}
             strokeWidth="1"
             strokeDasharray="3 3"
           />
@@ -157,13 +152,13 @@ export function CycleRadialDiagram({
                 <path
                   d={d}
                   fill="none"
-                  stroke={isHighlighted ? tokens.accent : tokens.borderStrong}
+                  stroke={isHighlighted ? theme.colors.accent : theme.colors.borderStrong}
                   strokeWidth={isHighlighted ? 2.2 : 1.5}
                   strokeLinecap="round"
                 />
                 <polygon
                   points="0,-3.5 7,0 0,3.5"
-                  fill={isHighlighted ? tokens.accent : tokens.borderStrong}
+                  fill={isHighlighted ? theme.colors.accent : theme.colors.borderStrong}
                   transform={`translate(${tip.x}, ${tip.y}) rotate(${tangentAngle})`}
                 />
               </g>
@@ -175,15 +170,15 @@ export function CycleRadialDiagram({
             cx={cx}
             cy={cy}
             r={34}
-            fill={tokens.panelElevatedBg}
-            stroke={tokens.borderStrong}
+            fill={theme.colors.surfaceElevated}
+            stroke={theme.colors.borderStrong}
             strokeWidth="1.2"
           />
           <text
             x={cx}
             y={centerSubtitle ? cy - 2 : cy + 4}
             textAnchor="middle"
-            fill={tokens.inkPrimary}
+            fill={theme.colors.textPrimary}
             fontSize="11.5"
             fontWeight="700"
           >
@@ -194,9 +189,9 @@ export function CycleRadialDiagram({
               x={cx}
               y={cy + 12}
               textAnchor="middle"
-              fill={tokens.inkMuted}
+              fill={theme.colors.textSecondary}
               fontSize="9"
-              fontFamily="JetBrains Mono, monospace"
+              fontFamily={theme.fonts.mono}
             >
               {centerSubtitle}
             </text>
@@ -206,7 +201,7 @@ export function CycleRadialDiagram({
           {nodes.map((node, idx) => {
             const stage = stages[idx];
             const isFocused = !hasFocus || effectiveStep - 1 === idx;
-            const color = tokens.seriesPalette[idx % tokens.seriesPalette.length];
+            const color = theme.colors.series[idx % theme.colors.series.length];
 
             return (
               <motion.g
@@ -223,18 +218,18 @@ export function CycleRadialDiagram({
                   cx={node.x}
                   cy={node.y}
                   r={21}
-                  fill={tokens.canvasBg}
-                  stroke={isFocused && hasFocus ? tokens.accent : color}
+                  fill={theme.colors.background}
+                  stroke={isFocused && hasFocus ? theme.colors.accent : color}
                   strokeWidth={isFocused && hasFocus ? 2.2 : 1.8}
                 />
                 <text
                   x={node.x}
                   y={node.y + 4}
                   textAnchor="middle"
-                  fill={isFocused && hasFocus ? tokens.accent : color}
+                  fill={isFocused && hasFocus ? theme.colors.accent : theme.colors.textPrimary}
                   fontSize="11.5"
                   fontWeight="700"
-                  fontFamily="JetBrains Mono, monospace"
+                  fontFamily={theme.fonts.mono}
                 >
                   {String(idx + 1).padStart(2, '0')}
                 </text>
@@ -247,35 +242,35 @@ export function CycleRadialDiagram({
         <div className="flex-1 min-w-0 space-y-2">
           {stages.map((stage, idx) => {
             const isFocused = !hasFocus || effectiveStep - 1 === idx;
-            const color = tokens.seriesPalette[idx % tokens.seriesPalette.length];
+            const color = theme.colors.series[idx % theme.colors.series.length];
             return (
               <div
                 key={stage.id}
                 style={{
-                  borderColor: hasFocus && isFocused ? tokens.accent : tokens.border,
-                  backgroundColor: hasFocus && isFocused ? tokens.accentSoft : 'transparent',
-                  borderRadius: `${Math.max(4, tokens.radiusPx - 2)}px`,
+                  borderColor: hasFocus && isFocused ? theme.colors.accent : theme.colors.border,
+                  backgroundColor: hasFocus && isFocused ? theme.colors.accentSoft : 'transparent',
+                  borderRadius: `${Math.max(4, theme.radius.md - 2)}px`,
                   opacity: isFocused ? 1 : 0.38,
                   transition: 'opacity 180ms ease, background-color 180ms ease',
                 }}
                 className="px-2.5 py-1.5 border flex items-baseline gap-2.5"
               >
                 <span
-                  style={{ color, fontFamily: tokens.fontMono }}
-                  className="text-[11px] font-bold tabular-nums shrink-0"
+                  style={{ borderColor: color, color: theme.colors.textPrimary, fontFamily: theme.fonts.mono }}
+                  className="text-[11px] font-bold tabular-nums shrink-0 border-b-2"
                 >
                   {String(idx + 1).padStart(2, '0')}
                 </span>
                 <div className="min-w-0">
                   <div
-                    style={{ color: tokens.inkPrimary }}
+                    style={{ color: theme.colors.textPrimary }}
                     className="text-[12px] font-semibold truncate"
                   >
                     {stage.label}
                   </div>
                   {stage.detail && (
                     <div
-                      style={{ color: tokens.inkMuted }}
+                      style={{ color: theme.colors.textSecondary }}
                       className="text-[10.5px] truncate"
                     >
                       {stage.detail}

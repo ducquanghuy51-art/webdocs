@@ -6,7 +6,7 @@ import {
   type EnergyProfileViewProps as BaseEnergyProfileViewProps,
 } from '@webdocs/domain-visuals/chemistry';
 import {
-  resolveSlideDomainTheme,
+  useSlideDomainTheme,
   useSlideDomainProgress,
   type SlideDomainBaseProps,
 } from '../shared/theme';
@@ -14,15 +14,16 @@ import {
 export type SlideEnergyProfileProps = Omit<BaseEnergyProfileViewProps, 'theme' | 'progress'> & SlideDomainBaseProps;
 
 export const SlideEnergyProfile: React.FC<SlideEnergyProfileProps> = ({
-  slideStyle,
+  theme,
   animateOnStep,
   step,
   ...rest
 }) => {
   const progress = useSlideDomainProgress(animateOnStep, step);
+  const visualTheme = useSlideDomainTheme(theme);
   return (
     <BaseEnergyProfileView
-      theme={resolveSlideDomainTheme(slideStyle)}
+      theme={visualTheme}
       progress={progress}
       {...rest}
     />

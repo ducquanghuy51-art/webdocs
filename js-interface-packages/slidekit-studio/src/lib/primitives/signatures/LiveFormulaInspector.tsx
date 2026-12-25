@@ -4,9 +4,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { useSlideStep } from '../../core/state/StepContext';
 import { SlideMorphElement } from '../../slide/navigation/transitions/SlideMorphElement';
-import { getEffectivePrimitiveTokens } from '../shared/tokens';
+import { useSlideTheme } from '../../core/tokens';
 import type { FormulaExpressionPart, FormulaTokenTerm } from './types';
-import type { PrimitiveSurface } from '../shared/types';
 import { renderKatexToHtml } from '../shared/utils';
 
 export interface LiveFormulaInspectorProps {
@@ -22,8 +21,6 @@ export interface LiveFormulaInspectorProps {
   stepSync?: boolean;
   /** Explicit 1-based active term override. */
   activeStep?: number;
-  /** Visual surface preset (`editorial` | `kinetic` | `blueprint` | `inherit`). Defaults to `'editorial'`. */
-  surface?: PrimitiveSurface;
   /** Optional Magic Move identifier for `SlideMorphElement`. */
   morphId?: string;
   /** Forces full static render for PDF/print export. */
@@ -43,7 +40,6 @@ export function LiveFormulaInspector({
   equationTag,
   stepSync = false,
   activeStep: activeStepProp,
-  surface = 'editorial',
   morphId,
   printMode: printModeProp,
   className = '',
@@ -52,7 +48,7 @@ export function LiveFormulaInspector({
   const prefersReducedMotion = Boolean(useReducedMotion());
   const effectivePrintMode = Boolean(printModeProp ?? contextPrintMode);
   const disableMotion = effectivePrintMode || prefersReducedMotion;
-  const tokens = getEffectivePrimitiveTokens(surface, 'editorial');
+  const theme = useSlideTheme();
 
   const [hoveredTermId, setHoveredTermId] = useState<string | null>(null);
   const [pinnedTermId, setPinnedTermId] = useState<string | null>(null);
@@ -83,12 +79,12 @@ export function LiveFormulaInspector({
     terms.forEach((term, idx) => {
       const paletteIdx =
         typeof term.colorIndex === 'number'
-          ? Math.abs(term.colorIndex) % tokens.seriesPalette.length
-          : idx % tokens.seriesPalette.length;
-      map.set(term.id, tokens.seriesPalette[paletteIdx]);
+          ? Math.abs(term.colorIndex) % theme.colors.series.length
+          : idx % theme.colors.series.length;
+      map.set(term.id, theme.colors.series[paletteIdx]);
     });
     return map;
-  }, [terms, tokens.seriesPalette]);
+  }, [terms, theme.colors.series]);
 
   const renderedParts = useMemo(
     () =>
@@ -112,14 +108,13 @@ export function LiveFormulaInspector({
     <section
       data-testid="live-formula-inspector"
       data-primitive="live-formula-inspector"
-      data-surface={tokens.surface}
       aria-label={title ?? 'Phân tích công thức trực quan'}
       style={{
-        backgroundColor: tokens.panelBg,
-        borderColor: tokens.border,
-        color: tokens.inkPrimary,
-        borderRadius: `${tokens.radiusPx}px`,
-        fontFamily: tokens.fontBody,
+        backgroundColor: theme.colors.surface,
+        borderColor: theme.colors.border,
+        color: theme.colors.textPrimary,
+        borderRadius: `${theme.radius.md}px`,
+        fontFamily: theme.fonts.body,
       }}
       className={`w-full border px-4 py-3 flex flex-col justify-between gap-2.5 ${className}`}
     >
@@ -129,7 +124,7 @@ export function LiveFormulaInspector({
           <div className="min-w-0">
             {title && (
               <h3
-                style={{ color: tokens.inkPrimary, fontFamily: tokens.fontDisplay }}
+                style={{ color: theme.colors.textPrimary, fontFamily: theme.fonts.display }}
                 className="text-[14px] font-semibold tracking-[-0.01em] truncate"
               >
                 {title}
@@ -137,7 +132,7 @@ export function LiveFormulaInspector({
             )}
           </div>
           <div
-            style={{ color: tokens.inkMuted, fontFamily: tokens.fontMono }}
+            style={{ color: theme.colors.textSecondary, fontFamily: theme.fonts.mono }}
             className="flex items-center gap-2 text-[11px] tabular-nums shrink-0"
           >
             {equationTag && <span>{equationTag}</span>}
@@ -154,9 +149,9 @@ export function LiveFormulaInspector({
       {/* Segmented Interactive KaTeX Display Equation */}
       <div
         style={{
-          backgroundColor: tokens.panelElevatedBg,
-          borderColor: tokens.border,
-          borderRadius: `${Math.max(4, tokens.radiusPx - 2)}px`,
+          backgroundColor: theme.colors.surfaceElevated,
+          borderColor: theme.colors.border,
+          borderRadius: `${Math.max(4, theme.radius.md - 2)}px`,
         }}
         className="border px-3.5 py-2.5 flex flex-wrap items-center justify-center gap-x-1 gap-y-1.5"
       >
@@ -171,9 +166,8 @@ export function LiveFormulaInspector({
               <span
                 key={`frag-${idx}`}
                 style={{
-                  color: tokens.inkPrimary,
-                  opacity: isDimmed ? 0.45 : 1,
-                  transition: 'opacity 180ms ease',
+                  color: isDimmed ? theme.colors.textSecondary : theme.colors.textPrimary,
+                  transition: 'color 180ms ease',
                 }}
                 className="text-[18.5px] leading-none px-0.5 select-none"
                 dangerouslySetInnerHTML={{ __html: part.html }}
@@ -195,15 +189,14 @@ export function LiveFormulaInspector({
                 setPinnedTermId((prev) => (prev === part.termId ? null : (part.termId ?? null)))
               }
               style={{
-                color: termColor ?? tokens.accent,
-                backgroundColor: isHighlighted ? tokens.panelBg : 'transparent',
-                borderColor: isHighlighted ? (termColor ?? tokens.accent) : 'transparent',
-                opacity: isDimmed ? 0.38 : 1,
+                color: isDimmed ? theme.colors.textSecondary : theme.colors.textPrimary,
+                backgroundColor: isHighlighted ? theme.colors.surface : 'transparent',
+                borderColor: isHighlighted ? (termColor ?? theme.colors.accent) : 'transparent',
                 borderRadius: '6px',
                 boxShadow: isHighlighted
-                  ? `0 0 0 1px ${termColor ?? tokens.accent}`
+                  ? `0 0 0 1px ${termColor ?? theme.colors.accent}`
                   : 'none',
-                transition: 'opacity 180ms ease, background-color 180ms ease, box-shadow 180ms ease',
+                transition: 'color 180ms ease, background-color 180ms ease, box-shadow 180ms ease',
               }}
               className="relative px-1.5 py-0.5 border text-[18.5px] leading-none cursor-pointer focus-visible:outline-none"
             >
@@ -211,10 +204,9 @@ export function LiveFormulaInspector({
               <span
                 aria-hidden="true"
                 style={{
-                  backgroundColor: termColor ?? tokens.accent,
-                  opacity: isHighlighted ? 1 : 0.4,
+                  backgroundColor: termColor ?? theme.colors.accent,
                 }}
-                className="absolute left-1.5 right-1.5 bottom-[2px] h-[2px] rounded-full transition-opacity"
+                className="absolute left-1.5 right-1.5 bottom-[2px] h-[2px] rounded-full"
               />
             </button>
           );
@@ -229,7 +221,7 @@ export function LiveFormulaInspector({
         className="grid gap-2.5"
       >
         {terms.map((term, idx) => {
-          const color = termColorMap.get(term.id) ?? tokens.accent;
+          const color = termColorMap.get(term.id) ?? theme.colors.accent;
           const isHighlighted = activeTermId === term.id;
           const isDimmed = Boolean(activeTermId && !isHighlighted);
           const symbolHtml = renderedSymbols[idx]?.html ?? '';
@@ -248,39 +240,40 @@ export function LiveFormulaInspector({
                 setPinnedTermId((prev) => (prev === term.id ? null : term.id))
               }
               initial={disableMotion ? false : { opacity: 0, y: 6 }}
-              animate={{ opacity: isDimmed ? 0.44 : 1, y: 0 }}
+              animate={{ opacity: 1, y: 0 }}
               transition={{
                 duration: disableMotion ? 0 : 0.28,
                 delay: disableMotion ? 0 : idx * 0.04,
               }}
               style={{
-                backgroundColor: isHighlighted ? tokens.panelElevatedBg : tokens.canvasBg,
-                borderColor: isHighlighted ? color : tokens.border,
-                borderRadius: `${Math.max(4, tokens.radiusPx - 2)}px`,
+                color: isDimmed ? theme.colors.textSecondary : theme.colors.textPrimary,
+                backgroundColor: isHighlighted ? theme.colors.surfaceElevated : theme.colors.background,
+                borderColor: isHighlighted ? color : theme.colors.border,
+                borderRadius: `${Math.max(4, theme.radius.md - 2)}px`,
               }}
               className="border px-2.5 py-2 text-left flex flex-col gap-1 transition-colors cursor-pointer focus-visible:outline-none"
             >
               <div className="flex items-center justify-between gap-2">
                 <span
-                  style={{ color }}
-                  className="text-[13px] font-semibold leading-none"
+                  style={{ borderColor: color }}
+                  className="text-[13px] font-semibold leading-none pb-1 border-b-2"
                   dangerouslySetInnerHTML={{ __html: symbolHtml }}
                 />
                 <span
-                  style={{ color: tokens.inkMuted, fontFamily: tokens.fontMono }}
+                  style={{ color: theme.colors.textSecondary, fontFamily: theme.fonts.mono }}
                   className="text-[9.5px] tabular-nums"
                 >
                   0{idx + 1}
                 </span>
               </div>
               <div
-                style={{ color: tokens.inkPrimary }}
+                style={{ color: isDimmed ? theme.colors.textSecondary : theme.colors.textPrimary }}
                 className="text-[11px] font-semibold leading-tight"
               >
                 {term.label}
               </div>
               <p
-                style={{ color: tokens.inkSecondary }}
+                style={{ color: theme.colors.textSecondary }}
                 className="text-[10px] leading-[1.36]"
               >
                 {term.description}

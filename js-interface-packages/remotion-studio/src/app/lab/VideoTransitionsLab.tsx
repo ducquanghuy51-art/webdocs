@@ -57,7 +57,7 @@ function AcademicSceneSurface({
         style={{
           background: 'linear-gradient(135deg, #faf7f2 0%, #f1ece2 100%)',
           color: '#1c1917',
-          fontFamily: '"Playfair Display", "EB Garamond", "Times New Roman", serif',
+          fontFamily: '"EB Garamond", Georgia, serif',
         }}
       >
         {!compact && (

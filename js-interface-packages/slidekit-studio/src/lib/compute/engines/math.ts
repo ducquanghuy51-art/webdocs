@@ -13,14 +13,15 @@ import { createCategorical, createRaw, statMean, statMedian, statStdDev } from '
 import { axesLayer as statsAxesLayer, buildScene as buildStatsScene, chartLayer as statsChartLayer, fitViewport as fitStatsViewport } from 'faststats/ir';
 import { renderSvg as renderStatsSvg } from 'faststats/svg';
 import type { AlgorithmTraceFrame } from '../../core/types';
-import { getSlideFastThemeSpec, resolveFastThemeId, type SlideComputeStyleId } from '../theme/theme-mapper';
+import type { CanonicalThemeId } from '@webdocs/scene-renderer/theme';
+import { getSlideFastThemeSpec, resolveFastThemeId } from '../theme/theme-mapper';
 export interface FastCalcPlotOptions {
   expression: string;
   width?: number;
   height?: number;
   bounds?: { xMin: number; xMax: number; yMin: number; yMax: number };
   integralRange?: [number, number];
-  style?: SlideComputeStyleId;
+  theme?: CanonicalThemeId;
   includeBackground?: boolean;
 }
 
@@ -37,7 +38,7 @@ export function computeFastCalcPlot(options: FastCalcPlotOptions): FastCalcPlotO
   const integralValue = options.integralRange
     ? computeIntegral(fn, { range: options.integralRange }).value
     : null;
-  const theme = resolveFastThemeId(options.style ?? 'academic-editorial');
+  const theme = resolveFastThemeId(options.theme);
   const rawBounds = options.bounds ?? { xMin: -3, xMax: 4, yMin: -4, yMax: 4 };
   const table = computeValueTable(fn, {
     range: [rawBounds.xMin, rawBounds.xMax],
@@ -121,12 +122,12 @@ export function computeFastCalcIntegralVisual(options: {
   preset: IntegralVisualPreset;
   width?: number;
   height?: number;
-  style?: SlideComputeStyleId;
+  theme?: CanonicalThemeId;
 }): { scene: SceneIR; svg: string } {
   const width = options.width ?? 480;
   const height = options.height ?? 300;
-  const theme = resolveFastThemeId(options.style ?? 'academic-editorial');
-  const spec = getSlideFastThemeSpec(options.style ?? 'academic-editorial');
+  const theme = resolveFastThemeId(options.theme);
+  const spec = getSlideFastThemeSpec(options.theme);
 
   if (options.preset === 'riemann-rectangles') {
     const fn = createFunction('0.4 * x^2 + 0.8');
@@ -248,7 +249,7 @@ export interface FastGeoTheoremOptions {
   stepIndex?: number;
   width?: number;
   height?: number;
-  style?: SlideComputeStyleId;
+  theme?: CanonicalThemeId;
   includeBackground?: boolean;
 }
 
@@ -277,7 +278,7 @@ export function computeFastGeoFigure(options: FastGeoTheoremOptions = {}): FastG
 
   const width = options.width ?? 420;
   const height = options.height ?? 280;
-  const theme = resolveFastThemeId(options.style ?? 'academic-editorial');
+  const theme = resolveFastThemeId(options.theme);
   const bounds = { x: [-1.5, 7.5] as const, y: [-2.2, 5.5] as const };
   const vp = fitGeoViewport(bounds, { width, height, padding: 24, grid: false });
   const layer = geoShapeLayer(entities as Parameters<typeof geoShapeLayer>[0], theme);
@@ -314,7 +315,7 @@ export function computeFastGeo3dCube(options: {
   height?: number;
   yaw?: number;
   pitch?: number;
-  style?: SlideComputeStyleId;
+  theme?: CanonicalThemeId;
 } = {}): { scene: SceneIR; svg: string } {
   const projector = createProjector3D({
     yaw: options.yaw ?? 0.6,
@@ -336,7 +337,7 @@ export function computeFastGeo3dCube(options: {
     [4, 5], [5, 6], [6, 7], [7, 4],
     [0, 4], [1, 5], [2, 6], [3, 7],
   ];
-  const theme = resolveFastThemeId(options.style ?? 'academic-editorial');
+  const theme = resolveFastThemeId(options.theme);
   const builder = createSceneBuilder({
     width: options.width ?? 480,
     height: options.height ?? 300,
@@ -367,7 +368,7 @@ export interface FastGraphDijkstraOptions {
   target?: string;
   width?: number;
   height?: number;
-  style?: SlideComputeStyleId;
+  theme?: CanonicalThemeId;
   includeBackground?: boolean;
 }
 
@@ -455,7 +456,7 @@ export function computeFastGraphTrace(options: FastGraphDijkstraOptions = {}): F
     },
   ];
 
-  const theme = resolveFastThemeId(options.style ?? 'academic-editorial');
+  const theme = resolveFastThemeId(options.theme);
   const scene = buildGraphScene(graph, {
     width: options.width ?? 480,
     height: options.height ?? 280,
@@ -479,7 +480,7 @@ export interface FastStatsChartOptions {
   values: number[];
   width?: number;
   height?: number;
-  style?: SlideComputeStyleId;
+  theme?: CanonicalThemeId;
   includeBackground?: boolean;
 }
 
@@ -498,7 +499,7 @@ export function computeFastStatsSummary(options: FastStatsChartOptions): FastSta
   const median = statMedian(raw);
   const sd = statStdDev(raw);
 
-  const theme = resolveFastThemeId(options.style ?? 'academic-editorial');
+  const theme = resolveFastThemeId(options.theme);
   const width = options.width ?? 520;
   const height = options.height ?? 300;
   const cat = createCategorical(

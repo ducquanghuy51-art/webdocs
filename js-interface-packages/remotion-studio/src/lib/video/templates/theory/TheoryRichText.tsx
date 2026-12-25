@@ -66,7 +66,7 @@ export const TheoryRichText: React.FC<TheoryRichTextProps> = ({
   }, [content, displayAllAsMath]);
 
   return (
-    <span style={{fontSize: resolvedSize, color: resolvedColor, lineHeight: theme.typography.lineHeightRatio, ...style}}>
+    <span style={{fontSize: resolvedSize, color: resolvedColor, lineHeight: theme.typography.lineHeights.body, ...style}}>
       {nodes.map((n, idx) => {
         if (n.kind === 'display') {
           return (

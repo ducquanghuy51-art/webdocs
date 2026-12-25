@@ -3,8 +3,7 @@
 import { motion, useReducedMotion } from 'motion/react';
 import { useSlideStep } from '../../core/state/StepContext';
 import { SlideMorphElement } from '../../slide/navigation/transitions/SlideMorphElement';
-import { getEffectivePrimitiveTokens } from '../shared/tokens';
-import type { PrimitiveSurface } from '../shared/types';
+import { useSlideTheme } from '../../core/tokens';
 
 export interface QuotePullBlockProps {
   /** Primary quote text rendered with generous editorial rhythm. */
@@ -15,8 +14,6 @@ export interface QuotePullBlockProps {
   source?: string;
   /** Visual alignment (`'left'` editorial or `'center'` keynote hero). Defaults to `'left'`. */
   align?: 'left' | 'center';
-  /** Visual surface preset (`editorial` | `kinetic` | `blueprint` | `inherit`). Defaults to `'editorial'`. */
-  surface?: PrimitiveSurface;
   /** Optional Magic Move identifier for `SlideMorphElement`. */
   morphId?: string;
   /** Forces static immediate render for PDF/print export. */
@@ -33,7 +30,6 @@ export function QuotePullBlock({
   author,
   source,
   align = 'left',
-  surface = 'editorial',
   morphId,
   printMode: printModeProp,
   className = '',
@@ -42,23 +38,22 @@ export function QuotePullBlock({
   const prefersReducedMotion = Boolean(useReducedMotion());
   const effectivePrintMode = Boolean(printModeProp ?? contextPrintMode);
   const disableMotion = effectivePrintMode || prefersReducedMotion;
-  const tokens = getEffectivePrimitiveTokens(surface, 'editorial');
+  const theme = useSlideTheme();
   const isCentered = align === 'center';
 
   const block = (
     <motion.blockquote
       data-testid="quote-pull-block"
       data-primitive="quote-pull-block"
-      data-surface={tokens.surface}
       initial={disableMotion ? false : { opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: disableMotion ? 0 : 0.45, ease: [0.22, 1, 0.36, 1] }}
       style={{
-        backgroundColor: tokens.panelBg,
-        borderColor: tokens.border,
-        color: tokens.inkPrimary,
-        borderRadius: `${tokens.radiusPx}px`,
-        fontFamily: tokens.fontDisplay,
+        backgroundColor: theme.colors.surface,
+        borderColor: theme.colors.border,
+        color: theme.colors.textPrimary,
+        borderRadius: `${theme.radius.md}px`,
+        fontFamily: theme.fonts.display,
       }}
       className={`w-full border px-6 py-5 flex flex-col justify-between gap-3 ${
         isCentered ? 'items-center text-center' : 'items-start text-left'
@@ -67,13 +62,13 @@ export function QuotePullBlock({
       <div className={`w-full flex flex-col gap-1.5 ${isCentered ? 'items-center' : ''}`}>
         <span
           aria-hidden="true"
-          style={{ color: tokens.accent }}
-          className="text-[44px] leading-[0.72] font-serif select-none opacity-80"
+          style={{ color: theme.colors.accent }}
+          className="text-[44px] leading-[0.72] font-display select-none opacity-80"
         >
           “
         </span>
         <p
-          style={{ color: tokens.inkPrimary, fontFamily: tokens.fontDisplay }}
+          style={{ color: theme.colors.textPrimary, fontFamily: theme.fonts.display }}
           className="text-[18.5px] font-medium leading-[1.48] tracking-[-0.015em]"
         >
           {quote}
@@ -81,20 +76,20 @@ export function QuotePullBlock({
       </div>
 
       <footer
-        style={{ borderColor: tokens.border, fontFamily: tokens.fontBody }}
+        style={{ borderColor: theme.colors.border, fontFamily: theme.fonts.body }}
         className={`w-full pt-2.5 border-t flex items-baseline gap-2.5 ${
           isCentered ? 'justify-center' : 'justify-between'
         }`}
       >
         <cite
-          style={{ color: tokens.inkPrimary }}
+          style={{ color: theme.colors.textPrimary }}
           className="not-italic text-[12.5px] font-semibold"
         >
           — {author}
         </cite>
         {source && (
           <span
-            style={{ color: tokens.inkMuted, fontFamily: tokens.fontMono }}
+            style={{ color: theme.colors.textSecondary, fontFamily: theme.fonts.mono }}
             className="text-[11px] truncate"
           >
             {source}

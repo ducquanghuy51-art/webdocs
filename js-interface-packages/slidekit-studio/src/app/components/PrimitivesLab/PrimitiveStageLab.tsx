@@ -21,16 +21,18 @@ import {
   LiquidGlassPanel,
   MarginaliaLayout,
   MotionBlock,
-  PRIMITIVE_SURFACE_LIST,
+  CANONICAL_THEME_IDS,
   ProgressBenchmarkBar,
   SlideStage,
   StepProvider,
   SumiInkAnnotation,
   TerminalBlock,
-  getEffectivePrimitiveTokens,
+  SlideThemeProvider,
+  resolveSlideTheme,
+  useSlideTheme,
   type AnimationName,
   type PrimitiveRegistryEntry,
-  type ResolvedPrimitiveSurface,
+  type CanonicalThemeId,
 } from '../../../lib';
 import {
   COMPOSITION_SANDBOX_PRESETS,
@@ -44,8 +46,8 @@ import { PrimitiveRenderer } from './PrimitiveRenderer';
 export interface PrimitiveStageLabProps {
   entry: PrimitiveRegistryEntry<any>;
   stageMode: StudioStageMode;
-  surface: ResolvedPrimitiveSurface;
-  onSurfaceChange: (surface: ResolvedPrimitiveSurface) => void;
+  themeId: CanonicalThemeId;
+  onThemeChange: (themeId: CanonicalThemeId) => void;
   datasetPreset: StudioDatasetPresetId;
   onDatasetPresetChange: (preset: StudioDatasetPresetId) => void;
   sandboxId: CompositionSandboxId;
@@ -109,7 +111,7 @@ function SafeGridOverlay({ isDark }: { isDark: boolean }) {
         y={38}
         fill={stroke}
         fontSize="11"
-        fontFamily="JetBrains Mono, monospace"
+        className="font-mono"
         fontWeight="600"
       >
         SAFE AREA 1152×624 · 12-COL · MARGIN 64px
@@ -120,16 +122,14 @@ function SafeGridOverlay({ isDark }: { isDark: boolean }) {
 
 function CompositionSandboxCanvas({
   sandboxId,
-  surface,
   stepSync,
   printMode,
 }: {
   sandboxId: CompositionSandboxId;
-  surface: ResolvedPrimitiveSurface;
   stepSync: boolean;
   printMode: boolean;
 }) {
-  const tokens = getEffectivePrimitiveTokens(surface, 'editorial');
+  const theme = useSlideTheme();
 
   if (sandboxId === 'math-lecture') {
     return (
@@ -143,7 +143,7 @@ function CompositionSandboxCanvas({
               statement={
                 <>
                   Nếu dãy nghiệm thỏa mãn{' '}
-                  <SumiInkAnnotation variant="underline" surface={surface} printMode={printMode}>
+                  <SumiInkAnnotation variant="underline" printMode={printMode}>
                     bất biến năng lượng E(k)
                   </SumiInkAnnotation>{' '}
                   không tăng và bị chặn dưới, thì quá trình lặp hội tụ về điểm dừng ổn định.
@@ -156,7 +156,6 @@ function CompositionSandboxCanvas({
                 'Hội tụ: tổng chuỗi phân kỳ bị chặn suy ra ‖∇f(xₖ)‖ → 0.',
               ]}
               stepSync={stepSync}
-              surface={surface}
               printMode={printMode}
               className="h-full"
             />
@@ -183,7 +182,6 @@ function CompositionSandboxCanvas({
                 },
               ]}
               stepSync={stepSync}
-              surface={surface}
               printMode={printMode}
               className="h-full"
             />
@@ -200,7 +198,6 @@ function CompositionSandboxCanvas({
             benchmark={{ value: 10, label: 'Ngưỡng ε' }}
             showArea
             stepSync={stepSync}
-            surface={surface}
             printMode={printMode}
             className="h-full"
           />
@@ -218,7 +215,6 @@ function CompositionSandboxCanvas({
             { id: 'pk2', label: 'Presentation Primitives', value: 36, unit: 'khối', delta: '+9 Signature', trend: 'up', sparkline: [4, 7, 14, 27, 36, 36] },
             { id: 'pk3', label: 'Thư viện chart ngoài', value: 0, unit: 'deps', delta: '100% SVG', trend: 'up', sparkline: [3, 2, 1, 0, 0, 0] },
           ]}
-          surface={surface}
           printMode={printMode}
         />
         <div className="flex-1 min-h-0 grid grid-cols-12 gap-3.5 items-stretch">
@@ -250,7 +246,6 @@ function CompositionSandboxCanvas({
                 },
               ]}
               stepSync={stepSync}
-              surface={surface}
               printMode={printMode}
               className="h-full"
             />
@@ -267,7 +262,6 @@ function CompositionSandboxCanvas({
                 { id: 's3', label: 'Diag & Media (13)', value: 13 },
               ]}
               stepSync={stepSync}
-              surface={surface}
               printMode={printMode}
               className="flex-1 min-h-0"
             />
@@ -275,10 +269,9 @@ function CompositionSandboxCanvas({
               title="VisionOS Glass Surface"
               meta="WCAG AA · Print Safe"
               shimmer={!printMode}
-              surface={surface}
               printMode={printMode}
             >
-              <p style={{ color: tokens.inkSecondary }} className="text-[11.5px] leading-snug">
+              <p style={{ color: theme.colors.textSecondary }} className="text-[11.5px] leading-snug">
                 Bề mặt kính quang học đa tầng đồng bộ màu nhấn theo từng theme và hạ cấp sạch khi in PDF.
               </p>
             </LiquidGlassPanel>
@@ -305,7 +298,6 @@ function CompositionSandboxCanvas({
                 { id: 'sr4', code: 'B2', parameter: 'Phụ thuộc Runtime', value: '0', unit: 'chart libs', tolerance: 'Pure SVG' },
               ]}
               stepSync={stepSync}
-              surface={surface}
               printMode={printMode}
               className="h-full"
             />
@@ -330,7 +322,6 @@ function CompositionSandboxCanvas({
               ]}
               showSignalPulses
               stepSync={stepSync}
-              surface={surface}
               printMode={printMode}
               className="h-full"
             />
@@ -345,7 +336,6 @@ function CompositionSandboxCanvas({
               { kind: 'success', text: '✓ 28/28 unit tests passed · 36 primitives registered · 0 catalog imports', step: 2 },
             ]}
             stepSync={stepSync}
-            surface={surface}
             printMode={printMode}
           />
         </div>
@@ -381,7 +371,6 @@ function CompositionSandboxCanvas({
                 }
               : undefined
           }
-          surface={surface}
           printMode={printMode}
         />
         <ProgressBenchmarkBar
@@ -394,7 +383,6 @@ function CompositionSandboxCanvas({
             { id: 'a3', label: 'Binary Search O(log n)', value: 18, highlight: true },
           ]}
           stepSync={stepSync}
-          surface={surface}
           printMode={printMode}
           className="flex-1 min-h-0"
         />
@@ -415,7 +403,6 @@ function CompositionSandboxCanvas({
             { id: 'r4', cells: { algo: 'Hash Table', time: 'O(1) avg', space: 'O(n)', score: 92 } },
           ]}
           stepSync={stepSync}
-          surface={surface}
           printMode={printMode}
           className="h-full"
         />
@@ -427,8 +414,8 @@ function CompositionSandboxCanvas({
 export function PrimitiveStageLab({
   entry,
   stageMode,
-  surface,
-  onSurfaceChange,
+  themeId,
+  onThemeChange,
   datasetPreset,
   onDatasetPresetChange,
   sandboxId,
@@ -450,15 +437,14 @@ export function PrimitiveStageLab({
   onToggleSafeGrid,
 }: PrimitiveStageLabProps) {
   const [stageScale, setStageScale] = useState<number>(1);
-  const tokens = getEffectivePrimitiveTokens(surface, entry.recommendedSurfaces[0] ?? 'editorial');
+  const theme = resolveSlideTheme(themeId);
   const activeSandbox =
     COMPOSITION_SANDBOX_PRESETS.find((s) => s.id === sandboxId) ?? COMPOSITION_SANDBOX_PRESETS[0];
 
-  const renderAnimatedSubject = (targetSurface: ResolvedPrimitiveSurface) => {
+  const renderAnimatedSubject = (targetThemeId: CanonicalThemeId) => {
     const content = (
       <PrimitiveRenderer
         entry={entry}
-        surface={targetSurface}
         datasetPreset={datasetPreset}
         propOverrides={propOverrides}
         stepSync={stepSync}
@@ -470,7 +456,7 @@ export function PrimitiveStageLab({
     }
     return (
       <MotionBlock
-        key={`${entry.id}-${pairedAnimation}-${replayTick}-${targetSurface}`}
+        key={`${entry.id}-${pairedAnimation}-${replayTick}-${targetThemeId}`}
         animation={pairedAnimation}
         config={{ playbackRate }}
         className="w-full flex items-center justify-center"
@@ -480,8 +466,8 @@ export function PrimitiveStageLab({
     );
   };
 
-  const renderSingleCanvas = (targetSurface: ResolvedPrimitiveSurface, isTrioCard = false) => {
-    const surfaceTokens = getEffectivePrimitiveTokens(targetSurface, 'editorial');
+  const renderSingleCanvas = (targetThemeId: CanonicalThemeId, isTrioCard = false) => {
+    const targetTheme = resolveSlideTheme(targetThemeId);
     return (
       <StepProvider
         currentStep={printMode ? totalSteps : currentStep}
@@ -490,58 +476,58 @@ export function PrimitiveStageLab({
         printMode={printMode}
       >
         <section
-          aria-label={`${entry.componentName} — ${surfaceTokens.label}`}
+          aria-label={`${entry.componentName} — ${targetTheme.labelVi}`}
           style={{
-            backgroundColor: surfaceTokens.canvasBg,
-            color: surfaceTokens.inkPrimary,
-            fontFamily: surfaceTokens.fontBody,
+            backgroundColor: targetTheme.colors.background,
+            color: targetTheme.colors.textPrimary,
+            fontFamily: targetTheme.fonts.body,
             backgroundImage:
-              targetSurface === 'blueprint'
-                ? `linear-gradient(to right, ${surfaceTokens.gridLine} 1px, transparent 1px), linear-gradient(to bottom, ${surfaceTokens.gridLine} 1px, transparent 1px)`
+              targetThemeId === 'blueprint'
+                ? `linear-gradient(to right, ${targetTheme.colors.grid} 1px, transparent 1px), linear-gradient(to bottom, ${targetTheme.colors.grid} 1px, transparent 1px)`
                 : undefined,
-            backgroundSize: targetSurface === 'blueprint' ? '32px 32px' : undefined,
+            backgroundSize: targetThemeId === 'blueprint' ? '32px 32px' : undefined,
           }}
           className="relative w-full h-full px-12 py-9 flex flex-col justify-between gap-4 overflow-hidden"
         >
-          {showSafeGrid && !isTrioCard && <SafeGridOverlay isDark={surfaceTokens.isDark} />}
+          {showSafeGrid && !isTrioCard && <SafeGridOverlay isDark={targetTheme.mode === 'dark'} />}
 
           {/* Slide Specimen Header */}
           <header
-            style={{ borderColor: surfaceTokens.border }}
+            style={{ borderColor: targetTheme.colors.border }}
             className="flex items-baseline justify-between gap-4 border-b pb-3 shrink-0"
           >
             <div className="min-w-0">
               <div className="flex items-baseline gap-2.5">
                 <h2
-                  style={{ color: surfaceTokens.inkPrimary, fontFamily: surfaceTokens.fontDisplay }}
+                  style={{ color: targetTheme.colors.textPrimary, fontFamily: targetTheme.fonts.display }}
                   className="text-[22px] font-bold tracking-[-0.02em] truncate"
                 >
                   {entry.title}
                 </h2>
                 <span
-                  style={{ color: surfaceTokens.accent, fontFamily: surfaceTokens.fontMono }}
+                  style={{ color: targetTheme.colors.accent, fontFamily: targetTheme.fonts.mono }}
                   className="text-[12.5px] font-semibold shrink-0"
                 >
                   &lt;{entry.componentName} /&gt;
                 </span>
               </div>
               {!isTrioCard && (
-                <p style={{ color: surfaceTokens.inkMuted }} className="text-[12.5px] mt-0.5 truncate">
+                <p style={{ color: targetTheme.colors.textSecondary }} className="text-[12.5px] mt-0.5 truncate">
                   {entry.summary}
                 </p>
               )}
             </div>
             <div
-              style={{ color: surfaceTokens.inkMuted, fontFamily: surfaceTokens.fontMono }}
+              style={{ color: targetTheme.colors.textSecondary, fontFamily: targetTheme.fonts.mono }}
               className="text-[11.5px] tabular-nums shrink-0"
             >
-              {surfaceTokens.label} · {printMode ? 'Print ALL' : `Step ${currentStep}/${totalSteps}`}
+              {targetTheme.labelVi} · {printMode ? 'Print ALL' : `Step ${currentStep}/${totalSteps}`}
             </div>
           </header>
 
           {/* Centered Specimen Body */}
           <div className="flex-1 min-h-0 flex items-center justify-center overflow-hidden">
-            {renderAnimatedSubject(targetSurface)}
+            <SlideThemeProvider theme={targetThemeId}>{renderAnimatedSubject(targetThemeId)}</SlideThemeProvider>
           </div>
         </section>
       </StepProvider>
@@ -565,7 +551,7 @@ export function PrimitiveStageLab({
                   data-sandbox-preset={preset.id}
                   onClick={() => {
                     onSandboxChange(preset.id);
-                    onSurfaceChange(preset.recommendedSurface);
+                    onThemeChange(preset.recommendedTheme);
                   }}
                   aria-pressed={sandboxId === preset.id}
                   className={`h-7 px-2.5 rounded-md text-[11.5px] font-medium whitespace-nowrap transition-colors ${
@@ -617,7 +603,7 @@ export function PrimitiveStageLab({
                 onScaleChange={setStageScale}
                 stageClassName="rounded-xl shadow-[0_18px_46px_-22px_rgba(0,0,0,0.28)] ring-1 ring-black/10"
               >
-                {renderSingleCanvas(surface, false)}
+                {renderSingleCanvas(themeId, false)}
               </SlideStage>
             </div>
           ) : stageMode === 'trio' ? (
@@ -626,30 +612,30 @@ export function PrimitiveStageLab({
               className="w-full h-full max-w-[1040px] flex flex-col items-center justify-center gap-4 overflow-y-auto py-1"
             >
               <div className="w-full grid grid-cols-2 gap-4 items-start justify-items-center">
-                {PRIMITIVE_SURFACE_LIST.slice(0, 2).map((themeSurface) => {
-                  const themeTokens = getEffectivePrimitiveTokens(themeSurface, 'editorial');
-                  const isSelected = surface === themeSurface;
+                {CANONICAL_THEME_IDS.map((cardThemeId) => {
+                  const cardTheme = resolveSlideTheme(cardThemeId);
+                  const isSelected = themeId === cardThemeId;
                   return (
                     <div
-                      key={themeSurface}
-                      data-trio-surface={themeSurface}
+                      key={cardThemeId}
+                      data-trio-theme={cardThemeId}
                       className="w-full max-w-[490px] flex flex-col gap-1.5"
                     >
                       <div className="flex items-center justify-between px-0.5 shrink-0">
                         <button
                           type="button"
-                          onClick={() => onSurfaceChange(themeSurface)}
+                          onClick={() => onThemeChange(cardThemeId)}
                           className="text-[11.5px] font-semibold text-zinc-800 hover:text-zinc-950 flex items-center gap-1.5"
                         >
                           <span
                             className="w-2.5 h-2.5 rounded-[3px] border border-zinc-300"
-                            style={{ backgroundColor: themeTokens.canvasBg }}
+                            style={{ backgroundColor: cardTheme.colors.background }}
                             aria-hidden="true"
                           />
-                          {themeTokens.label}
+                          {cardTheme.labelVi}
                         </button>
                         <span className="font-mono text-[10.5px] text-zinc-400">
-                          {isSelected ? 'Active' : themeSurface}
+                          {isSelected ? 'Active' : cardThemeId}
                         </span>
                       </div>
                       <div
@@ -657,49 +643,12 @@ export function PrimitiveStageLab({
                           isSelected ? 'ring-zinc-900 ring-2' : 'ring-black/10'
                         }`}
                       >
-                        <SlideStage>{renderSingleCanvas(themeSurface, true)}</SlideStage>
+                        <SlideStage>{renderSingleCanvas(cardThemeId, true)}</SlideStage>
                       </div>
                     </div>
                   );
                 })}
               </div>
-              {(() => {
-                const themeSurface = PRIMITIVE_SURFACE_LIST[2];
-                const themeTokens = getEffectivePrimitiveTokens(themeSurface, 'editorial');
-                const isSelected = surface === themeSurface;
-                return (
-                  <div
-                    key={themeSurface}
-                    data-trio-surface={themeSurface}
-                    className="w-full max-w-[490px] flex flex-col gap-1.5"
-                  >
-                    <div className="flex items-center justify-between px-0.5 shrink-0">
-                      <button
-                        type="button"
-                        onClick={() => onSurfaceChange(themeSurface)}
-                        className="text-[11.5px] font-semibold text-zinc-800 hover:text-zinc-950 flex items-center gap-1.5"
-                      >
-                        <span
-                          className="w-2.5 h-2.5 rounded-[3px] border border-zinc-300"
-                          style={{ backgroundColor: themeTokens.canvasBg }}
-                          aria-hidden="true"
-                        />
-                        {themeTokens.label}
-                      </button>
-                      <span className="font-mono text-[10.5px] text-zinc-400">
-                        {isSelected ? 'Active' : themeSurface}
-                      </span>
-                    </div>
-                    <div
-                      className={`w-full aspect-video rounded-lg overflow-hidden shadow-sm ring-1 ${
-                        isSelected ? 'ring-zinc-900 ring-2' : 'ring-black/10'
-                      }`}
-                    >
-                      <SlideStage>{renderSingleCanvas(themeSurface, true)}</SlideStage>
-                    </div>
-                  </div>
-                );
-              })()}
             </div>
           ) : (
             <div className="w-full h-full max-w-[1120px] flex items-center justify-center">
@@ -717,47 +666,48 @@ export function PrimitiveStageLab({
                   data-testid="composition-sandbox-stage"
                   aria-label={`Composition Sandbox: ${activeSandbox.label}`}
                   style={{
-                    backgroundColor: tokens.canvasBg,
-                    color: tokens.inkPrimary,
-                    fontFamily: tokens.fontBody,
+                    backgroundColor: theme.colors.background,
+                    color: theme.colors.textPrimary,
+                    fontFamily: theme.fonts.body,
                     backgroundImage:
-                      surface === 'blueprint'
-                        ? `linear-gradient(to right, ${tokens.gridLine} 1px, transparent 1px), linear-gradient(to bottom, ${tokens.gridLine} 1px, transparent 1px)`
+                      themeId === 'blueprint'
+                        ? `linear-gradient(to right, ${theme.colors.grid} 1px, transparent 1px), linear-gradient(to bottom, ${theme.colors.grid} 1px, transparent 1px)`
                         : undefined,
-                    backgroundSize: surface === 'blueprint' ? '32px 32px' : undefined,
+                    backgroundSize: themeId === 'blueprint' ? '32px 32px' : undefined,
                   }}
                   className="relative w-full h-full px-12 py-8 flex flex-col justify-between gap-3.5 overflow-hidden"
                 >
-                  {showSafeGrid && <SafeGridOverlay isDark={tokens.isDark} />}
+                  {showSafeGrid && <SafeGridOverlay isDark={theme.mode === 'dark'} />}
                   <header
-                    style={{ borderColor: tokens.border }}
+                    style={{ borderColor: theme.colors.border }}
                     className="flex items-baseline justify-between gap-4 border-b pb-2.5 shrink-0"
                   >
                     <div className="min-w-0">
                       <h2
-                        style={{ color: tokens.inkPrimary, fontFamily: tokens.fontDisplay }}
+                        style={{ color: theme.colors.textPrimary, fontFamily: theme.fonts.display }}
                         className="text-[20px] font-bold tracking-[-0.02em] truncate"
                       >
                         Composition Sandbox — {activeSandbox.label}
                       </h2>
-                      <p style={{ color: tokens.inkMuted }} className="text-[12px] font-mono truncate mt-0.5">
+                      <p style={{ color: theme.colors.textSecondary }} className="text-[12px] font-mono truncate mt-0.5">
                         {activeSandbox.description}
                       </p>
                     </div>
                     <span
-                      style={{ color: tokens.inkMuted, fontFamily: tokens.fontMono }}
+                      style={{ color: theme.colors.textSecondary, fontFamily: theme.fonts.mono }}
                       className="text-[11px] tabular-nums shrink-0"
                     >
-                      {tokens.label} · {printMode ? 'Print ALL' : `Step ${currentStep}/${activeSandbox.totalSteps}`}
+                      {theme.labelVi} · {printMode ? 'Print ALL' : `Step ${currentStep}/${activeSandbox.totalSteps}`}
                     </span>
                   </header>
 
-                  <CompositionSandboxCanvas
-                    sandboxId={sandboxId}
-                    surface={surface}
-                    stepSync={stepSync}
-                    printMode={printMode}
-                  />
+                  <SlideThemeProvider theme={themeId}>
+                    <CompositionSandboxCanvas
+                      sandboxId={sandboxId}
+                      stepSync={stepSync}
+                      printMode={printMode}
+                    />
+                  </SlideThemeProvider>
                 </section>
                 </StepProvider>
               </SlideStage>
@@ -769,15 +719,15 @@ export function PrimitiveStageLab({
         <footer className="px-3 py-1.5 bg-white border-t border-zinc-200 flex flex-wrap items-center justify-between gap-1.5 shrink-0">
           {/* Surface Theme Switcher */}
           <div className="flex items-center gap-0.5 p-0.5 rounded-lg bg-zinc-100">
-            {PRIMITIVE_SURFACE_LIST.map((themeOpt) => (
+            {CANONICAL_THEME_IDS.map((themeOpt) => (
               <button
                 key={themeOpt}
                 type="button"
-                data-stage-surface={themeOpt}
-                aria-pressed={surface === themeOpt}
-                onClick={() => onSurfaceChange(themeOpt)}
+                data-stage-theme={themeOpt}
+                aria-pressed={themeId === themeOpt}
+                onClick={() => onThemeChange(themeOpt)}
                 className={`h-7 px-2 rounded-md text-[11px] font-medium capitalize transition-colors ${
-                  surface === themeOpt
+                  themeId === themeOpt
                     ? 'bg-white text-zinc-950 shadow-xs font-semibold'
                     : 'text-zinc-600 hover:text-zinc-900'
                 }`}

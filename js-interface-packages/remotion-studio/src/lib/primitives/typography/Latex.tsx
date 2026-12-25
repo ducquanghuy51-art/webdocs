@@ -174,11 +174,10 @@ export const Latex: React.FC<LatexProps> = ({
   const resolvedBaseSize = fontSize ?? theme.typography.bodySize;
   const resolvedInlineScale =
     displayMode || mathStyle === 'display' ? (inlineScale ?? 1) : (inlineScale ?? 0.85);
-  const mathScale = theme.typography.mathScale ?? 1;
   const computedFontSize: number | string =
     resolvedBaseSize === 'inherit'
-      ? `${(resolvedInlineScale * mathScale).toFixed(3)}em`
-      : Math.round(resolvedBaseSize * resolvedInlineScale * mathScale * 10) / 10;
+      ? `${resolvedInlineScale.toFixed(3)}em`
+      : Math.round(resolvedBaseSize * resolvedInlineScale * 10) / 10;
 
   const processedLatex = useMemo(() => {
     const colored = colorMap ? colorizeLatex(latex, colorMap, theme) : latex;

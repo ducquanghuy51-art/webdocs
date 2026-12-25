@@ -2,8 +2,8 @@
 
 import type { CSSProperties } from 'react';
 import type { CanonicalThemeId } from '@webdocs/scene-renderer';
-import { useSlideTheme } from '../../../themes';
-import { buildSlideThemeCssVars } from '../../../../core/tokens';
+import { themeCssVars } from '@webdocs/scene-renderer/theme';
+import { SlideThemeProvider, useSlideTheme } from '../../../../core/tokens';
 import { EditorialTheoremCard, FootnoteReferenceBar } from '../../../../primitives';
 import { buildStandardJsxSnippet, buildStandardMdxSnippet } from '../../shared/snippet-helpers';
 
@@ -60,88 +60,88 @@ export function buildSlideTheoremCorollaryJsx(
 }
 
 export function SlideTheoremCorollaryEdgeTemplate(props: SlideTheoremCorollaryEdgeTemplateProps) {
-  const ctxTheme = useSlideTheme();
-  const activeId = props.theme ?? ctxTheme.id;
+  const theme = useSlideTheme(props.theme);
+  const activeId = theme.id;
   const merged = { ...slideTheoremCorollarySampleProps, ...props };
-  const surfaceKind = activeId === 'editorial' ? 'editorial' : activeId === 'blueprint' ? 'blueprint' : 'kinetic';
-  const themeVars = buildSlideThemeCssVars(activeId) as CSSProperties;
+  const themeVars = themeCssVars(theme) as CSSProperties;
 
   return (
-    <section
-      style={{
-        ...themeVars,
-        backgroundColor: 'var(--slide-bg)',
-        color: 'var(--slide-text)',
-      }}
-      className="relative flex h-full w-full flex-col justify-between overflow-hidden px-12 py-10"
-    >
-      <div className="flex flex-col gap-5">
-        <span
-          className="font-mono text-xs font-semibold uppercase tracking-[0.16em]"
-          style={{ color: 'var(--slide-accent)' }}
-        >
-          {merged.eyebrow}
-        </span>
+    <SlideThemeProvider theme={activeId}>
+      <section
+        style={{
+          ...themeVars,
+          backgroundColor: 'var(--theme-background)',
+          color: 'var(--theme-text-primary)',
+          fontFamily: 'var(--theme-font-body)',
+        }}
+        className="relative flex h-full w-full flex-col justify-between overflow-hidden px-12 py-10"
+      >
+        <div className="flex flex-col gap-5">
+          <span
+            className="font-mono text-xs font-semibold uppercase tracking-[0.16em]"
+            style={{ color: 'var(--theme-accent)' }}
+          >
+            {merged.eyebrow}
+          </span>
 
-        <EditorialTheoremCard
-          surface={surfaceKind}
-          kind="Định lý"
-          title={merged.theoremTitle}
-          statement={merged.statement}
+          <EditorialTheoremCard
+            kind="Định lý"
+            title={merged.theoremTitle}
+            statement={merged.statement}
+          />
+
+          <div className="flex flex-wrap gap-2">
+            {merged.conditions.map((cond, idx) => (
+              <span
+                key={idx}
+                className="rounded-full border px-3 py-1 text-xs"
+                style={{
+                  borderColor: 'var(--theme-border)',
+                  color: 'var(--theme-text-secondary)',
+                }}
+              >
+                {cond}
+              </span>
+            ))}
+          </div>
+
+          <div className="grid grid-cols-2 gap-4">
+            {merged.corollaries.map((c, idx) => (
+              <div
+                key={idx}
+                className="rounded-xl border p-4"
+                style={{
+                  borderColor: 'var(--theme-border)',
+                  backgroundColor: 'var(--theme-surface)',
+                }}
+              >
+                <div className="mb-1 text-xs font-bold uppercase tracking-wide" style={{ color: 'var(--theme-accent)' }}>
+                  {c.title}
+                </div>
+                <div className="text-sm leading-relaxed" style={{ color: 'var(--theme-text-secondary)' }}>
+                  {c.statement}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div
+            className="rounded-xl border-l-4 px-4 py-3 text-sm"
+            style={{
+              borderLeftColor: '#D97706',
+              backgroundColor: 'rgba(217, 119, 6, 0.08)',
+            }}
+          >
+            <strong>Phản ví dụ khi vi phạm giả thiết: </strong>
+            <span>{merged.counterexample}</span>
+          </div>
+        </div>
+
+        <FootnoteReferenceBar
+          sectionTag={merged.sectionTag}
+          references={[{ id: 'ref-1', marker: '[1]', text: merged.sourceCitation }]}
         />
-
-        <div className="flex flex-wrap gap-2">
-          {merged.conditions.map((cond, idx) => (
-            <span
-              key={idx}
-              className="rounded-full border px-3 py-1 text-xs"
-              style={{
-                borderColor: 'var(--slide-border)',
-                color: 'var(--slide-muted)',
-              }}
-            >
-              {cond}
-            </span>
-          ))}
-        </div>
-
-        <div className="grid grid-cols-2 gap-4">
-          {merged.corollaries.map((c, idx) => (
-            <div
-              key={idx}
-              className="rounded-xl border p-4"
-              style={{
-                borderColor: 'var(--slide-border)',
-                backgroundColor: 'var(--slide-surface)',
-              }}
-            >
-              <div className="mb-1 text-xs font-bold uppercase tracking-wide" style={{ color: 'var(--slide-accent)' }}>
-                {c.title}
-              </div>
-              <div className="text-sm leading-relaxed" style={{ color: 'var(--slide-muted)' }}>
-                {c.statement}
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <div
-          className="rounded-xl border-l-4 px-4 py-3 text-sm"
-          style={{
-            borderLeftColor: '#D97706',
-            backgroundColor: 'rgba(217, 119, 6, 0.08)',
-          }}
-        >
-          <strong>Phản ví dụ khi vi phạm giả thiết: </strong>
-          <span>{merged.counterexample}</span>
-        </div>
-      </div>
-
-      <FootnoteReferenceBar
-        surface={surfaceKind}
-        sectionTag={merged.sectionTag}
-        references={[{ id: 'ref-1', marker: '[1]', text: merged.sourceCitation }]}
-      />
-    </section>
+      </section>
+    </SlideThemeProvider>
   );
 }

@@ -4,8 +4,8 @@ import type { CSSProperties } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
 import type { CanonicalThemeId } from '@webdocs/scene-renderer';
-import { useSlideTheme } from '../../../themes';
-import { buildSlideThemeCssVars } from '../../../../core/tokens';
+import { themeCssVars } from '@webdocs/scene-renderer/theme';
+import { SlideThemeProvider, useSlideTheme } from '../../../../core/tokens';
 import type { AnalogyMappingItem } from '../../../../core/types';
 import { MathBlock } from '../../../../primitives';
 import { buildStandardJsxSnippet, buildStandardMdxSnippet } from '../../shared/snippet-helpers';
@@ -58,158 +58,159 @@ export function buildSlideIntuitionAnalogyJsx(props: SlideIntuitionAnalogyTempla
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 export function SlideIntuitionAnalogyTemplate(props: SlideIntuitionAnalogyTemplateProps) {
-  const ctxTheme = useSlideTheme();
-  const activeId = props.theme ?? ctxTheme.id;
+  const theme = useSlideTheme(props.theme);
+  const activeId = theme.id;
   const prefersReducedMotion = useReducedMotion();
 
   const merged = { ...slideIntuitionAnalogySampleProps, ...props };
   const visibleMappings = merged.mappings.slice(0, 3);
-  const isEditorial = activeId === 'editorial';
   const isBlueprint = activeId === 'blueprint';
   const isChalkboard = activeId === 'chalkboard';
-  const surfaceKind = activeId === 'editorial' ? 'editorial' : activeId === 'blueprint' ? 'blueprint' : 'kinetic';
-  const cssVars = buildSlideThemeCssVars(activeId) as CSSProperties;
+  const cssVars = themeCssVars(theme) as CSSProperties;
 
   return (
-    <section
-      data-slide-theme={activeId}
-      aria-label={`Slide cầu nối trực giác: ${merged.title}`}
-      style={{
-        ...cssVars,
-        backgroundColor: 'var(--slide-bg)',
-        color: 'var(--slide-text)',
-      }}
-      className={`w-full h-full relative overflow-hidden flex flex-col justify-between px-[68px] pt-[44px] pb-[36px] ${
-        isBlueprint ? 'blueprint-grid' : ''
-      }`}
-    >
-      <div
-        className="absolute top-0 left-0 right-0 h-[3px]"
-        style={{ backgroundColor: 'var(--slide-accent)' }}
-        aria-hidden="true"
-      />
-
-      <motion.header
-        initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.32, ease: EASE }}
-        className="pb-4 border-b"
-        style={{ borderColor: 'var(--slide-border)' }}
+    <SlideThemeProvider theme={activeId}>
+      <section
+        data-slide-theme={activeId}
+        aria-label={`Slide cầu nối trực giác: ${merged.title}`}
+        style={{
+          ...cssVars,
+          backgroundColor: 'var(--theme-background)',
+          color: 'var(--theme-text-primary)',
+          fontFamily: 'var(--theme-font-body)',
+        }}
+        className={`w-full h-full relative overflow-hidden flex flex-col justify-between px-[68px] pt-[44px] pb-[36px] ${
+          isBlueprint ? 'blueprint-grid' : ''
+        }`}
       >
-        <p className="text-[12.5px] font-medium" style={{ color: 'var(--slide-accent)' }}>
-          {merged.kicker}
-        </p>
-        <h1
-          className={`mt-1 ${isEditorial ? 'font-serif' : 'font-sans'} text-[36px] leading-[1.15] font-semibold tracking-[-0.02em]`}
-          style={{ color: 'var(--slide-text)' }}
+        <div
+          className="absolute top-0 left-0 right-0 h-[3px]"
+          style={{ backgroundColor: 'var(--theme-accent)' }}
+          aria-hidden="true"
+        />
+
+        <motion.header
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.32, ease: EASE }}
+          className="pb-4 border-b"
+          style={{ borderColor: 'var(--theme-border)' }}
         >
-          {merged.title}
-        </h1>
-      </motion.header>
-
-      <div className="flex-1 min-h-0 flex flex-col justify-center gap-5 py-4">
-        <div className="grid grid-cols-2 gap-7 items-stretch">
-          <motion.article
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.3, delay: prefersReducedMotion ? 0 : 0.05, ease: EASE }}
-            className={`border rounded-lg p-6 flex flex-col justify-between ${
-              isChalkboard ? 'border-dashed' : ''
-            }`}
-            style={{
-              backgroundColor: 'var(--slide-surface)',
-              borderColor: 'var(--slide-border)',
-            }}
+          <p className="text-[12.5px] font-medium" style={{ color: 'var(--theme-accent)' }}>
+            {merged.kicker}
+          </p>
+          <h1
+            className="mt-1 font-display text-[36px] leading-[1.15] font-semibold tracking-[-0.02em]"
+            style={{ color: 'var(--theme-text-primary)' }}
           >
-            <div>
-              <span className="font-mono text-[11.5px] font-semibold" style={{ color: 'var(--slide-accent)' }}>
-                01 · Trực giác đời thường
-              </span>
-              <h2
-                className={`mt-2 ${isEditorial ? 'font-serif' : 'font-sans'} text-[23px] leading-[1.24] font-semibold`}
-                style={{ color: 'var(--slide-text)' }}
-              >
-                {merged.analogyTitle}
-              </h2>
-              <p className="mt-3 text-[15.5px] leading-[1.62]" style={{ color: 'var(--slide-muted)' }}>
-                {merged.analogyDescription}
-              </p>
-            </div>
-          </motion.article>
+            {merged.title}
+          </h1>
+        </motion.header>
 
-          <motion.article
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.3, delay: prefersReducedMotion ? 0 : 0.1, ease: EASE }}
-            className={`border rounded-lg p-6 flex flex-col justify-between gap-4 ${
-              isChalkboard ? 'border-dashed' : ''
-            }`}
-            style={{
-              backgroundColor: 'var(--slide-surface)',
-              borderColor: 'var(--slide-border)',
-            }}
-          >
-            <div>
-              <span className="font-mono text-[11.5px] font-semibold" style={{ color: 'var(--slide-accent)' }}>
-                02 · Mô hình toán học
-              </span>
-              <h2
-                className={`mt-2 ${isEditorial ? 'font-serif' : 'font-sans'} text-[23px] leading-[1.24] font-semibold`}
-                style={{ color: 'var(--slide-text)' }}
-              >
-                {merged.formalTitle}
-              </h2>
-              <p className="mt-2.5 text-[15px] leading-[1.58]" style={{ color: 'var(--slide-muted)' }}>
-                {merged.formalDescription}
-              </p>
-            </div>
-
-            <div
-              className="border rounded-md px-5 py-3 text-[17px]"
+        <div className="flex-1 min-h-0 flex flex-col justify-center gap-5 py-4">
+          <div className="grid grid-cols-2 gap-7 items-stretch">
+            <motion.article
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.3, delay: prefersReducedMotion ? 0 : 0.05, ease: EASE }}
+              className={`border rounded-lg p-6 flex flex-col justify-between ${
+                isChalkboard ? 'border-dashed' : ''
+              }`}
               style={{
-                backgroundColor: 'var(--slide-bg)',
-                borderColor: 'var(--slide-border)',
-                color: 'var(--slide-text)',
+                backgroundColor: 'var(--theme-surface)',
+                borderColor: 'var(--theme-border)',
               }}
             >
-              <MathBlock formula={merged.formalFormula} displayMode={true} surface={surfaceKind} />
-            </div>
-          </motion.article>
-        </div>
+              <div>
+                <span className="font-mono text-[11.5px] font-semibold" style={{ color: 'var(--theme-accent)' }}>
+                  01 · Trực giác đời thường
+                </span>
+                <h2
+                  className="mt-2 font-display text-[23px] leading-[1.24] font-semibold"
+                  style={{ color: 'var(--theme-text-primary)' }}
+                >
+                  {merged.analogyTitle}
+                </h2>
+                <p className="mt-3 text-[15.5px] leading-[1.62]" style={{ color: 'var(--theme-text-secondary)' }}>
+                  {merged.analogyDescription}
+                </p>
+              </div>
+            </motion.article>
 
-        <div className="grid grid-cols-3 gap-5">
-          {visibleMappings.map((m, idx) => (
-            <div
-              key={m.id || idx}
-              className="border rounded-lg px-4 py-3 flex items-center justify-between gap-2.5 text-[13.5px]"
+            <motion.article
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.3, delay: prefersReducedMotion ? 0 : 0.1, ease: EASE }}
+              className={`border rounded-lg p-6 flex flex-col justify-between gap-4 ${
+                isChalkboard ? 'border-dashed' : ''
+              }`}
               style={{
-                backgroundColor: 'var(--slide-surface)',
-                borderColor: 'var(--slide-border)',
+                backgroundColor: 'var(--theme-surface)',
+                borderColor: 'var(--theme-border)',
               }}
             >
-              <span className="leading-[1.35]" style={{ color: 'var(--slide-muted)' }}>
-                {m.intuition}
-              </span>
-              <ArrowRight
-                className="w-3.5 h-3.5 shrink-0"
-                style={{ color: 'var(--slide-accent)' }}
-                aria-hidden="true"
-              />
-              <span className="font-semibold text-right leading-[1.35]" style={{ color: 'var(--slide-text)' }}>
-                {m.formal}
-              </span>
-            </div>
-          ))}
-        </div>
-      </div>
+              <div>
+                <span className="font-mono text-[11.5px] font-semibold" style={{ color: 'var(--theme-accent)' }}>
+                  02 · Mô hình toán học
+                </span>
+                <h2
+                  className="mt-2 font-display text-[23px] leading-[1.24] font-semibold"
+                  style={{ color: 'var(--theme-text-primary)' }}
+                >
+                  {merged.formalTitle}
+                </h2>
+                <p className="mt-2.5 text-[15px] leading-[1.58]" style={{ color: 'var(--theme-text-secondary)' }}>
+                  {merged.formalDescription}
+                </p>
+              </div>
 
-      <footer
-        className="pt-3 border-t flex items-center justify-between text-[12.5px]"
-        style={{ borderColor: 'var(--slide-border)', color: 'var(--slide-muted)' }}
-      >
-        <span>{merged.footerNote}</span>
-        <span className="font-mono uppercase">{activeId} · Intuition Bridge</span>
-      </footer>
-    </section>
+              <div
+                className="border rounded-md px-5 py-3 text-[17px]"
+                style={{
+                  backgroundColor: 'var(--theme-background)',
+                  borderColor: 'var(--theme-border)',
+                  color: 'var(--theme-text-primary)',
+                }}
+              >
+                <MathBlock formula={merged.formalFormula} displayMode={true} />
+              </div>
+            </motion.article>
+          </div>
+
+          <div className="grid grid-cols-3 gap-5">
+            {visibleMappings.map((m, idx) => (
+              <div
+                key={m.id || idx}
+                className="border rounded-lg px-4 py-3 flex items-center justify-between gap-2.5 text-[13.5px]"
+                style={{
+                  backgroundColor: 'var(--theme-surface)',
+                  borderColor: 'var(--theme-border)',
+                }}
+              >
+                <span className="leading-[1.35]" style={{ color: 'var(--theme-text-secondary)' }}>
+                  {m.intuition}
+                </span>
+                <ArrowRight
+                  className="w-3.5 h-3.5 shrink-0"
+                  style={{ color: 'var(--theme-accent)' }}
+                  aria-hidden="true"
+                />
+                <span className="font-semibold text-right leading-[1.35]" style={{ color: 'var(--theme-text-primary)' }}>
+                  {m.formal}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <footer
+          className="pt-3 border-t flex items-center justify-between text-[12.5px]"
+          style={{ borderColor: 'var(--theme-border)', color: 'var(--theme-text-secondary)' }}
+        >
+          <span>{merged.footerNote}</span>
+          <span className="font-mono uppercase">{activeId} · Intuition Bridge</span>
+        </footer>
+      </section>
+    </SlideThemeProvider>
   );
 }

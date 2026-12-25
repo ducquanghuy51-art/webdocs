@@ -4,8 +4,7 @@ import { useEffect, useMemo } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { useSlideStep } from '../../../core/state/StepContext';
 import { SlideMorphElement } from '../../../slide/navigation/transitions/SlideMorphElement';
-import { getEffectivePrimitiveTokens } from '../../../primitives/shared/tokens';
-import type { PrimitiveSurface } from '../../../primitives/shared/types';
+import { useSlideTheme } from '../../../core/tokens';
 import type { ScatterPoint } from '../../../primitives/shared/charts/types';
 import {
   computeLinearRegression,
@@ -32,8 +31,6 @@ export interface ScatterPlotMatrixProps {
   showRegression?: boolean;
   /** Optional quadrant divider coordinates. */
   quadrantLines?: { x: number; y: number };
-  /** Visual surface preset (`editorial` | `kinetic` | `blueprint` | `inherit`). Defaults to `'editorial'`. */
-  surface?: PrimitiveSurface;
   /** Progressively highlights groups or highlighted points via `StepContext`. Defaults to `false`. */
   stepSync?: boolean;
   /** Optional explicit 1-based step override. */
@@ -59,7 +56,6 @@ export function ScatterPlotMatrix({
   subtitle,
   showRegression = true,
   quadrantLines,
-  surface = 'editorial',
   stepSync = false,
   activeStep: activeStepProp,
   morphId,
@@ -70,7 +66,7 @@ export function ScatterPlotMatrix({
   const prefersReducedMotion = Boolean(useReducedMotion());
   const effectivePrintMode = Boolean(printModeProp ?? contextPrintMode);
   const disableMotion = effectivePrintMode || prefersReducedMotion;
-  const tokens = getEffectivePrimitiveTokens(surface, 'editorial');
+  const theme = useSlideTheme();
 
   const groups = useMemo(() => {
     const seen: string[] = [];
@@ -149,7 +145,7 @@ export function ScatterPlotMatrix({
 
   const getGroupColor = (group?: string) => {
     const idx = groups.indexOf(group ?? 'default');
-    return tokens.seriesPalette[(idx >= 0 ? idx : 0) % tokens.seriesPalette.length];
+    return theme.colors.series[(idx >= 0 ? idx : 0) % theme.colors.series.length];
   };
 
   const mapRadius = (size?: number) => {
@@ -166,13 +162,12 @@ export function ScatterPlotMatrix({
     <div
       data-testid="scatter-plot-matrix"
       data-primitive="scatter-plot-matrix"
-      data-surface={tokens.surface}
       style={{
-        backgroundColor: tokens.panelBg,
-        borderColor: tokens.border,
-        color: tokens.inkPrimary,
-        borderRadius: `${tokens.radiusPx}px`,
-        fontFamily: tokens.fontBody,
+        backgroundColor: theme.colors.surface,
+        borderColor: theme.colors.border,
+        color: theme.colors.textPrimary,
+        borderRadius: `${theme.radius.md}px`,
+        fontFamily: theme.fonts.body,
       }}
       className={`w-full border px-4 py-3.5 flex flex-col gap-2 ${className}`}
     >
@@ -181,14 +176,14 @@ export function ScatterPlotMatrix({
           <div className="min-w-0">
             {title && (
               <div
-                style={{ color: tokens.inkPrimary }}
+                style={{ color: theme.colors.textPrimary }}
                 className="text-[13.5px] font-semibold tracking-[-0.01em] truncate"
               >
                 {title}
               </div>
             )}
             {subtitle && (
-              <div style={{ color: tokens.inkMuted }} className="text-[11.5px] truncate">
+              <div style={{ color: theme.colors.textSecondary }} className="text-[11.5px] truncate">
                 {subtitle}
               </div>
             )}
@@ -200,7 +195,7 @@ export function ScatterPlotMatrix({
                 <span
                   key={grp}
                   style={{
-                    color: tokens.inkSecondary,
+                    color: theme.colors.textSecondary,
                     opacity: !hasGroupFocus || effectiveStep - 1 === idx ? 1 : 0.35,
                   }}
                   className="inline-flex items-center gap-1.5 whitespace-nowrap"
@@ -208,7 +203,7 @@ export function ScatterPlotMatrix({
                   <span
                     aria-hidden="true"
                     style={{
-                      backgroundColor: tokens.seriesPalette[idx % tokens.seriesPalette.length],
+                      backgroundColor: theme.colors.series[idx % theme.colors.series.length],
                     }}
                     className="w-2.5 h-2.5 rounded-full shrink-0"
                   />
@@ -218,7 +213,7 @@ export function ScatterPlotMatrix({
 
             {regression && (
               <span
-                style={{ color: tokens.inkMuted, fontFamily: tokens.fontMono }}
+                style={{ color: theme.colors.textSecondary, fontFamily: theme.fonts.mono }}
                 className="tabular-nums whitespace-nowrap"
               >
                 R² = {regression.r2.toFixed(2)}
@@ -244,16 +239,16 @@ export function ScatterPlotMatrix({
                 y1={y}
                 x2={pad.left + plotW}
                 y2={y}
-                stroke={tick === yScale.min ? tokens.borderStrong : tokens.gridLine}
+                stroke={tick === yScale.min ? theme.colors.borderStrong : theme.colors.grid}
                 strokeWidth={tick === yScale.min ? 1.2 : 1}
               />
               <text
                 x={pad.left - 8}
                 y={y + 3.5}
                 textAnchor="end"
-                fill={tokens.inkMuted}
+                fill={theme.colors.textSecondary}
                 fontSize="10"
-                fontFamily="JetBrains Mono, monospace"
+                fontFamily={theme.fonts.mono}
               >
                 {formatMetricValue(tick, '')}
               </text>
@@ -270,16 +265,16 @@ export function ScatterPlotMatrix({
                 y1={pad.top}
                 x2={x}
                 y2={pad.top + plotH}
-                stroke={tick === xScale.min ? tokens.borderStrong : tokens.gridLine}
+                stroke={tick === xScale.min ? theme.colors.borderStrong : theme.colors.grid}
                 strokeWidth={tick === xScale.min ? 1.2 : 1}
               />
               <text
                 x={x}
                 y={pad.top + plotH + 15}
                 textAnchor="middle"
-                fill={tokens.inkMuted}
+                fill={theme.colors.textSecondary}
                 fontSize="10"
-                fontFamily="JetBrains Mono, monospace"
+                fontFamily={theme.fonts.mono}
               >
                 {formatMetricValue(tick, '')}
               </text>
@@ -293,7 +288,7 @@ export function ScatterPlotMatrix({
             x={pad.left + plotW / 2}
             y={viewH - 4}
             textAnchor="middle"
-            fill={tokens.inkSecondary}
+            fill={theme.colors.textSecondary}
             fontSize="10.5"
             fontWeight="500"
           >
@@ -306,7 +301,7 @@ export function ScatterPlotMatrix({
             x={13}
             y={pad.top + plotH / 2}
             textAnchor="middle"
-            fill={tokens.inkSecondary}
+            fill={theme.colors.textSecondary}
             fontSize="10.5"
             fontWeight="500"
             transform={`rotate(-90 13 ${pad.top + plotH / 2})`}
@@ -324,7 +319,7 @@ export function ScatterPlotMatrix({
               y1={pad.top}
               x2={mapX(quadrantLines.x)}
               y2={pad.top + plotH}
-              stroke={tokens.borderStrong}
+              stroke={theme.colors.borderStrong}
               strokeWidth="1.2"
               strokeDasharray="3 3"
             />
@@ -333,7 +328,7 @@ export function ScatterPlotMatrix({
               y1={mapY(quadrantLines.y)}
               x2={pad.left + plotW}
               y2={mapY(quadrantLines.y)}
-              stroke={tokens.borderStrong}
+              stroke={theme.colors.borderStrong}
               strokeWidth="1.2"
               strokeDasharray="3 3"
             />
@@ -350,7 +345,7 @@ export function ScatterPlotMatrix({
               y1={mapY(y1)}
               x2={mapX(xScale.max)}
               y2={mapY(y2)}
-              stroke={tokens.accent}
+              stroke={theme.colors.accent}
               strokeOpacity={0.62}
               strokeWidth="1.75"
               strokeDasharray="5 4"
@@ -376,7 +371,7 @@ export function ScatterPlotMatrix({
                 r={r}
                 fill={color}
                 fillOpacity={pt.highlight ? 0.92 : 0.68}
-                stroke={pt.highlight ? tokens.inkPrimary : color}
+                stroke={pt.highlight ? theme.colors.textPrimary : color}
                 strokeWidth={pt.highlight ? 1.8 : 1.2}
                 initial={disableMotion ? false : { scale: 0.4, opacity: 0 }}
                 animate={{
@@ -395,8 +390,8 @@ export function ScatterPlotMatrix({
                   x={placeLeft ? cx - r - 6 : cx + r + 6}
                   y={cy + 3.5}
                   textAnchor={placeLeft ? 'end' : 'start'}
-                  fill={tokens.inkPrimary}
-                  stroke={tokens.panelBg}
+                  fill={theme.colors.textPrimary}
+                  stroke={theme.colors.surface}
                   strokeWidth="3.5"
                   paintOrder="stroke"
                   opacity={focused ? 1 : 0.25}

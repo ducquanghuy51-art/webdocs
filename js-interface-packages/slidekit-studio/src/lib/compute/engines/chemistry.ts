@@ -11,10 +11,11 @@ import { renderSvg as renderOrganicChemSvg } from 'fastorganicchemistry/svg';
 import { analyzeComplexCFT, createCoordinationComplex as createAppliedComplex } from 'fastappliedchemistry';
 import { buildCrystalFieldScene } from 'fastappliedchemistry/ir';
 import { renderSvg as renderAppliedChemSvg } from 'fastappliedchemistry/svg';
-import { resolveFastThemeId, type SlideComputeStyleId } from '../theme/theme-mapper';
+import type { CanonicalThemeId } from '@webdocs/scene-renderer/theme';
+import { resolveFastThemeId } from '../theme/theme-mapper';
 export interface FastGeneralBohrOptions {
   atomicNumberZ?: number;
-  style?: SlideComputeStyleId;
+  theme?: CanonicalThemeId;
   includeBackground?: boolean;
 }
 
@@ -30,7 +31,7 @@ export function computeFastGeneralBohr(
 ): FastGeneralBohrOutput {
   const z = options.atomicNumberZ ?? 12;
   const cfg = computeElectronConfiguration(z);
-  const theme = resolveFastThemeId(options.style ?? 'academic-editorial');
+  const theme = resolveFastThemeId(options.theme);
   const scene = buildBohrAtomScene(z, { theme });
   const svg = renderGeneralChemSvg(scene, {
     themeId: theme,
@@ -45,7 +46,7 @@ export function computeFastGeneralBohr(
 }
 
 export interface FastInorganicComplexOptions {
-  style?: SlideComputeStyleId;
+  theme?: CanonicalThemeId;
   includeBackground?: boolean;
 }
 
@@ -68,7 +69,7 @@ export function computeFastInorganicComplex(
     color: 'Xanh thẫm',
   });
   const analyzed = analyzeCoordinationComplex(complex);
-  const theme = resolveFastThemeId(options.style ?? 'academic-editorial');
+  const theme = resolveFastThemeId(options.theme);
   const scene = buildComplexGeometryScene(complex, { theme });
   const svg = renderInorganicChemSvg(scene, {
     themeId: theme,
@@ -84,7 +85,7 @@ export function computeFastInorganicComplex(
 
 export interface FastOrganicMoleculeOptions {
   preset?: 'ethyl-acetate' | 'ethanol' | 'benzene';
-  style?: SlideComputeStyleId;
+  theme?: CanonicalThemeId;
   includeBackground?: boolean;
 }
 
@@ -99,7 +100,7 @@ export function computeFastOrganicMolecule(
   options: FastOrganicMoleculeOptions = {},
 ): FastOrganicMoleculeOutput {
   const mol = createPresetMolecule('org_slide', options.preset ?? 'ethyl-acetate');
-  const theme = resolveFastThemeId(options.style ?? 'academic-editorial');
+  const theme = resolveFastThemeId(options.theme);
   const scene = buildMoleculeScene(mol, { theme });
   const svg = renderOrganicChemSvg(scene, {
     themeId: theme,
@@ -114,7 +115,7 @@ export function computeFastOrganicMolecule(
 }
 
 export interface FastAppliedCftOptions {
-  style?: SlideComputeStyleId;
+  theme?: CanonicalThemeId;
   includeBackground?: boolean;
 }
 
@@ -140,7 +141,7 @@ export function computeFastAppliedCft(
     pairingEnergyCm1: 17600,
   });
   const cft = analyzeComplexCFT(complex);
-  const theme = resolveFastThemeId(options.style ?? 'academic-editorial');
+  const theme = resolveFastThemeId(options.theme);
   const scene = buildCrystalFieldScene(cft, { theme });
   const svg = renderAppliedChemSvg(scene, {
     themeId: theme,

@@ -4,8 +4,7 @@ import { useEffect } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { useSlideStep } from '../../core/state/StepContext';
 import { SlideMorphElement } from '../../slide/navigation/transitions/SlideMorphElement';
-import { getEffectivePrimitiveTokens } from '../shared/tokens';
-import type { PrimitiveSurface } from '../shared/types';
+import { useSlideTheme } from '../../core/tokens';
 import type { ProcessFlowStep } from './types';
 
 export interface ProcessChevronFlowProps {
@@ -21,8 +20,6 @@ export interface ProcessChevronFlowProps {
   stepSync?: boolean;
   /** Explicit 1-based active step index (overrides `StepContext`). */
   activeStep?: number;
-  /** Visual surface preset (`editorial` | `kinetic` | `blueprint` | `inherit`). Defaults to `'editorial'`. */
-  surface?: PrimitiveSurface;
   /** Optional Magic Move identifier for `SlideMorphElement`. */
   morphId?: string;
   /** Forces full static render for PDF/print export. */
@@ -41,7 +38,6 @@ export function ProcessChevronFlow({
   orientation = 'horizontal',
   stepSync = false,
   activeStep: activeStepProp,
-  surface = 'editorial',
   morphId,
   printMode: printModeProp,
   className = '',
@@ -50,7 +46,7 @@ export function ProcessChevronFlow({
   const prefersReducedMotion = Boolean(useReducedMotion());
   const effectivePrintMode = Boolean(printModeProp ?? contextPrintMode);
   const disableMotion = effectivePrintMode || prefersReducedMotion;
-  const tokens = getEffectivePrimitiveTokens(surface, 'editorial');
+  const theme = useSlideTheme();
 
   useEffect(() => {
     if (!stepSync || !isWithinDeck) return;
@@ -70,14 +66,13 @@ export function ProcessChevronFlow({
     <div
       data-testid="process-chevron-flow"
       data-primitive="process-chevron-flow"
-      data-surface={tokens.surface}
       data-orientation={orientation}
       style={{
-        backgroundColor: tokens.panelBg,
-        borderColor: tokens.border,
-        color: tokens.inkPrimary,
-        borderRadius: `${tokens.radiusPx}px`,
-        fontFamily: tokens.fontBody,
+        backgroundColor: theme.colors.surface,
+        borderColor: theme.colors.border,
+        color: theme.colors.textPrimary,
+        borderRadius: `${theme.radius.md}px`,
+        fontFamily: theme.fonts.body,
       }}
       className={`w-full border px-4 py-3.5 flex flex-col gap-3 ${className}`}
     >
@@ -86,20 +81,20 @@ export function ProcessChevronFlow({
           <div className="min-w-0">
             {title && (
               <div
-                style={{ color: tokens.inkPrimary }}
+                style={{ color: theme.colors.textPrimary }}
                 className="text-[13.5px] font-semibold tracking-[-0.01em] truncate"
               >
                 {title}
               </div>
             )}
             {subtitle && (
-              <div style={{ color: tokens.inkMuted }} className="text-[11.5px] truncate">
+              <div style={{ color: theme.colors.textSecondary }} className="text-[11.5px] truncate">
                 {subtitle}
               </div>
             )}
           </div>
           <span
-            style={{ color: tokens.inkMuted, fontFamily: tokens.fontMono }}
+            style={{ color: theme.colors.textSecondary, fontFamily: theme.fonts.mono }}
             className="text-[11px] tabular-nums shrink-0"
           >
             {hasActiveFocus ? `Bước ${Math.min(effectiveStep, steps.length)}/${steps.length}` : `${steps.length} giai đoạn`}
@@ -127,15 +122,15 @@ export function ProcessChevronFlow({
           const isUpcoming = status === 'upcoming';
 
           const stepBg = isActive
-            ? tokens.accentSoft
+            ? theme.colors.accentSoft
             : isCompleted
-              ? tokens.panelElevatedBg
-              : tokens.canvasBg;
+              ? theme.colors.surfaceElevated
+              : theme.colors.background;
           const stepBorder = isActive
-            ? tokens.accent
+            ? theme.colors.accent
             : isCompleted
-              ? tokens.borderStrong
-              : tokens.border;
+              ? theme.colors.borderStrong
+              : theme.colors.border;
 
           return (
             <div
@@ -155,7 +150,7 @@ export function ProcessChevronFlow({
                 style={{
                   backgroundColor: stepBg,
                   borderColor: stepBorder,
-                  borderRadius: `${Math.max(4, tokens.radiusPx - 2)}px`,
+                  borderRadius: `${Math.max(4, theme.radius.md - 2)}px`,
                 }}
                 className={`relative border flex-1 w-full ${
                   isVertical ? 'px-3.5 py-2.5 flex items-center gap-3' : 'px-2.5 py-2.5 flex flex-col justify-between h-full'
@@ -165,11 +160,11 @@ export function ProcessChevronFlow({
                   <span
                     style={{
                       color: isActive
-                        ? tokens.accent
+                        ? theme.colors.accent
                         : isCompleted
-                          ? tokens.positive
-                          : tokens.inkMuted,
-                      fontFamily: tokens.fontMono,
+                          ? theme.colors.tones.success.ink
+                          : theme.colors.textSecondary,
+                      fontFamily: theme.fonts.mono,
                     }}
                     className="text-[11px] font-semibold tabular-nums"
                   >
@@ -177,7 +172,7 @@ export function ProcessChevronFlow({
                   </span>
                   {step.meta && (
                     <span
-                      style={{ color: tokens.inkMuted, fontFamily: tokens.fontMono }}
+                      style={{ color: theme.colors.textSecondary, fontFamily: theme.fonts.mono }}
                       className="text-[10px] truncate"
                     >
                       {step.meta}
@@ -187,14 +182,14 @@ export function ProcessChevronFlow({
 
                 <div className={isVertical ? 'min-w-0 flex-1' : 'mt-1.5 min-w-0'}>
                   <div
-                    style={{ color: tokens.inkPrimary }}
+                    style={{ color: theme.colors.textPrimary }}
                     className="text-[12px] font-semibold leading-snug"
                   >
                     {step.label}
                   </div>
                   {step.description && (
                     <p
-                      style={{ color: tokens.inkSecondary }}
+                      style={{ color: theme.colors.textSecondary }}
                       className="text-[10.5px] leading-[1.35] mt-0.5 line-clamp-3"
                     >
                       {step.description}
@@ -215,7 +210,7 @@ export function ProcessChevronFlow({
                     <path
                       d="M 7 1 L 7 9 M 3.5 6 L 7 9.5 L 10.5 6"
                       fill="none"
-                      stroke={isCompleted || isActive ? tokens.accent : tokens.borderStrong}
+                      stroke={isCompleted || isActive ? theme.colors.accent : theme.colors.borderStrong}
                       strokeWidth="1.5"
                       strokeLinecap="round"
                       strokeLinejoin="round"
@@ -224,7 +219,7 @@ export function ProcessChevronFlow({
                     <path
                       d="M 2 8 L 12.5 8 M 8.5 4 L 13 8 L 8.5 12"
                       fill="none"
-                      stroke={isCompleted || isActive ? tokens.accent : tokens.borderStrong}
+                      stroke={isCompleted || isActive ? theme.colors.accent : theme.colors.borderStrong}
                       strokeWidth="1.5"
                       strokeLinecap="round"
                       strokeLinejoin="round"

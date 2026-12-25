@@ -1,22 +1,19 @@
 'use client';
 
 import { useReducedMotion } from 'motion/react';
-import { resolveMediumProgress, type VisualThemeInput } from '@webdocs/domain-visuals/theme';
-import type { SlideComputeStyleId } from '../../compute/theme/theme-mapper';
+import { resolveMediumProgress } from '@webdocs/domain-visuals/theme';
+import type { CanonicalThemeId } from '@webdocs/scene-renderer/theme';
 import { useSlideStep } from '../../core/state/StepContext';
+import { useSlideTheme } from '../../core/tokens';
 
-export const SLIDE_STYLE_TO_DOMAIN_THEME: Record<SlideComputeStyleId, VisualThemeInput> = {
-  'academic-editorial': 'slidekit-editorial',
-  'obsidian-kinetic': 'slidekit-kinetic',
-  'blueprint-studio': 'slidekit-blueprint',
-};
-
-export function resolveSlideDomainTheme(style: SlideComputeStyleId = 'academic-editorial'): VisualThemeInput {
-  return SLIDE_STYLE_TO_DOMAIN_THEME[style] ?? 'slidekit-editorial';
+/** Theme cho hình miền: theo theme của slide, trừ khi nơi gọi chỉ định riêng. */
+export function useSlideDomainTheme(theme?: CanonicalThemeId): CanonicalThemeId {
+  return useSlideTheme(theme).id;
 }
 
 export interface SlideDomainBaseProps {
-  readonly slideStyle?: SlideComputeStyleId;
+  /** Mặc định theo theme của slide. */
+  readonly theme?: CanonicalThemeId;
   /** Reveal progress based on SlideDeck StepContext when running inside a deck. */
   readonly animateOnStep?: boolean;
   /** Optional target step index (1-based). */
