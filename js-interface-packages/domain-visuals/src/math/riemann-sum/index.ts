@@ -1,2 +1,3 @@
 export { RiemannSumView } from './view.js';
-export type { RiemannSumViewProps } from './types.js';
+export { riemannSumProfile } from './catalog.js';
+export type { RiemannRule, RiemannSumData, RiemannSumViewProps } from './types.js';

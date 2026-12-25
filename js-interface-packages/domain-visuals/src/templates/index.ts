@@ -262,6 +262,7 @@ export const CANONICAL_TEMPLATE_SAMPLES: Readonly<Record<string, CanonicalTempla
       ],
     },
   },
+  // Vết tìm 31 trong [2, 5, 8, 12, 16, 24, 31, 40].
   'algorithm-trace': {
     purpose: 'algorithm-trace',
     group: 'stem',
@@ -275,7 +276,7 @@ export const CANONICAL_TEMPLATE_SAMPLES: Readonly<Record<string, CanonicalTempla
       steps: [
         { step: 1, values: { lo: 0, mid: 3, hi: 7, 'arr[mid]': 12 } },
         { step: 2, values: { lo: 4, mid: 5, hi: 7, 'arr[mid]': 24 } },
-        { step: 3, values: { lo: 5, mid: 5, hi: 5, 'arr[mid]': 24 } },
+        { step: 3, values: { lo: 6, mid: 6, hi: 7, 'arr[mid]': 31 } },
       ],
     },
   },
