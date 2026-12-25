@@ -1,11 +1,11 @@
 import { it, expect } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
-import { BookGeometryAuditHarness } from "../src/app/audit/BookGeometryAuditHarness.tsx";
+import { BookGeometryAuditView } from "../src/app/audit/BookGeometryAuditView.tsx";
 
-it("BookGeometryAuditHarness renders 28 templates + 48 domains + 18 primitives/diagrams cleanly in read and print modes", () => {
+it("BookGeometryAuditView renders 28 templates + 48 domains + 18 primitives/diagrams cleanly in read and print modes", () => {
   for (const mode of ["read", "print"] as const) {
     const html = renderToStaticMarkup(
-      <BookGeometryAuditHarness scope="all" theme="editorial" mode={mode} />,
+      <BookGeometryAuditView scope="all" theme="editorial" mode={mode} />,
     );
     expect(html).toContain('data-audit-root="true"');
     expect(html).toContain('data-audit-studio="mdx-book"');
