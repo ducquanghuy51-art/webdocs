@@ -1,3 +1,52 @@
+import { variationTableSchema } from '../math/variation-table/schema.js';
+import { signTableSchema } from '../math/sign-table/schema.js';
+import { numberLineSchema } from '../math/number-line/schema.js';
+import { coordinatePlaneSchema } from '../math/coordinate-plane/schema.js';
+import { geometryCanvasSchema } from '../math/geometry-canvas/schema.js';
+import { graphCanvasSchema } from '../math/graph-canvas/schema.js';
+import { forceVectorSchema } from '../physics/force-vector/schema.js';
+import { electricCircuitSchema } from '../physics/electric-circuit/schema.js';
+import { energyLevelSchema } from '../physics/energy-level/schema.js';
+import { rayOpticsBenchSchema } from '../physics/ray-optics-bench/schema.js';
+import { thermoCycleDiagramSchema } from '../physics/thermo-cycle-diagram/schema.js';
+import { bohrAtomSchema } from '../chemistry/bohr-atom/schema.js';
+import { orbitalBoxSchema } from '../chemistry/orbital-box/schema.js';
+import { energyProfileSchema } from '../chemistry/energy-profile/schema.js';
+import { periodicTableHighlightSchema } from '../chemistry/periodic-table-highlight/schema.js';
+import { moleculeDiagramSchema } from '../chemistry/molecule-diagram/schema.js';
+import { titrationBenchSchema } from '../chemistry/titration-bench/schema.js';
+import { electrochemicalCellSchema } from '../chemistry/electrochemical-cell/schema.js';
+import { boxPlotSchema } from '../charts/box-plot/schema.js';
+import { histogramSchema } from '../charts/histogram/schema.js';
+import { scatterRegressionSchema } from '../charts/scatter-regression/schema.js';
+import { barChartSchema } from '../charts/bar-chart/schema.js';
+import { lineChartSchema } from '../charts/line-chart/schema.js';
+import { confidenceIntervalPlotSchema } from '../charts/confidence-interval-plot/schema.js';
+import { hypothesisTestStageSchema } from '../charts/hypothesis-test-stage/schema.js';
+import { discretePMFChartSchema } from '../charts/discrete-pmf-chart/schema.js';
+import { summaryStatsPanelSchema } from '../charts/summary-stats-panel/schema.js';
+import { contingencyTableSchema } from '../charts/contingency-table/schema.js';
+import { unitCircleSchema } from '../math/unit-circle/schema.js';
+import { riemannSumSchema } from '../math/riemann-sum/schema.js';
+import { stepDerivationBoardSchema } from '../math/step-derivation-board/schema.js';
+import { vectorField2DSchema } from '../math/vector-field-2d/schema.js';
+import { waveInterferenceSchema } from '../physics/wave-interference/schema.js';
+import { springOscillatorSchema } from '../physics/spring-oscillator/schema.js';
+import { collisionTrackSchema } from '../physics/collision-track/schema.js';
+import { phaseDiagramPTSchema } from '../chemistry/phase-diagram-pt/schema.js';
+import { reactionKineticsPlotSchema } from '../chemistry/reaction-kinetics-plot/schema.js';
+import { codeWindowSchema } from '../code/code-window/schema.js';
+import { codeDiffSchema } from '../code/code-diff/schema.js';
+import { traceTableSchema } from '../code/trace-table/schema.js';
+import { probabilityTreeSchema } from '../math/probability-tree/schema.js';
+import { vennProbabilitySchema } from '../math/venn-probability/schema.js';
+import { phasorDiagramSchema } from '../physics/phasor-diagram/schema.js';
+import { nuclearDecayCurveSchema } from '../physics/nuclear-decay-curve/schema.js';
+import { hessCycleDiagramSchema } from '../chemistry/hess-cycle-diagram/schema.js';
+import { heatmapMatrixSchema } from '../charts/heatmap-matrix/schema.js';
+import { radarChartSchema } from '../charts/radar-chart/schema.js';
+import { pieDonutChartSchema } from '../charts/pie-donut-chart/schema.js';
+
 export type DomainFieldKind = 'string' | 'number' | 'boolean' | 'array' | 'object';
 
 export interface DomainFieldSpec {
@@ -12,141 +61,63 @@ export interface DomainFieldSpec {
  */
 export const DOMAIN_VISUAL_SCHEMAS: Readonly<Record<string, readonly DomainFieldSpec[]>> = {
   // Math (6)
-  VariationTableView: [
-    { name: 'xValues', kind: 'array', required: true },
-    { name: 'derivativeSigns', kind: 'array', required: true },
-    { name: 'yValues', kind: 'array', required: true },
-  ],
-  SignTableView: [
-    { name: 'xValues', kind: 'array', required: true },
-    { name: 'rows', kind: 'array', required: true },
-  ],
-  NumberLineView: [
-    { name: 'min', kind: 'number', required: true },
-    { name: 'max', kind: 'number', required: true },
-  ],
-  CoordinatePlaneView: [
-    { name: 'xMin', kind: 'number', required: true },
-    { name: 'xMax', kind: 'number', required: true },
-    { name: 'yMin', kind: 'number', required: true },
-    { name: 'yMax', kind: 'number', required: true },
-    { name: 'curves', kind: 'array', required: true },
-  ],
-  GeometryCanvasView: [{ name: 'points', kind: 'array', required: true }],
-  GraphCanvasView: [
-    { name: 'nodes', kind: 'array', required: true },
-    { name: 'edges', kind: 'array', required: true },
-  ],
-
+  VariationTableView: variationTableSchema,
+  SignTableView: signTableSchema,
+  NumberLineView: numberLineSchema,
+  CoordinatePlaneView: coordinatePlaneSchema,
+  GeometryCanvasView: geometryCanvasSchema,
+  GraphCanvasView: graphCanvasSchema,
   // Physics (5)
-  ForceVectorView: [{ name: 'vectors', kind: 'array', required: true }],
-  ElectricCircuitView: [{ name: 'elements', kind: 'array', required: true }],
-  EnergyLevelView: [{ name: 'levels', kind: 'array', required: true }],
-  RayOpticsBenchView: [
-    { name: 'focalLength', kind: 'number', required: true },
-    { name: 'objectDistance', kind: 'number', required: true },
-    { name: 'objectHeight', kind: 'number', required: true },
-  ],
-  ThermoCycleDiagramView: [{ name: 'states', kind: 'array', required: true }],
-
+  ForceVectorView: forceVectorSchema,
+  ElectricCircuitView: electricCircuitSchema,
+  EnergyLevelView: energyLevelSchema,
+  RayOpticsBenchView: rayOpticsBenchSchema,
+  ThermoCycleDiagramView: thermoCycleDiagramSchema,
   // Chemistry (7)
-  BohrAtomView: [
-    { name: 'symbol', kind: 'string', required: true },
-    { name: 'atomicNumber', kind: 'number', required: true },
-    { name: 'shells', kind: 'array', required: true },
-  ],
-  OrbitalBoxView: [{ name: 'orbitals', kind: 'array', required: true }],
-  EnergyProfileView: [
-    { name: 'reactantsEnergy', kind: 'number', required: true },
-    { name: 'activationEnergy', kind: 'number', required: true },
-    { name: 'productsEnergy', kind: 'number', required: true },
-  ],
-  PeriodicTableHighlightView: [{ name: 'highlighted', kind: 'array', required: true }],
-  MoleculeDiagramView: [
-    { name: 'atoms', kind: 'array', required: true },
-    { name: 'bonds', kind: 'array', required: true },
-  ],
-  TitrationBenchView: [{ name: 'points', kind: 'array', required: true }],
-  ElectrochemicalCellView: [
-    { name: 'anodeLabel', kind: 'string', required: true },
-    { name: 'cathodeLabel', kind: 'string', required: true },
-  ],
-
+  BohrAtomView: bohrAtomSchema,
+  OrbitalBoxView: orbitalBoxSchema,
+  EnergyProfileView: energyProfileSchema,
+  PeriodicTableHighlightView: periodicTableHighlightSchema,
+  MoleculeDiagramView: moleculeDiagramSchema,
+  TitrationBenchView: titrationBenchSchema,
+  ElectrochemicalCellView: electrochemicalCellSchema,
   // Charts (5)
-  BoxPlotView: [{ name: 'groups', kind: 'array', required: true }],
-  HistogramView: [{ name: 'bins', kind: 'array', required: true }],
-  ScatterRegressionView: [{ name: 'points', kind: 'array', required: true }],
-  BarChartView: [{ name: 'bars', kind: 'array', required: true }],
-  LineChartView: [{ name: 'series', kind: 'array', required: true }],
-
+  BoxPlotView: boxPlotSchema,
+  HistogramView: histogramSchema,
+  ScatterRegressionView: scatterRegressionSchema,
+  BarChartView: barChartSchema,
+  LineChartView: lineChartSchema,
   // Wave 3 — Charts/FastStats (+5)
-  ConfidenceIntervalPlotView: [{ name: 'intervals', kind: 'array', required: true }],
-  HypothesisTestStageView: [
-    { name: 'h0', kind: 'string', required: true },
-    { name: 'h1', kind: 'string', required: true },
-    { name: 'statisticValue', kind: 'number', required: true },
-    { name: 'criticalValue', kind: 'number', required: true },
-  ],
-  DiscretePMFChartView: [{ name: 'points', kind: 'array', required: true }],
-  SummaryStatsPanelView: [{ name: 'stats', kind: 'array', required: true }],
-  ContingencyTableView: [
-    { name: 'rowLabels', kind: 'array', required: true },
-    { name: 'columnLabels', kind: 'array', required: true },
-    { name: 'counts', kind: 'array', required: true },
-  ],
-
+  ConfidenceIntervalPlotView: confidenceIntervalPlotSchema,
+  HypothesisTestStageView: hypothesisTestStageSchema,
+  DiscretePMFChartView: discretePMFChartSchema,
+  SummaryStatsPanelView: summaryStatsPanelSchema,
+  ContingencyTableView: contingencyTableSchema,
   // Wave 3 — Math (+4)
-  UnitCircleView: [{ name: 'angleDeg', kind: 'number', required: true }],
-  RiemannSumView: [
-    { name: 'a', kind: 'number', required: true },
-    { name: 'b', kind: 'number', required: true },
-    { name: 'n', kind: 'number', required: true },
-  ],
-  StepDerivationBoardView: [{ name: 'steps', kind: 'array', required: true }],
-  VectorField2DView: [],
-
+  UnitCircleView: unitCircleSchema,
+  RiemannSumView: riemannSumSchema,
+  StepDerivationBoardView: stepDerivationBoardSchema,
+  VectorField2DView: vectorField2DSchema,
   // Wave 3 — Physics (+3)
-  WaveInterferenceView: [],
-  SpringOscillatorView: [
-    { name: 'amplitude', kind: 'number', required: true },
-    { name: 'period', kind: 'number', required: true },
-  ],
-  CollisionTrackView: [{ name: 'bodies', kind: 'array', required: true }],
-
+  WaveInterferenceView: waveInterferenceSchema,
+  SpringOscillatorView: springOscillatorSchema,
+  CollisionTrackView: collisionTrackSchema,
   // Wave 3 — Chemistry (+2)
-  PhaseDiagramPTView: [
-    { name: 'triplePoint', kind: 'object', required: true },
-    { name: 'criticalPoint', kind: 'object', required: true },
-  ],
-  ReactionKineticsPlotView: [{ name: 'series', kind: 'array', required: true }],
-
+  PhaseDiagramPTView: phaseDiagramPTSchema,
+  ReactionKineticsPlotView: reactionKineticsPlotSchema,
   // Code (3)
-  CodeWindowView: [{ name: 'code', kind: 'string', required: true }],
-  CodeDiffView: [{ name: 'lines', kind: 'array', required: true }],
-  TraceTableView: [
-    { name: 'columns', kind: 'array', required: true },
-    { name: 'steps', kind: 'array', required: true },
-  ],
-
+  CodeWindowView: codeWindowSchema,
+  CodeDiffView: codeDiffSchema,
+  TraceTableView: traceTableSchema,
   // Wave 4 — Math (+2), Physics (+2), Chemistry (+1), Charts (+3)
-  ProbabilityTreeView: [{ name: 'root', kind: 'object', required: true }],
-  VennProbabilityView: [{ name: 'sets', kind: 'array', required: true }],
-  PhasorDiagramView: [{ name: 'phasors', kind: 'array', required: true }],
-  NuclearDecayCurveView: [{ name: 'halfLife', kind: 'number', required: true }],
-  HessCycleDiagramView: [
-    { name: 'states', kind: 'array', required: true },
-    { name: 'steps', kind: 'array', required: true },
-  ],
-  HeatmapMatrixView: [
-    { name: 'rowLabels', kind: 'array', required: true },
-    { name: 'columnLabels', kind: 'array', required: true },
-    { name: 'values', kind: 'array', required: true },
-  ],
-  RadarChartView: [
-    { name: 'axes', kind: 'array', required: true },
-    { name: 'series', kind: 'array', required: true },
-  ],
-  PieDonutChartView: [{ name: 'slices', kind: 'array', required: true }],
+  ProbabilityTreeView: probabilityTreeSchema,
+  VennProbabilityView: vennProbabilitySchema,
+  PhasorDiagramView: phasorDiagramSchema,
+  NuclearDecayCurveView: nuclearDecayCurveSchema,
+  HessCycleDiagramView: hessCycleDiagramSchema,
+  HeatmapMatrixView: heatmapMatrixSchema,
+  RadarChartView: radarChartSchema,
+  PieDonutChartView: pieDonutChartSchema,
 };
 
 function matchesFieldKind(value: unknown, kind: DomainFieldKind): boolean {

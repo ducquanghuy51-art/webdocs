@@ -73,13 +73,19 @@ Khôi phục phần đang hỏng, chốt hợp đồng và **tách các tệp m�
 | --- | --- | --- | --- | --- |
 | N1 | `scene-renderer/src/theme/`, tệp kiểu ở `domain-visuals/src/contracts/` | Viết hợp đồng dạng mã: kiểu theme và vai trò màu, hồ sơ hình, kiểu gốc 3 bộ template, vùng layout, 18 primitives lõi, từ điển tên thuộc tính, danh mục tên hiển thị | – | mọi mã |
 | N2 | `scripts/interface-gates/` (mới) | Bộ đo trên trình duyệt thật: so khung app, đo màu theo vai trò, hình học, dữ liệu sai, lỗi cài thử; script tạo bản làm việc và hàng đợi việc nặng | – | F-04 |
-| N3 | `scene-renderer`, `domain-visuals` | Import có đuôi tệp để Node và Webpack đọc được; tách mỗi hình một thư mục (hiện 9 tệp chứa 48 hình), tách danh mục và kiểu theo hình | – | F-02 |
-| N4 | `mdx-book-studio`: cấu hình Vite, `scripts/` | Bản build hết trắng trang; ảnh và mô phỏng hiện đủ; `preview:lan` đọc được sách | – | F-01, F-07 |
-| N5 | `remotion-studio`: `remotion.config.js`, tài liệu xuất | Xuất video theo đúng tài liệu, đủ 12 gói tính toán | – | F-02 |
+| ✅ N3 | `scene-renderer`, `domain-visuals` | Import có đuôi tệp để Node và Webpack đọc được; tách mỗi hình một thư mục (hiện 9 tệp chứa 48 hình), tách danh mục và kiểu theo hình | – | F-02 |
+| ✅ N4 | `mdx-book-studio`: cấu hình Vite, `scripts/` | Bản build hết trắng trang; ảnh và mô phỏng hiện đủ; `preview:lan` đọc được sách | – | F-01, F-07 |
+| ✅ N5 | `remotion-studio`: `remotion.config.js`, tài liệu xuất | Xuất video theo đúng tài liệu, đủ 12 gói tính toán | – | F-02 |
 | N6 | `remotion-studio/src/app` | Tách `registry.tsx` (20.470 dòng) và `App.tsx` theo nhóm, tải theo nhu cầu | – | F-18 |
 | N7 | `slidekit-studio`: `src/app`, `templates/registry.ts`, `primitives/shared` | Tách hai registry (3.234 và 1.508 dòng) về cạnh từng thành phần; tách `CatalogApp` | – | F-18 |
-| N8 | `mdx-book-studio/src/app` | Tách `BookStudioApp` theo màn hình | – | F-18 |
-| N9 | `fastdocs` lockfile, `scripts/sync-mdx-books.mjs` | Cài đặt sạch chạy được; đồng bộ gói và lockfile cùng lúc | – | F-06 |
+| ✅ N8 | `mdx-book-studio/src/app` | Tách `BookStudioApp` theo màn hình | – | F-18 |
+| ✅ N9 | `fastdocs` lockfile, `scripts/sync-mdx-books.mjs` | Cài đặt sạch chạy được; đồng bộ gói và lockfile cùng lúc | – | F-06 |
+
+**Tiến độ (25/12/2026):** ✅ là gói đã được điều phối kiểm lại và ghép. Đang làm: N1, N2, N6, N7.
+- `verify-interface-symmetry.mjs` đang đỏ 12 mục vì tìm chuỗi trong tệp cũ (N3, N8 đã tách tệp). Gói C2 sửa cổng.
+- Bộ hình học của MDX-Book nay chạy thật: 1.096/1.128 đạt. 32 mục hỏng thuộc `worked-example`, `closing-qa` (dòng quá dài; B4) và `BohrAtomView`, `PeriodicTableHighlightView` (chữ quá nhỏ; D7).
+- Từ N5: chữ chú giải của `ThermoCarnotCycle` tối trên nền tối; `VerticalPythagoreShorts` bỏ trống nửa dưới và nhãn A đè ký hiệu góc vuông (nhóm V).
+- Qua `preview:lan`, máy khác trong mạng chỉ đọc được phần đọc thử (15/46 bài).
 
 **Nghiệm thu**
 - [ ] Bản sao sạch: `cloud:setup` và `cloud:smoke` exit 0.

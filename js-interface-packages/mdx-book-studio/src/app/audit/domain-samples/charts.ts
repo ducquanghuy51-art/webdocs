@@ -1,0 +1,38 @@
+export const CHARTS_AUDIT_SAMPLES: Readonly<Record<string, Record<string, unknown>>> = {
+  BoxPlotView: {
+    groups: [
+      { label: "Lớp A", min: 4, q1: 6, median: 7.5, q3: 8.5, max: 10 },
+      { label: "Lớp B", min: 3, q1: 5.5, median: 7, q3: 8, max: 9.5 },
+    ],
+  },
+  HistogramView: {
+    bins: [{ label: "0-2", count: 3 }, { label: "2-4", count: 8 }, { label: "4-6", count: 14 }, { label: "6-8", count: 9 }],
+  },
+  ScatterRegressionView: {
+    points: [{ x: 1, y: 2.1 }, { x: 2, y: 3.9 }, { x: 3, y: 6.2 }, { x: 4, y: 8.0 }],
+    slope: 1.98,
+    intercept: 0.1,
+    rSquared: 0.996,
+  },
+  BarChartView: { bars: [{ label: "Q1", value: 42 }, { label: "Q2", value: 68 }, { label: "Q3", value: 55 }] },
+  LineChartView: {
+    series: [{ label: "y(t)", points: [{ x: 0, y: 1 }, { x: 1, y: 2.5 }, { x: 2, y: 4.1 }, { x: 3, y: 6.2 }] }],
+  },
+  ConfidenceIntervalPlotView: {
+    referenceValue: 0,
+    intervals: [
+      { label: "Nhóm A", estimate: 1.2, lower: 0.4, upper: 2.0 },
+      { label: "Nhóm B", estimate: -0.3, lower: -1.1, upper: 0.5 },
+    ],
+  },
+  HypothesisTestStageView: { h0: "μ = 0", h1: "μ ≠ 0", statisticValue: 2.3, criticalValue: 1.96, pValue: 0.021 },
+  DiscretePMFChartView: {
+    highlightKs: [2],
+    showCumulative: true,
+    points: [{ k: 0, probability: 0.1 }, { k: 1, probability: 0.3 }, { k: 2, probability: 0.4 }, { k: 3, probability: 0.2 }],
+  },
+  SummaryStatsPanelView: {
+    stats: [{ label: "n", value: 30 }, { label: "Trung bình", value: 4.25 }, { label: "Độ lệch chuẩn", value: 1.2 }],
+  },
+  ContingencyTableView: { rowLabels: ["Nam", "Nữ"], columnLabels: ["Đạt", "Chưa đạt"], counts: [[30, 10], [25, 15]] },
+};

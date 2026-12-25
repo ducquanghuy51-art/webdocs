@@ -1,8 +1,8 @@
 'use client';
 
 import type { CSSProperties } from 'react';
-import { resolveUnifiedTheme } from './theme-bridge';
-import type { InterfaceThemeName } from './types';
+import { resolveUnifiedTheme } from './theme-bridge.js';
+import type { InterfaceThemeName } from './types.js';
 
 export type FastTableAlign = 'left' | 'center' | 'right';
 export type FastTableCell = string | number | boolean | null | undefined;

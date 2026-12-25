@@ -1,4 +1,4 @@
-import type { SceneIR, ScenePlaybackState } from './types';
+import type { SceneIR, ScenePlaybackState } from './types.js';
 
 function clamp01(value: number): number {
   if (!Number.isFinite(value)) return 1;

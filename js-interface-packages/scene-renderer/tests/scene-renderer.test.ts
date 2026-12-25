@@ -23,7 +23,7 @@ import {
   sliceSceneByStep,
   type InterfaceThemeName,
   type SceneIR,
-} from '../src/index';
+} from '../src/index.js';
 
 function buildSampleScene() {
   return createSceneBuilder({ width: 560, height: 360, theme: 'sgk-vietnam', grid: false, showAxes: false })
@@ -282,7 +282,7 @@ test('chemistry packages: SceneIR from all 4 chemistry packages works with share
     ],
   } as unknown as SceneIR;
   assert.equal(resolveSceneViewportMetrics(extScene).padding, 20);
-  const { resolveScenePoint } = await import('../src/UnifiedSceneView');
+  const { resolveScenePoint } = await import('../src/UnifiedSceneView.js');
   const screenPt = resolveScenePoint(extScene, [10, 25], 'screen');
   assert.deepEqual(screenPt, [10, 25]);
   const worldPt = resolveScenePoint(extScene, [5, 5], 'world');
@@ -293,7 +293,7 @@ test('chemistry packages: SceneIR from all 4 chemistry packages works with share
 test('visual parity: UnifiedSceneView and renderSvg render non-empty SVG shapes across all 12 js-compute-packages', async () => {
   const React = await import('react');
   const { renderToStaticMarkup } = await import('react-dom/server');
-  const { UnifiedSceneView } = await import('../src/UnifiedSceneView');
+  const { UnifiedSceneView } = await import('../src/UnifiedSceneView.js');
 
   const calc = await import('../../../js-compute-packages/fastcalc/dist/index.js');
   const calcIr = await import('../../../js-compute-packages/fastcalc/dist/ir/index.js');
@@ -482,7 +482,7 @@ test('FastTableView and safeRunFastCompute handle valid tables and runtime error
 });
 
 test('4 CanonicalThemeId (editorial, modern, blueprint, chalkboard) resolve cleanly and satisfy WCAG AA (>= 4.5)', async () => {
-  const { CANONICAL_THEME_IDS, resolveCanonicalTheme, resolveUnifiedTheme, assertThemeWcagAa } = await import('../src/index');
+  const { CANONICAL_THEME_IDS, resolveCanonicalTheme, resolveUnifiedTheme, assertThemeWcagAa } = await import('../src/index.js');
   assert.deepEqual([...CANONICAL_THEME_IDS], ['editorial', 'modern', 'blueprint', 'chalkboard']);
 
   for (const id of CANONICAL_THEME_IDS) {
@@ -500,7 +500,7 @@ test('4 CanonicalThemeId (editorial, modern, blueprint, chalkboard) resolve clea
 test('lớp visible: false không được vẽ, không bắt con trỏ và không phủ công thức', async () => {
   const React = await import('react');
   const { renderToStaticMarkup } = await import('react-dom/server');
-  const { UnifiedSceneView } = await import('../src/UnifiedSceneView');
+  const { UnifiedSceneView } = await import('../src/UnifiedSceneView.js');
 
   const base = buildSampleScene() as unknown as SceneIR;
   const hidden: SceneIR = { ...base, layers: base.layers.map((layer) => ({ ...layer, visible: false })) };
@@ -515,7 +515,7 @@ test('lớp visible: false không được vẽ, không bắt con trỏ và khô
 test('primitive kiểu object của các gói: stroke/fill, coordSpace và cx/cy/r được vẽ đúng', async () => {
   const React = await import('react');
   const { renderToStaticMarkup } = await import('react-dom/server');
-  const { UnifiedSceneView } = await import('../src/UnifiedSceneView');
+  const { UnifiedSceneView } = await import('../src/UnifiedSceneView.js');
 
   const base = buildSampleScene() as unknown as SceneIR;
   const scene: SceneIR = {
@@ -540,7 +540,7 @@ test('primitive kiểu object của các gói: stroke/fill, coordSpace và cx/cy
 test('text có rotationDeg được xoay quanh điểm neo', async () => {
   const React = await import('react');
   const { renderToStaticMarkup } = await import('react-dom/server');
-  const { UnifiedSceneView } = await import('../src/UnifiedSceneView');
+  const { UnifiedSceneView } = await import('../src/UnifiedSceneView.js');
 
   const base = buildSampleScene() as unknown as SceneIR;
   const scene: SceneIR = {
@@ -564,8 +564,8 @@ test('text có rotationDeg được xoay quanh điểm neo', async () => {
 test('text không khai align được canh trái, cả SVG lẫn lớp LaTeX', async () => {
   const React = await import('react');
   const { renderToStaticMarkup } = await import('react-dom/server');
-  const { UnifiedSceneView } = await import('../src/UnifiedSceneView');
-  const { extractLatexOverlays } = await import('../src/latex-overlay');
+  const { UnifiedSceneView } = await import('../src/UnifiedSceneView.js');
+  const { extractLatexOverlays } = await import('../src/latex-overlay.js');
 
   const base = buildSampleScene() as unknown as SceneIR;
   const scene: SceneIR = {
@@ -592,7 +592,7 @@ test('text không khai align được canh trái, cả SVG lẫn lớp LaTeX', a
 test('công thức dài trong foreignObject không xuống dòng', async () => {
   const React = await import('react');
   const { renderToStaticMarkup } = await import('react-dom/server');
-  const { UnifiedSceneView } = await import('../src/UnifiedSceneView');
+  const { UnifiedSceneView } = await import('../src/UnifiedSceneView.js');
 
   const base = buildSampleScene() as unknown as SceneIR;
   const scene: SceneIR = {
