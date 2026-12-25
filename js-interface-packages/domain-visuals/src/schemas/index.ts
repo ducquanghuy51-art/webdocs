@@ -14,8 +14,8 @@ import { orbitalBoxSchema } from '../chemistry/orbital-box/schema.js';
 import { energyProfileSchema } from '../chemistry/energy-profile/schema.js';
 import { periodicTableHighlightSchema } from '../chemistry/periodic-table-highlight/schema.js';
 import { moleculeDiagramSchema } from '../chemistry/molecule-diagram/schema.js';
-import { titrationBenchSchema } from '../chemistry/titration-bench/schema.js';
-import { electrochemicalCellSchema } from '../chemistry/electrochemical-cell/schema.js';
+import { titrationBenchFieldSpecs } from '../chemistry/titration-bench/schema.js';
+import { electrochemicalCellFieldSpecs } from '../chemistry/electrochemical-cell/schema.js';
 import { boxPlotSchema } from '../charts/box-plot/schema.js';
 import { histogramSchema } from '../charts/histogram/schema.js';
 import { scatterRegressionSchema } from '../charts/scatter-regression/schema.js';
@@ -33,8 +33,8 @@ import { vectorField2DSchema } from '../math/vector-field-2d/schema.js';
 import { waveInterferenceSchema } from '../physics/wave-interference/schema.js';
 import { springOscillatorSchema } from '../physics/spring-oscillator/schema.js';
 import { collisionTrackSchema } from '../physics/collision-track/schema.js';
-import { phaseDiagramPTSchema } from '../chemistry/phase-diagram-pt/schema.js';
-import { reactionKineticsPlotSchema } from '../chemistry/reaction-kinetics-plot/schema.js';
+import { phaseDiagramPTFieldSpecs } from '../chemistry/phase-diagram-pt/schema.js';
+import { reactionKineticsPlotFieldSpecs } from '../chemistry/reaction-kinetics-plot/schema.js';
 import { codeWindowSchema } from '../code/code-window/schema.js';
 import { codeDiffSchema } from '../code/code-diff/schema.js';
 import { traceTableSchema } from '../code/trace-table/schema.js';
@@ -79,8 +79,8 @@ export const DOMAIN_VISUAL_SCHEMAS: Readonly<Record<string, readonly DomainField
   EnergyProfileView: energyProfileSchema,
   PeriodicTableHighlightView: periodicTableHighlightSchema,
   MoleculeDiagramView: moleculeDiagramSchema,
-  TitrationBenchView: titrationBenchSchema,
-  ElectrochemicalCellView: electrochemicalCellSchema,
+  TitrationBenchView: titrationBenchFieldSpecs,
+  ElectrochemicalCellView: electrochemicalCellFieldSpecs,
   // Charts (5)
   BoxPlotView: boxPlotSchema,
   HistogramView: histogramSchema,
@@ -103,8 +103,8 @@ export const DOMAIN_VISUAL_SCHEMAS: Readonly<Record<string, readonly DomainField
   SpringOscillatorView: springOscillatorSchema,
   CollisionTrackView: collisionTrackSchema,
   // Wave 3 — Chemistry (+2)
-  PhaseDiagramPTView: phaseDiagramPTSchema,
-  ReactionKineticsPlotView: reactionKineticsPlotSchema,
+  PhaseDiagramPTView: phaseDiagramPTFieldSpecs,
+  ReactionKineticsPlotView: reactionKineticsPlotFieldSpecs,
   // Code (3)
   CodeWindowView: codeWindowSchema,
   CodeDiffView: codeDiffSchema,
