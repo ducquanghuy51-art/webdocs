@@ -4,7 +4,7 @@
 - **Trạng thái:** 🔴 Khung kiến trúc, phần dùng chung và vệ sinh mã đạt tốt. Hai đường giao sản phẩm chính đang hỏng (bản build của MDX-Book và lệnh xuất video của Remotion), và các cổng kiểm tra hiện có không phát hiện được
 - **Phạm vi:** `remotion-studio` · `slidekit-studio` · `mdx-book-studio` · gói dùng chung `studio-shell`, `scene-renderer`, `domain-visuals`
 - **Tiền nhiệm (Trước đó):** [rev-098 — Hậu kiểm đồng bộ ba studio](rev-098_2026-12-21_hau-kiem-plan-075-dong-bo-ba-studio.md) · [rev-110 — Kiểm toán 12 gói](rev-110_2026-12-21_kiem-toan-chuan-hoa-toan-bo-12-goi-jsatlas.md) · [rev-117 — Hậu kiểm plan-081](rev-117_2026-12-25_hau-kiem-toan-dien-plan-081-gd8.md)
-- **Kế nhiệm (Tiếp theo):** [plan-086 — Xử lý rev-118 cho ba studio](../plans/plan-086_2026-12-25_xu-ly-rev-118-ba-studio.md) (chủ dự án duyệt báo cáo ngày 25/12/2026)
+- **Kế nhiệm (Tiếp theo):** [guide-008 — Mô tả chuẩn hóa](../guide/guide-008_2026-12-25_mo-ta-chuan-hoa-he-interface-ba-studio.md) · [plan-087 — Chuẩn hóa hệ Interface](../plans/plan-087_2026-12-25_chuan-hoa-he-interface-ba-studio.md) (thay plan-086 đã đóng)
 - **Nguyên tắc:** chỉ đọc và đo, không sửa mã studio. Mọi thử nghiệm phá mã đều làm trong một bản sao sạch ngoài kho
 
 ## 1. Kết luận điều hành

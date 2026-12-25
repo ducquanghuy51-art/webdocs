@@ -1,10 +1,10 @@
 # Mô tả chuẩn hóa hệ Interface: Remotion, SlideKit, MDX-Book (`guide-008`)
 
 - **Ngày:** 2026-12-25
-- **Trạng thái:** 🟡 Bản mô tả chờ chủ dự án duyệt. Tài liệu này nói **đích đến là gì và kiểm bằng cách nào**, chưa phải kế hoạch
+- **Trạng thái:** ✅ Chủ dự án duyệt ngày 25/12/2026, gồm cả bốn đề xuất D1–D4 ở mục 13. Tài liệu này nói **đích đến là gì và kiểm bằng cách nào**, chưa phải kế hoạch
 - **Phạm vi:** `remotion-studio` · `slidekit-studio` · `mdx-book-studio` · `studio-shell` · `scene-renderer` · `domain-visuals`
 - **Tiền nhiệm (Trước đó):** [guide-004](guide-004_2026-12-14_chuan-cau-truc-va-cu-phap-thu-vien-js-interface.md) (cấu trúc thư mục) · [guide-007](guide-007_2026-12-17_quy-tac-dat-ten-nhan-dien-component-remotion-studio.md) (đặt tên) · [design-001](../design/design-001_2026-12-17_nguyen-ly-thiet-ke-ui-component-remotion-studio.md) · [design-003](../design/design-003_2026-12-21_hien-phap-thiet-ke-toi-thuong-48-domain-visuals-ba-studio.md) (48 hình) · [rev-118](../reviews/rev-118_2026-12-25_kiem-toan-toan-dien-ba-studio.md)
-- **Kế nhiệm (Tiếp theo):** Chưa có. Sau khi duyệt, kế hoạch chuẩn hóa được viết dựa trên tài liệu này
+- **Kế nhiệm (Tiếp theo):** [plan-087 — Chuẩn hóa hệ Interface ba studio](../plans/plan-087_2026-12-25_chuan-hoa-he-interface-ba-studio.md)
 - **Khi mâu thuẫn:** tài liệu này quyết định *mức đồng bộ và tiêu chuẩn kiểm tra*. Các tài liệu trên vẫn giữ phần chi tiết của chúng và được sửa cho khớp trong kế hoạch
 
 ## 1. Đích đến trong một câu
@@ -279,7 +279,7 @@ Mỗi tinh chỉnh là một dòng khai báo có lý do. Không khai báo thì k
 
 ### 8.1. Ba tầng
 
-**Tầng 1 — Lõi chung (mức B):** ba studio đều có, cùng tên gốc, cùng thuộc tính chính, cùng ý nghĩa. Đề xuất 18 khối:
+**Tầng 1 — Lõi chung (mức B):** ba studio đều có, cùng tên gốc, cùng thuộc tính chính, cùng ý nghĩa. 18 khối đã duyệt:
 
 | Nhóm | Khối | Hiện trạng |
 | --- | --- | --- |
@@ -394,11 +394,13 @@ Tài liệu không thể hứa doanh thu. Nó có thể chuẩn hóa những đi
 | Primitives đồng bộ cao hơn, vẫn có đặc thù | 8 | B lõi, C riêng |
 | Đồng bộ, dễ tích hợp, thẩm mỹ cao, giá trị thương mại | 9, 10 | Tiêu chuẩn chung |
 
-## 13. Bốn điểm cần chủ dự án quyết
+## 13. Bốn quyết định đã chốt
 
-| # | Câu hỏi | Đề xuất | Hệ quả |
+Chủ dự án đồng ý cả bốn đề xuất ngày 25/12/2026.
+
+| # | Câu hỏi | Quyết định | Hệ quả |
 | --- | --- | --- | --- |
-| **D1** | Sách theme Modern, Blueprint, Chalkboard mở ra nền tối hay nền giấy? | Mở bằng nền tối đúng bản sắc; người đọc chuyển sang giấy bằng một nút; **in luôn dùng bản giấy** | Đổi lựa chọn Modern "Phẳng" nền trắng đã chốt cho sách ngày 03/12/2026. Giữ nền trắng cũng được, nhưng khi đó cùng tên Modern sẽ khác nhau giữa sách và hai studio kia |
+| **D1** | Sách theme Modern, Blueprint, Chalkboard mở ra nền tối hay nền giấy? | Mở bằng nền tối đúng bản sắc; người đọc chuyển sang giấy bằng một nút; **in luôn dùng bản giấy** | Đổi lựa chọn Modern "Phẳng" nền trắng đã chốt cho sách ngày 03/12/2026. Trang giấy nền trắng vẫn còn, ở nút chuyển và bản in |
 | **D2** | Tên hiển thị trong app | Tiếng Việt là chính, tên kỹ thuật là phụ | Thống nhất theo danh mục sẵn có |
 | **D3** | Theme mặc định khi mở app | Editorial ở cả ba | Remotion đổi từ Blueprint |
-| **D4** | Danh sách 18 primitives lõi ở mục 8.1 | Duyệt như bảng | Remotion thêm 2 khối, SlideKit thêm 1 khối, một số khối đổi tên |
+| **D4** | Danh sách 18 primitives lõi ở mục 8.1 | Duyệt như bảng 8.1 | Remotion thêm 2 khối, SlideKit thêm 1 khối, một số khối đổi tên |
