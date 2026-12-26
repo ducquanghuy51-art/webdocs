@@ -30,6 +30,7 @@ node scripts/interface-gates/run.mjs <cổng> [--studio remotion|slidekit|mdx] [
 - Dòng đã ghi mà đo không còn thấy: cũng đỏ. Chạy lại với `--prune` để bỏ các dòng đã hết lỗi. `--prune` không bao giờ thêm dòng.
 - Một dòng phủ mọi chỗ cùng loại lỗi trong mục đó: mục đã ghi `contrast-text` mà thêm một chữ mờ nữa thì chưa thành đỏ. Vì vậy hãy sửa trọn một mục rồi bỏ dòng, đừng để dòng nằm lâu.
 - Danh sách chỉ được ngắn đi, và phải rỗng khi đóng plan-087. Thêm dòng chỉ dành cho người điều phối, khi tự tay sửa tệp.
+- CI so sổ này và `scripts/verify-interface/exceptions/` với nhánh đích bằng `node scripts/verify-lists-shrink.mjs --base <nhánh>`: thêm dòng là đỏ, kể cả khi sửa tay.
 
 ## Khi giao diện đổi
 

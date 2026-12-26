@@ -1,0 +1,103 @@
+name: interface gates
+
+on:
+  pull_request:
+    paths: ['js-interface-packages/**', 'js-compute-packages/**', 'scripts/**', 'package.json', '.github/workflows/interface-gates.yml']
+  push:
+    branches: [master]
+    paths: ['js-interface-packages/**', 'js-compute-packages/**', 'scripts/**', 'package.json', '.github/workflows/interface-gates.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  # Không cần cài thư viện nên báo sớm nhất.
+  open-lists:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # Đích so: nhánh đích của PR; với push là commit trước đó, nhánh mới hoặc bị ép đẩy thì lấy nhánh mặc định.
+      - name: Sổ lỗi còn mở chỉ được ngắn đi
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          FALLBACK: origin/${{ github.event.repository.default_branch }}
+        run: |
+          git cat-file -e "$BASE^{commit}" 2>/dev/null || BASE="$FALLBACK"
+          node scripts/verify-lists-shrink.mjs --base "$BASE"
+
+  packages:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: scene-renderer, tasks: lint build test }
+          # Lockfile của domain-visuals trỏ `react` sang node_modules của SlideKit, nên test cần cài cả hai.
+          - { name: domain-visuals, tasks: lint build test, also: js-interface-packages/slidekit-studio }
+          - { name: studio-shell, tasks: lint build test }
+          - { name: mdx-book-studio, tasks: typecheck test build }
+          - { name: remotion-studio, tasks: lint test build }
+          - { name: slidekit-studio, tasks: lint test build verify:lib }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/cloud-workspace.mjs setup js-interface-packages/${{ matrix.name }} ${{ matrix.also }}
+      - name: ${{ matrix.tasks }}
+        working-directory: js-interface-packages/${{ matrix.name }}
+        run: |
+          failed=0
+          for task in ${{ matrix.tasks }}; do
+            echo "::group::npm run $task"
+            npm run "$task" || { echo "::error::npm run $task không đạt"; failed=1; }
+            echo "::endgroup::"
+          done
+          exit $failed
+
+  interface:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # Cổng tĩnh đọc cả ba studio và bản build của gói dùng chung.
+      - run: node scripts/cloud-workspace.mjs setup js-interface-packages/mdx-book-studio js-interface-packages/remotion-studio js-interface-packages/slidekit-studio
+      - run: npm run interface:check
+      - run: npm run interface:test
+        if: ${{ !cancelled() }}
+      - run: node scripts/interface-gates/run.mjs source
+        if: ${{ !cancelled() }}
+
+  # Chromium thật, mỗi cổng một máy. Cổng mutations chưa kiểm độ ổn định nên để chạy tay.
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        gate: [shell, a11y, open, theme, geometry]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/cloud-workspace.mjs setup js-interface-packages/mdx-book-studio js-interface-packages/remotion-studio js-interface-packages/slidekit-studio
+      # Playwright không nằm trong lockfile nào; ghim đúng bản đã dùng để ghi known-issues.json.
+      - run: npm i -g playwright@1.63.0 && playwright install --with-deps chromium
+      - run: node scripts/interface-gates/run.mjs ${{ matrix.gate }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: interface-gates-${{ matrix.gate }}
+          path: .interface-gates/*.json
+          include-hidden-files: true
