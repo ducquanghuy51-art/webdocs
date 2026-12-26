@@ -46,7 +46,7 @@ export const ProofScene: React.FC<ProofSceneProps> = ({title, figure, steps, ver
               {step.note && <div style={{fontSize: 29 * unit, lineHeight: 1.35, color: theme.colors.textSecondary}}>{step.note}</div>}
             </div>
           ))}
-          <div style={{padding: `${16 * unit}px ${22 * unit}px`, borderRadius: 14 * unit, border: `2px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, fontSize: 31 * unit, lineHeight: 1.45, color: theme.colors.tones.success.ink, fontWeight: 700, opacity: reveal(frame, 76)}}>
+          <div style={{padding: `${16 * unit}px ${22 * unit}px`, borderRadius: 14 * unit, border: `2px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, fontSize: 31 * unit, lineHeight: 1.45, color: theme.colors.tones.success.ink, opacity: reveal(frame, 76)}}>
             {verdict}
           </div>
         </div>
