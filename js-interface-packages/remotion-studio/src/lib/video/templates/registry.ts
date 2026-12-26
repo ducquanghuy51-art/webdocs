@@ -31,11 +31,17 @@ import {
 } from './theory';
 import {
   VideoSplitComparisonScene,
+  splitComparisonProfile,
   VideoPillarGridScene,
+  pillarGridProfile,
   VideoVisualSpotlightScene,
+  visualSpotlightProfile,
   VideoTimelineEvolutionScene,
+  timelineEvolutionProfile,
   VideoDataStoryChartScene,
+  dataStoryChartProfile,
   VideoProcessFrameworkScene,
+  processFrameworkProfile,
 } from './analysis';
 import {
   VideoStepDerivationScene,
@@ -106,27 +112,27 @@ const SCENE_COMPONENT_BY_PURPOSE: Record<
   },
   'split-comparison': {
     componentName: 'VideoSplitComparisonScene',
-    component: VideoSplitComparisonScene,
+    component: withSample(VideoSplitComparisonScene, splitComparisonProfile),
   },
   'pillar-grid': {
     componentName: 'VideoPillarGridScene',
-    component: VideoPillarGridScene,
+    component: withSample(VideoPillarGridScene, pillarGridProfile),
   },
   'visual-spotlight': {
     componentName: 'VideoVisualSpotlightScene',
-    component: VideoVisualSpotlightScene,
+    component: withSample(VideoVisualSpotlightScene, visualSpotlightProfile),
   },
   'timeline-evolution': {
     componentName: 'VideoTimelineEvolutionScene',
-    component: VideoTimelineEvolutionScene,
+    component: withSample(VideoTimelineEvolutionScene, timelineEvolutionProfile),
   },
   'data-story-chart': {
     componentName: 'VideoDataStoryChartScene',
-    component: VideoDataStoryChartScene,
+    component: withSample(VideoDataStoryChartScene, dataStoryChartProfile),
   },
   'process-framework': {
     componentName: 'VideoProcessFrameworkScene',
-    component: VideoProcessFrameworkScene,
+    component: withSample(VideoProcessFrameworkScene, processFrameworkProfile),
   },
   'step-derivation': {
     componentName: 'VideoStepDerivationScene',

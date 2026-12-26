@@ -33,8 +33,6 @@
   "js-interface-packages/remotion-studio/src/lib/domains/math/shared/MathStepRow.tsx": {"14px, ít nhất 16px":1},
   "js-interface-packages/remotion-studio/src/lib/domains/physics/fastelectromagnetics/EmElectricCircuit.tsx": {"14px, ít nhất 16px":1},
   "js-interface-packages/remotion-studio/src/lib/domains/physics/fastelectromagnetics/EmRlcPhasor.tsx": {"15px, ít nhất 16px":1},
-  "js-interface-packages/remotion-studio/src/lib/video/templates/analysis/VideoDataStoryChartScene.tsx": {"11px, ít nhất 16px":2},
-  "js-interface-packages/remotion-studio/src/lib/video/templates/analysis/VideoVisualSpotlightScene.tsx": {"13px, ít nhất 16px":3},
   "js-interface-packages/slidekit-studio/src/lib/domains/charts/general/BarChartBlock.tsx": {"10.5px, ít nhất 12px":1,"11.5px, ít nhất 12px":1,"9.5px, ít nhất 12px":1},
   "js-interface-packages/slidekit-studio/src/lib/domains/charts/general/DataTableBlock.tsx": {"11.5px, ít nhất 12px":2,"11px, ít nhất 12px":1},
   "js-interface-packages/slidekit-studio/src/lib/domains/charts/general/DonutGaugeRing.tsx": {"10.5px, ít nhất 12px":2,"11.5px, ít nhất 12px":1,"11px, ít nhất 12px":1},
