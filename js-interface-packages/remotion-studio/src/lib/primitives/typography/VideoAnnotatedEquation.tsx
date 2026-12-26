@@ -16,7 +16,7 @@ const Meaning: React.FC<{item: Placed}> = ({item}) => {
   const {theme, type} = useBlockType();
   return (
     <span style={{textAlign: 'center', lineHeight: 1.3}}>
-      <span style={{fontSize: type.label, fontWeight: 600, color: theme.colors.series[item.series]}}>
+      <span style={{fontSize: type.label, fontWeight: 600, color: theme.colors.textPrimary}}>
         {item.meaning}
       </span>
       {item.unit ? (

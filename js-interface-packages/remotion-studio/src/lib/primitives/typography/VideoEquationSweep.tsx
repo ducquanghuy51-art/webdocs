@@ -26,8 +26,6 @@ export interface VideoEquationSweepProps extends BaseEffectProps {
   direction?: 'ltr' | 'rtl';
   /** Width of the luminous scan beam in pixels. */
   beamWidthPx?: number;
-  /** Base opacity of unread terms in `'sweep-highlight'` mode. */
-  dimBaseOpacity?: number;
   easing?: EasingPreset | ((t: number) => number);
   rateFunction?: RateFunctionName | ((t: number) => number);
   outFrames?: number;
@@ -48,7 +46,6 @@ export const VideoEquationSweep: React.FC<VideoEquationSweepProps> = ({
   mode = 'reveal',
   direction = 'ltr',
   beamWidthPx = 44,
-  dimBaseOpacity = 0.28,
   easing = 'editorialOut',
   rateFunction,
   outFrames,
@@ -170,7 +167,7 @@ export const VideoEquationSweep: React.FC<VideoEquationSweepProps> = ({
     );
   }
 
-  // 'sweep-highlight': base equation visible at dimBaseOpacity, swept terms lit up in full color + highlight halo
+  // 'sweep-highlight': phần chưa đọc mang màu chữ phụ, phần đã quét mang màu nhấn kèm quầng sáng
   const activeEquationNode = latex ? (
     <Latex
       latex={latex}
@@ -201,8 +198,12 @@ export const VideoEquationSweep: React.FC<VideoEquationSweepProps> = ({
         ...style,
       }}
     >
-      <span style={{opacity: dimBaseOpacity, display: 'inline-block'}}>
-        {equationNode}
+      <span style={{display: 'inline-block'}}>
+        {latex ? (
+          <Latex latex={latex} displayMode={displayMode} fontSize={fontSize} color={theme.colors.textSecondary} />
+        ) : (
+          children
+        )}
       </span>
       <span
         aria-hidden="true"

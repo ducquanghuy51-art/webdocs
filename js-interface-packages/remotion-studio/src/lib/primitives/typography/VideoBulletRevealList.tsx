@@ -23,8 +23,6 @@ export interface VideoBulletRevealListProps extends MotionTimingProps {
   variant?: VideoBulletListVariant;
   /** Index of the currently emphasized item (`undefined` = all equal). */
   activeIndex?: number;
-  /** Opacity applied to non-active items when `activeIndex` is set (default `0.42`). */
-  dimInactive?: number;
   staggerFrames?: number;
   gap?: number;
   textSize?: TextSizeName;
@@ -37,7 +35,6 @@ const BulletRow: React.FC<{
   variant: VideoBulletListVariant;
   isActive: boolean;
   isDimmed: boolean;
-  dimInactive: number;
   delayFrames: number;
   durationFrames: number;
   textSize: TextSizeName;
@@ -47,21 +44,20 @@ const BulletRow: React.FC<{
   variant,
   isActive,
   isDimmed,
-  dimInactive,
   delayFrames,
   durationFrames,
   textSize,
 }) => {
   const {theme, type} = useBlockType();
   const fontSize = type[textSize];
-  const accent = theme.colors.accent;
+  // Mục ngoài tiêu điểm vẫn phải đọc được: lùi lại bằng màu chữ phụ, không làm mờ.
+  const accent = isDimmed ? theme.colors.textSecondary : theme.colors.accent;
   const {progress} = useMotionProgress({
     delayFrames,
     durationFrames,
     easing: 'editorialOut',
   });
 
-  const opacity = progress * (isDimmed ? dimInactive : 1);
   const translateX = (1 - progress) * -14;
 
   const markerLabel =
@@ -74,7 +70,7 @@ const BulletRow: React.FC<{
         display: 'flex',
         alignItems: 'flex-start',
         gap: 14,
-        opacity,
+        opacity: progress,
         transform: `translateX(${translateX.toFixed(2)}px)`,
         padding: '8px 14px',
         borderRadius: 12,
@@ -107,7 +103,7 @@ const BulletRow: React.FC<{
           textSize={textSize}
           lineHeight={1.4}
           animation="none"
-          style={{fontWeight: isActive ? 600 : 400}}
+          style={{fontWeight: isActive ? 600 : 400, ...(isDimmed && {color: theme.colors.textSecondary})}}
         />
         {item.detail ? (
           <VideoRichMathText
@@ -130,7 +126,6 @@ export const VideoBulletRevealList: React.FC<VideoBulletRevealListProps> = ({
   items,
   variant = 'numbered',
   activeIndex,
-  dimInactive = 0.42,
   staggerFrames = 3,
   gap,
   textSize = 'body',
@@ -160,7 +155,6 @@ export const VideoBulletRevealList: React.FC<VideoBulletRevealListProps> = ({
           variant={variant}
           isActive={hasFocus && activeIndex === idx}
           isDimmed={hasFocus && activeIndex !== idx}
-          dimInactive={dimInactive}
           delayFrames={delayFrames + idx * staggerFrames}
           durationFrames={durationFrames}
           textSize={textSize}
