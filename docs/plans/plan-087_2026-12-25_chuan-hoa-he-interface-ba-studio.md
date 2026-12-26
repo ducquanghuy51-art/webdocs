@@ -319,3 +319,29 @@ Giai đoạn sau mẫu vàng được bắt đầu.
 **Sửa sau duyệt mẫu vàng (đã ghép 25/12/2026):** bộ biểu tượng hộp ghi chú chung cho ba studio; chữ công thức trong hình đặc thù; SlideCallout xem thử đã tô nền theme; `guide-008` mục 4.3 chép đúng nguồn. Màu cảnh báo Editorial đã đổi thành `#874b08`; chủ dự án duyệt thêm ngoại lệ cho hai cặp (cảnh báo với nhấn chính, với nổi bật) trong phép kiểm khoảng cách màu. Lỗi đã biết từ bộ đo, giao E1: 6 template Remotion không mở ở bản dev do vòng import; `PeriodicTableHighlightView` bị cắt trong app.
 
 **Còn mở sau C1 (để đến đợt dọn cuối E/Z):** cổng trình duyệt trên CI đang đỏ (khoảng 30 lỗi mới ở shell, theme, geometry và các dòng đã hết cần `--prune`); cổng `mutations` chưa bắt được lỗi hai bản React của sách; `domain-visuals/package-lock.json` trỏ `react` sang thư mục của SlideKit; CI chưa chạy trên GitHub (chỉ chạy khi push vào `master` hoặc mở PR).
+
+## Bàn giao ngày 26/12/2026 (dừng vì hết quota)
+
+**Tiến độ:** 46/69 gói đã ghép và push lên `claude/trusting-volta-enuo1k`. Chưa mở pull request.
+
+**Làm tiếp theo thứ tự:**
+
+1. S1–S5: mẫu slide. S5 phải vẽ hình chuyên ngành theo dữ liệu truyền vào.
+2. R1–R5: mẫu Remotion. R5 như S5.
+3. V1–V5: ví dụ còn lại (V6, bảy sách, đã xong).
+4. E1–E4: cổng kiểm tra, dọn thư viện, tài liệu.
+5. Z1–Z4: nghiệm thu độc lập.
+
+**Chờ chủ dự án:** duyệt phong cách 28 mẫu sách và 7 sách A4; xác nhận “Đạt” cho phông của fastdocs.
+
+**Còn nợ:**
+
+- Cổng trình duyệt còn đỏ (khoảng 30 lỗi mới, dòng cũ cần `--prune`); CI chưa chạy trên GitHub.
+- Sáu mẫu Remotion lỗi khi chạy dev do vòng import; `PeriodicTableHighlightView` bị cắt (E1).
+- Phần sửa faststats tạm trong remotion nay thừa và có hai định nghĩa tứ phân vị (E1).
+- `domain-visuals/package-lock.json` trỏ react vào thư mục slidekit; cổng mutations bỏ sót lỗi sách nạp hai React.
+- Câu trích Pólya và Gauss trong mẫu sách ghi theo trí nhớ, chưa đối chiếu nguồn.
+- `slidekit-studio/AGENTS.md` còn ghi số khối cũ (nay 44), cần chủ dự án cho phép sửa.
+- `fastdocs` `MdxReaderShell.tsx` (khoảng dòng 42, 287): hỏi trước khi sửa.
+- Sách: “Gợi ý”, “Lời giải” đang đóng không được in; theme chalkboard và hộp thoại in thật chưa kiểm; PDF 28 mẫu chưa xuất lại sau khi đổi sang giấy trắng.
+- `mdx-book-studio/docs/project/progress.md` chưa ghi các gói B.
