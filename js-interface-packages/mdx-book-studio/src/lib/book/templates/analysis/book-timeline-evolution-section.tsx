@@ -1,41 +1,31 @@
-import { useBookTheme } from "../../themes/book-theme.tsx";
-import { BookTemplateFrame } from "../shared/book-template-frame.tsx";
-import type { BookSectionTemplateBaseProps } from "../shared/book-template-helpers.ts";
+import type { TemplateProps } from "@webdocs/domain-visuals/contracts";
+import { BookTimelineRail } from "../../../primitives/diagrams/book-timeline-rail.tsx";
 
-export interface BookTimelineEvolutionSectionProps extends BookSectionTemplateBaseProps {
-  milestones?: ReadonlyArray<string>;
-}
+import { BookTemplateSection } from "../shared/book-template-section.tsx";
+import { BookText } from "../shared/book-template-text.tsx";
+import { BookAnalysisStyles, toPrimitiveItem } from "./book-analysis-shared.tsx";
+import { bookTimelineEvolutionProfile } from "./book-timeline-evolution-profile.ts";
+
+export type BookTimelineEvolutionSectionProps = TemplateProps<"book", "timeline-evolution">;
 
 export function BookTimelineEvolutionSection(props: BookTimelineEvolutionSectionProps) {
-  const theme = useBookTheme();
-  const { title, subtitle, eyebrow, highlights, caption, footer, style, children } = props;
-  const milestones = props.milestones ?? [
-    "1936 · Máy Turing & Bài toán Dừng",
-    "1948 · Lý thuyết Thông tin Shannon",
-    "1971 · Định lý Cook–Levin & Lớp NP",
-    "1994 · Thuật toán Lượng tử Shor",
-  ];
   return (
-    <BookTemplateFrame
-      id="timeline-evolution"
-      anchorId={props.anchorId}
-      eyebrow={eyebrow ?? "Dòng thời gian"}
-      title={title ?? "Bốn Cột mốc Định hình Khoa học Tính toán"}
-      subtitle={subtitle}
-      highlights={highlights}
-      caption={caption}
-      footer={footer}
-      style={style}
-    >
-      <ul style={{ margin: 0, paddingLeft: 18, borderLeft: `2px solid ${theme.accent}`, listStyle: "none", display: "flex", flexDirection: "column", gap: 10 }}>
-        {milestones.map((m, idx) => (
-          <li key={idx} style={{ paddingLeft: 8 }}>
-            <strong style={{ color: theme.accent }}>● </strong>
-            {m}
-          </li>
-        ))}
-      </ul>
-      {children}
-    </BookTemplateFrame>
+    <>
+      <BookAnalysisStyles />
+      <BookTemplateSection
+        profile={bookTimelineEvolutionProfile}
+        props={props}
+        eyebrow="Dòng thời gian"
+        body={() => (
+          <BookTimelineRail
+            orientation="vertical"
+            items={props.milestones.map((milestone) => ({
+              ...toPrimitiveItem(milestone),
+              time: typeof milestone === "string" ? "" : milestone.time,
+            }))}
+          />
+        )}
+      />
+    </>
   );
 }

@@ -2,6 +2,8 @@
 import type { PrimitiveItem } from "@webdocs/domain-visuals/contracts";
 import type { CSSProperties } from "react";
 
+import { renderRichTokens } from "../typography/book-rich-math-text.tsx";
+
 import { SMALL_TEXT } from "../surfaces/book-primitive-frame.tsx";
 
 export const itemBox = (emphasis?: boolean): CSSProperties => ({
@@ -22,15 +24,15 @@ export function ItemText({ item, badge = item.badge }: { item: PrimitiveItem; ba
     <>
       {badge ? (
         <div data-part="item-badge" style={{ fontSize: SMALL_TEXT, fontWeight: 700, fontVariantNumeric: "tabular-nums", color: "var(--theme-text-secondary)" }}>
-          {badge.normalize("NFC")}
+          {renderRichTokens(badge.normalize("NFC"))}
         </div>
       ) : null}
       <div data-part="item-title" style={{ fontWeight: 700 }}>
-        {item.title.normalize("NFC")}
+        {renderRichTokens(item.title.normalize("NFC"))}
       </div>
       {item.detail ? (
         <div data-part="item-detail" style={{ fontSize: SMALL_TEXT, color: "var(--theme-text-secondary)", textWrap: "pretty" }}>
-          {item.detail.normalize("NFC")}
+          {renderRichTokens(item.detail.normalize("NFC"))}
         </div>
       ) : null}
     </>
