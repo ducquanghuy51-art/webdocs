@@ -25,6 +25,8 @@ function runsToLatex(runs: TextRuns): string {
 }
 
 const SCRIPT_RATIO = 0.72;
+/** Tỉ lệ cỡ chỉ số của KaTeX, không đổi được từ ngoài. */
+const KATEX_SCRIPT_RATIO = 0.7;
 /** Chỉ số cũng không được nhỏ hơn cỡ sàn của phương tiện. */
 const scriptSize = (theme: ResolvedTheme, fontSize: number) =>
   Math.max(MEDIUM_TUNING_LIMITS[theme.medium].minTextPx.figureLabel, fontSize * SCRIPT_RATIO);
@@ -51,7 +53,12 @@ export interface ChemLabelProps {
 
 /** Nhãn có chỉ số, căn giữa theo chiều dọc tại `y`. */
 export function ChemLabel({ theme, x, y, runs, fill, fontSize, textAnchor = 'middle', latexMode, haloColor, part }: ChemLabelProps) {
-  if (latexMode === 'svg-foreign-object') {
+  // Trên slide và video, chỉ số của KaTeX dưới sàn cỡ chữ thì viết bằng chữ SVG, nơi chỉ số giữ được sàn.
+  const scriptTooSmall =
+    theme.medium !== 'book' &&
+    runs.some((run) => run.script) &&
+    fontSize * KATEX_SCRIPT_RATIO < MEDIUM_TUNING_LIMITS[theme.medium].minTextPx.figureLabel;
+  if (latexMode === 'svg-foreign-object' && !scriptTooSmall) {
     return (
       <g data-part={part}>
         <SvgMathLabel

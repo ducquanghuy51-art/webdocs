@@ -13,10 +13,12 @@ export type StemFigureProps = StemPartsProps & {
   magnify?: number;
   /** Khung nhỏ nhất (theo cỡ tài liệu) để hình còn vẽ đúng. */
   minSize?: readonly [number, number];
+  /** Phóng ít nhất chừng này. Tăng khi cảnh còn bị thu cả khối mà hình có chỉ số nhỏ. */
+  minZoom?: number;
   children: (width: number, height: number) => React.ReactNode;
 };
 
-export const StemFigure: React.FC<StemFigureProps> = ({scene, height, magnify = 1, minSize = [0, 0], children}) => {
+export const StemFigure: React.FC<StemFigureProps> = ({scene, height, magnify = 1, minSize = [0, 0], minZoom = 1.3, children}) => {
   const host = useRef<HTMLDivElement>(null);
   const inner = useRef<HTMLDivElement>(null);
   // Khung dọc có vùng an toàn lớn nên chiều cao còn lại cho hình ít hơn khung cho thấy.
@@ -26,7 +28,7 @@ export const StemFigure: React.FC<StemFigureProps> = ({scene, height, magnify = 
   const desired = Math.max(1, (scene.type.label / scene.theme.textSizes.figureLabel) * 1.05) * magnify;
   // Khung hẹp thì phóng ít lại, nhưng không để chữ trong hình xuống dưới sàn đọc được.
   const zoom = Math.max(
-    1.3,
+    minZoom,
     Math.min(desired, size.width / (minSize[0] || 1), target / (minSize[1] || 1)),
   );
   useRemeasureOnFonts();
