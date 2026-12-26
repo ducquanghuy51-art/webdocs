@@ -36,10 +36,10 @@ const MUTATIONS = [
     id: 'venn-empty',
     title: 'Sơ đồ Venn của SlideKit trả về rỗng',
     studio: 'slidekit',
-    file: (dir) => findFile(path.join(dir, 'slidekit-studio/src/lib/primitives'), 'VennOverlapDiagram'),
-    change: (text) => insertInBody(text, 'VennOverlapDiagram', 'if (Date.now() > 0) return <div />;'),
+    file: (dir) => findFile(path.join(dir, 'slidekit-studio/src/lib/primitives'), 'SlideVennOverlapDiagram'),
+    change: (text) => insertInBody(text, 'SlideVennOverlapDiagram', 'if (Date.now() > 0) return <div />;'),
     gate: ['open', '--mode', 'dev'],
-    expect: { check: 'blank', item: 'primitive:VennOverlapDiagram' },
+    expect: { check: 'blank', item: 'primitive:*Venn*' },
   },
   {
     id: 'sign-flipped',
@@ -194,10 +194,13 @@ export async function runMutations({ root, cacheDir, portBase, only }) {
       lanes.map(async (lane) => {
         for (const mutation of lane) {
           const started = Date.now();
-          const file = mutation.file(dir);
-          const original = fs.readFileSync(file, 'utf8');
+          let file;
+          let original;
           let outcome;
           try {
+            file = mutation.file(dir);
+            if (!file) throw new Error('không thấy tệp cần phá, cần cập nhật tên trong phép thử');
+            original = fs.readFileSync(file, 'utf8');
             const healthy = await gateFindings(mutation, 'lanh');
             const broken = mutation.change(original);
             if (broken === original) throw new Error('phép cài lỗi không đổi được mã, cần cập nhật mẫu');
@@ -210,8 +213,10 @@ export async function runMutations({ root, cacheDir, portBase, only }) {
           } catch (error) {
             outcome = error.message;
           } finally {
-            fs.writeFileSync(file, original);
-            await applyRebuild(mutation);
+            if (original !== undefined) {
+              fs.writeFileSync(file, original);
+              await applyRebuild(mutation);
+            }
           }
           if (outcome) {
             results.push({ id: mutation.id, title: mutation.title, gate: mutation.gate[0], missed: outcome });
