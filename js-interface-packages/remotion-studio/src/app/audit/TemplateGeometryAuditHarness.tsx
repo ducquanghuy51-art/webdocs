@@ -63,7 +63,7 @@ export const TemplateGeometryAuditHarness: React.FC = () => {
               height={h}
             >
               <VideoThemeProvider theme={themeId}>
-                <SceneComponent />
+                <SceneComponent {...entry.profile.samples.typical} />
               </VideoThemeProvider>
             </StaticFrameProvider>
           </div>
