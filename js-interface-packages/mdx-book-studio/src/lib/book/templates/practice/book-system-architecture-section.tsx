@@ -1,49 +1,61 @@
-import { useBookTheme } from "../../themes/book-theme.tsx";
-import { BookTemplateFrame } from "../shared/book-template-frame.tsx";
-import type { BookSectionTemplateBaseProps } from "../shared/book-template-helpers.ts";
+import type { TemplateProps } from "@webdocs/domain-visuals/contracts";
 
-export interface BookSystemArchitectureSectionProps extends BookSectionTemplateBaseProps {
-  layers?: ReadonlyArray<string>;
-}
+import { BookText } from "../shared/book-template-text.tsx";
+import { BookPracticeStyles } from "./book-practice-parts.tsx";
+import { BookTemplateSection } from "../shared/book-template-section.tsx";
+import { bookSystemArchitectureProfile } from "./book-system-architecture-profile.ts";
+
+export type BookSystemArchitectureSectionProps = TemplateProps<"book", "system-architecture">;
+
+// Mỗi tầng một dải, xếp chồng theo thứ tự; chỉ tầng được nhấn có nền nhấn.
+const LAYERS = '[data-block="book-section"] [data-part="section-content"] [data-part="practice-layers"]';
+const CSS = `
+${LAYERS} { display: flex; flex-direction: column; gap: var(--theme-space-4); margin: 0; padding: 0; list-style: none; }
+${LAYERS} > li { display: grid; grid-template-columns: 2.6em minmax(0, 1fr); column-gap: var(--theme-space-8); margin: 0; padding: var(--theme-space-12); border: 1px var(--theme-border-style) var(--theme-border-strong); border-radius: var(--theme-radius-md); overflow-wrap: anywhere; break-inside: avoid; }
+${LAYERS} > li[data-emphasis] { background: var(--theme-accent-soft); border-color: var(--theme-accent); }
+`;
 
 export function BookSystemArchitectureSection(props: BookSystemArchitectureSectionProps) {
-  const theme = useBookTheme();
-  const { title, subtitle, eyebrow, highlights, caption, footer, style, children } = props;
-  const layers = props.layers ?? [
-    "Front-End: Lexer & Parser (Token → AST)",
-    "Analysis: Type Checker & SSA IR Generation",
-    "Optimizer: Loop & Dead-Code Elimination (−34% instr)",
-    "Back-End: Graph-Coloring Register Allocator (98.4% hit)",
-  ];
   return (
-    <BookTemplateFrame
-      id="system-architecture"
-      anchorId={props.anchorId}
-      eyebrow={eyebrow ?? "Kiến trúc Hệ thống"}
-      title={title ?? "Luồng Biên dịch Đa tầng từ Mã nguồn đến Mã Máy"}
-      subtitle={subtitle}
-      highlights={highlights}
-      caption={caption}
-      footer={footer}
-      style={style}
-    >
-      <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-        {layers.map((layer, idx) => (
-          <div
-            key={idx}
-            style={{
-              padding: "10px 14px",
-              borderRadius: 6,
-              backgroundColor: idx % 2 === 1 ? theme.accentSoft : theme.codeBackground,
-              border: `1px solid ${theme.border}`,
-            }}
-          >
-            <strong style={{ color: theme.accent, marginRight: 8 }}>L{idx + 1}</strong>
-            {layer}
-          </div>
-        ))}
-      </div>
-      {children}
-    </BookTemplateFrame>
+    <BookTemplateSection
+      profile={bookSystemArchitectureProfile}
+      props={props}
+      eyebrow="Kiến trúc hệ thống"
+      body={() => (
+        <>
+          <BookPracticeStyles />
+          <style href="mdx-books-system-architecture" precedence="mdx-books">
+            {CSS}
+          </style>
+          <ol data-part="practice-layers">
+            {props.layers.map((entry, index) => {
+              const layer = typeof entry === "string" ? { title: entry } : entry;
+              return (
+                <li key={index} data-part="practice-layer" data-emphasis={("emphasis" in layer && layer.emphasis) || undefined}>
+                  <span data-part="practice-marker">{"badge" in layer && layer.badge ? layer.badge : `T${index + 1}`}</span>
+                  <div data-part="practice-body">
+                    {layer.title ? (
+                      <div data-part="item-head">
+                        <BookText text={layer.title} />
+                      </div>
+                    ) : null}
+                    {"detail" in layer && layer.detail ? (
+                      <div>
+                        <BookText text={layer.detail} />
+                      </div>
+                    ) : null}
+                    {"metric" in layer && layer.metric ? (
+                      <div data-part="item-note">
+                        <BookText text={layer.metric} />
+                      </div>
+                    ) : null}
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+        </>
+      )}
+    />
   );
 }
