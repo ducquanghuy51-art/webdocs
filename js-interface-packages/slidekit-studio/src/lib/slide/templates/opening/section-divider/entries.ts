@@ -1,47 +1,15 @@
 import type { SlideRegistryEntry } from '../../../../core/types';
-import {
-  SectionDividerEditorial,
-  sectionDividerEditorialSampleProps,
-  buildSectionDividerEditorialMdx,
-  buildSectionDividerEditorialJsx,
-  SectionDividerKinetic,
-  sectionDividerKineticSampleProps,
-  buildSectionDividerKineticMdx,
-  buildSectionDividerKineticJsx,
-  SectionDividerBlueprint,
-  sectionDividerBlueprintSampleProps,
-  buildSectionDividerBlueprintMdx,
-  buildSectionDividerBlueprintJsx,
-  type SectionDividerEditorialProps,
-  type SectionDividerKineticProps,
-  type SectionDividerBlueprintProps,
-} from './index';
-import {
-  sectionDividerEditorialEntryMeta,
-  sectionDividerKineticEntryMeta,
-  sectionDividerBlueprintEntryMeta,
-} from './meta';
+import { SectionDividerBlueprint, SectionDividerEditorial, SectionDividerKinetic } from './index';
+import { sectionDividerEntryMetas } from './meta';
+import { buildSlideSectionDividerJsx, buildSlideSectionDividerMdx } from './profile';
+import { sectionDividerSamples } from './samples';
 
-export const sectionDividerEntries: SlideRegistryEntry<any>[] = [
-  {
-    ...sectionDividerEditorialEntryMeta,
-    component: SectionDividerEditorial,
-    defaultProps: sectionDividerEditorialSampleProps,
-    buildMdxSnippet: buildSectionDividerEditorialMdx,
-    buildJsxSnippet: buildSectionDividerEditorialJsx,
-  } satisfies SlideRegistryEntry<SectionDividerEditorialProps>,
-  {
-    ...sectionDividerKineticEntryMeta,
-    component: SectionDividerKinetic,
-    defaultProps: sectionDividerKineticSampleProps,
-    buildMdxSnippet: buildSectionDividerKineticMdx,
-    buildJsxSnippet: buildSectionDividerKineticJsx,
-  } satisfies SlideRegistryEntry<SectionDividerKineticProps>,
-  {
-    ...sectionDividerBlueprintEntryMeta,
-    component: SectionDividerBlueprint,
-    defaultProps: sectionDividerBlueprintSampleProps,
-    buildMdxSnippet: buildSectionDividerBlueprintMdx,
-    buildJsxSnippet: buildSectionDividerBlueprintJsx,
-  } satisfies SlideRegistryEntry<SectionDividerBlueprintProps>,
-];
+export const sectionDividerEntries: SlideRegistryEntry<any>[] = [SectionDividerEditorial, SectionDividerKinetic, SectionDividerBlueprint].map(
+  (component, index) => ({
+    ...sectionDividerEntryMetas[index],
+    component,
+    defaultProps: sectionDividerSamples.typical,
+    buildMdxSnippet: buildSlideSectionDividerMdx,
+    buildJsxSnippet: buildSlideSectionDividerJsx,
+  }),
+);

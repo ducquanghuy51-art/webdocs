@@ -3,11 +3,11 @@ import { Check, Copy, Scissors } from 'lucide-react';
 import type { SlideRegistryEntry } from '../../lib/core/types';
 import { splitMdxSlides } from '../../lib/slide/compiler/parser/splitMdxSlides';
 const SAMPLE_MULTI_SLIDE_MDX = `<LessonIntroEditorial
-  lessonNumber="01"
-  seriesLabel="SlideKit MDX"
-  subject="Toán học"
+  lessonNumber="Bài 1"
+  courseLabel="SlideKit MDX"
   title="Giới thiệu Bài giảng"
   subtitle="Tách slide tự động bằng dấu ---"
+  objectives={["Viết được một bộ slide bằng MDX"]}
 />
 
 ---

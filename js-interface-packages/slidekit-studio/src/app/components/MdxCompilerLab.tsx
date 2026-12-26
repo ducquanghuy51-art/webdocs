@@ -58,27 +58,21 @@ export function MdxCompilerLab({ initialSource }: MdxCompilerLabProps = {}) {
 
   const mdxComponents = useMemo(() => {
     const fm = parsedCanonical.frontmatter;
-    const LessonIntroAdapter = (props: { objectives?: ReadonlyArray<string | { id: string; title: string; description?: string }> }) => {
-      const normalizedObjectives = (props.objectives ?? parsedCanonical.objectives).map((item, idx) =>
-        typeof item === 'string'
-          ? { id: `obj-${idx + 1}`, title: item, description: '' }
-          : { id: item.id, title: item.title, description: item.description ?? '' },
-      );
-      return (
-        <SlideLessonIntroTemplate
-          theme={fm.theme}
-          lessonNumber={fm.lessonNumber}
-          seriesLabel={fm.eyebrow}
-          subject={fm.courseLabel}
-          title={fm.title}
-          subtitle={fm.subtitle}
-          instructor={fm.instructor}
-          duration={fm.durationLabel}
-          course={fm.courseLabel}
-          objectives={normalizedObjectives}
-        />
-      );
-    };
+    const LessonIntroAdapter = (props: { objectives?: readonly (string | { title: string; description?: string })[] }) => (
+      <SlideLessonIntroTemplate
+        theme={fm.theme}
+        lessonNumber={fm.lessonNumber}
+        eyebrow={fm.eyebrow}
+        courseLabel={fm.courseLabel}
+        title={fm.title}
+        subtitle={fm.subtitle}
+        instructor={fm.instructor}
+        durationLabel={fm.durationLabel}
+        objectives={(props.objectives ?? parsedCanonical.objectives).map((item) =>
+          typeof item === 'string' ? item : { title: item.title, detail: item.description || undefined },
+        )}
+      />
+    );
     return {
       ...slideMdxComponents,
       LessonIntro: LessonIntroAdapter,

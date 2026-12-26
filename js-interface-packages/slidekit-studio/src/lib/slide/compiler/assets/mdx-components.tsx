@@ -14,16 +14,19 @@ import { SlideArchitectureNodeCanvas, SlideRichMathText, SlideScientificNumber, 
 import { BarChartBlock, DataTableBlock, DiffCodeBlock, DonutGaugeRing, KpiMetricTile, LineAreaChart, ProgressBenchmarkBar, ScatterPlotMatrix, TerminalBlock } from '../../../domains';
 import {
   LessonIntroBlueprint,
+  SlideLessonIntroTemplate,
   LessonIntroEditorial,
   LessonIntroKinetic,
 } from '../../templates/opening/lesson-intro';
 import {
   AgendaRoadmapBlueprint,
+  SlideAgendaRoadmapTemplate,
   AgendaRoadmapEditorial,
   AgendaRoadmapKinetic,
 } from '../../templates/opening/agenda-roadmap';
 import {
   SectionDividerBlueprint,
+  SlideSectionDividerTemplate,
   SectionDividerEditorial,
   SectionDividerKinetic,
 } from '../../templates/opening/section-divider';
@@ -85,6 +88,7 @@ import {
 } from '../../templates/practice/summary-checklist';
 import {
   NarrativeHookBlueprint,
+  SlideNarrativeHookTemplate,
   NarrativeHookEditorial,
   NarrativeHookKinetic,
 } from '../../templates/opening/narrative-hook';
@@ -287,14 +291,17 @@ export const slideMdxComponents: MdxComponentMap = {
   SlideLiveFormulaInspector,
 
   // Registered Slide Components (Full Library: 26 Purposes × 3 Styles = 78 Components)
+  SlideLessonIntroTemplate,
   LessonIntroEditorial,
   LessonIntroKinetic,
   LessonIntroBlueprint,
 
+  SlideAgendaRoadmapTemplate,
   AgendaRoadmapEditorial,
   AgendaRoadmapKinetic,
   AgendaRoadmapBlueprint,
 
+  SlideSectionDividerTemplate,
   SectionDividerEditorial,
   SectionDividerKinetic,
   SectionDividerBlueprint,
@@ -344,6 +351,7 @@ export const slideMdxComponents: MdxComponentMap = {
   SummaryChecklistKinetic,
   SummaryChecklistBlueprint,
 
+  SlideNarrativeHookTemplate,
   NarrativeHookEditorial,
   NarrativeHookKinetic,
   NarrativeHookBlueprint,

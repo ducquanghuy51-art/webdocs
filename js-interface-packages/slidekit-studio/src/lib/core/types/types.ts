@@ -291,6 +291,7 @@ export type SlidePropFieldType =
   | 'pillars'
   | 'milestones'
   | 'agenda-items'
+  | 'statistic'
   | 'analogy-mappings'
   | 'checklist-items'
   | 'select';
