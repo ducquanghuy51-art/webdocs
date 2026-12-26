@@ -11,7 +11,7 @@ import {
   VideoStageLayout,
 } from '@lib/video';
 import {SplitFrame} from '@lib/general';
-import {TitleCard} from '@lib/primitives';
+import {VideoTitleCard} from '@lib/primitives';
 import {
   GeoCircle,
   GeoLine,
@@ -341,7 +341,7 @@ export const EulerLine: React.FC = () => {
     <VideoStageLayout>
       {/* Scene 1 (frames 0-54): Title card */}
       <Sequence from={0} durationInFrames={55}>
-        <TitleCard
+        <VideoTitleCard
           title="Đường thẳng Euler"
           subtitle="Tâm ngoại tiếp O, trọng tâm G, tâm 9 điểm N₉ và trực tâm H luôn thẳng hàng"
           fadeInFrames={16}

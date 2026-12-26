@@ -9,7 +9,7 @@ import {
   VideoStageLayout,
 } from '@lib/video';
 import {SplitFrame} from '@lib/general';
-import {TitleCard} from '@lib/primitives';
+import {VideoTitleCard} from '@lib/primitives';
 import {
   GeoCircle,
   GeoPolygon,
@@ -165,7 +165,7 @@ const ThcsFourCentersScene: React.FC = () => {
 export const ThcsFourCenters: React.FC = () => (
   <VideoStageLayout>
     <Sequence from={0} durationInFrames={50}>
-      <TitleCard
+      <VideoTitleCard
         title="Bốn đường đồng quy cơ bản"
         subtitle="Trọng tâm (G), Trực tâm (H), Tâm ngoại tiếp (O) & Tâm nội tiếp (I)"
         fadeInFrames={15}

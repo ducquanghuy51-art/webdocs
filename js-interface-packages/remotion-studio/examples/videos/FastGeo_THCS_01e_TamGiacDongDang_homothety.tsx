@@ -11,7 +11,7 @@ import {
   VideoStageLayout,
 } from '@lib/video';
 import {SplitFrame} from '@lib/general';
-import {TitleCard} from '@lib/primitives';
+import {VideoTitleCard} from '@lib/primitives';
 import {
   GeoAngle,
   GeoPolygon,
@@ -165,7 +165,7 @@ const ThcsSimilarTrianglesScene: React.FC = () => {
 export const ThcsSimilarTriangles: React.FC = () => (
   <VideoStageLayout>
     <Sequence from={0} durationInFrames={50}>
-      <TitleCard
+      <VideoTitleCard
         title="Tam giác đồng dạng"
         subtitle="Ba trường hợp đồng dạng & Tỉ số diện tích bằng k²"
         fadeInFrames={15}

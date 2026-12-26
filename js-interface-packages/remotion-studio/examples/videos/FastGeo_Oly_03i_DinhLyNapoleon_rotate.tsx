@@ -9,7 +9,7 @@ import {
   VideoStageLayout,
 } from '@lib/video';
 import {SplitFrame} from '@lib/general';
-import {TitleCard} from '@lib/primitives';
+import {VideoTitleCard} from '@lib/primitives';
 import {
   GeoPolygon,
   GeometryCanvas,
@@ -116,7 +116,7 @@ const OlyNapoleonScene: React.FC = () => {
 export const OlyNapoleon: React.FC = () => (
   <VideoStageLayout>
     <Sequence from={0} durationInFrames={50}>
-      <TitleCard title="Định lý Napoleon" subtitle="Tâm ba tam giác đều dựng trên 3 cạnh tạo thành tam giác đều" fadeInFrames={15} outFrames={10} totalFrames={50} />
+      <VideoTitleCard title="Định lý Napoleon" subtitle="Tâm ba tam giác đều dựng trên 3 cạnh tạo thành tam giác đều" fadeInFrames={15} outFrames={10} totalFrames={50} />
     </Sequence>
     <Sequence from={50} durationInFrames={OLY_NAPOLEON_DURATION_FRAMES - 50}>
       <OlyNapoleonScene />

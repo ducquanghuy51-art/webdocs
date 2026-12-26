@@ -9,7 +9,7 @@ import {
   VideoStageLayout,
 } from '@lib/video';
 import {SplitFrame} from '@lib/general';
-import {TitleCard} from '@lib/primitives';
+import {VideoTitleCard} from '@lib/primitives';
 import {
   GeoAngle,
   GeoPolygon,
@@ -132,7 +132,7 @@ const ThcsRightTriangleMetricsScene: React.FC = () => {
 export const ThcsRightTriangleMetrics: React.FC = () => (
   <VideoStageLayout>
     <Sequence from={0} durationInFrames={50}>
-      <TitleCard
+      <VideoTitleCard
         title="Hệ thức lượng trong tam giác vuông"
         subtitle="Bốn hệ thức giữa cạnh, đường cao và hình chiếu"
         fadeInFrames={15}

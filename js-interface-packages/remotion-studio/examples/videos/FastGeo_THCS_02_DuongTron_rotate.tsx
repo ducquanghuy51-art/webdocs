@@ -11,7 +11,7 @@ import {
   VideoStageLayout,
 } from '@lib/video';
 import {SplitFrame} from '@lib/general';
-import {TitleCard} from '@lib/primitives';
+import {VideoTitleCard} from '@lib/primitives';
 import {
   GeoAngle,
   GeoCircle,
@@ -136,7 +136,7 @@ const ThcsInscribedCentralAngleScene: React.FC = () => {
 export const ThcsCircleTheorems: React.FC = () => (
   <VideoStageLayout>
     <Sequence from={0} durationInFrames={50}>
-      <TitleCard
+      <VideoTitleCard
         title="Góc ở tâm & Góc nội tiếp"
         subtitle="Góc nội tiếp bằng nửa góc ở tâm & Góc chắn nửa đường tròn bằng 90°"
         fadeInFrames={15}

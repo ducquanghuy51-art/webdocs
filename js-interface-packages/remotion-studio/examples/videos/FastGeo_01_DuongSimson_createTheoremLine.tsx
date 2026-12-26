@@ -11,7 +11,7 @@ import {
   VideoStageLayout,
 } from '@lib/video';
 import {SplitFrame} from '@lib/general';
-import {TitleCard} from '@lib/primitives';
+import {VideoTitleCard} from '@lib/primitives';
 import {
   GeoAngle,
   GeoCircle,
@@ -451,7 +451,7 @@ export const SimsonLine: React.FC = () => {
     <VideoStageLayout>
       {/* Scene 1 (frames 0-54): Title card */}
       <Sequence from={0} durationInFrames={55}>
-        <TitleCard
+        <VideoTitleCard
           title="Đường thẳng Simson"
           subtitle="Hình chiếu của P ∈ (O) xuống 3 cạnh △ABC thẳng hàng và đi qua trung điểm PH"
           fadeInFrames={16}

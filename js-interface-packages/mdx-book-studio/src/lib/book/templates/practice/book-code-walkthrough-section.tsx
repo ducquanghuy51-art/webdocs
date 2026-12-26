@@ -1,51 +1,36 @@
-import { useBookTheme } from "../../themes/book-theme.tsx";
-import { BookTemplateFrame } from "../shared/book-template-frame.tsx";
-import type { BookSectionTemplateBaseProps } from "../shared/book-template-helpers.ts";
+import type { TemplateProps } from "@webdocs/domain-visuals/contracts";
 
-export interface BookCodeWalkthroughSectionProps extends BookSectionTemplateBaseProps {
-  code?: string;
+import { BookCodeBlock } from "../../../primitives/code/book-code-block.tsx";
+import { BookPracticeStyles } from "./book-practice-parts.tsx";
+import { BookTemplateSection } from "../shared/book-template-section.tsx";
+import { bookCodeWalkthroughProfile } from "./book-code-walkthrough-profile.ts";
+
+export type BookCodeWalkthroughSectionProps = TemplateProps<"book", "code-walkthrough">;
+
+// Trang sách không nên cuộn ngang: dòng dài xuống dòng trong cột mã, số dòng giữ nguyên chỗ.
+const CSS = `
+[data-block="book-section"] [data-part="section-content"] [data-block="code"] > [data-part="body"] { white-space: pre-wrap; overflow-wrap: anywhere; font-size: max(0.74em, 12px); }
+@container bk-section (max-width: 26em) {
+  [data-block="book-section"] [data-part="section-content"] [data-block="code"] > [data-part="body"] { padding-inline: var(--theme-space-4); }
+  [data-block="book-section"] [data-part="section-content"] [data-block="code"] [data-part="code-line"] { padding-left: 0 !important; }
 }
+`;
 
 export function BookCodeWalkthroughSection(props: BookCodeWalkthroughSectionProps) {
-  const theme = useBookTheme();
-  const { title, subtitle, eyebrow, highlights, caption, footer, style, children } = props;
-  const code =
-    props.code ??
-    `export function lowerBound(arr: number[], target: number): number {
-  let left = 0, right = arr.length;
-  while (left < right) {
-    const mid = left + ((right - left) >> 1);
-    if (arr[mid] < target) left = mid + 1;
-    else right = mid;
-  }
-  return left;
-}`;
   return (
-    <BookTemplateFrame
-      id="code-walkthrough"
-      anchorId={props.anchorId}
-      eyebrow={eyebrow ?? "Phân tích Mã nguồn"}
-      title={title ?? "Bảo toàn Bất biến Khoảng tìm kiếm trong Binary Search"}
-      subtitle={subtitle}
-      highlights={highlights}
-      caption={caption}
-      footer={footer}
-      style={style}
-    >
-      <pre
-        style={{
-          margin: 0,
-          padding: 14,
-          borderRadius: 8,
-          backgroundColor: theme.codeBackground,
-          fontFamily: theme.fontMono,
-          fontSize: 13,
-          overflowX: "auto",
-        }}
-      >
-        <code>{code}</code>
-      </pre>
-      {children}
-    </BookTemplateFrame>
+    <BookTemplateSection
+      profile={bookCodeWalkthroughProfile}
+      props={props}
+      eyebrow="Giải thích mã nguồn"
+      body={() => (
+        <>
+          <BookPracticeStyles />
+          <style href="mdx-books-code-walkthrough" precedence="mdx-books">
+            {CSS}
+          </style>
+          <BookCodeBlock code={props.code} showLineNumbers />
+        </>
+      )}
+    />
   );
 }

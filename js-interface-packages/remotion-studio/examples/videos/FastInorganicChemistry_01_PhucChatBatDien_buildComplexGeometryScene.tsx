@@ -12,7 +12,7 @@ import {
   VideoStageLayout,
 } from '@lib/video';
 import {SplitFrame} from '@lib/general';
-import {TitleCard} from '@lib/primitives';
+import {VideoTitleCard} from '@lib/primitives';
 import {createCoordinationComplex as createInorganicComplex} from 'fastinorganicchemistry';
 import {FastSceneView, buildFastInorganicComplexScene} from '../../src/lib/compute';
 
@@ -72,7 +72,7 @@ const InorganicComplexScene: React.FC = () => {
 export const InorganicComplexGeometry: React.FC = () => (
   <VideoStageLayout>
     <Sequence from={0} durationInFrames={60}>
-      <TitleCard
+      <VideoTitleCard
         title="Phức chất Bát diện"
         subtitle="Tính toán trực tiếp bằng fastinorganicchemistry + FastSceneView"
       />

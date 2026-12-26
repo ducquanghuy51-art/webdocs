@@ -9,7 +9,7 @@ import {
   VideoStageLayout,
 } from '@lib/video';
 import {SplitFrame} from '@lib/general';
-import {TitleCard} from '@lib/primitives';
+import {VideoTitleCard} from '@lib/primitives';
 import {
   GeoLine,
   GeoPolygon,
@@ -122,7 +122,7 @@ const HsgMenelausScene: React.FC = () => {
 export const HsgMenelaus: React.FC = () => (
   <VideoStageLayout>
     <Sequence from={0} durationInFrames={50}>
-      <TitleCard title="Định lý Menelaus" subtitle="Điều kiện cần và đủ để ba điểm D, E, F thẳng hàng" fadeInFrames={15} outFrames={10} totalFrames={50} />
+      <VideoTitleCard title="Định lý Menelaus" subtitle="Điều kiện cần và đủ để ba điểm D, E, F thẳng hàng" fadeInFrames={15} outFrames={10} totalFrames={50} />
     </Sequence>
     <Sequence from={50} durationInFrames={HSG_MENELAUS_DURATION_FRAMES - 50}>
       <HsgMenelausScene />

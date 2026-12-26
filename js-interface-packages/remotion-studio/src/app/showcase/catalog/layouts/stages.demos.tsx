@@ -5,11 +5,11 @@ import {
   StaticFrameProvider,
 } from '@lib/core';
 import {
-  AuroraMeshBackdrop,
+  VideoAuroraMeshBackdrop,
   VideoCallout,
-  DotGridBackdrop,
+  VideoDotGridBackdrop,
   Latex,
-  TitleCard,
+  VideoTitleCard,
 } from '@lib/primitives';
 import {
   useStageContext,
@@ -94,7 +94,7 @@ export const SafeAreaBoxDemo: React.FC = () => {
           >
             <StaticFrameProvider frame={120} width={1920} height={1080} fps={30}>
               <VideoStageLayout safeArea="broadcast-title" showSafeGuides>
-                <AuroraMeshBackdrop intensity={0.7} />
+                <VideoAuroraMeshBackdrop intensity={0.7} />
                 <VideoSafeAreaBox>
                   <VideoCallout title="16:9 Broadcast Title Safe">
                     Full-bleed backdrop stays edge-to-edge while VideoSafeAreaBox pads foreground copy cleanly inside TV/Player safe margins.
@@ -126,7 +126,7 @@ export const SafeAreaBoxDemo: React.FC = () => {
           >
             <StaticFrameProvider frame={120} width={1080} height={1920} fps={30}>
               <VideoStageLayout safeArea="social-vertical" showSafeGuides>
-                <DotGridBackdrop variant="pattern" />
+                <VideoDotGridBackdrop variant="pattern" />
                 <VideoSafeAreaBox justify="center">
                   <SplitFrame
                     padding={24}
@@ -213,18 +213,18 @@ export const StepBadgeDemo: React.FC = () => {
 
 export const VideoYoutubeStageDemo: React.FC = () => (
       <VideoYoutubeStage>
-        <TitleCard title="YouTube 16:9" subtitle="broadcast-action safe area (1920×1080)" />
+        <VideoTitleCard title="YouTube 16:9" subtitle="broadcast-action safe area (1920×1080)" />
       </VideoYoutubeStage>
     );
 
 export const VideoVerticalShortStageDemo: React.FC = () => (
       <VideoVerticalShortStage hookBanner="Hook 3 giây đầu">
-        <TitleCard title="Shorts 9:16" subtitle="Tự né HUD TikTok / Reels / Shorts" />
+        <VideoTitleCard title="Shorts 9:16" subtitle="Tự né HUD TikTok / Reels / Shorts" />
       </VideoVerticalShortStage>
     );
 
 export const VideoSocialFeedStageDemo: React.FC = () => (
       <VideoSocialFeedStage>
-        <TitleCard title="Feed 4:5" subtitle="Tối ưu cho Facebook / Instagram Feed" />
+        <VideoTitleCard title="Feed 4:5" subtitle="Tối ưu cho Facebook / Instagram Feed" />
       </VideoSocialFeedStage>
     );

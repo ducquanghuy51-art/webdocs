@@ -9,7 +9,7 @@ import {
   VideoStageLayout,
 } from '@lib/video';
 import {SplitFrame} from '@lib/general';
-import {TitleCard} from '@lib/primitives';
+import {VideoTitleCard} from '@lib/primitives';
 import {
   GeoLine,
   GeoPolygon,
@@ -115,7 +115,7 @@ const OlyOrthopoleScene: React.FC = () => {
 export const OlyOrthopole: React.FC = () => (
   <VideoStageLayout>
     <Sequence from={0} durationInFrames={50}>
-      <TitleCard title="Định lý Orthopole (Trực cực)" subtitle="Ba đường thẳng qua A', B', C' vuông góc BC, CA, AB đồng quy" fadeInFrames={15} outFrames={10} totalFrames={50} />
+      <VideoTitleCard title="Định lý Orthopole (Trực cực)" subtitle="Ba đường thẳng qua A', B', C' vuông góc BC, CA, AB đồng quy" fadeInFrames={15} outFrames={10} totalFrames={50} />
     </Sequence>
     <Sequence from={50} durationInFrames={OLY_ORTHOPOLE_DURATION_FRAMES - 50}>
       <OlyOrthopoleScene />

@@ -9,7 +9,7 @@ import {
   VideoStageLayout,
 } from '@lib/video';
 import {SplitFrame} from '@lib/general';
-import {TitleCard} from '@lib/primitives';
+import {VideoTitleCard} from '@lib/primitives';
 import {
   GeoAngle,
   GeoSegment,
@@ -120,7 +120,7 @@ const ThptDotProductScene: React.FC = () => {
 export const ThptDotProductProjection: React.FC = () => (
   <VideoStageLayout>
     <Sequence from={0} durationInFrames={50}>
-      <TitleCard
+      <VideoTitleCard
         title="Tích vô hướng & Chiếu vuông góc"
         subtitle="u·v = |u||v|cos(u, v) và điều kiện vuông góc u·w = 0"
         fadeInFrames={15}
