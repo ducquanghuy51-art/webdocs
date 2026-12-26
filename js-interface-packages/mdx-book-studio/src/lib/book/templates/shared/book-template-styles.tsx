@@ -97,6 +97,21 @@ ${ROOT} [data-part="formula-fit"][style*="--formula-em"] .katex-display > .katex
   ${ROOT} [data-part="formula-band"] { padding-inline: var(--theme-space-8); }
 }
 
+/* Bản in: nội dung nằm thẳng trên trang như sách, không khung thẻ. Xếp khối thường thay cho flex,
+   vì trong khung flex Chrome không giữ được nhan đề đi cùng nội dung. */
+@media print {
+  :root section${ROOT}[data-book-section-purpose] {
+    border: 0 !important;
+    border-radius: 0;
+    background: none !important;
+    break-inside: auto !important;
+  }
+  ${ROOT} [data-part="section-inner"] { padding: 0; }
+  ${ROOT} :is([data-layout="shell"], [data-part="section-header"], [data-part="section-content"], [data-part="section-footer"]) { display: block !important; }
+  ${ROOT} :is([data-layout="shell"], [data-part="section-header"], [data-part="section-content"]) > * { margin-bottom: var(--theme-space-12) !important; }
+  ${ROOT} [data-part="section-header"] { break-inside: avoid; break-after: avoid; }
+}
+
 @media screen {
   [data-style="blueprint"] ${ROOT} {
     background-image:

@@ -1,0 +1,61 @@
+/* Bản in A4 của trang đọc, dùng chung cho mọi theme. */
+
+@media print {
+  /* Không khung cuộn nào trên giấy: khung cuộn vừa cắt phần thừa vừa là khối không ngắt trang được. */
+  [data-style] :is([data-part="math"], [data-part="lesson"] p, [data-part="table-scroll"]) {
+    overflow: visible !important;
+  }
+
+  /* Công thức dài xuống dòng sau dấu quan hệ, phép toán thay vì tràn mép giấy. */
+  [data-style] .katex-display > .katex {
+    white-space: normal;
+  }
+
+  /* Nhan đề không đứng lẻ cuối trang. */
+  [data-style] [data-part="lesson"] :is(h1, h2, h3, h4, [data-part="head"], [data-part="summary"]),
+  [data-style] [data-part="contents"] > h2 {
+    break-after: avoid;
+  }
+
+  [data-style] [data-part="lesson"] p {
+    orphans: 3;
+    widows: 3;
+  }
+
+  /* Khối ngắn giữ nguyên một trang; khối cao hơn một trang thì trình duyệt vẫn ngắt. */
+  [data-style] :is(
+      [data-block="definition"],
+      [data-block="theorem"],
+      [data-block="lemma"],
+      [data-block="corollary"],
+      [data-block="example"],
+      [data-block="note"],
+      [data-block="pitfall"],
+      [data-block="figure"],
+      [data-block="equation"],
+      [data-block="simulation"],
+      [data-block="audio"],
+      [data-block="video"],
+      [data-block="exercise"],
+      [data-block="code"],
+      [data-part="contents"] li,
+      tr
+    ) {
+    break-inside: avoid;
+  }
+
+  /* Tab là nút bấm: trên giấy mọi cách giải đứng lần lượt, mỗi cách có tên. */
+  [data-style] [data-block="solutions"] > [data-part="tablist"] {
+    display: none;
+  }
+
+  [data-style] [data-block="solutions"] > :is([data-block="way"], [data-block="way"][hidden]),
+  [data-style] [data-block="way"] > [data-part="way-title"][hidden] {
+    display: block !important;
+  }
+
+  /* Nút đọc và tiến độ của riêng máy người đọc. */
+  [data-style] :is([data-part="start-row"], [data-part="done-count"], [data-part="done-mark"]) {
+    display: none;
+  }
+}

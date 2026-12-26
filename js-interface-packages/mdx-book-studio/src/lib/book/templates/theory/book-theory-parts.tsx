@@ -8,11 +8,6 @@ import { BookText } from "../shared/book-template-text.tsx";
 
 const ROOT = '[data-block="book-section"]';
 
-// Chrome không giữ được tiêu đề đi cùng nội dung trong khung flex khi in, nên bản in của nhóm này xếp khối thường.
-const PRINTED = ["intuition-analogy", "key-takeaway-quote", "theorem-proof", "theorem-corollary-edge", "property-axioms"]
-  .map((purpose) => `[data-book-section-purpose="${purpose}"]`)
-  .join(", ");
-
 const CSS = `
 /* Công thức trong dòng xuống dòng nguyên khối; chỉ ngắt bên trong khi dài hơn cả cột. */
 ${ROOT} [data-part="section-inner"] .katex:not(.katex-display > .katex) { display: inline-block; max-width: 100%; }
@@ -56,11 +51,6 @@ ${ROOT} [data-part="theory-item"] { display: flex; flex-direction: column; gap: 
 ${ROOT} [data-part="theory-conditions"] { margin: 0; padding-left: 1.2em; }
 ${ROOT} [data-part="theory-conditions"] > li { margin: 0 0 var(--theme-space-4); }
 ${ROOT} [data-part="section-content"] .katex-display { margin: var(--theme-space-4) 0; }
-@media print {
-  ${ROOT}:is(${PRINTED}) :is([data-layout="shell"], [data-part="section-header"], [data-part="section-content"], [data-part="section-footer"]) { display: block !important; }
-  ${ROOT}:is(${PRINTED}) :is([data-part="section-header"], [data-part="section-content"]) > * { margin-bottom: var(--theme-space-12) !important; }
-  ${ROOT}:is(${PRINTED}) [data-part="section-header"] { break-inside: avoid; break-after: avoid; }
-}
 `;
 
 export const BookTheoryStyles = () => (
