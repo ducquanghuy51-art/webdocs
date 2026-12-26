@@ -3,22 +3,19 @@ import {
   interpolate,
   Sequence} from 'remotion';
 import {
-  Fade,
   useSafeFrame,
   useVideoTheme,
 } from '@lib/core';
 import {
   VideoStageLayout,
 } from '@lib/video';
-import {SplitFrame} from '@lib/general';
 import {VideoTitleCard} from '@lib/primitives';
+import {sideLabelPosition, THPT_FIGURE, ThptLessonFrame, type ThptStep} from './ThptLessonFrame';
 import {
   GeoAngle,
   GeoPolygon,
   GeometryCanvas,
   GeoPoint,
-  AlgStepDerivation,
-  type DerivationStep,
   type GeoBoundableInput,
 } from '@lib/math';
 import {
@@ -65,59 +62,49 @@ const ThptCosineLawScene: React.FC = () => {
     return {A, B, C, triangle, a, b, c, degA, aSq: a * a, rhs};
   }, [angleADeg]);
 
-  const steps: DerivationStep[] = [
+  const steps: ThptStep[] = [
     {
-      id: 'formula',
-      left: 'a^2',
-      relation: '=',
-      right: 'b^2 + c^2 - 2bc\\cos A',
-      note: 'Định lý Cosin liên hệ 3 cạnh của tam giác thường với cosin góc xen giữa.',
-      accent: 'highlight',
+      latex: 'a^2 = b^2 + c^2 - 2bc\\cos A',
+      note: 'Bình phương một cạnh tính được từ hai cạnh kia và góc xen giữa.',
       delayFrames: 8,
     },
     {
-      id: 'verify',
-      left: `BC^2 = ${model.aSq.toFixed(2)}`,
-      relation: '=',
-      right: `${model.rhs.toFixed(2)}`,
-      note: `Với b = ${model.b.toFixed(2)}, c = ${model.c.toFixed(2)}, ∠A = ${model.degA.toFixed(1)}° → a = ${model.a.toFixed(2)}.`,
-      accent: 'result',
+      latex: `a^2 \\approx ${model.aSq.toFixed(2)},\\quad a \\approx ${model.a.toFixed(2)}`,
+      note: `b = ${model.b.toFixed(2)}, c = ${model.c.toFixed(2)}, góc A = ${model.degA.toFixed(1)}°. Góc A càng lớn thì cạnh a càng dài.`,
       delayFrames: 64,
     },
   ];
 
   return (
-    <SplitFrame
-      ratio={[1.2, 1]}
-      primary={
-        <Fade inFrames={12}>
+    <ThptLessonFrame
+      category="Hệ thức lượng trong tam giác"
+      title="Định lý Cosin"
+      steps={steps}
+      figure={
           <GeometryCanvas
             entities={unionBounds}
-            width={920}
-            height={720}
-            ariaLabel="Minh họa định lý Cosin trong tam giác thường bằng fastgeo"
+            {...THPT_FIGURE}
+            ariaLabel="Minh họa định lý Cosin trong tam giác thường"
           >
             <GeoPolygon triangle={model.triangle} stroke={theme.colors.textPrimary} strokeWidth={2.8} delayFrames={4} durationFrames={24} />
-            <GeoAngle vertex={model.A} rayA={model.C} rayB={model.B} color={palette[1]} label="A" delayFrames={20} />
+            <GeoAngle vertex={model.A} rayA={model.C} rayB={model.B} color={palette[1]} delayFrames={20} />
 
-            <GeoPoint at={model.A} label="A" color={palette[1]} radius={6} delayFrames={8} />
-            <GeoPoint at={model.B} label={`B (c=${model.c.toFixed(1)})`} color={theme.colors.textPrimary} radius={6} delayFrames={10} />
-            <GeoPoint at={model.C} label={`C (b=${model.b.toFixed(1)})`} color={theme.colors.textPrimary} radius={6} delayFrames={12} />
+            <GeoPoint at={model.A} label="A" labelAngleDeg={215} color={palette[1]} radius={6} delayFrames={8} />
+            <GeoPoint at={model.B} label="B" labelAngleDeg={100} color={theme.colors.textPrimary} radius={6} delayFrames={10} />
+            <GeoPoint at={model.C} label="C" labelAngleDeg={-35} color={theme.colors.textPrimary} radius={6} delayFrames={12} />
+            {(
+              [['a', model.B, model.C], ['b', model.C, model.A], ['c', model.A, model.B]] as const
+            ).map(([name, from, to]) => (
+              <GeoPoint
+                key={name}
+                at={createPoint(`side_${name}`, ...sideLabelPosition(from, to, [model.A, model.B, model.C]))}
+                label={name}
+                radius={0}
+                labelDistance={0}
+                delayFrames={26}
+              />
+            ))}
           </GeometryCanvas>
-        </Fade>
-      }
-      secondary={
-        <div style={{display: 'flex', flexDirection: 'column', gap: 20, paddingRight: 24}}>
-          <AlgStepDerivation steps={steps} fontSize={25} alignRelations={false} focusMode="active-bright" />
-          <Fade delayFrames={76} inFrames={18}>
-            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textSecondary, fontFamily: theme.fonts.body, fontSize: 16, lineHeight: 1.65}}>
-              <div>Hình học THPT · 2.1 Định lý Cosin (100% fastgeo)</div>
-              <strong style={{color: theme.colors.tones.success.ink}}>
-                a² = {model.aSq.toFixed(2)} = b² + c² − 2bc·cos({model.degA.toFixed(1)}°) = {model.rhs.toFixed(2)}
-              </strong>
-            </div>
-          </Fade>
-        </div>
       }
     />
   );

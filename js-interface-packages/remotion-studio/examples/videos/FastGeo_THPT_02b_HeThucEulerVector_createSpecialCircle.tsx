@@ -2,22 +2,19 @@ import React, {useMemo} from 'react';
 import {
   Sequence} from 'remotion';
 import {
-  Fade,
   useVideoTheme,
 } from '@lib/core';
 import {
   VideoStageLayout,
 } from '@lib/video';
-import {SplitFrame} from '@lib/general';
 import {VideoTitleCard} from '@lib/primitives';
+import {THPT_FIGURE, ThptLessonFrame, type ThptStep} from './ThptLessonFrame';
 import {
   GeoCircle,
   GeoPolygon,
   GeoVector,
   GeometryCanvas,
   GeoPoint,
-  AlgStepDerivation,
-  type DerivationStep,
   type GeoBoundableInput,
 } from '@lib/math';
 import {
@@ -54,64 +51,45 @@ const ThptEulerVectorScene: React.FC = () => {
     return {A, B, C, O, G, H, triangle, circum, vOA, vOB, vOC, vOG, vOH, bounds};
   }, []);
 
-  const steps: DerivationStep[] = [
+  const steps: ThptStep[] = [
     {
-      id: 'euler-sum',
-      left: '\\overrightarrow{OH}',
-      relation: '=',
-      right: '\\overrightarrow{OA} + \\overrightarrow{OB} + \\overrightarrow{OC}',
-      note: `OH = (${model.vOH.dx.toFixed(2)}, ${model.vOH.dy.toFixed(2)}) = OA + OB + OC.`,
-      accent: 'highlight',
+      latex: '\\overrightarrow{OH} = \\overrightarrow{OA} + \\overrightarrow{OB} + \\overrightarrow{OC}',
+      note: 'O là tâm đường tròn ngoại tiếp, H là trực tâm.',
       delayFrames: 8,
     },
     {
-      id: 'euler-3og',
-      left: '\\overrightarrow{OH}',
-      relation: '=',
-      right: '3\\overrightarrow{OG}',
-      note: `3·OG = (${(3 * model.vOG.dx).toFixed(2)}, ${(3 * model.vOG.dy).toFixed(2)}) → O, G, H thẳng hàng.`,
-      accent: 'result',
+      latex: '\\overrightarrow{OH} = 3\\overrightarrow{OG}',
+      note: 'G là trọng tâm, nên O, G, H thẳng hàng (đường thẳng Euler).',
       delayFrames: 64,
     },
   ];
 
   return (
-    <SplitFrame
-      ratio={[1.2, 1]}
-      primary={
-        <Fade inFrames={12}>
+    <ThptLessonFrame
+      category="Vectơ trong mặt phẳng"
+      title="Hệ thức Euler"
+      steps={steps}
+      figure={
           <GeometryCanvas
             entities={model.bounds}
-            width={920}
-            height={720}
-            ariaLabel="Minh họa hệ thức Euler vector OH = OA + OB + OC = 3OG bằng fastgeo"
+            {...THPT_FIGURE}
+            ariaLabel="Minh họa hệ thức Euler vector OH = OA + OB + OC = 3OG"
           >
             <GeoCircle circle={model.circum} stroke={theme.colors.textSecondary} dashed strokeWidth={1.8} delayFrames={4} durationFrames={24} label="(O)" />
             <GeoPolygon triangle={model.triangle} stroke={theme.colors.textPrimary} strokeWidth={2.6} delayFrames={8} durationFrames={24} />
             <GeoVector vector={model.vOA} color={palette[0]} strokeWidth={2} delayFrames={16} durationFrames={20} />
             <GeoVector vector={model.vOB} color={palette[0]} strokeWidth={2} delayFrames={18} durationFrames={20} />
             <GeoVector vector={model.vOC} color={palette[0]} strokeWidth={2} delayFrames={20} durationFrames={20} />
-            <GeoVector vector={model.vOG} color={palette[2]} strokeWidth={3} delayFrames={52} durationFrames={20} label="OG" />
-            <GeoVector vector={model.vOH} color={palette[1]} strokeWidth={2.6} dashed delayFrames={62} durationFrames={22} label="OH" />
+            <GeoVector vector={model.vOG} color={palette[2]} strokeWidth={3} delayFrames={52} durationFrames={20} />
+            <GeoVector vector={model.vOH} color={palette[1]} strokeWidth={2.6} dashed delayFrames={62} durationFrames={22} />
 
-            <GeoPoint at={model.O} label="O" color={palette[2]} radius={6} delayFrames={12} />
-            <GeoPoint at={model.G} label="G" color={palette[2]} radius={6} delayFrames={52} />
-            <GeoPoint at={model.H} label="H" color={palette[1]} radius={6} delayFrames={62} />
+            <GeoPoint at={model.O} label="O" labelAngleDeg={-60} color={palette[2]} radius={6} delayFrames={12} />
+            <GeoPoint at={model.G} label="G" labelAngleDeg={10} color={palette[2]} radius={6} delayFrames={52} />
+            <GeoPoint at={model.H} label="H" labelAngleDeg={140} color={palette[1]} radius={6} delayFrames={62} />
+            {(['A', 'B', 'C'] as const).map((name) => (
+              <GeoPoint key={name} at={model[name]} label={name} labelAngleDeg={name === 'A' ? 100 : name === 'B' ? 215 : -20} color={theme.colors.textPrimary} radius={5} />
+            ))}
           </GeometryCanvas>
-        </Fade>
-      }
-      secondary={
-        <div style={{display: 'flex', flexDirection: 'column', gap: 20, paddingRight: 24}}>
-          <AlgStepDerivation steps={steps} fontSize={23} alignRelations={false} focusMode="active-bright" />
-          <Fade delayFrames={76} inFrames={18}>
-            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textSecondary, fontFamily: theme.fonts.body, fontSize: 16, lineHeight: 1.65}}>
-              <div>Hình học THPT · 2.2 Hệ thức Euler vector (100% fastgeo)</div>
-              <strong style={{color: theme.colors.tones.success.ink}}>
-                OH = ({model.vOH.dx.toFixed(2)}, {model.vOH.dy.toFixed(2)}) = 3·OG = ({(3 * model.vOG.dx).toFixed(2)}, {(3 * model.vOG.dy).toFixed(2)})
-              </strong>
-            </div>
-          </Fade>
-        </div>
       }
     />
   );

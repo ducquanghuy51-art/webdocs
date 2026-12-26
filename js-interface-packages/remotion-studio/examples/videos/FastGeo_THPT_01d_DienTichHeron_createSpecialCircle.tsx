@@ -2,21 +2,18 @@ import React, {useMemo} from 'react';
 import {
   Sequence} from 'remotion';
 import {
-  Fade,
   useVideoTheme,
 } from '@lib/core';
 import {
   VideoStageLayout,
 } from '@lib/video';
-import {SplitFrame} from '@lib/general';
 import {VideoTitleCard} from '@lib/primitives';
+import {sideLabelPosition, THPT_FIGURE, ThptLessonFrame, type ThptStep} from './ThptLessonFrame';
 import {
   GeoCircle,
   GeoPolygon,
   GeometryCanvas,
   GeoPoint,
-  AlgStepDerivation,
-  type DerivationStep,
   type GeoBoundableInput,
 } from '@lib/math';
 import {
@@ -58,68 +55,55 @@ const ThptAreaHeronScene: React.FC = () => {
     return {A, B, C, triangle, circum, incircle, bounds, sPoly, sSin, sR, spr, sHeron};
   }, []);
 
-  const steps: DerivationStep[] = [
+  const steps: ThptStep[] = [
     {
-      id: 'sin-R',
-      left: 'S',
-      relation: '=',
-      right: '\\frac{1}{2}ab\\sin C = \\frac{abc}{4R}',
-      note: `1/2·ab·sinC = ${model.sSin.toFixed(2)}, abc/(4R) = ${model.sR.toFixed(2)}.`,
+      latex: 'S = \\frac{1}{2}ab\\sin C = \\frac{abc}{4R}',
+      note: `R là bán kính đường tròn ngoại tiếp. S ≈ ${model.sSin.toFixed(2)}.`,
       delayFrames: 8,
     },
     {
-      id: 'pr',
-      left: 'S',
-      relation: '=',
-      right: 'p \\cdot r',
-      note: `Theo bán kính nội tiếp r: p·r = ${model.spr.toFixed(2)}.`,
-      accent: 'highlight',
+      latex: 'S = p \\cdot r',
+      note: `p là nửa chu vi, r là bán kính đường tròn nội tiếp. p·r ≈ ${model.spr.toFixed(2)}.`,
       delayFrames: 48,
     },
     {
-      id: 'heron',
-      left: 'S',
-      relation: '=',
-      right: '\\sqrt{p(p-a)(p-b)(p-c)}',
-      note: `Công thức Heron: S = ${model.sHeron.toFixed(2)} (khớp computePolygonArea = ${model.sPoly.toFixed(2)}).`,
-      accent: 'result',
+      latex: 'S = \\sqrt{p(p-a)(p-b)(p-c)}',
+      note: `Công thức Heron: S ≈ ${model.sHeron.toFixed(2)}.`,
       delayFrames: 88,
     },
   ];
 
   return (
-    <SplitFrame
-      ratio={[1.2, 1]}
-      primary={
-        <Fade inFrames={12}>
+    <ThptLessonFrame
+      category="Hệ thức lượng trong tam giác"
+      title="Diện tích tam giác"
+      steps={steps}
+      figure={
           <GeometryCanvas
             entities={model.bounds}
-            width={920}
-            height={720}
-            ariaLabel="Minh họa các công thức diện tích tam giác và Heron bằng fastgeo"
+            {...THPT_FIGURE}
+            ariaLabel="Minh họa các công thức diện tích tam giác và Heron"
           >
             <GeoCircle circle={model.circum} stroke={palette[2]} dashed strokeWidth={1.8} delayFrames={8} durationFrames={24} label="(O; R)" />
             <GeoCircle circle={model.incircle} stroke={palette[1]} strokeWidth={2.1} delayFrames={42} durationFrames={24} label="(I; r)" />
             <GeoPolygon triangle={model.triangle} stroke={theme.colors.textPrimary} strokeWidth={2.8} delayFrames={4} durationFrames={24} />
 
-            <GeoPoint at={model.A} label="A" color={theme.colors.textPrimary} radius={6} delayFrames={8} />
-            <GeoPoint at={model.B} label="B" color={theme.colors.textPrimary} radius={6} delayFrames={10} />
-            <GeoPoint at={model.C} label="C" color={theme.colors.textPrimary} radius={6} delayFrames={12} />
+            <GeoPoint at={model.A} label="A" labelAngleDeg={90} color={theme.colors.textPrimary} radius={6} delayFrames={8} />
+            <GeoPoint at={model.B} label="B" labelAngleDeg={215} color={theme.colors.textPrimary} radius={6} delayFrames={10} />
+            <GeoPoint at={model.C} label="C" labelAngleDeg={-35} color={theme.colors.textPrimary} radius={6} delayFrames={12} />
+            {(
+              [['a', model.B, model.C], ['b', model.C, model.A], ['c', model.A, model.B]] as const
+            ).map(([name, from, to]) => (
+              <GeoPoint
+                key={name}
+                at={createPoint(`side_${name}`, ...sideLabelPosition(from, to, [model.A, model.B, model.C]))}
+                label={name}
+                radius={0}
+                labelDistance={0}
+                delayFrames={26}
+              />
+            ))}
           </GeometryCanvas>
-        </Fade>
-      }
-      secondary={
-        <div style={{display: 'flex', flexDirection: 'column', gap: 20, paddingRight: 24}}>
-          <AlgStepDerivation steps={steps} fontSize={23} alignRelations={false} focusMode="active-bright" />
-          <Fade delayFrames={96} inFrames={18}>
-            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textSecondary, fontFamily: theme.fonts.body, fontSize: 16, lineHeight: 1.65}}>
-              <div>Hình học THPT · 2.1 Diện tích tam giác &amp; Heron (100% fastgeo)</div>
-              <strong style={{color: theme.colors.tones.success.ink}}>
-                S = {model.sPoly.toFixed(3)} = p·r ({model.spr.toFixed(3)}) = Heron ({model.sHeron.toFixed(3)})
-              </strong>
-            </div>
-          </Fade>
-        </div>
       }
     />
   );

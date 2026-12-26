@@ -2,20 +2,17 @@ import React, {useMemo} from 'react';
 import {
   Sequence} from 'remotion';
 import {
-  Fade,
   useVideoTheme,
 } from '@lib/core';
 import {
   VideoStageLayout,
 } from '@lib/video';
-import {SplitFrame} from '@lib/general';
 import {VideoTitleCard} from '@lib/primitives';
+import {THPT_FIGURE, ThptLessonFrame, type ThptStep} from './ThptLessonFrame';
 import {
   GeoSegment,
   GeometryCanvas,
   GeoPoint,
-  AlgStepDerivation,
-  type DerivationStep,
   type GeoBoundableInput,
 } from '@lib/math';
 import {computeDistance, createDivideSegment, createPoint, type PointEntity} from 'fastgeo';
@@ -58,41 +55,50 @@ const ThptSpaceThalesScene: React.FC = () => {
     const pE = projectIso(E);
     const pF = projectIso(F);
 
-    const bounds: GeoBoundableInput[] = [pA, pB, pC, pD, pE, pF];
-    return {pA, pB, pC, pD, pE, pF, bounds, r1: ab / bc, r2: de / ef};
+    const planes = [A, B, C].map((point, index) => {
+      const z = point.z ?? 0;
+      const corners = [[-2.6, -1.3], [2.9, -1.3], [2.9, 1.4], [-2.6, 1.4]].map(([x, y], i) =>
+        projectIso(createPoint(`P${index}_${i}`, x!, y!, z)),
+      );
+      return {name: ['(P)', '(Q)', '(R)'][index]!, corners};
+    });
+
+    const bounds: GeoBoundableInput[] = [pA, pB, pC, pD, pE, pF, ...planes.flatMap((plane) => plane.corners)];
+    return {pA, pB, pC, pD, pE, pF, bounds, planes, r1: ab / bc, r2: de / ef};
   }, []);
 
-  const steps: DerivationStep[] = [
+  const steps: ThptStep[] = [
     {
-      id: 'planes-parallel',
-      left: '(P) \\parallel (Q) \\parallel (R)',
-      relation: '',
-      right: '',
-      note: 'Ba mặt phẳng song song cắt hai cát tuyến bất kỳ tại (A, B, C) và (D, E, F).',
+      latex: '(P) \\parallel (Q) \\parallel (R)',
+      note: 'Ba mặt phẳng song song cắt hai cát tuyến tại A, B, C và D, E, F.',
       delayFrames: 8,
     },
     {
-      id: 'space-thales',
-      left: '\\frac{AB}{BC}',
-      relation: '=',
-      right: '\\frac{DE}{EF}',
-      note: `Tỉ số 3D đo bằng fastgeo: AB/BC = ${model.r1.toFixed(3)}, DE/EF = ${model.r2.toFixed(3)}.`,
-      accent: 'result',
+      latex: '\\frac{AB}{BC} = \\frac{DE}{EF}',
+      note: `Trên hình: AB/BC = ${model.r1.toFixed(3)}, DE/EF = ${model.r2.toFixed(3)}.`,
       delayFrames: 64,
     },
   ];
 
   return (
-    <SplitFrame
-      ratio={[1.2, 1]}
-      primary={
-        <Fade inFrames={12}>
+    <ThptLessonFrame
+      category="Quan hệ song song trong không gian"
+      title="Định lý Thales trong không gian"
+      steps={steps}
+      figure={
           <GeometryCanvas
             entities={model.bounds}
-            width={920}
-            height={720}
-            ariaLabel="Minh họa định lý Thales trong không gian bằng fastgeo"
+            {...THPT_FIGURE}
+            ariaLabel="Minh họa định lý Thales trong không gian"
           >
+            {model.planes.map((plane) => (
+              <React.Fragment key={plane.name}>
+                {plane.corners.map((corner, i) => (
+                  <GeoSegment key={corner.id} from={corner} to={plane.corners[(i + 1) % 4]!} color={theme.colors.border} strokeWidth={1.4} delayFrames={4} durationFrames={20} />
+                ))}
+                <GeoPoint at={plane.corners[1]!} label={plane.name} labelAngleDeg={10} labelDistance={34} radius={0} delayFrames={12} />
+              </React.Fragment>
+            ))}
             <GeoSegment from={model.pA} to={model.pD} color={palette[2]} dashed strokeWidth={1.8} delayFrames={8} durationFrames={20} />
             <GeoSegment from={model.pB} to={model.pE} color={palette[2]} dashed strokeWidth={1.8} delayFrames={12} durationFrames={20} />
             <GeoSegment from={model.pC} to={model.pF} color={palette[2]} dashed strokeWidth={1.8} delayFrames={16} durationFrames={20} />
@@ -100,25 +106,13 @@ const ThptSpaceThalesScene: React.FC = () => {
             <GeoSegment from={model.pA} to={model.pC} color={palette[0]} strokeWidth={2.8} delayFrames={22} durationFrames={22} />
             <GeoSegment from={model.pD} to={model.pF} color={palette[1]} strokeWidth={2.8} delayFrames={26} durationFrames={22} />
 
-            <GeoPoint at={model.pA} label="A" color={palette[0]} radius={6} delayFrames={10} />
-            <GeoPoint at={model.pB} label="B" color={palette[0]} radius={6} delayFrames={14} />
-            <GeoPoint at={model.pC} label="C" color={palette[0]} radius={6} delayFrames={18} />
-            <GeoPoint at={model.pD} label="D" color={palette[1]} radius={6} delayFrames={12} />
-            <GeoPoint at={model.pE} label="E" color={palette[1]} radius={6} delayFrames={16} />
-            <GeoPoint at={model.pF} label="F" color={palette[1]} radius={6} delayFrames={20} />
+            <GeoPoint at={model.pA} label="A" labelAngleDeg={200} color={palette[0]} radius={6} delayFrames={10} />
+            <GeoPoint at={model.pB} label="B" labelAngleDeg={180} color={palette[0]} radius={6} delayFrames={14} />
+            <GeoPoint at={model.pC} label="C" labelAngleDeg={150} color={palette[0]} radius={6} delayFrames={18} />
+            <GeoPoint at={model.pD} label="D" labelAngleDeg={-20} color={palette[1]} radius={6} delayFrames={12} />
+            <GeoPoint at={model.pE} label="E" labelAngleDeg={0} color={palette[1]} radius={6} delayFrames={16} />
+            <GeoPoint at={model.pF} label="F" labelAngleDeg={30} color={palette[1]} radius={6} delayFrames={20} />
           </GeometryCanvas>
-        </Fade>
-      }
-      secondary={
-        <div style={{display: 'flex', flexDirection: 'column', gap: 20, paddingRight: 24}}>
-          <AlgStepDerivation steps={steps} fontSize={25} alignRelations={false} focusMode="active-bright" />
-          <Fade delayFrames={76} inFrames={18}>
-            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textSecondary, fontFamily: theme.fonts.body, fontSize: 16, lineHeight: 1.65}}>
-              <div>Hình học THPT · 2.3 Định lý Thales trong không gian (3D fastgeo)</div>
-              <strong style={{color: theme.colors.tones.success.ink}}>AB/BC = {model.r1.toFixed(3)} = DE/EF ({model.r2.toFixed(3)})</strong>
-            </div>
-          </Fade>
-        </div>
       }
     />
   );

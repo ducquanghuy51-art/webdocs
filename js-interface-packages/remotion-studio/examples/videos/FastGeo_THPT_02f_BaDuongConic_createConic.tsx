@@ -3,21 +3,18 @@ import {
   interpolate,
   Sequence} from 'remotion';
 import {
-  Fade,
   useSafeFrame,
   useVideoTheme,
 } from '@lib/core';
 import {
   VideoStageLayout,
 } from '@lib/video';
-import {SplitFrame} from '@lib/general';
 import {VideoTitleCard} from '@lib/primitives';
+import {THPT_FIGURE, ThptLessonFrame, type ThptStep} from './ThptLessonFrame';
 import {
   GeoSegment,
   GeometryCanvas,
   GeoPoint,
-  AlgStepDerivation,
-  type DerivationStep,
   type GeoBoundableInput,
 } from '@lib/math';
 import {
@@ -55,7 +52,7 @@ const ThptConicSectionsScene: React.FC = () => {
     const F2 = foci[1] ?? createPoint('F2', Math.sqrt(a * a - b * b), 0);
 
     const samples = computeLocusSamples(
-      (t) => createPoint(`e_${t.toFixed(2)}`, a * Math.cos(t), b * Math.sin(t)),
+      (t) => createPoint(`e_${Math.round(t * 1000)}`, a * Math.cos(t), b * Math.sin(t)),
       [0, 2 * Math.PI],
       64,
     );
@@ -69,37 +66,29 @@ const ThptConicSectionsScene: React.FC = () => {
     return {a, b, F1, F2, M, samples, bounds, mf1, mf2, sumF: mf1 + mf2, eVal};
   }, [tParam]);
 
-  const steps: DerivationStep[] = [
+  const steps: ThptStep[] = [
     {
-      id: 'def-ellipse',
-      left: 'MF_1 + MF_2',
-      relation: '=',
-      right: '2a',
-      note: `Bán kính qua tiêu: MF₁ (${model.mf1.toFixed(2)}) + MF₂ (${model.mf2.toFixed(2)}) = ${model.sumF.toFixed(2)} = 2a.`,
-      accent: 'highlight',
+      latex: 'MF_1 + MF_2 = 2a',
+      note: `${model.mf1.toFixed(2)} + ${model.mf2.toFixed(2)} = ${model.sumF.toFixed(2)}, không đổi khi M chạy trên elip.`,
       delayFrames: 8,
     },
     {
-      id: 'eccentricity',
-      left: 'e = \\frac{c}{a}',
-      relation: '=',
-      right: `${model.eVal.toFixed(3)} < 1`,
-      note: 'Tâm sai Elip e < 1 (Parabol e = 1, Hypebol e > 1).',
-      accent: 'result',
+      latex: `e = \\frac{c}{a} \\approx ${model.eVal.toFixed(3)} < 1`,
+      note: 'Tâm sai: elip có e < 1, parabol e = 1, hypebol e > 1.',
       delayFrames: 64,
     },
   ];
 
   return (
-    <SplitFrame
-      ratio={[1.2, 1]}
-      primary={
-        <Fade inFrames={12}>
+    <ThptLessonFrame
+      category="Ba đường conic"
+      title="Elip"
+      steps={steps}
+      figure={
           <GeometryCanvas
             entities={model.bounds}
-            width={920}
-            height={720}
-            ariaLabel="Minh họa đường Conic (Elip, tiêu điểm và bán kính qua tiêu) bằng fastgeo"
+            {...THPT_FIGURE}
+            ariaLabel="Minh họa đường Conic (Elip, tiêu điểm và bán kính qua tiêu)"
           >
             {model.samples.slice(0, -1).map((pt, idx) => (
               <GeoSegment
@@ -115,24 +104,10 @@ const ThptConicSectionsScene: React.FC = () => {
             <GeoSegment from={model.M} to={model.F1} color={palette[1]} strokeWidth={2.2} delayFrames={24} durationFrames={20} />
             <GeoSegment from={model.M} to={model.F2} color={palette[1]} strokeWidth={2.2} delayFrames={26} durationFrames={20} />
 
-            <GeoPoint at={model.F1} label="F1" color={palette[2]} radius={6} delayFrames={14} />
-            <GeoPoint at={model.F2} label="F2" color={palette[2]} radius={6} delayFrames={16} />
+            <GeoPoint at={model.F1} label="F_1" color={palette[2]} radius={6} delayFrames={14} />
+            <GeoPoint at={model.F2} label="F_2" color={palette[2]} radius={6} delayFrames={16} />
             <GeoPoint at={model.M} label="M" color={palette[1]} radius={6} delayFrames={24} />
           </GeometryCanvas>
-        </Fade>
-      }
-      secondary={
-        <div style={{display: 'flex', flexDirection: 'column', gap: 20, paddingRight: 24}}>
-          <AlgStepDerivation steps={steps} fontSize={25} alignRelations={false} focusMode="active-bright" />
-          <Fade delayFrames={76} inFrames={18}>
-            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textSecondary, fontFamily: theme.fonts.body, fontSize: 16, lineHeight: 1.65}}>
-              <div>Hình học THPT · 2.2 Ba đường Conic (100% fastgeo)</div>
-              <strong style={{color: theme.colors.tones.success.ink}}>
-                MF₁ + MF₂ = {model.sumF.toFixed(2)} = 2a ({(2 * model.a).toFixed(2)}) · e = {model.eVal.toFixed(3)}
-              </strong>
-            </div>
-          </Fade>
-        </div>
       }
     />
   );
@@ -143,7 +118,7 @@ export const ThptConicSections: React.FC = () => (
     <Sequence from={0} durationInFrames={50}>
       <VideoTitleCard
         title="Ba đường Conic"
-        subtitle="Elip (MF₁ + MF₂ = 2a), Hypebol & Parabol"
+        subtitle="Elip: MF₁ + MF₂ = 2a và tâm sai e < 1"
         fadeInFrames={15}
         outFrames={10}
         totalFrames={50}
