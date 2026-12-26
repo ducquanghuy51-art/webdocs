@@ -31,12 +31,12 @@ export const bookStepDerivationProfile: TemplateProfile<"book", "step-derivation
           latex: "\\left(x + \\dfrac{b}{2a}\\right)^2 = \\dfrac{b^2 - 4ac}{4a^2}",
         },
         {
-          title: "Khai căn khi $\\Delta = b^2 - 4ac \\ge 0$",
+          title: "Khai căn khi $\\Delta \\ge 0$",
           latex: "x + \\dfrac{b}{2a} = \\pm\\dfrac{\\sqrt{\\Delta}}{2a}",
         },
       ],
       conclusion: "Khi $\\Delta \\ge 0$, phương trình có nghiệm $x = \\dfrac{-b \\pm \\sqrt{\\Delta}}{2a}$.",
-      caption: "Nếu $\\Delta < 0$ thì vế trái không âm còn vế phải âm, nên phương trình không có nghiệm thực.",
+      caption: "Kí hiệu $\\Delta = b^2 - 4ac$. Nếu $\\Delta < 0$ thì vế trái không âm còn vế phải âm, nên phương trình không có nghiệm thực.",
     },
     shortest: {
       anchorId: "khai-trien-binh-phuong",
