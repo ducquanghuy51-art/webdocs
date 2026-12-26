@@ -3,6 +3,11 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
+  "exports": {
+    ".": "./src/lib/index.ts",
+    "./video": "./src/lib/video/index.ts",
+    "./examples": "./examples/index.ts"
+  },
   "workspaces": [
     "src/lib/core",
     "src/lib/layouts",

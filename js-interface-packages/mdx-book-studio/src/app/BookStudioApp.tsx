@@ -30,7 +30,7 @@ export function BookStudioApp() {
     setDesignChoice,
     resolvedCanonicalTheme,
     shellDark,
-    setShellDark,
+    toggleShellDark,
     devMode,
     setDevMode,
     viewport,
@@ -98,7 +98,7 @@ export function BookStudioApp() {
       devMode={devMode}
       onToggleDevMode={setDevMode}
       shellDark={shellDark}
-      onToggleShellDark={() => setShellDark((v) => !v)}
+      onToggleShellDark={toggleShellDark}
       activeThemeId={designChoice}
       onSelectTheme={setDesignChoice}
       itemTitle={itemTitle}

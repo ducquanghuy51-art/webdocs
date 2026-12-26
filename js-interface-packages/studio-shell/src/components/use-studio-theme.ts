@@ -26,3 +26,26 @@ export function useStudioTheme(): [CanonicalShellThemeId, (theme: CanonicalShell
   };
   return [theme, choose];
 }
+
+const SHELL_DARK_KEY = 'webdocs.studio-shell-dark';
+
+/** Khung sáng hay tối, được nhớ qua lần tải lại trang. Trả về trạng thái và hàm đổi qua lại. */
+export function useStudioShellDark(): [boolean, () => void] {
+  const [dark, setDark] = useState<boolean>(() => {
+    try {
+      return window.localStorage.getItem(SHELL_DARK_KEY) === '1';
+    } catch {
+      return false;
+    }
+  });
+  const toggle = () => {
+    const next = !dark;
+    setDark(next);
+    try {
+      window.localStorage.setItem(SHELL_DARK_KEY, next ? '1' : '0');
+    } catch {
+      // Không lưu được thì chỉ lần mở này đổi.
+    }
+  };
+  return [dark, toggle];
+}

@@ -5,6 +5,7 @@ import {
   CANONICAL_THEME_SWATCHES,
   StudioOverview,
   StudioShellLayout,
+  useStudioShellDark,
   useStudioTheme,
   navEntry,
   templateEntry,
@@ -75,7 +76,7 @@ export function CatalogApp() {
   const [inspectorTab, setInspectorTab] = useState<StudioInspectorTab>('props');
   const [slideAspect, setSlideAspect] = useState<'16:9' | '4:3'>('16:9');
   const [examplesViewMode, setExamplesViewMode] = useState<'gallery' | 'detail'>('gallery');
-  const [shellDark, setShellDark] = useState<boolean>(false);
+  const [shellDark, toggleShellDark] = useStudioShellDark();
   const [devMode, setDevMode] = useState<boolean>(false);
 
   // Ngăn Components (5 ngăn)
@@ -260,7 +261,7 @@ export function CatalogApp() {
       devMode={devMode}
       onToggleDevMode={setDevMode}
       shellDark={shellDark}
-      onToggleShellDark={() => setShellDark((v) => !v)}
+      onToggleShellDark={toggleShellDark}
       activeThemeId={activeThemeId}
       onSelectTheme={(themeId) => {
         if (themeId !== 'book') openTemplate(activeSlide.purpose, themeId);

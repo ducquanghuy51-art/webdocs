@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { DOMAIN_CATALOG_METADATA, type DomainCatalogItem } from "@webdocs/domain-visuals/catalog";
+import { useStudioShellDark } from "@webdocs/studio-shell";
 import type {
   ComponentSlotId,
   StudioInspectorTab,
@@ -29,7 +30,7 @@ export function useStudioState() {
 
   const [paperTheme, setPaperTheme] = useThemeChoice();
   const [designChoice, setDesignChoice] = useDesignChoice("editorial");
-  const [shellDark, setShellDark] = useState(false);
+  const [shellDark, toggleShellDark] = useStudioShellDark();
   const [devMode, setDevMode] = useState(false);
   const [viewport, setViewport] = useState<ViewportPreset>("web");
   const [inspectorOpen, setInspectorOpen] = useState(false);
@@ -150,7 +151,7 @@ export function useStudioState() {
     designChoice,
     setDesignChoice,
     shellDark,
-    setShellDark,
+    toggleShellDark,
     devMode,
     setDevMode,
     viewport,

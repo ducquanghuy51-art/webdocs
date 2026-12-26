@@ -1,4 +1,5 @@
 import {StudioTemplateWorkbench} from '@webdocs/studio-shell';
+import {templateMdx} from '../studio/copyMdx';
 import {ItemStage} from '../studio/ItemStage';
 import type {StudioApp} from '../studio/useStudioApp';
 
@@ -12,7 +13,7 @@ export default function TemplateDetailScreen({app}: {app: StudioApp}) {
       title={name}
       themeId={canonicalTheme}
       componentName={name}
-      mdxSnippet={`import { ${name} } from '@webdocs/remotion-studio/video';\n\n<${name} />`}
+      mdxSnippet={templateMdx(name)}
       jsxSnippet={usageCode || `<${name} />`}
     >
       <ItemStage app={app} item={activeItem} />

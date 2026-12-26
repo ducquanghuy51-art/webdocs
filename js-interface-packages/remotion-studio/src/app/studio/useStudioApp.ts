@@ -12,6 +12,7 @@ import {
   type StudioSearchItem,
   type StudioViewMode,
   type TemplateTreeGroup,
+  useStudioShellDark,
   useStudioTheme,
 } from '@webdocs/studio-shell';
 import {useEffect, useMemo, useState} from 'react';
@@ -71,7 +72,7 @@ export function useStudioApp() {
   >('flat');
   const [visibleCount, setVisibleCount] = useState<number>(PAGE_SIZE);
 
-  const [shellDark, setShellDark] = useState<boolean>(false);
+  const [shellDark, toggleShellDark] = useStudioShellDark();
   const [devMode, setDevMode] = useState<boolean>(false);
   const [canonicalTheme, setCanonicalTheme] = useStudioTheme();
   const [inspectorOpen, setInspectorOpen] = useState<boolean>(false);
@@ -327,7 +328,7 @@ export function useStudioApp() {
     visibleCount,
     setVisibleCount,
     shellDark,
-    setShellDark,
+    toggleShellDark,
     devMode,
     setDevMode,
     canonicalTheme,
