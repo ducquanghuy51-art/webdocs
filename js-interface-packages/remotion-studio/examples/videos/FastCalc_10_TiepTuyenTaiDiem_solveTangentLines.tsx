@@ -48,7 +48,7 @@ const TangentAtPointScene: React.FC = () => {
               fn={data.f}
               derivativeFn={data.deriv}
               x0={2}
-              span={2.4}
+              span={8}
               showSlopeTriangle
               slopeTriangleDx={0.45}
               delayFrames={34}

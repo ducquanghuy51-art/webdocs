@@ -100,8 +100,8 @@ const IMO2024GeometryScene: React.FC = () => {
   }, []);
 
   const steps: DerivationStep[] = [
-    {id: 'triangle', left: 'AB<AC<BC', relation: '', right: 'I,\\;\\omega', note: 'Dựng tam giác và tâm nội tiếp; bộ điểm minh họa có độ dài 5 < √41 < 8.', delayFrames: 8},
-    {id: 'tangents', left: 'X,Y\\in BC', relation: ',\\quad XY\\parallel', right: 'AC,AB', note: 'Tính hai tiếp tuyến song song với AC, AB ở phía đối diện; X,Y là giao điểm với BC.', delayFrames: 42},
+    {id: 'triangle', left: 'AB<AC<BC', relation: ';\\quad', right: 'I,\\;\\omega', note: 'Dựng tam giác và tâm nội tiếp; bộ điểm minh họa có độ dài 5 < √41 < 8.', delayFrames: 8},
+    {id: 'tangents', left: 'X,Y\\in BC', relation: ';\\quad', right: 'd_X\\parallel AC,\\;d_Y\\parallel AB', note: 'Dựng tiếp tuyến của ω song song với AC (qua X) và với AB (qua Y), ở phía đối diện cạnh đó; X, Y nằm trên BC.', delayFrames: 42},
     {id: 'points', left: 'P=AI\\cap(ABC)', relation: ',\\quad K,L', right: '\\text{trung điểm }AC,AB', note: 'Lấy P là giao điểm thứ hai của phân giác AI với đường tròn ngoại tiếp, rồi dựng trung điểm K,L.', accent: 'highlight', delayFrames: 76},
     {id: 'result', left: '\\angle KIL+\\angle YPX', relation: '=', right: '180^\\circ', note: 'Tính hai góc và kiểm tra tổng trên cấu hình số; đây là minh họa tính toán, không thay cho chứng minh tổng quát.', accent: 'result', delayFrames: 112},
   ];
@@ -135,7 +135,7 @@ const IMO2024GeometryScene: React.FC = () => {
       verdict={
         <>
           <div>∠KIL + ∠YPX = {geometry.angleSum.toFixed(6)}°</div>
-              <div>Sai số so với 180°: {geometry.residual.toExponential(2)}</div>
+              <div>Sai số so với 180°: {geometry.residual < 1e-9 ? 'không đáng kể (dưới một phần tỉ độ)' : geometry.residual.toExponential(2)}</div>
               <div>Hai đường song song với AC, AB tiếp xúc ω: {yesNo(geometry.tangentX && geometry.tangentY)}</div>
               <div>AB={geometry.lengths[0]?.toFixed(2)}, AC={geometry.lengths[1]?.toFixed(2)}, BC={geometry.lengths[2]?.toFixed(2)}</div>
         </>

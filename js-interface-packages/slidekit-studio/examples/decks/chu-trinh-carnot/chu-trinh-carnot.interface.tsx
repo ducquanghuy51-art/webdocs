@@ -18,7 +18,7 @@ export function createChuTrinhCarnotSlides(): ReactNode[] {
       eyebrow: 'Vật lý · Nhiệt động lực học (fastthermodynamics)',
       title: 'Chu trình Carnot trên Giản đồ P-V',
       figureNumber: 'Hình ND.1',
-      figureCaption: `Động cơ Carnot làm việc giữa hai nguồn nhiệt T_H = ${CARNOT_TH_K} K và T_C = ${CARNOT_TC_K} K có hiệu suất η = ${(data.efficiency * 100).toFixed(1)}% và công sinh ra A = ${data.netWorkJ} J.`,
+      figureCaption: `Carnot giữa T_H = ${CARNOT_TH_K} K và T_C = ${CARNOT_TC_K} K: η = ${(data.efficiency * 100).toFixed(1)}%, A = ${data.netWorkJ} J.`,
       diagramPreset: 'vector-projection',
       visual: createElement(FastSceneView, {
         scene: data.scene as never,
@@ -35,7 +35,7 @@ export function createChuTrinhCarnotSlides(): ReactNode[] {
           id: 'carnot-work',
           badge: 'N2',
           title: `Công cơ học A = ${data.netWorkJ} J`,
-          detail: 'Tương ứng với diện tích hình kín giới hạn bởi 2 đường đẳng nhiệt và 2 đường đoạn nhiệt.',
+          detail: 'Bằng diện tích giữa hai đường đẳng nhiệt, hai đoạn nhiệt.',
         },
       ],
     }),

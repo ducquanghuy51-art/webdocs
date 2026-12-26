@@ -51,6 +51,11 @@ export function computeFastComputeShowcaseEnvelopes(): ComputeResultEnvelope[] {
     const scene = createCalcSceneBuilder({ width: 480, height: 280, theme: 'sgk-vietnam' })
       .setViewport({ x: [-3, 3], y: [-5, 5] })
       .addLine({ id: 'axis-x', from: [-3, 0], to: [3, 0] })
+      .addLine({ id: 'axis-y', from: [0, -5], to: [0, 5] })
+      .addPolyline({
+        id: 'parabola',
+        points: Array.from({ length: 61 }, (_, i): [number, number] => [-3 + i / 10, (-3 + i / 10) ** 2 - 4]),
+      })
       .build();
     return {
       engine: 'fastcalc',
@@ -83,7 +88,7 @@ export function computeFastComputeShowcaseEnvelopes(): ComputeResultEnvelope[] {
   // 3. fastgraph
   const graphRes = safeRunFastCompute<ComputeResultEnvelope>(() => {
     const g = createGraph('G_showcase', {
-      vertices: ['A', 'B', 'C', 'D'],
+      vertices: ['A', 'B', 'D', 'C'],
       edges: ['A--B/2', 'B--D/3', 'A--C/4', 'C--D/2'],
     });
     const shortest = dijkstra(g, 'A', 'D');

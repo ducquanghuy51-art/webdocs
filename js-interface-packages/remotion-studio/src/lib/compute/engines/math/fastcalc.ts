@@ -169,40 +169,26 @@ export function fromFastCalcSignTable(
   const signs: SignIntervalValue[] = [];
   const marks: SignMark[] = [];
 
-  for (let i = 0; i < table.rows.length; i++) {
-    const row = table.rows[i];
-    const intervalStr = String(row[0] ?? '');
-    const signStr = String(row[1] ?? '');
-    const parts = intervalStr.replace(/[\[\]()]/g, '').split(',');
-    const left = (parts[0] ?? '').trim();
-    const right = (parts[1] ?? '').trim();
-    if (i === 0 && left) {
-      xValues.push(formatVariationScalar(left));
+  // `buildSignTable` trả xen kẽ hàng khoảng "(a, b)" và hàng điểm "x0".
+  for (const row of table.rows) {
+    const cell = String(row[0] ?? '').trim();
+    const sign = String(row[1] ?? '');
+    const isUndef = sign.includes('forbidden') || sign.includes('undef') || sign.includes('||');
+    const interval = /^[[(]\s*([^,]+),\s*([^\])]+?)\s*[\])]$/.exec(cell);
+
+    if (!interval) {
+      // Hàng điểm: chỉ đổi dấu vạch tại mốc vừa thêm.
+      marks[marks.length - 1] = isUndef ? 'double-bar' : '0';
+      continue;
+    }
+
+    if (xValues.length === 0) {
+      xValues.push(formatVariationScalar(interval[1]!));
       marks.push('none');
     }
-    if (right) {
-      xValues.push(formatVariationScalar(right));
-      if (i < table.rows.length - 1) {
-        const nextSign = String(table.rows[i + 1]?.[1] ?? '');
-        const isUndefPoint =
-          signStr.includes('undef') ||
-          signStr.includes('||') ||
-          nextSign.includes('undef') ||
-          nextSign.includes('||');
-        marks.push(isUndefPoint ? 'double-bar' : '0');
-      } else {
-        marks.push('none');
-      }
-    }
-    signs.push(
-      signStr.includes('forbidden') || signStr.includes('undef')
-        ? 'forbidden'
-        : signStr.includes('+')
-          ? '+'
-          : signStr.includes('-')
-            ? '-'
-            : 'none'
-    );
+    xValues.push(formatVariationScalar(interval[2]!));
+    marks.push('none');
+    signs.push(isUndef ? 'forbidden' : sign.includes('+') ? '+' : sign.includes('-') ? '-' : 'none');
   }
 
   return {

@@ -5,6 +5,7 @@ import { hitTestUnifiedScene } from './hit-test.js';
 import { extractLatexOverlays } from './latex-overlay.js';
 import { computePrimitiveReveal, resolveScenePlayback } from './playback.js';
 import { normalizePrimitive } from './primitive.js';
+import { needsLightSurface } from './scene-contrast.js';
 import { DEFAULT_THEME_ID, resolveTheme } from './theme/index.js';
 import type { UnifiedSceneRendererProps } from './types.js';
 import {
@@ -57,7 +58,13 @@ export function UnifiedSceneView({
 }: UnifiedSceneRendererProps) {
   const [hovered, setHovered] = useState<HitTestResult | null>(null);
 
-  const { colors, fonts, radius, stroke, textSizes } = resolveTheme(theme, edition, medium);
+  const requested = resolveTheme(theme, edition, medium);
+  // Cảnh dựng cho nền sáng đặt trên theme tối: vẽ cả cảnh bằng bản in (nền sáng) của theme đó.
+  const lightPlate = useMemo(
+    () => needsLightSurface(scene, requested.colors.background),
+    [scene, requested.colors.background],
+  );
+  const { colors, fonts, radius, stroke, textSizes } = lightPlate ? resolveTheme(theme, 'paper', medium) : requested;
   const metrics = useMemo(
     () => resolveSceneViewportMetrics(scene, viewport),
     [scene, viewport],
@@ -125,6 +132,7 @@ export function UnifiedSceneView({
         maxWidth: viewport?.maxWidth,
         aspectRatio: `${metrics.width} / ${metrics.height}`,
         color: colors.textPrimary,
+        ...(lightPlate ? { background: colors.background, borderRadius: radius.md } : null),
       }}
     >
       <svg

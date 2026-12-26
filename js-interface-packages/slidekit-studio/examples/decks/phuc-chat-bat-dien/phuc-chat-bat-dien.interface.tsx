@@ -14,7 +14,7 @@ export function createPhucChatBatDienSlides(): ReactNode[] {
       eyebrow: 'Hóa học · Hóa Vô cơ (fastinorganicchemistry)',
       title: 'Cấu trúc Hình học Phức chất Bát diện',
       figureNumber: 'Hình VC.1',
-      figureCaption: `Phức chất ${data.formula} có hình học ${data.geometry} với nguyên tử trung tâm Cu²⁺ liên kết phối trí với 4 phối tử NH₃ và 2 phối tử H₂O.`,
+      figureCaption: `Phức ${data.formula}: hình học ${data.geometry}, tâm Cu²⁺ liên kết 4 NH₃ và 2 H₂O.`,
       diagramPreset: 'vector-projection',
       visual: createElement(FastSceneView, {
         scene: data.scene as never,
@@ -31,7 +31,7 @@ export function createPhucChatBatDienSlides(): ReactNode[] {
           id: 'inorg-ligands',
           badge: 'P2',
           title: 'Phối tử NH₃ & H₂O',
-          detail: 'Các phối tử nhường cặp electron chưa liên kết vào orbital trống của ion kim loại chuyển tiếp.',
+          detail: 'Phối tử cho cặp electron vào orbital trống của ion kim loại.',
         },
       ],
     }),

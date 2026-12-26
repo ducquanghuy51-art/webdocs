@@ -25,7 +25,7 @@ export function createEsteEtylAxetatSlides(): ReactNode[] {
           id: 'org-ester',
           badge: 'H1',
           title: 'Nhóm chức Este (-COO-)',
-          detail: 'Liên kết đôi C=O và liên kết đơn C-O-C quyết định tính chất thủy phân trong môi trường axit/kiềm.',
+          detail: 'Liên kết C=O và C-O-C quyết định phản ứng thủy phân.',
         },
         {
           id: 'org-mass',

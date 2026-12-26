@@ -41,14 +41,14 @@ const IMO2025GeometryScene: React.FC = () => {
   const scene = useMemo(() => {
     // A representative configuration of IMO 2025 Problem 2: r < R and |R-r| < MN < R+r.
     const M = createPoint('M', 0, 0);
-    const N = createPoint('N', 3, 0);
+    const N = createPoint('N', 4, 0);
     const omega: CircleEntity = createCircle('Omega', M, 2);
-    const gamma: CircleEntity = createCircle('Gamma', N, 3);
+    const gamma: CircleEntity = createCircle('Gamma', N, 3.5);
     const intersections = intersectCircles(omega, gamma, {which: 'all', idPrefix: 'AB'});
     const A = intersections.find((point) => point.y > 0)!;
     const B = intersections.find((point) => point.y < 0)!;
     const C = createPoint('C', -2, 0);
-    const D = createPoint('D', 6, 0);
+    const D = createPoint('D', 7.5, 0);
 
     const circleACD = createCircleFromPoints('circleACD', A, C, D);
     const P = circleACD.center;
@@ -80,8 +80,8 @@ const IMO2025GeometryScene: React.FC = () => {
   }, []);
 
   const steps: DerivationStep[] = [
-    {id: 'setup', left: '\\Omega(M,2),\\;\\Gamma(N,3)', relation: '', right: 'MN=3', note: 'Dựng cấu hình hai đường tròn giao nhau, bán kính Ω nhỏ hơn Γ; C,M,N,D thẳng hàng theo thứ tự.', delayFrames: 8},
-    {id: 'chord', left: 'P=O_{ACD}', relation: ',\\quad E,F\\in AP', right: 'A,E\\in\\Omega;\\;A,F\\in\\Gamma', note: 'Tính giao điểm A,B; tâm ngoại tiếp P; rồi lấy giao điểm thứ hai E,F của AP với hai đường tròn.', delayFrames: 38},
+    {id: 'setup', left: '\\Omega(M,2),\\;\\Gamma(N,3.5)', relation: ';\\quad', right: 'MN=4', note: 'Dựng cấu hình hai đường tròn giao nhau, bán kính Ω nhỏ hơn Γ; C,M,N,D thẳng hàng theo thứ tự.', delayFrames: 8},
+    {id: 'chord', left: 'P=O_{ACD}', relation: ',\\quad E,F\\in AP', right: ';\\;A,E\\in\\Omega;\\;A,F\\in\\Gamma', note: 'Tính giao điểm A,B; tâm ngoại tiếp P; rồi lấy giao điểm thứ hai E,F của AP với hai đường tròn.', delayFrames: 38},
     {id: 'orthocenter', left: 'H=H_{\\triangle PMN}', relation: ',\\quad HT\\parallel AP', right: '', note: 'Dựng trực tâm H và đường thẳng qua H song song AP.', accent: 'highlight', delayFrames: 72},
     {id: 'claim', left: 'K=O_{BEF}', relation: '\\Longrightarrow', right: 'KT\\perp HT,\\quad KT=R_{BEF}', note: 'T là hình chiếu của K lên đường qua H. Điều cần chứng minh: HT tiếp xúc đường tròn ngoại tiếp △BEF tại T.', accent: 'result', delayFrames: 108},
   ];
@@ -112,8 +112,8 @@ const IMO2025GeometryScene: React.FC = () => {
           <div>
                 ℓ tiếp xúc đường tròn (BEF): {yesNo(scene.tangentVerified)}
               </div>
-              <div>Độ lệch |KT − R| = {scene.radiusResidual.toExponential(2)}</div>
-              <div>Tham số kiểm chứng: r={scene.radii.small}, R={scene.radii.large}, MN=3</div>
+              <div>Độ lệch |KT − R|: {scene.radiusResidual < 1e-9 ? 'không đáng kể' : scene.radiusResidual.toExponential(2)}</div>
+              <div>Tham số kiểm chứng: r={scene.radii.small}, R={scene.radii.large}, MN=4</div>
         </>
       }
     />
