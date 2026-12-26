@@ -16,6 +16,7 @@ export async function runGeometry(run) {
     const empty = state.characters + state.marks === 0 ? { check: 'blank', count: 1, detail: 'không có chữ hay nét vẽ nào' } : state.broken ? { check: 'error-state', count: 1, detail: state.broken } : null;
     const failures = empty ? [empty] : await root.evaluate((node, options) => window.__gates.geometry(node, options), { stageScale, minFont });
     if (state.garbage) failures.push({ check: 'garbage', count: 1, detail: state.garbage });
+    if (state.katexHidden) failures.push({ check: 'katex-hidden', count: 1, detail: state.katexHidden });
     for (const { check, count, detail } of failures) findings.push({ studio: adapter.id, item, check, at, detail: `${count} chỗ${theme ? `, theme ${theme}` : ''}: ${detail}` });
     const key = `${item.split(':')[0]}@${at}`;
     measured[key] = (measured[key] ?? 0) + 1;

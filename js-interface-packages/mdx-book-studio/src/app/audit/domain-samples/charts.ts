@@ -41,4 +41,7 @@ export const CHARTS_AUDIT_SAMPLES: Readonly<Record<string, Record<string, unknow
     divisor: "n-1", stats: [{ label: "n", value: 30 }, { label: "Trung bình", value: 4.25 }, { label: "Độ lệch chuẩn", value: 1.2 }],
   },
   ContingencyTableView: { rowLabels: ["Nam", "Nữ"], columnLabels: ["Đạt", "Chưa đạt"], counts: [[30, 10], [25, 15]] },
+  HeatmapMatrixView: { rowLabels: ["Chiều cao", "Cân nặng", "Thời gian chạy"], columnLabels: ["Chiều cao", "Cân nặng", "Thời gian chạy"], values: [[1, 0.78, -0.35], [0.78, 1, -0.18], [-0.35, -0.18, 1]], min: -1, max: 1 },
+  RadarChartView: { axes: ["Tốc độ", "Độ chính xác", "Bộ nhớ", "Ổn định", "Mở rộng"], series: [{ label: "Thuật toán A", values: [88, 92, 74, 90, 82] }, { label: "Thuật toán B", values: [72, 80, 91, 78, 86] }], maxValue: 100 },
+  PieDonutChartView: { slices: [{ label: "Toán", value: 42 }, { label: "Vật lý", value: 28 }, { label: "Hóa học", value: 18 }, { label: "Tin học", value: 12 }], centerLabel: "100%" },
 };

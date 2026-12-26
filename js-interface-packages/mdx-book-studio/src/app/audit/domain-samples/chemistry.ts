@@ -32,4 +32,5 @@ export const CHEMISTRY_AUDIT_SAMPLES: Readonly<Record<string, Record<string, unk
     halfLife: 3,
     series: [{ label: "[A]", points: [{ time: 0, concentration: 1 }, { time: 3, concentration: 0.5 }, { time: 6, concentration: 0.25 }] }],
   },
+  HessCycleDiagramView: { states: ["C(s) + O₂(g)", "CO₂(g)", "CO(g) + ½O₂(g)"], steps: [{ from: 0, to: 1, label: "ΔH₁", enthalpy: -393.5, emphasis: true }, { from: 0, to: 2, label: "ΔH₂", enthalpy: -110.5 }, { from: 2, to: 1, label: "ΔH₃", enthalpy: -283 }] },
 };

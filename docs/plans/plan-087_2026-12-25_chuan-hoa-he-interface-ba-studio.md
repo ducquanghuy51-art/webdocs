@@ -360,3 +360,5 @@ Giai đoạn sau mẫu vàng được bắt đầu.
 ## Kết quả nghiệm thu (26/12/2026)
 
 Đủ 69 gói đã làm. [rev-121](../reviews/rev-121_2026-12-26_nghiem-thu-plan-087.md) kết luận **chưa đạt**; kế hoạch còn mở cho tới khi sửa và nghiệm thu lại.
+
+**Đợt sửa 1 (26/12/2026):** đã ghép F1 (vá cổng: `mutations`, dữ liệu đo 8 hình, công thức ẩn hoặc quá nhỏ, `verify:geometry` của sách). Sổ `known-issues.json` có thêm 16 lỗi chưa sửa nên `verify-lists-shrink --base b94112c` đỏ; cần sửa hết trước khi qua CI. F2 (bỏ lấp dữ liệu mẫu ở registry video) nằm ở nhánh cục bộ `wip/087-F2`, chờ cho phép sửa 2 test trong `videoCatalog.test.tsx`.

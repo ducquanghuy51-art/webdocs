@@ -50,4 +50,6 @@ export const MATH_AUDIT_SAMPLES: Readonly<Record<string, Record<string, unknown>
     ],
   },
   VectorField2DView: { field: (x: number, y: number) => [-y, x] as const, density: 9 },
+  ProbabilityTreeView: { root: { id: "root", label: "Ω", children: [{ id: "A", label: "A", probability: "0.6", children: [{ id: "AB", label: "B", outcome: "P(A∩B)=0.42", probability: "0.7", emphasis: true }, { id: "ABc", label: "B̄", outcome: "P(A∩B̄)=0.18", probability: "0.3" }] }, { id: "Ac", label: "Ā", probability: "0.4", children: [{ id: "AcB", label: "B", outcome: "P(Ā∩B)=0.08", probability: "0.2" }, { id: "AcBc", label: "B̄", outcome: "P(Ā∩B̄)=0.32", probability: "0.8" }] }] } },
+  VennProbabilityView: { sets: [{ label: "A", value: "P(A)=0.5" }, { label: "B", value: "P(B)=0.4" }], intersectionLabel: "P(A∩B)=0.15" },
 };
