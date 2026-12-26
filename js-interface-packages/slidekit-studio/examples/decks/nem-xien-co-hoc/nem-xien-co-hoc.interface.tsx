@@ -19,7 +19,7 @@ export function createNemXienCoHocSlides(): ReactNode[] {
       eyebrow: 'Vật lý · Cơ học (fastmechanicdynamics)',
       title: 'Quỹ đạo Chuyển động Ném xiên',
       figureNumber: 'Hình CH.1',
-      figureCaption: `Vật ném với v₀ = ${PROJECTILE_V0} m/s, α = ${PROJECTILE_ANGLE_DEG}°, g = ${PROJECTILE_GRAVITY} m/s² đạt tầm xa L = ${data.range} m và độ cao cực đại H = ${data.maxHeight} m.`,
+      figureCaption: `v₀ = ${PROJECTILE_V0} m/s, α = ${PROJECTILE_ANGLE_DEG}°, g = ${PROJECTILE_GRAVITY} m/s²: tầm xa L = ${data.range} m, độ cao H = ${data.maxHeight} m.`,
       diagramPreset: 'vector-projection',
       visual: createElement(FastSceneView, {
         scene: data.scene as never,
@@ -36,7 +36,7 @@ export function createNemXienCoHocSlides(): ReactNode[] {
           id: 'proj-height',
           badge: 'C2',
           title: `Độ cao cực đại H = ${data.maxHeight} m`,
-          detail: 'Tại đỉnh parabol, thành phần vận tốc theo phương thẳng đứng triệt tiêu.',
+          detail: 'Ở đỉnh parabol, vận tốc theo phương đứng bằng không.',
         },
       ],
     }),
