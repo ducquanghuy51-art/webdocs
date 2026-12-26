@@ -3,14 +3,12 @@ import {
   interpolate,
   Sequence} from 'remotion';
 import {
-  Fade,
   useSafeFrame,
   useVideoTheme,
 } from '@lib/core';
 import {
   VideoStageLayout,
 } from '@lib/video';
-import {SplitFrame} from '@lib/general';
 import {VideoTitleCard} from '@lib/primitives';
 import {
   GeoAngle,
@@ -18,7 +16,6 @@ import {
   GeoSegment,
   GeometryCanvas,
   GeoPoint,
-  AlgStepDerivation,
   type DerivationStep,
   type GeoBoundableInput,
 } from '@lib/math';
@@ -29,6 +26,7 @@ import {
   createTriangle,
   homothety,
 } from 'fastgeo';
+import {ThcsLessonScene} from './ThcsLesson';
 
 export const THCS_SIMILAR_DURATION_FRAMES = 220;
 
@@ -43,7 +41,7 @@ const ThcsSimilarTrianglesScene: React.FC = () => {
   });
 
   const unionBounds = useMemo<GeoBoundableInput[]>(() => {
-    const O = createPoint('Ob', -3.2, -1.6);
+    const O = createPoint('Ob', -4.4, -2.4);
     const A = createPoint('Ab', -1.8, 2.2);
     const B = createPoint('Bb', -2.6, -1.0);
     const C = createPoint('Cb', 2.4, -0.8);
@@ -51,7 +49,7 @@ const ThcsSimilarTrianglesScene: React.FC = () => {
   }, []);
 
   const model = useMemo(() => {
-    const O = createPoint('O', -3.2, -1.6);
+    const O = createPoint('O', -4.4, -2.4);
     const A = createPoint('A', -1.8, 2.2);
     const B = createPoint('B', -2.6, -1.0);
     const C = createPoint('C', 2.4, -0.8);
@@ -61,7 +59,7 @@ const ThcsSimilarTrianglesScene: React.FC = () => {
     const A1 = homothety(A, O, scaleK);
     const B1 = homothety(B, O, scaleK);
     const C1 = homothety(C, O, scaleK);
-    const triA1B1C1 = createTriangle("A'B'C'", A1, B1, C1);
+    const triA1B1C1 = createTriangle('A1B1C1', A1, B1, C1);
 
     const ab = computeDistance(A, B).value ?? 1;
     const a1b1 = computeDistance(A1, B1).value ?? 0;
@@ -115,48 +113,39 @@ const ThcsSimilarTrianglesScene: React.FC = () => {
   ];
 
   return (
-    <SplitFrame
-      ratio={[1.2, 1]}
-      primary={
-        <Fade inFrames={12}>
-          <GeometryCanvas
-            entities={unionBounds}
-            width={920}
-            height={720}
-            ariaLabel="Minh họa hai tam giác đồng dạng và tỉ số diện tích k^2 bằng fastgeo"
-          >
-            <GeoSegment from={model.O} to={model.A} color={theme.colors.textSecondary} dashed strokeWidth={1.4} delayFrames={8} durationFrames={20} />
-            <GeoSegment from={model.O} to={model.B} color={theme.colors.textSecondary} dashed strokeWidth={1.4} delayFrames={10} durationFrames={20} />
-            <GeoSegment from={model.O} to={model.C} color={theme.colors.textSecondary} dashed strokeWidth={1.4} delayFrames={12} durationFrames={20} />
+    <ThcsLessonScene
+      title="Tam giác đồng dạng"
+      steps={steps}
+      figure={
+        <GeometryCanvas
+          entities={unionBounds}
+          ariaLabel="Minh họa hai tam giác đồng dạng và tỉ số diện tích k^2 bằng fastgeo"
+        >
+          <GeoSegment from={model.O} to={model.A} color={theme.colors.textSecondary} dashed strokeWidth={1.4} delayFrames={8} durationFrames={20} />
+          <GeoSegment from={model.O} to={model.B} color={theme.colors.textSecondary} dashed strokeWidth={1.4} delayFrames={10} durationFrames={20} />
+          <GeoSegment from={model.O} to={model.C} color={theme.colors.textSecondary} dashed strokeWidth={1.4} delayFrames={12} durationFrames={20} />
 
-            <GeoPolygon triangle={model.triABC} stroke={theme.colors.textPrimary} strokeWidth={2.6} delayFrames={4} durationFrames={24} />
-            <GeoPolygon triangle={model.triA1B1C1} stroke={palette[1]} strokeWidth={2.8} delayFrames={24} durationFrames={24} />
+          <GeoPolygon triangle={model.triABC} stroke={theme.colors.textPrimary} strokeWidth={2.6} delayFrames={4} durationFrames={24} />
+          <GeoPolygon triangle={model.triA1B1C1} stroke={palette[1]} strokeWidth={2.8} delayFrames={24} durationFrames={24} />
 
-            <GeoAngle vertex={model.A} rayA={model.B} rayB={model.C} color={palette[0]} delayFrames={28} />
-            <GeoAngle vertex={model.A1} rayA={model.B1} rayB={model.C1} color={palette[0]} delayFrames={34} />
+          <GeoAngle vertex={model.A} rayA={model.B} rayB={model.C} color={palette[0]} delayFrames={28} />
+          <GeoAngle vertex={model.A1} rayA={model.B1} rayB={model.C1} color={palette[0]} delayFrames={34} />
 
-            <GeoPoint at={model.O} label="O" color={theme.colors.textSecondary} radius={5} delayFrames={8} />
-            <GeoPoint at={model.A} label="A" color={theme.colors.textPrimary} radius={5} delayFrames={8} />
-            <GeoPoint at={model.B} label="B" color={theme.colors.textPrimary} radius={5} delayFrames={10} />
-            <GeoPoint at={model.C} label="C" color={theme.colors.textPrimary} radius={5} delayFrames={12} />
-            <GeoPoint at={model.A1} label="A'" color={palette[1]} radius={5} delayFrames={26} />
-            <GeoPoint at={model.B1} label="B'" color={palette[1]} radius={5} delayFrames={28} />
-            <GeoPoint at={model.C1} label="C'" color={palette[1]} radius={5} delayFrames={30} />
-          </GeometryCanvas>
-        </Fade>
+          <GeoPoint at={model.O} label="O" color={theme.colors.textSecondary} radius={5} delayFrames={8} />
+          <GeoPoint at={model.A} label="A" color={theme.colors.textPrimary} radius={5} delayFrames={8} />
+          <GeoPoint at={model.B} label="B" color={theme.colors.textPrimary} radius={5} delayFrames={10} />
+          <GeoPoint at={model.C} label="C" color={theme.colors.textPrimary} radius={5} delayFrames={12} />
+          <GeoPoint at={model.A1} label="A'" color={palette[1]} radius={5} delayFrames={26} />
+          <GeoPoint at={model.B1} label="B'" color={palette[1]} radius={5} delayFrames={28} />
+          <GeoPoint at={model.C1} label="C'" color={palette[1]} radius={5} delayFrames={30} />
+        </GeometryCanvas>
       }
-      secondary={
-        <div style={{display: 'flex', flexDirection: 'column', gap: 20, paddingRight: 24}}>
-          <AlgStepDerivation steps={steps} fontSize={24} alignRelations={false} focusMode="active-bright" />
-          <Fade delayFrames={90} inFrames={18}>
-            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textSecondary, fontFamily: theme.fonts.body, fontSize: 16, lineHeight: 1.65}}>
-              <div>Hình học THCS · 1.1 Tam giác đồng dạng (100% fastgeo)</div>
-              <strong style={{color: theme.colors.tones.success.ink}}>
-                k = {model.sideRatio.toFixed(3)} · S&apos;/S = {model.areaRatio.toFixed(3)} (= k² = {model.kSq.toFixed(3)})
-              </strong>
-            </div>
-          </Fade>
-        </div>
+      summary={
+        <>
+          <div>
+          k = {model.sideRatio.toFixed(3)} · S&apos;/S = {model.areaRatio.toFixed(3)} (= k² = {model.kSq.toFixed(3)})
+          </div>
+        </>
       }
     />
   );
