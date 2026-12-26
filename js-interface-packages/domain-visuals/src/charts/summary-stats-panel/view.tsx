@@ -63,7 +63,9 @@ export const SummaryStatsPanelView = defineDomainVisualView<SummaryStatsPanelDat
     const headTop = title ? TITLE_SPACE - 8 : FRAME_PADDING;
     const subtitleLines = subtitle ? wrapText(theme, subtitle, room, size) : [];
     const gridTop = headTop + subtitleLines.length * size * LINE_HEIGHT + (subtitle ? 8 : title ? 8 : 0);
-    const noteLines = hasSpread(props) && divisor ? wrapText(theme, DIVISOR_NOTE[divisor], room, size) : [];
+    // Ghi chú in nghiêng ở một số theme rộng hơn ước lượng; chừa thêm lề trên màn hẹp.
+    const noteRoom = width <= 480 ? room * 0.9 : room;
+    const noteLines = hasSpread(props) && divisor ? wrapText(theme, DIVISOR_NOTE[divisor], noteRoom, size) : [];
     const gridHeight = rows.reduce((sum, rowHeight) => sum + rowHeight + GAP, -GAP);
     const contentHeight = gridTop + gridHeight + (noteLines.length ? noteLines.length * size * LINE_HEIGHT + 8 : 0) + FRAME_PADDING;
     const svgHeight = Math.max(height ?? 0, Math.ceil(contentHeight));

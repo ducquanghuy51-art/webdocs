@@ -1,4 +1,4 @@
-import { useId, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useId, useLayoutEffect, useRef, type ReactNode } from 'react';
 import { MEDIUM_TUNING_LIMITS } from '@webdocs/scene-renderer/theme';
 import { estimateTextWidth } from './label-layout.js';
 import { normalizeVisualText, type ResolvedTheme } from './theme.js';
@@ -12,6 +12,12 @@ export interface SvgFrameProps {
   readonly className?: string;
   readonly children: ReactNode;
 }
+
+/** Khung hình báo bề rộng chỗ chứa nó và bề rộng viewBox đang vẽ, để hình bố cục lại trên màn hẹp. */
+export const FrameFitContext = createContext<((room: number, drawn: number) => void) | null>(null);
+
+// Dựng phía máy chủ không có bố cục để đo.
+const useClientLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
 const TITLE_X = 20;
 
@@ -34,8 +40,27 @@ export function SvgFrame({ theme, width, height, title, ariaLabel, className, ch
   const normalizedTitle = title ? normalizeVisualText(title) : undefined;
   const fitted = normalizedTitle ? fitTitle(normalizedTitle, theme, width) : undefined;
 
+  const svgRef = useRef<SVGSVGElement>(null);
+  const report = useContext(FrameFitContext);
+  useClientLayoutEffect(() => {
+    const holder = svgRef.current?.parentElement;
+    if (!report || !holder) return;
+    // Số đo theo bố cục, không chịu `transform` của khung thu phóng.
+    const measure = () => {
+      const style = getComputedStyle(holder);
+      const room = holder.clientWidth - (parseFloat(style.paddingLeft) || 0) - (parseFloat(style.paddingRight) || 0);
+      if (room > 0) report(Math.floor(room), width);
+    };
+    measure();
+    if (typeof ResizeObserver === 'undefined') return;
+    const observer = new ResizeObserver(measure);
+    observer.observe(holder);
+    return () => observer.disconnect();
+  }, [report, width]);
+
   return (
     <svg
+      ref={svgRef}
       viewBox={`0 0 ${width} ${height}`}
       width={width}
       height={height}
