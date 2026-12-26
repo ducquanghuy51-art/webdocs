@@ -64,11 +64,17 @@ export {
 } from "./analysis/index.ts";
 export {
   BookStepDerivationSection,
+  bookStepDerivationProfile,
   BookCodeWalkthroughSection,
+  bookCodeWalkthroughProfile,
   BookWorkedExampleSection,
+  bookWorkedExampleProfile,
   BookSummaryChecklistSection,
+  bookSummaryChecklistProfile,
   BookClosingQaSection,
+  bookClosingQaProfile,
   BookSystemArchitectureSection,
+  bookSystemArchitectureProfile,
   type BookStepDerivationSectionProps,
   type BookCodeWalkthroughSectionProps,
   type BookWorkedExampleSectionProps,

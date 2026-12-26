@@ -4,3 +4,9 @@ export { BookWorkedExampleSection, type BookWorkedExampleSectionProps } from "./
 export { BookSummaryChecklistSection, type BookSummaryChecklistSectionProps } from "./book-summary-checklist-section.tsx";
 export { BookClosingQaSection, type BookClosingQaSectionProps } from "./book-closing-qa-section.tsx";
 export { BookSystemArchitectureSection, type BookSystemArchitectureSectionProps } from "./book-system-architecture-section.tsx";
+export { bookStepDerivationProfile } from "./book-step-derivation-profile.ts";
+export { bookCodeWalkthroughProfile } from "./book-code-walkthrough-profile.ts";
+export { bookWorkedExampleProfile } from "./book-worked-example-profile.ts";
+export { bookSummaryChecklistProfile } from "./book-summary-checklist-profile.ts";
+export { bookClosingQaProfile } from "./book-closing-qa-profile.ts";
+export { bookSystemArchitectureProfile } from "./book-system-architecture-profile.ts";
