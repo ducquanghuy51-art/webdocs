@@ -263,7 +263,7 @@ theorem-list: true
 
 ## 10. Sách mẫu trong `books/`
 
-Bảng dưới và [books/README.md](../../books/README.md) (kèm test dùng từng cuốn) cùng nói về năm cuốn này.
+Bảng dưới và [examples/books/README.md](../../examples/books/README.md) (kèm test dùng từng cuốn) cùng nói về năm cuốn này.
 
 | Sách | Dùng để |
 |---|---|
