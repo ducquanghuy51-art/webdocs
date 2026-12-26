@@ -33,10 +33,7 @@
   "js-interface-packages/remotion-studio/src/lib/domains/math/shared/MathStepRow.tsx": {"14px, ít nhất 16px":1},
   "js-interface-packages/remotion-studio/src/lib/domains/physics/fastelectromagnetics/EmElectricCircuit.tsx": {"14px, ít nhất 16px":1},
   "js-interface-packages/remotion-studio/src/lib/domains/physics/fastelectromagnetics/EmRlcPhasor.tsx": {"15px, ít nhất 16px":1},
-  "js-interface-packages/remotion-studio/src/lib/video/templates/analysis/VideoDataStoryChartScene.tsx": {"11px, ít nhất 16px":2},
-  "js-interface-packages/remotion-studio/src/lib/video/templates/analysis/VideoVisualSpotlightScene.tsx": {"13px, ít nhất 16px":3},
-  "js-interface-packages/remotion-studio/src/lib/video/templates/theory/VideoPropertyAxiomsScene.tsx": {"13px, ít nhất 16px":1},
-  "js-interface-packages/slidekit-studio/src/lib/domains/charts/general/BarChartBlock.tsx": {"10.5px, ít nhất 12px":4,"10px, ít nhất 12px":3,"11.5px, ít nhất 12px":1,"11px, ít nhất 12px":4,"9.5px, ít nhất 12px":1},
+  "js-interface-packages/slidekit-studio/src/lib/domains/charts/general/BarChartBlock.tsx": {"10.5px, ít nhất 12px":1,"11.5px, ít nhất 12px":1,"9.5px, ít nhất 12px":1},
   "js-interface-packages/slidekit-studio/src/lib/domains/charts/general/DataTableBlock.tsx": {"11.5px, ít nhất 12px":2,"11px, ít nhất 12px":1},
   "js-interface-packages/slidekit-studio/src/lib/domains/charts/general/DonutGaugeRing.tsx": {"10.5px, ít nhất 12px":2,"11.5px, ít nhất 12px":1,"11px, ít nhất 12px":1},
   "js-interface-packages/slidekit-studio/src/lib/domains/charts/general/KpiMetricTile.tsx": {"11.5px, ít nhất 12px":2,"9px, ít nhất 12px":1},
@@ -46,13 +43,5 @@
   "js-interface-packages/slidekit-studio/src/lib/domains/code/standalone/DiffCodeBlock.tsx": {"11.5px, ít nhất 12px":1,"11px, ít nhất 12px":3},
   "js-interface-packages/slidekit-studio/src/lib/domains/code/standalone/TerminalBlock.tsx": {"11.5px, ít nhất 12px":1},
   "js-interface-packages/slidekit-studio/src/lib/slide/navigation/overlays/SignatureOverlays.tsx": {"9px, ít nhất 12px":1},
-  "js-interface-packages/slidekit-studio/src/lib/slide/stage/shell/SlideDeck.tsx": {"11px, ít nhất 12px":1},
-  "js-interface-packages/slidekit-studio/src/lib/slide/templates/analysis/data-story-chart/SlideDataStoryChartTemplate.tsx": {"11px, ít nhất 12px":2},
-  "js-interface-packages/slidekit-studio/src/lib/slide/templates/analysis/process-framework/SlideProcessFrameworkTemplate.tsx": {"11px, ít nhất 12px":3},
-  "js-interface-packages/slidekit-studio/src/lib/slide/templates/analysis/split-comparison/SlideSplitComparisonTemplate.tsx": {"11.5px, ít nhất 12px":2},
-  "js-interface-packages/slidekit-studio/src/lib/slide/templates/practice/closing-qa/SlideClosingQaTemplate.tsx": {"11px, ít nhất 12px":3},
-  "js-interface-packages/slidekit-studio/src/lib/slide/templates/practice/step-derivation/SlideStepDerivationTemplate.tsx": {"10.5px, ít nhất 12px":2,"11px, ít nhất 12px":1},
-  "js-interface-packages/slidekit-studio/src/lib/slide/templates/practice/summary-checklist/SlideSummaryChecklistTemplate.tsx": {"11.5px, ít nhất 12px":1,"11px, ít nhất 12px":2},
-  "js-interface-packages/slidekit-studio/src/lib/slide/templates/practice/system-architecture/SlideSystemArchitectureTemplate.tsx": {"11.5px, ít nhất 12px":1,"11px, ít nhất 12px":1},
-  "js-interface-packages/slidekit-studio/src/lib/slide/templates/practice/worked-example/SlideWorkedExampleTemplate.tsx": {"11px, ít nhất 12px":3}
+  "js-interface-packages/slidekit-studio/src/lib/slide/stage/shell/SlideDeck.tsx": {"11px, ít nhất 12px":1}
 }

@@ -11,10 +11,10 @@ export function createEsteEtylAxetatSlides(): ReactNode[] {
   return [
     createElement(VisualSpotlightEditorial, {
       key: 'este-etyl-axetat-01',
-      kicker: 'Hóa học · Hóa Hữu cơ (fastorganicchemistry)',
+      eyebrow: 'Hóa học · Hóa Hữu cơ (fastorganicchemistry)',
       title: 'Cấu tạo Phân tử Este Ethyl Acetate',
       figureNumber: 'Hình HC.1',
-      caption: `Phân tử ${data.iupacName} (M = ${data.molarMass} g/mol) chứa nhóm chức este -COO- đặc trưng.`,
+      figureCaption: `Phân tử ${data.iupacName} (M = ${data.molarMass} g/mol) chứa nhóm chức este -COO- đặc trưng.`,
       diagramPreset: 'vector-projection',
       visual: createElement(FastSceneView, {
         scene: data.scene as never,
@@ -23,13 +23,13 @@ export function createEsteEtylAxetatSlides(): ReactNode[] {
       annotations: [
         {
           id: 'org-ester',
-          code: 'H1',
+          badge: 'H1',
           title: 'Nhóm chức Este (-COO-)',
           detail: 'Liên kết đôi C=O và liên kết đơn C-O-C quyết định tính chất thủy phân trong môi trường axit/kiềm.',
         },
         {
           id: 'org-mass',
-          code: 'H2',
+          badge: 'H2',
           title: `Phân tử khối M = ${data.molarMass} g/mol`,
           detail: `Danh pháp IUPAC: ${data.iupacName}, công thức phân tử C₄H₈O₂.`,
         },

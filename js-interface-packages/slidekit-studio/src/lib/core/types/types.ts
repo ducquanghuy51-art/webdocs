@@ -111,17 +111,16 @@ export interface ObjectiveItem {
 }
 
 export interface ComparisonRow {
-  id: string;
   criterion: string;
-  leftValue: string;
-  rightValue: string;
+  left: string;
+  right: string;
 }
 
 export interface VisualAnnotation {
-  id: string;
-  code: string;
-  title: string;
-  detail: string;
+  id?: string;
+  badge: string;
+  title?: string;
+  detail?: string;
 }
 
 export interface DerivationStep {
@@ -146,18 +145,18 @@ export interface WorkedExampleStep {
 }
 
 export interface PillarItem {
-  id: string;
-  index: string;
-  title: string;
-  description: string;
-  metric: string;
+  id?: string;
+  badge?: string;
+  title?: string;
+  detail?: string;
+  metric?: string;
 }
 
 export interface TimelineMilestone {
-  id: string;
-  marker: string;
-  title: string;
-  summary: string;
+  id?: string;
+  time: string;
+  title?: string;
+  detail?: string;
 }
 
 export interface AgendaItem {
@@ -285,16 +284,13 @@ export type SlidePropFieldType =
   | 'lines'
   | 'comparison-rows'
   | 'annotations'
-  | 'derivation-steps'
-  | 'code-steps'
-  | 'worked-steps'
   | 'pillars'
   | 'milestones'
   | 'agenda-items'
   | 'statistic'
   | 'content-item'
+  | 'records'
   | 'analogy-mappings'
-  | 'checklist-items'
   | 'select';
 
 export interface SlidePropFieldOption {
@@ -310,6 +306,8 @@ export interface SlidePropField {
   maxLength?: number;
   helperText?: string;
   options?: SlidePropFieldOption[];
+  /** Các ô chữ của mỗi mục khi `type` là `records`: [khóa, nhãn]. Ô đầu nhận chuỗi viết gọn. */
+  itemFields?: readonly (readonly [string, string])[];
   group?: 'header' | 'content' | 'objectives' | 'footer';
 }
 

@@ -1,27 +1,12 @@
 export {conceptDefinitionProfile} from './concept-definition/profile';
-export {
-  VideoConceptDefinitionScene,
-  type VideoConceptDefinitionSceneProps,
-} from './concept-definition/VideoConceptDefinitionScene';
-export {
-  VideoIntuitionAnalogyScene,
-  type VideoIntuitionAnalogySceneProps,
-} from './VideoIntuitionAnalogyScene';
-export {
-  VideoKeyTakeawayQuoteScene,
-  type VideoKeyTakeawayQuoteSceneProps,
-} from './VideoKeyTakeawayQuoteScene';
-export {
-  VideoTheoremProofScene,
-  type VideoTheoremProofSceneProps,
-  type ProofMethod,
-} from './VideoTheoremProofScene';
-export {
-  VideoTheoremCorollaryScene,
-  type VideoTheoremCorollarySceneProps,
-} from './VideoTheoremCorollaryScene';
-export {
-  VideoPropertyAxiomsScene,
-  type VideoPropertyAxiomsSceneProps,
-  type PropertyAxiomItem,
-} from './VideoPropertyAxiomsScene';
+export {VideoConceptDefinitionScene, type VideoConceptDefinitionSceneProps} from './concept-definition/VideoConceptDefinitionScene';
+export {intuitionAnalogyProfile} from './intuition-analogy/profile';
+export {VideoIntuitionAnalogyScene, type VideoIntuitionAnalogySceneProps} from './intuition-analogy/VideoIntuitionAnalogyScene';
+export {keyTakeawayQuoteProfile} from './key-takeaway-quote/profile';
+export {VideoKeyTakeawayQuoteScene, type VideoKeyTakeawayQuoteSceneProps} from './key-takeaway-quote/VideoKeyTakeawayQuoteScene';
+export {theoremProofProfile} from './theorem-proof/profile';
+export {VideoTheoremProofScene, type VideoTheoremProofSceneProps} from './theorem-proof/VideoTheoremProofScene';
+export {theoremCorollaryProfile} from './theorem-corollary-edge/profile';
+export {VideoTheoremCorollaryScene, type VideoTheoremCorollarySceneProps} from './theorem-corollary-edge/VideoTheoremCorollaryScene';
+export {propertyAxiomsProfile} from './property-axioms/profile';
+export {VideoPropertyAxiomsScene, type VideoPropertyAxiomsSceneProps} from './property-axioms/VideoPropertyAxiomsScene';

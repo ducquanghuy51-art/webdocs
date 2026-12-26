@@ -1,16 +1,20 @@
 export {
   VideoLessonIntroScene,
   type VideoLessonIntroSceneProps,
-} from './VideoLessonIntroScene';
+} from './lesson-intro/VideoLessonIntroScene';
+export {lessonIntroProfile} from './lesson-intro/profile';
 export {
   VideoAgendaRoadmapScene,
   type VideoAgendaRoadmapSceneProps,
-} from './VideoAgendaRoadmapScene';
+} from './agenda-roadmap/VideoAgendaRoadmapScene';
+export {agendaRoadmapProfile} from './agenda-roadmap/profile';
 export {
   VideoSectionDividerScene,
   type VideoSectionDividerSceneProps,
-} from './VideoSectionDividerScene';
+} from './section-divider/VideoSectionDividerScene';
+export {sectionDividerProfile} from './section-divider/profile';
 export {
   VideoNarrativeHookScene,
   type VideoNarrativeHookSceneProps,
-} from './VideoNarrativeHookScene';
+} from './narrative-hook/VideoNarrativeHookScene';
+export {narrativeHookProfile} from './narrative-hook/profile';

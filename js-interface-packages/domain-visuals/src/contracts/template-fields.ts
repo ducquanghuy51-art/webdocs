@@ -125,7 +125,7 @@ export const TEMPLATE_DATA_FIELDS = {
     book: { required: ['layers'], optional: [] },
   },
   'function-analysis': {
-    video: { required: ['formulaLatex'], optional: ['domainLatex', 'keyPoints'] },
+    video: { required: ['formulaLatex'], optional: ['domainLatex', 'keyPoints', 'variationTable'] },
     slide: { required: [], optional: ['variationTable', 'plot', 'fastCalcExpression', 'equationNumber', 'formulaParts', 'formulaTerms'], anyOf: ['variationTable', 'plot', 'fastCalcExpression'] },
     book: { required: ['formulaLatex'], optional: ['variationTable'] },
   },
@@ -135,22 +135,22 @@ export const TEMPLATE_DATA_FIELDS = {
     book: { required: ['quantities', 'forceDiagram'], optional: ['formulaLatex'] },
   },
   'physics-experiment-lab': {
-    video: { required: ['measurements', 'conclusion'], optional: ['hypothesis'] },
+    video: { required: ['measurements', 'conclusion'], optional: ['hypothesis', 'formulaLatex', 'dataTable'] },
     slide: { required: ['conclusion'], optional: ['apparatus', 'scatterPlot', 'dataTable', 'circuit'], anyOf: ['scatterPlot', 'dataTable', 'circuit'] },
     book: { required: ['measurements'], optional: ['formulaLatex', 'dataTable', 'circuit', 'visual'] },
   },
   'chemistry-reaction': {
-    video: { required: ['formulaLatex'], optional: ['enthalpyLatex', 'mechanismSteps'] },
+    video: { required: ['formulaLatex'], optional: ['enthalpyLatex', 'mechanismSteps', 'energyProfile'] },
     slide: { required: ['formulaLatex', 'energyProfile'], optional: ['conditions', 'mechanismSteps'] },
     book: { required: ['formulaLatex', 'energyProfile'], optional: [] },
   },
   'chemistry-molecular': {
-    video: { required: ['formulaLatex'], optional: ['geometry', 'properties'] },
+    video: { required: ['formulaLatex'], optional: ['geometry', 'properties', 'atoms', 'bonds'] },
     slide: { required: ['formulaLatex'], optional: ['atoms', 'bonds', 'bohrAtom', 'moleculeName', 'geometry', 'properties', 'insight'], anyOf: ['atoms', 'bohrAtom'] },
     book: { required: ['formulaLatex', 'atoms'], optional: ['bonds'] },
   },
   'algorithm-trace': {
-    video: { required: [], optional: ['timeComplexity', 'spaceComplexity'] },
+    video: { required: [], optional: ['traceTable', 'timeComplexity', 'spaceComplexity', 'invariant'] },
     slide: { required: [], optional: ['traceTable', 'timeComplexity', 'spaceComplexity', 'frames', 'targetLabel', 'code', 'language', 'filename', 'fastGraphDemo', 'fastGraphSource', 'fastGraphTarget'], anyOf: ['traceTable', 'frames', 'fastGraphDemo', 'fastGraphSource'] },
     book: { required: ['traceTable'], optional: ['lead'] },
   },
@@ -254,7 +254,7 @@ export const TEMPLATE_RESERVED_FIELDS: Readonly<
     book: ['specs'],
   },
   'function-analysis': {
-    video: ['notations', 'variationTable', 'visual'],
+    video: ['notations', 'visual'],
     slide: ['formulaLatex', 'domainLatex', 'keyPoints', 'notations', 'visual'],
     book: ['domainLatex', 'keyPoints', 'notations', 'visual'],
   },
@@ -264,22 +264,22 @@ export const TEMPLATE_RESERVED_FIELDS: Readonly<
     book: ['visual', 'figureCaption', 'steps', 'conditions'],
   },
   'physics-experiment-lab': {
-    video: ['visual', 'formulaLatex', 'apparatus', 'scatterPlot', 'dataTable', 'circuit'],
+    video: ['visual', 'apparatus', 'scatterPlot', 'circuit'],
     slide: ['visual', 'formulaLatex', 'hypothesis', 'measurements'],
     book: ['conclusion', 'hypothesis', 'apparatus', 'scatterPlot'],
   },
   'chemistry-reaction': {
-    video: ['energyProfile', 'visual', 'conditions'],
+    video: ['visual', 'conditions'],
     slide: ['visual', 'enthalpyLatex'],
     book: ['visual', 'conditions', 'enthalpyLatex', 'mechanismSteps'],
   },
   'chemistry-molecular': {
-    video: ['atoms', 'bonds', 'bohrAtom', 'visual', 'moleculeName', 'insight'],
+    video: ['bohrAtom', 'visual', 'moleculeName', 'insight'],
     slide: ['visual'],
     book: ['bohrAtom', 'visual', 'moleculeName', 'geometry', 'properties', 'insight'],
   },
   'algorithm-trace': {
-    video: ['traceTable', 'visual', 'lead', 'invariant'],
+    video: ['visual', 'lead'],
     slide: ['visual', 'lead', 'invariant'],
     book: ['visual', 'timeComplexity', 'spaceComplexity', 'invariant', 'code', 'language', 'filename'],
   },

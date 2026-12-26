@@ -10,35 +10,56 @@ import type {
 } from './shared/video-template-helpers';
 import { withSample } from './shared/withSample';
 import {
+  lessonIntroProfile,
   VideoLessonIntroScene,
+  agendaRoadmapProfile,
   VideoAgendaRoadmapScene,
+  sectionDividerProfile,
   VideoSectionDividerScene,
+  narrativeHookProfile,
   VideoNarrativeHookScene,
 } from './opening';
 import {
   conceptDefinitionProfile,
   VideoConceptDefinitionScene,
   VideoIntuitionAnalogyScene,
+  intuitionAnalogyProfile,
   VideoKeyTakeawayQuoteScene,
+  keyTakeawayQuoteProfile,
   VideoTheoremProofScene,
+  theoremProofProfile,
   VideoTheoremCorollaryScene,
+  theoremCorollaryProfile,
   VideoPropertyAxiomsScene,
+  propertyAxiomsProfile,
 } from './theory';
 import {
   VideoSplitComparisonScene,
+  splitComparisonProfile,
   VideoPillarGridScene,
+  pillarGridProfile,
   VideoVisualSpotlightScene,
+  visualSpotlightProfile,
   VideoTimelineEvolutionScene,
+  timelineEvolutionProfile,
   VideoDataStoryChartScene,
+  dataStoryChartProfile,
   VideoProcessFrameworkScene,
+  processFrameworkProfile,
 } from './analysis';
 import {
   VideoStepDerivationScene,
+  stepDerivationProfile,
   VideoCodeWalkthroughScene,
+  codeWalkthroughProfile,
   VideoWorkedExampleScene,
+  workedExampleProfile,
   VideoSummaryChecklistScene,
+  summaryChecklistProfile,
   VideoClosingQaScene,
+  closingQaProfile,
   VideoSystemArchitectureScene,
+  systemArchitectureProfile,
 } from './practice';
 import {
   VideoFunctionAnalysisScene,
@@ -47,6 +68,12 @@ import {
   VideoChemistryReactionScene,
   VideoChemistryMolecularScene,
   VideoAlgorithmTraceScene,
+  functionAnalysisProfile,
+  physicsForceDiagramProfile,
+  physicsExperimentLabProfile,
+  chemistryReactionProfile,
+  chemistryMolecularProfile,
+  algorithmTraceProfile,
 } from './stem';
 
 const SCENE_COMPONENT_BY_PURPOSE: Record<
@@ -55,19 +82,19 @@ const SCENE_COMPONENT_BY_PURPOSE: Record<
 > = {
   'lesson-intro': {
     componentName: 'VideoLessonIntroScene',
-    component: VideoLessonIntroScene,
+    component: withSample(VideoLessonIntroScene, lessonIntroProfile),
   },
   'agenda-roadmap': {
     componentName: 'VideoAgendaRoadmapScene',
-    component: VideoAgendaRoadmapScene,
+    component: withSample(VideoAgendaRoadmapScene, agendaRoadmapProfile),
   },
   'section-divider': {
     componentName: 'VideoSectionDividerScene',
-    component: VideoSectionDividerScene,
+    component: withSample(VideoSectionDividerScene, sectionDividerProfile),
   },
   'narrative-hook': {
     componentName: 'VideoNarrativeHookScene',
-    component: VideoNarrativeHookScene,
+    component: withSample(VideoNarrativeHookScene, narrativeHookProfile),
   },
   'concept-definition': {
     componentName: 'VideoConceptDefinitionScene',
@@ -75,95 +102,95 @@ const SCENE_COMPONENT_BY_PURPOSE: Record<
   },
   'intuition-analogy': {
     componentName: 'VideoIntuitionAnalogyScene',
-    component: VideoIntuitionAnalogyScene,
+    component: withSample(VideoIntuitionAnalogyScene, intuitionAnalogyProfile),
   },
   'key-takeaway-quote': {
     componentName: 'VideoKeyTakeawayQuoteScene',
-    component: VideoKeyTakeawayQuoteScene,
+    component: withSample(VideoKeyTakeawayQuoteScene, keyTakeawayQuoteProfile),
   },
   'theorem-proof': {
     componentName: 'VideoTheoremProofScene',
-    component: VideoTheoremProofScene,
+    component: withSample(VideoTheoremProofScene, theoremProofProfile),
   },
   'theorem-corollary-edge': {
     componentName: 'VideoTheoremCorollaryScene',
-    component: VideoTheoremCorollaryScene,
+    component: withSample(VideoTheoremCorollaryScene, theoremCorollaryProfile),
   },
   'property-axioms': {
     componentName: 'VideoPropertyAxiomsScene',
-    component: VideoPropertyAxiomsScene,
+    component: withSample(VideoPropertyAxiomsScene, propertyAxiomsProfile),
   },
   'split-comparison': {
     componentName: 'VideoSplitComparisonScene',
-    component: VideoSplitComparisonScene,
+    component: withSample(VideoSplitComparisonScene, splitComparisonProfile),
   },
   'pillar-grid': {
     componentName: 'VideoPillarGridScene',
-    component: VideoPillarGridScene,
+    component: withSample(VideoPillarGridScene, pillarGridProfile),
   },
   'visual-spotlight': {
     componentName: 'VideoVisualSpotlightScene',
-    component: VideoVisualSpotlightScene,
+    component: withSample(VideoVisualSpotlightScene, visualSpotlightProfile),
   },
   'timeline-evolution': {
     componentName: 'VideoTimelineEvolutionScene',
-    component: VideoTimelineEvolutionScene,
+    component: withSample(VideoTimelineEvolutionScene, timelineEvolutionProfile),
   },
   'data-story-chart': {
     componentName: 'VideoDataStoryChartScene',
-    component: VideoDataStoryChartScene,
+    component: withSample(VideoDataStoryChartScene, dataStoryChartProfile),
   },
   'process-framework': {
     componentName: 'VideoProcessFrameworkScene',
-    component: VideoProcessFrameworkScene,
+    component: withSample(VideoProcessFrameworkScene, processFrameworkProfile),
   },
   'step-derivation': {
     componentName: 'VideoStepDerivationScene',
-    component: VideoStepDerivationScene,
+    component: withSample(VideoStepDerivationScene, stepDerivationProfile),
   },
   'code-walkthrough': {
     componentName: 'VideoCodeWalkthroughScene',
-    component: VideoCodeWalkthroughScene,
+    component: withSample(VideoCodeWalkthroughScene, codeWalkthroughProfile),
   },
   'worked-example': {
     componentName: 'VideoWorkedExampleScene',
-    component: VideoWorkedExampleScene,
+    component: withSample(VideoWorkedExampleScene, workedExampleProfile),
   },
   'summary-checklist': {
     componentName: 'VideoSummaryChecklistScene',
-    component: VideoSummaryChecklistScene,
+    component: withSample(VideoSummaryChecklistScene, summaryChecklistProfile),
   },
   'closing-qa': {
     componentName: 'VideoClosingQaScene',
-    component: VideoClosingQaScene,
+    component: withSample(VideoClosingQaScene, closingQaProfile),
   },
   'system-architecture': {
     componentName: 'VideoSystemArchitectureScene',
-    component: VideoSystemArchitectureScene,
+    component: withSample(VideoSystemArchitectureScene, systemArchitectureProfile),
   },
   'function-analysis': {
     componentName: 'VideoFunctionAnalysisScene',
-    component: VideoFunctionAnalysisScene,
+    component: withSample(VideoFunctionAnalysisScene, functionAnalysisProfile),
   },
   'physics-force-diagram': {
     componentName: 'VideoPhysicsForceDiagramScene',
-    component: VideoPhysicsForceDiagramScene,
+    component: withSample(VideoPhysicsForceDiagramScene, physicsForceDiagramProfile),
   },
   'physics-experiment-lab': {
     componentName: 'VideoPhysicsExperimentLabScene',
-    component: VideoPhysicsExperimentLabScene,
+    component: withSample(VideoPhysicsExperimentLabScene, physicsExperimentLabProfile),
   },
   'chemistry-reaction': {
     componentName: 'VideoChemistryReactionScene',
-    component: VideoChemistryReactionScene,
+    component: withSample(VideoChemistryReactionScene, chemistryReactionProfile),
   },
   'chemistry-molecular': {
     componentName: 'VideoChemistryMolecularScene',
-    component: VideoChemistryMolecularScene,
+    component: withSample(VideoChemistryMolecularScene, chemistryMolecularProfile),
   },
   'algorithm-trace': {
     componentName: 'VideoAlgorithmTraceScene',
-    component: VideoAlgorithmTraceScene,
+    component: withSample(VideoAlgorithmTraceScene, algorithmTraceProfile),
   },
 };
 

@@ -1,253 +1,91 @@
 'use client';
 
-import { useMemo, type CSSProperties } from 'react';
-import { FastComputeErrorBox, type CanonicalThemeId } from '@webdocs/scene-renderer';
-import { motion, useReducedMotion } from 'motion/react';
-import { themeCssVars } from '@webdocs/scene-renderer/theme';
-import { SlideThemeProvider, useSlideTheme } from '../../../../core/tokens';
-import type { WorkedExampleStep } from '../../../../core/types';
-import { SlideMathBlock, SlideStepItem } from '../../../../primitives';
-import { computeFastCalcPlot } from '../../../../compute';
-import { buildStandardJsxSnippet, buildStandardMdxSnippet } from '../../shared/snippet-helpers';
+import type { TemplateProps } from '@webdocs/domain-visuals/contracts';
+import { useSlideTheme } from '../../../../core/tokens';
+import { SplitSlideLayout } from '../../../../layouts/split';
+import { SlideRichMathText } from '../../../../primitives/typography/SlideRichMathText';
+import { contentParts } from '../../opening/content';
+import { defineSlideTemplate } from '../../shared/define-slide-template';
+import { FitMath } from '../../shared/FitMath';
+import { TemplateStep } from '../../shared/TemplateStep';
+import { panelStyle } from '../../theory/parts';
+import { BlockLabel, entryParts, FastCalcNote, Marker } from '../parts';
+import { workedExampleProfile } from './profile';
 
-export interface SlideWorkedExampleTemplateProps {
-  readonly kicker?: string;
-  readonly title?: string;
-  readonly problemStatement?: string;
-  readonly givenFormula?: string;
-  readonly strategyTitle?: string;
-  readonly strategySummary?: string;
-  readonly keyInsight?: string;
-  readonly steps?: WorkedExampleStep[];
-  readonly fastCalcExpression?: string;
-  readonly finalAnswer?: string;
-  readonly theme?: CanonicalThemeId;
-}
+export type SlideWorkedExampleTemplateProps = TemplateProps<'slide', 'worked-example'>;
 
-export const slideWorkedExampleSampleProps: Required<
-  Omit<SlideWorkedExampleTemplateProps, 'theme' | 'fastCalcExpression'>
-> = {
-  kicker: 'Ví dụ Minh họa · Xác suất Thống kê',
-  title: 'Đánh giá Độ tin cậy Xét nghiệm bằng Định lý Bayes',
-  problemStatement:
-    'Tỷ lệ mắc bệnh hiếm trong quần thể là 1%. Bộ xét nghiệm có độ nhạy 99% và tỷ lệ dương tính giả 2%. Tính xác suất thực sự mắc bệnh khi kết quả dương tính.',
-  givenFormula: String.raw`P(D)=0.01,\quad P(+\mid D)=0.99,\quad P(+\mid \neg D)=0.02`,
-  strategyTitle: 'Hướng tiếp cận & Tách biến cố',
-  strategySummary:
-    'Áp dụng công thức xác suất toàn phần để tìm P(+) trước khi đảo ngược điều kiện bằng định lý Bayes.',
-  keyInsight:
-    'Vì tỷ lệ nền P(D) rất nhỏ, số ca dương tính giả từ 99% người khỏe mạnh chiếm tỷ trọng lớn trong tổng mẫu dương tính.',
-  steps: [
-    {
-      id: 'we-ed-1',
-      title: 'Tính xác suất toàn phần P(+)',
-      expression: String.raw`P(+) = 0.01(0.99) + 0.99(0.02) = 0.0297`,
-      explanation: 'Cộng xác suất dương tính thật và dương tính giả trên toàn quần thể.',
-    },
-    {
-      id: 'we-ed-2',
-      title: 'Thay vào công thức Bayes',
-      expression: String.raw`P(D \mid +) = \frac{P(+\mid D)P(D)}{P(+)} = \frac{0.0099}{0.0297}`,
-      explanation: 'Lấy tỷ số giữa nhóm dương tính thật trên tổng các ca cho kết quả dương tính.',
-    },
-    {
-      id: 'we-ed-3',
-      title: 'Rút gọn và diễn giải kết quả',
-      expression: String.raw`P(D \mid +) = \frac{1}{3} \approx 33.3\%`,
-      explanation: 'Dù xét nghiệm nhạy 99%, chỉ 1/3 người có kết quả dương tính thực sự mắc bệnh.',
-    },
-  ],
-  finalAnswer: String.raw`P(D \mid +) = \frac{1}{3} \approx 33.3\%`,
-};
+/** Đề bài và hướng giải → từng bước → đáp số. */
+function WorkedExampleBody({ problem, answer, steps = [], givenLatex, strategy, insight, fastCalcExpression, headings }: SlideWorkedExampleTemplateProps) {
+  const theme = useSlideTheme();
+  const { colors, spacing, textSizes } = theme;
+  const dense = steps.length > 2 || problem.length > 130;
+  const size = dense ? textSizes.label + 2 : textSizes.body - 1;
+  const plan = strategy === undefined ? undefined : typeof strategy === 'string' ? { title: undefined, detail: strategy } : contentParts(strategy);
 
-export function buildSlideWorkedExampleMdx(props: SlideWorkedExampleTemplateProps): string {
-  const merged = { ...slideWorkedExampleSampleProps, ...props };
-  return buildStandardMdxSnippet('SlideWorkedExampleTemplate', merged.title, merged as Record<string, unknown>);
-}
-
-export function buildSlideWorkedExampleJsx(props: SlideWorkedExampleTemplateProps): string {
-  const merged = { ...slideWorkedExampleSampleProps, ...props };
-  return buildStandardJsxSnippet(
-    'SlideWorkedExampleTemplate',
-    'WorkedExampleSlide',
-    merged as Record<string, unknown>,
-  );
-}
-
-const EASE = [0.22, 1, 0.36, 1] as const;
-
-export function SlideWorkedExampleTemplate(props: SlideWorkedExampleTemplateProps) {
-  const theme = useSlideTheme(props.theme);
-  const activeId = theme.id;
-  const prefersReducedMotion = useReducedMotion();
-
-  const merged = { ...slideWorkedExampleSampleProps, ...props };
-  const visibleSteps = merged.steps.slice(0, 3);
-  const isBlueprint = activeId === 'blueprint';
-  const cssVars = themeCssVars(theme) as CSSProperties;
-
-  const fastCalcCheck = useMemo(() => {
-    if (!props.fastCalcExpression) return null;
-    try {
-      const out = computeFastCalcPlot({ expression: props.fastCalcExpression, integralRange: [0, 1] });
-      return { out, error: null as unknown };
-    } catch (error) {
-      return { out: null, error };
-    }
-  }, [props.fastCalcExpression]);
-
-  return (
-    <SlideThemeProvider theme={activeId}>
-      <section
-        data-slide-theme={activeId}
-        aria-label={`Ví dụ minh họa: ${merged.title}`}
-        style={{ ...cssVars, backgroundColor: 'var(--theme-background)', color: 'var(--theme-text-primary)', fontFamily: 'var(--theme-font-body)' }}
-        className={`w-full h-full relative overflow-hidden flex flex-col justify-between px-[68px] pt-[40px] pb-[36px] ${
-          isBlueprint ? 'blueprint-grid' : ''
-        }`}
-      >
-        <div
-          className="absolute top-0 left-0 right-0 h-[3px]"
-          style={{ backgroundColor: 'var(--theme-accent)' }}
-          aria-hidden="true"
-        />
-
-        <motion.header
-          initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.32, ease: EASE }}
-          className="space-y-3"
-        >
-          <div className="flex items-baseline justify-between gap-6">
-            <div>
-              <p className="text-[12.5px] font-medium" style={{ color: 'var(--theme-accent)' }}>
-                {merged.kicker}
-              </p>
-              <h1
-                className="mt-1 font-display text-[32px] leading-[1.15] font-semibold tracking-[-0.02em]"
-                style={{ color: 'var(--theme-text-primary)' }}
-              >
-                {merged.title}
-              </h1>
-            </div>
-            <span className="font-mono text-[12px] shrink-0" style={{ color: 'var(--theme-text-secondary)' }}>
-              Đề bài & Lời giải từng bước
-            </span>
+  const given = (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: spacing[dense ? 16 : 24] }}>
+      <div>
+        <BlockLabel>{headings?.problem ?? 'Đề bài'}</BlockLabel>
+        <SlideRichMathText content={problem} lineHeight={1.5} style={{ marginTop: spacing[8], fontSize: steps.length ? (dense ? textSizes.label + 3 : textSizes.body) : textSizes.subtitle }} />
+        {givenLatex ? (
+          <div style={{ marginTop: spacing[8] }}>
+            <FitMath latex={givenLatex} fontSize={size} />
           </div>
-
-          <div
-            className="border rounded-lg px-6 py-3.5 flex items-center justify-between gap-6"
-            style={{ backgroundColor: 'var(--theme-surface)', borderColor: 'var(--theme-border)' }}
-          >
-            <p className="text-[14.5px] leading-[1.52] flex-1" style={{ color: 'var(--theme-text-primary)' }}>
-              {merged.problemStatement}
-            </p>
-            <div
-              className="shrink-0 border rounded-md px-4 py-2 text-[15.5px]"
-              style={{ backgroundColor: 'var(--theme-background)', borderColor: 'var(--theme-border)', color: 'var(--theme-text-primary)' }}
-            >
-              <SlideMathBlock latex={merged.givenFormula} displayMode={false} />
-              {fastCalcCheck && (
-                <div className="mt-1 text-[11px] font-mono" style={{ color: 'var(--theme-accent)' }}>
-                  {fastCalcCheck.error ? (
-                    <FastComputeErrorBox error={fastCalcCheck.error} />
-                  ) : (
-                    <span>fastcalc · ∫₀¹ ≈ {fastCalcCheck.out!.integralValue?.toFixed(3) ?? '—'}</span>
-                  )}
-                </div>
-              )}
-            </div>
-          </div>
-        </motion.header>
-
-        <div className="flex-1 min-h-0 grid grid-cols-12 gap-7 py-5 items-stretch">
-          <aside
-            className="col-span-4 border rounded-lg p-6 flex flex-col justify-between"
-            style={{ backgroundColor: 'var(--theme-surface)', borderColor: 'var(--theme-border)' }}
-          >
-            <div>
-              <span
-                className="font-mono text-[11px] font-semibold tracking-[0.06em]"
-                style={{ color: 'var(--theme-accent)' }}
-              >
-                Ý tưởng phân tích
-              </span>
-              <h2
-                className="mt-2 font-display text-[21px] leading-[1.25] font-semibold"
-                style={{ color: 'var(--theme-text-primary)' }}
-              >
-                {merged.strategyTitle}
-              </h2>
-              <p className="mt-3 text-[14.5px] leading-[1.58]" style={{ color: 'var(--theme-text-secondary)' }}>
-                {merged.strategySummary}
-              </p>
-            </div>
-
-            <div className="pt-4 border-t" style={{ borderColor: 'var(--theme-border)' }}>
-              <span className="block font-mono text-[11px] font-semibold" style={{ color: 'var(--theme-accent)' }}>
-                Lưu ý sư phạm
-              </span>
-              <p className="mt-1.5 text-[13.5px] leading-[1.52]" style={{ color: 'var(--theme-text-secondary)' }}>
-                {merged.keyInsight}
-              </p>
-            </div>
-          </aside>
-
-          <div className="col-span-8 flex flex-col justify-between gap-3">
-            {visibleSteps.map((step, idx) => (
-              <SlideStepItem key={step.id || idx} order={idx + 1} mode="highlight" inactiveOpacity={0.26}>
-                <div
-                  className="border rounded-lg px-5 py-3 flex items-center justify-between gap-5"
-                  style={{ backgroundColor: 'var(--theme-surface)', borderColor: 'var(--theme-border)' }}
-                >
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-2">
-                      <span
-                        className="font-mono text-[12px] font-semibold tabular-nums"
-                        style={{ color: 'var(--theme-accent)' }}
-                      >
-                        0{idx + 1}.
-                      </span>
-                      <h3 className="text-[15px] font-semibold" style={{ color: 'var(--theme-text-primary)' }}>
-                        {step.title}
-                      </h3>
-                    </div>
-                    <p className="mt-1 text-[13.5px] leading-[1.45]" style={{ color: 'var(--theme-text-secondary)' }}>
-                      {step.explanation}
-                    </p>
-                  </div>
-                  <div
-                    className="shrink-0 border rounded-md px-4 py-2 text-[16px]"
-                    style={{ backgroundColor: 'var(--theme-background)', borderColor: 'var(--theme-border)', color: 'var(--theme-text-primary)' }}
-                  >
-                    <SlideMathBlock latex={step.expression} displayMode={false} />
-                  </div>
-                </div>
-              </SlideStepItem>
-            ))}
-          </div>
+        ) : null}
+      </div>
+      {plan ? (
+        <div style={{ borderTop: `${theme.stroke.grid}px solid ${colors.border}`, paddingTop: spacing[12] }}>
+          <BlockLabel>{plan.title ?? headings?.strategy ?? 'Hướng giải'}</BlockLabel>
+          {plan.detail ? <SlideRichMathText content={plan.detail} lineHeight={1.45} style={{ marginTop: spacing[4], fontSize: textSizes.label + 2 }} /> : null}
         </div>
-
-        <footer
-          className="pt-3 border-t flex items-center justify-between gap-6"
-          style={{ borderColor: 'var(--theme-border)' }}
-        >
-          <div className="flex items-center gap-3.5 text-[14px]">
-            <span className="font-display italic font-semibold" style={{ color: 'var(--theme-accent)' }}>
-              Đáp số cuối cùng
-            </span>
-            <span style={{ color: 'var(--theme-border)' }} aria-hidden="true">
-              ·
-            </span>
-            <span className="text-[18px]" style={{ color: 'var(--theme-text-primary)' }}>
-              <SlideMathBlock latex={merged.finalAnswer} displayMode={false} />
-            </span>
-          </div>
-          <span className="font-mono text-[12.5px] uppercase" style={{ color: 'var(--theme-text-secondary)' }}>
-            {activeId} · Worked Example
-          </span>
-        </footer>
-      </section>
-    </SlideThemeProvider>
+      ) : null}
+    </div>
   );
+
+  const solution = (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: spacing[dense ? 8 : 24] }}>
+      {steps.length > 0 ? (
+        <ol aria-label={headings?.steps ?? 'Lời giải'} style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: spacing[dense ? 8 : 16] }}>
+          {steps.map((entry, index) => {
+            const step = entryParts(entry);
+            return (
+              <li key={index}>
+                <TemplateStep order={index + 1}>
+                  <div style={{ display: 'grid', gridTemplateColumns: 'max-content minmax(0, 1fr)', columnGap: spacing[12], alignItems: dense && step.latex && !step.detail ? 'center' : 'start' }}>
+                    <Marker size={textSizes.label}>{index + 1}</Marker>
+                    <div style={{ fontWeight: step.emphasis ? 600 : 400, ...(dense && step.latex && !step.detail ? { display: 'grid', gridTemplateColumns: 'minmax(0, 2fr) minmax(0, 3fr)', alignItems: 'center', columnGap: spacing[12] } : {}) }}>
+                      {step.title ? <SlideRichMathText content={step.title} lineHeight={1.4} style={{ fontSize: size, fontWeight: 600 }} /> : null}
+                      {step.detail ? <SlideRichMathText content={step.detail} lineHeight={1.4} style={{ fontSize: step.title ? textSizes.label : size }} /> : null}
+                      {step.latex ? <FitMath latex={step.latex} fontSize={size} /> : null}
+                    </div>
+                  </div>
+                </TemplateStep>
+              </li>
+            );
+          })}
+        </ol>
+      ) : null}
+      <TemplateStep order={steps.length + 1}>
+        <div style={panelStyle(theme, true, dense)}>
+          <BlockLabel accent>{headings?.answer ?? 'Đáp số'}</BlockLabel>
+          <SlideRichMathText content={answer} lineHeight={1.55} style={{ marginTop: spacing[4], fontSize: dense ? textSizes.label + 4 : textSizes.subtitle }} />
+          {insight ? <SlideRichMathText content={insight} lineHeight={1.45} style={{ marginTop: spacing[8], fontSize: textSizes.label, color: colors.textSecondary }} /> : null}
+        </div>
+      </TemplateStep>
+      <FastCalcNote expression={fastCalcExpression} />
+    </div>
+  );
+
+  /* Không có bước giải thì đề và đáp số xếp dọc một cột. */
+  if (steps.length === 0) {
+    return (
+      <div style={{ display: 'flex', flexDirection: 'column', gap: spacing[32] }}>
+        {given}
+        {solution}
+      </div>
+    );
+  }
+  return <SplitSlideLayout primary={given} secondary={solution} ratio={[5, 7]} gap={48} align="start" style={{ height: 'auto' }} />;
 }
+
+export const SlideWorkedExampleTemplate = defineSlideTemplate(workedExampleProfile, WorkedExampleBody);
