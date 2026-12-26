@@ -21,8 +21,8 @@ function primitiveNote({ componentName, category }: PrimitiveRegistryEntry<any>)
   if (category === 'data') return 'Với dữ liệu thống kê, ưu tiên các hình Slide*Chart ở Hình chuyên ngành, nhóm Thống kê.';
   if (componentName === 'DiffCodeBlock' || componentName === 'TerminalBlock')
     return 'Xem thêm SlideCodeWindow và SlideCodeDiff ở Hình chuyên ngành, nhóm Lập trình.';
-  if (componentName === 'BentoShowcaseGrid') return 'Cho bố cục chuẩn, ưu tiên GridSlideLayout ở Bố cục.';
-  if (componentName === 'MarginaliaLayout') return 'Cho bố cục chuẩn, ưu tiên FocusSlideLayout ở Bố cục.';
+  if (componentName === 'SlideBentoShowcaseGrid') return 'Cho bố cục chuẩn, ưu tiên GridSlideLayout ở Bố cục.';
+  if (componentName === 'SlideMarginaliaLayout') return 'Cho bố cục chuẩn, ưu tiên FocusSlideLayout ở Bố cục.';
   return undefined;
 }
 

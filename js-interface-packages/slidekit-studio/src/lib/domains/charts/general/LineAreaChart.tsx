@@ -3,7 +3,7 @@
 import { useEffect, useId, useMemo } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { useSlideStep } from '../../../core/state/StepContext';
-import { SvgPathDraw } from '../../../primitives/animation/SvgPathDraw';
+import { SlideSvgPathDraw } from '../../../primitives/animation/SlideSvgPathDraw';
 import { SlideMorphElement } from '../../../core/motion/SlideMorphElement';
 import { useSlideTheme } from '../../../core/tokens';
 import type { LineChartSeries } from '../../../primitives/shared/charts/types';
@@ -48,7 +48,7 @@ export interface LineAreaChartProps {
 
 /**
  * Keynote-grade multi-series SVG trend line & area chart primitive featuring
- * Fritsch–Carlson monotone splines, `SvgPathDraw` line-draw animation, direct end-of-line
+ * Fritsch–Carlson monotone splines, `SlideSvgPathDraw` line-draw animation, direct end-of-line
  * series labels with collision de-confliction, and optional threshold reference lines.
  */
 export function LineAreaChart({
@@ -328,7 +328,7 @@ export function LineAreaChart({
                   strokeLinecap="round"
                 />
               ) : (
-                <SvgPathDraw
+                <SlideSvgPathDraw
                   d={geo.lineD}
                   stroke={geo.color}
                   strokeWidth={2.4}

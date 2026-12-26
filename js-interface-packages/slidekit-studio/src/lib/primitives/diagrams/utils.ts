@@ -1,7 +1,6 @@
+import type { PrimitiveNativePropsMap, TreeItem } from '@webdocs/domain-visuals/contracts';
 import type {
-  ConnectorAnnotationKind,
   HierarchyTreeLayout,
-  HierarchyTreeNode,
   PositionedTreeEdge,
   PositionedTreeNode,
   RadialPositionedNode,
@@ -9,7 +8,7 @@ import type {
 import { type ChartPoint2D, roundCoord, polarToCartesian } from '../shared/utils';
 
 interface TreeMeasureNode {
-  node: HierarchyTreeNode;
+  node: TreeItem;
   depth: number;
   unitX: number;
   children: TreeMeasureNode[];
@@ -20,7 +19,7 @@ interface TreeMeasureNode {
  * non-overlapping normalized coordinates within `(width, height)`.
  */
 export function layoutHierarchyTree(
-  root: HierarchyTreeNode,
+  root: TreeItem,
   width: number,
   height: number,
   padding: { top?: number; right?: number; bottom?: number; left?: number } = {},
@@ -33,7 +32,7 @@ export function layoutHierarchyTree(
   let nextLeafSlot = 0;
   let maxDepth = 0;
 
-  function measure(node: HierarchyTreeNode, depth: number): TreeMeasureNode {
+  function measure(node: TreeItem, depth: number): TreeMeasureNode {
     if (depth > maxDepth) maxDepth = depth;
     const rawChildren = node.children ?? [];
     if (rawChildren.length === 0) {
@@ -72,9 +71,10 @@ export function layoutHierarchyTree(
 
     const positioned: PositionedTreeNode = {
       id: m.node.id,
-      label: m.node.label,
-      subtitle: m.node.subtitle,
-      accent: m.node.accent,
+      badge: m.node.badge,
+      title: m.node.title,
+      detail: m.node.detail,
+      emphasis: m.node.emphasis,
       depth: m.depth,
       x: Math.round(x * 100) / 100,
       y: Math.round(y * 100) / 100,
@@ -132,7 +132,7 @@ export function computeRadialNodes(
 export function buildConnectorCurve(
   from: ChartPoint2D,
   to: ChartPoint2D,
-  kind: ConnectorAnnotationKind = 'curved',
+  kind: NonNullable<PrimitiveNativePropsMap['slide']['ConnectorAnnotation']['shape']> = 'curved',
   curvature = 0.24,
 ): { path: string; mid: ChartPoint2D; endAngleDeg: number } {
   const dx = to.x - from.x;

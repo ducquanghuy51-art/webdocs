@@ -3,12 +3,12 @@
 import { useMemo, type ReactNode } from 'react';
 import { useReducedMotion } from 'motion/react';
 import { useSlideStep } from '../../core/state/StepContext';
-import { SvgPathDraw } from '../../primitives/animation/SvgPathDraw';
+import { SlideSvgPathDraw } from '../../primitives/animation/SlideSvgPathDraw';
 import { useSlideTheme } from '../../core/tokens';
 import type { SumiInkVariant } from './types';
 import { buildSumiInkPath } from './utils';
 
-export interface SumiInkAnnotationProps {
+export interface SlideSumiInkAnnotationProps {
   /** Emphasized inline keyword or short phrase. */
   children: ReactNode;
   /** Organic calligraphy stroke style (`underline` | `circle` | `bracket` | `highlight`). Defaults to `'underline'`. */
@@ -24,17 +24,17 @@ export interface SumiInkAnnotationProps {
 
 /**
  * Sumi-e Organic Ink Emphasis — renders hand-calibrated variable-rhythm calligraphic SVG
- * strokes (`underline`, `circle`, `bracket`, or `highlight` wash) drawn via `SvgPathDraw`
+ * strokes (`underline`, `circle`, `bracket`, or `highlight` wash) drawn via `SlideSvgPathDraw`
  * directly around inline keywords without visual clutter.
  */
-export function SumiInkAnnotation({
+export function SlideSumiInkAnnotation({
   children,
   variant = 'underline',
   color,
   step,
   printMode: printModeProp,
   className = '',
-}: SumiInkAnnotationProps) {
+}: SlideSumiInkAnnotationProps) {
   const { currentStep, isWithinDeck, printMode: contextPrintMode } = useSlideStep();
   const prefersReducedMotion = Boolean(useReducedMotion());
   const effectivePrintMode = Boolean(printModeProp ?? contextPrintMode);
@@ -71,7 +71,7 @@ export function SumiInkAnnotation({
       >
         {variant === 'highlight' ? (
           <g opacity={theme.mode === 'dark' ? 0.28 : 0.17}>
-            <SvgPathDraw
+            <SlideSvgPathDraw
               d={paths.primary}
               stroke={strokeColor}
               strokeWidth={24}
@@ -83,7 +83,7 @@ export function SumiInkAnnotation({
           </g>
         ) : (
           <>
-            <SvgPathDraw
+            <SlideSvgPathDraw
               d={paths.primary}
               stroke={strokeColor}
               strokeWidth={variant === 'circle' ? 2.6 : 3}
@@ -94,7 +94,7 @@ export function SumiInkAnnotation({
             />
             {paths.secondary && (
               <g opacity={0.55}>
-                <SvgPathDraw
+                <SlideSvgPathDraw
                   d={paths.secondary}
                   stroke={strokeColor}
                   strokeWidth={1.3}

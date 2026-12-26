@@ -9,8 +9,8 @@ import { SlideThemeProvider, useSlideTheme } from '../../../../core/tokens';
 import { useSlideStep } from '../../../../core/state/StepContext';
 import type { FunctionPlotSpec } from '../../../../core/types';
 import {
-  FootnoteReferenceBar,
-  LiveFormulaInspector,
+  SlideFootnoteReferenceBar,
+  SlideLiveFormulaInspector,
   type FormulaExpressionPart,
   type FormulaTokenTerm,
 } from '../../../../primitives';
@@ -336,7 +336,7 @@ export function SlideFunctionAnalysisTemplate(props: SlideFunctionAnalysisTempla
             transition={{ duration: instant ? 0 : 0.52, delay: instant ? 0 : 0.12, ease: [0.22, 1, 0.36, 1] }}
             className="col-span-6"
           >
-            <LiveFormulaInspector
+            <SlideLiveFormulaInspector
               title={merged.formulaTitle}
               equationTag={merged.equationTag}
               parts={merged.formulaParts}
@@ -347,7 +347,7 @@ export function SlideFunctionAnalysisTemplate(props: SlideFunctionAnalysisTempla
           </motion.div>
         </div>
 
-        <FootnoteReferenceBar
+        <SlideFootnoteReferenceBar
           sectionTag={merged.sectionTag}
           references={[{ id: 'ref-1', marker: '[1]', text: merged.sourceCitation }]}
         />

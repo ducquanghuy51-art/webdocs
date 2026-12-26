@@ -1,4 +1,4 @@
 export {
-  FocusSpotlightLens,
-  type FocusSpotlightLensProps,
-} from './FocusSpotlightLens';
+  SlideFocusSpotlightLens,
+  type SlideFocusSpotlightLensProps,
+} from './SlideFocusSpotlightLens';

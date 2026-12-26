@@ -7,7 +7,7 @@ import { themeCssVars } from '@webdocs/scene-renderer/theme';
 import { SlideThemeProvider, useSlideTheme } from '../../../../core/tokens';
 import { Step, useSlideStep } from '../../../../core/state/StepContext';
 import type { DiscussionQuestionItem } from '../../../../core/types';
-import { FootnoteReferenceBar } from '../../../../primitives';
+import { SlideFootnoteReferenceBar } from '../../../../primitives';
 import { buildStandardJsxSnippet, buildStandardMdxSnippet } from '../../shared/snippet-helpers';
 
 export interface SlideClosingQaTemplateProps {
@@ -201,7 +201,7 @@ export function SlideClosingQaTemplate(props: SlideClosingQaTemplateProps) {
           </div>
         </div>
 
-        <FootnoteReferenceBar
+        <SlideFootnoteReferenceBar
           sectionTag={merged.sectionTag}
           references={[{ id: 'ref-1', marker: '[1]', text: merged.referenceText }]}
         />

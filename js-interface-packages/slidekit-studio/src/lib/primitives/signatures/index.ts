@@ -1,16 +1,16 @@
 export {
-  MarginaliaLayout,
-  type MarginaliaLayoutProps,
-} from './MarginaliaLayout';
+  SlideMarginaliaLayout,
+  type SlideMarginaliaLayoutProps,
+} from './SlideMarginaliaLayout';
 export {
-  BentoShowcaseGrid,
-  type BentoShowcaseGridProps,
-} from './BentoShowcaseGrid';
+  SlideBentoShowcaseGrid,
+  type SlideBentoShowcaseGridProps,
+} from './SlideBentoShowcaseGrid';
 export {
-  ArchitectureNodeCanvas,
-  type ArchitectureNodeCanvasProps,
-} from './ArchitectureNodeCanvas';
+  SlideArchitectureNodeCanvas,
+  type SlideArchitectureNodeCanvasProps,
+} from './SlideArchitectureNodeCanvas';
 export {
-  LiveFormulaInspector,
-  type LiveFormulaInspectorProps,
-} from './LiveFormulaInspector';
+  SlideLiveFormulaInspector,
+  type SlideLiveFormulaInspectorProps,
+} from './SlideLiveFormulaInspector';

@@ -29,10 +29,12 @@ import {
 import {
   stepItemEntry,
   calloutBoxEntry,
-  quotePullBlockEntry,
+  quoteBlockEntry,
+  sectionHeaderEntry,
   footnoteReferenceBarEntry,
   sumiInkAnnotationEntry,
 } from '../overlays/registry';
+import { motionBlockEntry, kineticTextEntry, svgPathDrawEntry, motionPathTrackEntry } from '../animation/registry';
 import { focusSpotlightLensEntry } from '../effects/registry';
 import {
   marginaliaLayoutEntry,
@@ -62,6 +64,10 @@ export const PRIMITIVE_REGISTRY: PrimitiveRegistryEntry<any>[] = [
   diffCodeBlockEntry,
   terminalBlockEntry,
   stepItemEntry,
+  motionBlockEntry,
+  kineticTextEntry,
+  svgPathDrawEntry,
+  motionPathTrackEntry,
   diagramFrameEntry,
   barChartBlockEntry,
   lineAreaChartEntry,
@@ -81,7 +87,8 @@ export const PRIMITIVE_REGISTRY: PrimitiveRegistryEntry<any>[] = [
   deviceMockupFrameEntry,
   beforeAfterCompareEntry,
   calloutBoxEntry,
-  quotePullBlockEntry,
+  quoteBlockEntry,
+  sectionHeaderEntry,
   footnoteReferenceBarEntry,
   editorialTheoremCardEntry,
   marginaliaLayoutEntry,
