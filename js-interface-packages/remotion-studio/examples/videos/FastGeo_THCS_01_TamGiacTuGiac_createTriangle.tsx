@@ -2,20 +2,17 @@ import React, {useMemo} from 'react';
 import {
   Sequence} from 'remotion';
 import {
-  Fade,
   useVideoTheme,
 } from '@lib/core';
 import {
   VideoStageLayout,
 } from '@lib/video';
-import {SplitFrame} from '@lib/general';
 import {VideoTitleCard} from '@lib/primitives';
 import {
   GeoAngle,
   GeoPolygon,
   GeometryCanvas,
   GeoPoint,
-  AlgStepDerivation,
   type DerivationStep,
   type GeoBoundableInput,
 } from '@lib/math';
@@ -25,6 +22,7 @@ import {
   createPoint,
   createTriangle,
 } from 'fastgeo';
+import {ThcsLessonScene} from './ThcsLesson';
 
 export const THCS_TRIANGLE_DURATION_FRAMES = 220;
 
@@ -69,49 +67,40 @@ const ThcsPythagoreScene: React.FC = () => {
   ];
 
   return (
-    <SplitFrame
-      ratio={[1.2, 1]}
-      primary={
-        <Fade inFrames={12}>
-          <GeometryCanvas
-            entities={model.bounds}
-            width={920}
-            height={720}
-            ariaLabel="Minh họa định lý Pythagore thuận và đảo bằng fastgeo"
-          >
-            <GeoPolygon
-              triangle={model.triangle}
-              stroke={theme.colors.textPrimary}
-              strokeWidth={3}
-              delayFrames={4}
-              durationFrames={26}
-            />
-            <GeoAngle
-              vertex={model.A}
-              rayA={model.B}
-              rayB={model.C}
-              color={palette[1]}
-              isRightAngle
-              delayFrames={24}
-            />
-            <GeoPoint at={model.A} label="A" color={palette[1]} radius={6} delayFrames={8} />
-            <GeoPoint at={model.B} label={`B (c=${model.c.toFixed(0)})`} color={theme.colors.textPrimary} radius={6} delayFrames={10} />
-            <GeoPoint at={model.C} label={`C (b=${model.b.toFixed(0)})`} color={theme.colors.textPrimary} radius={6} delayFrames={12} />
-          </GeometryCanvas>
-        </Fade>
+    <ThcsLessonScene
+      title="Định lý Pythagore (Thuận & Đảo)"
+      steps={steps}
+      figure={
+        <GeometryCanvas
+          entities={model.bounds}
+          ariaLabel="Minh họa định lý Pythagore thuận và đảo bằng fastgeo"
+        >
+          <GeoPolygon
+            triangle={model.triangle}
+            stroke={theme.colors.textPrimary}
+            strokeWidth={3}
+            delayFrames={4}
+            durationFrames={26}
+          />
+          <GeoAngle
+            vertex={model.A}
+            rayA={model.B}
+            rayB={model.C}
+            color={palette[1]}
+            isRightAngle
+            delayFrames={24}
+          />
+          <GeoPoint at={model.A} label="A" color={palette[1]} radius={6} delayFrames={8} />
+          <GeoPoint at={model.B} label={`B (c=${model.c.toFixed(0)})`} color={theme.colors.textPrimary} radius={6} delayFrames={10} />
+          <GeoPoint at={model.C} label={`C (b=${model.b.toFixed(0)})`} labelAngleDeg={-40} labelDistance={40} color={theme.colors.textPrimary} radius={6} delayFrames={12} />
+        </GeometryCanvas>
       }
-      secondary={
-        <div style={{display: 'flex', flexDirection: 'column', gap: 20, paddingRight: 24}}>
-          <AlgStepDerivation steps={steps} fontSize={25} alignRelations={false} focusMode="active-bright" />
-          <Fade delayFrames={76} inFrames={18}>
-            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textSecondary, fontFamily: theme.fonts.body, fontSize: 16, lineHeight: 1.65}}>
-              <div>Hình học THCS · 1.1 Định lý Pythagore thuận &amp; đảo (100% fastgeo)</div>
-              <strong style={{color: theme.colors.tones.success.ink}}>
-                AB={model.c.toFixed(0)}, AC={model.b.toFixed(0)}, BC={model.a.toFixed(0)} · ∠BAC = {model.angleA.toFixed(1)}°
-              </strong>
-            </div>
-          </Fade>
-        </div>
+      summary={
+        <>
+          <div>
+          AB={model.c.toFixed(0)}, AC={model.b.toFixed(0)}, BC={model.a.toFixed(0)} · ∠BAC = {model.angleA.toFixed(1)}°
+          </div>
+        </>
       }
     />
   );

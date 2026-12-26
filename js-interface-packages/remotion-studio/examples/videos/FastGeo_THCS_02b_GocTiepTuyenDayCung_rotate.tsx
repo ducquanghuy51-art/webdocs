@@ -3,14 +3,12 @@ import {
   interpolate,
   Sequence} from 'remotion';
 import {
-  Fade,
   useSafeFrame,
   useVideoTheme,
 } from '@lib/core';
 import {
   VideoStageLayout,
 } from '@lib/video';
-import {SplitFrame} from '@lib/general';
 import {VideoTitleCard} from '@lib/primitives';
 import {
   GeoAngle,
@@ -18,7 +16,6 @@ import {
   GeoSegment,
   GeometryCanvas,
   GeoPoint,
-  AlgStepDerivation,
   type DerivationStep,
   type GeoBoundableInput,
 } from '@lib/math';
@@ -28,6 +25,7 @@ import {
   createPoint,
   rotate,
 } from 'fastgeo';
+import {ThcsLessonScene} from './ThcsLesson';
 
 export const THCS_TANGENT_CHORD_ANGLE_DURATION_FRAMES = 220;
 
@@ -68,7 +66,7 @@ const ThcsTangentChordAngleScene: React.FC = () => {
     {
       id: 'tangent',
       left: 'Ax \\perp OA',
-      relation: '\\text{tại }',
+      relation: '\\ \\text{tại}\\ ',
       right: 'A',
       note: 'Ax là tia tiếp tuyến của đường tròn (O) tại tiếp điểm A.',
       delayFrames: 8,
@@ -77,7 +75,7 @@ const ThcsTangentChordAngleScene: React.FC = () => {
       id: 'measure',
       left: '\\widehat{BAx}',
       relation: '=',
-      right: '\\frac{1}{2}\\text{sđ}\\wideparen{AB}',
+      right: '\\frac{1}{2}\\text{sđ}\\overset{\\frown}{AB}',
       note: `Góc tạo bởi tia tiếp tuyến Ax và dây AB: ∠BAx = ${model.angBAx.toFixed(1)}°.`,
       accent: 'highlight',
       delayFrames: 42,
@@ -94,44 +92,35 @@ const ThcsTangentChordAngleScene: React.FC = () => {
   ];
 
   return (
-    <SplitFrame
-      ratio={[1.2, 1]}
-      primary={
-        <Fade inFrames={12}>
-          <GeometryCanvas
-            entities={unionBounds}
-            width={920}
-            height={720}
-            ariaLabel="Minh họa góc tạo bởi tia tiếp tuyến và dây cung bằng fastgeo"
-          >
-            <GeoCircle circle={model.circle} stroke={theme.colors.textPrimary} strokeWidth={2.5} delayFrames={4} durationFrames={24} label="(O)" />
-            <GeoSegment from={model.O} to={model.A} color={theme.colors.textSecondary} dashed strokeWidth={1.6} delayFrames={10} durationFrames={20} />
-            <GeoSegment from={model.A} to={model.xPt} color={palette[1]} strokeWidth={2.6} delayFrames={14} durationFrames={22} />
-            <GeoSegment from={model.A} to={model.B} color={palette[0]} strokeWidth={2.6} delayFrames={20} durationFrames={22} />
-            <GeoSegment from={model.C} to={model.A} color={palette[2]} strokeWidth={2.1} delayFrames={36} durationFrames={20} />
-            <GeoSegment from={model.C} to={model.B} color={palette[2]} strokeWidth={2.1} delayFrames={38} durationFrames={20} />
+    <ThcsLessonScene
+      title="Góc tạo bởi tia tiếp tuyến & dây cung"
+      steps={steps}
+      figure={
+        <GeometryCanvas
+          entities={unionBounds}
+          ariaLabel="Minh họa góc tạo bởi tia tiếp tuyến và dây cung bằng fastgeo"
+        >
+          <GeoCircle circle={model.circle} stroke={theme.colors.textPrimary} strokeWidth={2.5} delayFrames={4} durationFrames={24} label="(O)" />
+          <GeoSegment from={model.O} to={model.A} color={theme.colors.textSecondary} dashed strokeWidth={1.6} delayFrames={10} durationFrames={20} />
+          <GeoSegment from={model.A} to={model.xPt} color={palette[1]} strokeWidth={2.6} delayFrames={14} durationFrames={22} />
+          <GeoSegment from={model.A} to={model.B} color={palette[0]} strokeWidth={2.6} delayFrames={20} durationFrames={22} />
+          <GeoSegment from={model.C} to={model.A} color={palette[2]} strokeWidth={2.1} delayFrames={36} durationFrames={20} />
+          <GeoSegment from={model.C} to={model.B} color={palette[2]} strokeWidth={2.1} delayFrames={38} durationFrames={20} />
 
-            <GeoAngle vertex={model.A} rayA={model.B} rayB={model.xPt} color={palette[1]} label="α" delayFrames={30} />
-            <GeoAngle vertex={model.C} rayA={model.A} rayB={model.B} color={palette[2]} label="α" delayFrames={44} />
+          <GeoAngle vertex={model.A} rayA={model.B} rayB={model.xPt} color={palette[1]} label="α" delayFrames={30} />
+          <GeoAngle vertex={model.C} rayA={model.A} rayB={model.B} color={palette[2]} label="α" delayFrames={44} />
 
-            <GeoPoint at={model.O} label="O" color={theme.colors.textSecondary} radius={5} delayFrames={8} />
-            <GeoPoint at={model.A} label="A" color={theme.colors.textPrimary} radius={6} delayFrames={10} />
-            <GeoPoint at={model.B} label="B" color={palette[0]} radius={6} delayFrames={20} />
-            <GeoPoint at={model.C} label="C" color={palette[2]} radius={6} delayFrames={36} />
-            <GeoPoint at={model.xPt} label="x" color={palette[1]} radius={4} delayFrames={16} />
-          </GeometryCanvas>
-        </Fade>
+          <GeoPoint at={model.O} label="O" color={theme.colors.textSecondary} radius={5} delayFrames={8} />
+          <GeoPoint at={model.A} label="A" color={theme.colors.textPrimary} radius={6} delayFrames={10} />
+          <GeoPoint at={model.B} label="B" color={palette[0]} radius={6} delayFrames={20} />
+          <GeoPoint at={model.C} label="C" color={palette[2]} radius={6} delayFrames={36} />
+          <GeoPoint at={model.xPt} label="x" color={palette[1]} radius={4} delayFrames={16} />
+        </GeometryCanvas>
       }
-      secondary={
-        <div style={{display: 'flex', flexDirection: 'column', gap: 20, paddingRight: 24}}>
-          <AlgStepDerivation steps={steps} fontSize={25} alignRelations={false} focusMode="active-bright" />
-          <Fade delayFrames={90} inFrames={18}>
-            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textSecondary, fontFamily: theme.fonts.body, fontSize: 16, lineHeight: 1.65}}>
-              <div>Hình học THCS · 1.2 Góc tiếp tuyến &amp; dây cung (100% fastgeo)</div>
-              <strong style={{color: theme.colors.tones.success.ink}}>∠BAx = {model.angBAx.toFixed(1)}° = ∠ACB ({model.angACB.toFixed(1)}°)</strong>
-            </div>
-          </Fade>
-        </div>
+      summary={
+        <>
+          <div>∠BAx = {model.angBAx.toFixed(1)}° = ∠ACB ({model.angACB.toFixed(1)}°)</div>
+        </>
       }
     />
   );

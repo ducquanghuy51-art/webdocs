@@ -6,9 +6,7 @@ import {
   useVideoTheme,
 } from '@lib/core';
 import {
-  SplitFrame,
-} from '@lib/general';
-import {
+  Latex,
   VideoTitleCard,
 } from '@lib/primitives';
 import {
@@ -19,8 +17,6 @@ import {
   GeoPolygon,
   GeometryCanvas,
   GeoPoint,
-  AlgStepDerivation,
-  type DerivationStep,
   type GeoBoundableInput,
 } from '@lib/math';
 import {computeDistance, createPoint, createTriangle} from 'fastgeo';
@@ -43,52 +39,38 @@ const VerticalPythagoreScene: React.FC = () => {
     return {A, B, C, triangle, bounds, a, b, c};
   }, []);
 
-  const steps: DerivationStep[] = [
-    {
-      id: 'pyth-1',
-      left: 'a^2 + b^2',
-      relation: '=',
-      right: 'c^2',
-      note: `3² + 4² = ${model.c ** 2 + model.b ** 2} = 5² (${model.a ** 2}).`,
-      accent: 'highlight',
-      delayFrames: 8,
-    },
-    {
-      id: 'pyth-2',
-      left: 'BC',
-      relation: '=',
-      right: '\\sqrt{3^2 + 4^2} = 5',
-      note: 'Tự động né vùng HUD của TikTok / Reels / Shorts.',
-      accent: 'result',
-      delayFrames: 50,
-    },
+  const formulas = [
+    {latex: 'BC^2 = AB^2 + AC^2', note: `Hai cạnh góc vuông: AB = ${model.c}, AC = ${model.b}`, delayFrames: 8},
+    {latex: 'BC = \\sqrt{3^2 + 4^2} = 5', note: 'Cạnh huyền dài 5', delayFrames: 50},
   ];
 
   return (
-    <SplitFrame
-      direction="column"
-      portraitRatio={[1.15, 1]}
-      gap={16}
-      primary={
-        <Fade inFrames={10}>
-          <GeometryCanvas
-            entities={model.bounds}
-            width={760}
-            height={520}
-            ariaLabel="Minh họa Pythagore định dạng dọc 9:16 cho TikTok, Reels và Shorts"
-          >
-            <GeoPolygon triangle={model.triangle} stroke={theme.colors.textPrimary} strokeWidth={3} delayFrames={4} durationFrames={22} />
-            <GeoAngle vertex={model.A} rayA={model.B} rayB={model.C} color={palette[1]} isRightAngle delayFrames={16} />
-            <GeoPoint at={model.A} label="A" color={palette[1]} radius={6} delayFrames={8} />
-            <GeoPoint at={model.B} label="B (3)" color={theme.colors.textPrimary} radius={6} delayFrames={10} />
-            <GeoPoint at={model.C} label="C (4)" color={theme.colors.textPrimary} radius={6} delayFrames={12} />
-          </GeometryCanvas>
+    <div style={{width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 40, padding: '0 40px', boxSizing: 'border-box'}}>
+      <Fade inFrames={10}>
+        {/* Khung vẽ gốc nhỏ rồi phóng lên để nhãn đỉnh đọc được trên điện thoại. */}
+        <GeometryCanvas
+          entities={model.bounds}
+          width={520}
+          height={430}
+          style={{width: '100%'}}
+          ariaLabel="Minh họa Pythagore định dạng dọc 9:16 cho TikTok, Reels và Shorts"
+        >
+          <GeoPolygon triangle={model.triangle} stroke={theme.colors.textPrimary} strokeWidth={3} delayFrames={4} durationFrames={22} />
+          <GeoAngle vertex={model.A} rayA={model.B} rayB={model.C} color={palette[1]} isRightAngle delayFrames={16} />
+          <GeoPoint at={model.A} label="A" labelAngleDeg={225} color={palette[1]} radius={6} delayFrames={8} />
+          <GeoPoint at={model.B} label="B" labelAngleDeg={120} color={theme.colors.textPrimary} radius={6} delayFrames={10} />
+          <GeoPoint at={model.C} label="C" labelAngleDeg={45} color={theme.colors.textPrimary} radius={6} delayFrames={12} />
+        </GeometryCanvas>
+      </Fade>
+      {formulas.map((item) => (
+        <Fade key={item.latex} delayFrames={item.delayFrames} inFrames={14}>
+          <div style={{textAlign: 'center', padding: '28px 16px', borderRadius: 24, border: `3px solid ${theme.colors.accent}`, backgroundColor: theme.colors.surface}}>
+            <Latex latex={item.latex} fontSize={64} color={theme.colors.textPrimary} />
+            <div style={{marginTop: 12, fontSize: 40, fontFamily: theme.fonts.body, color: theme.colors.textSecondary}}>{item.note}</div>
+          </div>
         </Fade>
-      }
-      secondary={
-        <AlgStepDerivation steps={steps} fontSize={28} alignRelations={false} focusMode="active-bright" />
-      }
-    />
+      ))}
+    </div>
   );
 };
 
