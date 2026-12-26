@@ -1,8 +1,4 @@
 {
-  "remotion-studio:agenda-roadmap": {"lạ archetype":1,"lạ durations":1,"lạ showDevMeta":1,"lạ steps":1,"thiếu agenda":1},
-  "remotion-studio:lesson-intro": {"lạ archetype":1,"lạ showDevMeta":1},
-  "remotion-studio:narrative-hook": {"lạ archetype":1,"lạ hookQuestion":1,"lạ showDevMeta":1,"lạ statLabel":1,"lạ statValue":1,"thiếu question":1},
-  "remotion-studio:section-divider": {"lạ archetype":1,"lạ showDevMeta":1},
   "slidekit-studio:algorithm-trace": {"lạ sourceCitation":1,"thiếu footer":1,"thiếu subtitle":1},
   "slidekit-studio:chemistry-molecular": {"lạ geometryNote":1,"lạ iupacFormula":1,"lạ polaritySummary":1,"lạ sourceCitation":1,"lạ specRows":1,"lạ specTitle":1,"thiếu footer":1,"thiếu formulaLatex":1,"thiếu subtitle":1},
   "slidekit-studio:chemistry-reaction": {"lạ conditionsLabel":1,"lạ energy":1,"lạ equationLatex":1,"lạ mechanismHeading":1,"lạ sourceCitation":1,"thiếu footer":1,"thiếu formulaLatex":1,"thiếu subtitle":1},

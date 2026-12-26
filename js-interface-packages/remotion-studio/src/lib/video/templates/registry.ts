@@ -10,9 +10,13 @@ import type {
 } from './shared/video-template-helpers';
 import { withSample } from './shared/withSample';
 import {
+  lessonIntroProfile,
   VideoLessonIntroScene,
+  agendaRoadmapProfile,
   VideoAgendaRoadmapScene,
+  sectionDividerProfile,
   VideoSectionDividerScene,
+  narrativeHookProfile,
   VideoNarrativeHookScene,
 } from './opening';
 import {
@@ -78,19 +82,19 @@ const SCENE_COMPONENT_BY_PURPOSE: Record<
 > = {
   'lesson-intro': {
     componentName: 'VideoLessonIntroScene',
-    component: VideoLessonIntroScene,
+    component: withSample(VideoLessonIntroScene, lessonIntroProfile),
   },
   'agenda-roadmap': {
     componentName: 'VideoAgendaRoadmapScene',
-    component: VideoAgendaRoadmapScene,
+    component: withSample(VideoAgendaRoadmapScene, agendaRoadmapProfile),
   },
   'section-divider': {
     componentName: 'VideoSectionDividerScene',
-    component: VideoSectionDividerScene,
+    component: withSample(VideoSectionDividerScene, sectionDividerProfile),
   },
   'narrative-hook': {
     componentName: 'VideoNarrativeHookScene',
-    component: VideoNarrativeHookScene,
+    component: withSample(VideoNarrativeHookScene, narrativeHookProfile),
   },
   'concept-definition': {
     componentName: 'VideoConceptDefinitionScene',

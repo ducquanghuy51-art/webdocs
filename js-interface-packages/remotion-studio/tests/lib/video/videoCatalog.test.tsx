@@ -199,9 +199,11 @@ describe('Slot 6 Video Catalog & Symmetry Contracts', () => {
         </VideoThemeProvider>
       </StaticFrameProvider>,
     );
-    expect(html0).toContain('data-video-scene-progress="true"');
-    expect(html0).toContain('width:0%');
-    expect(html50).toContain('width:50%');
+    // Khung mới ghi tỷ lệ (khung + 1) / thời lượng.
+    expect(html0).toContain('data-video-scene-progress="0.0100"');
+    expect(html0).toContain('width:1.00%');
+    expect(html50).toContain('data-video-scene-progress="0.5100"');
+    expect(html50).toContain('width:51.00%');
     expect(html0).not.toBe(html50);
   });
 });

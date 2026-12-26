@@ -8,7 +8,7 @@ import {
 } from '@webdocs/domain-visuals/templates';
 import { StaticFrameProvider, VideoThemeProvider } from '@lib/core';
 import { VideoStageLayout } from '../../lib/video/stage/shell/VideoStageLayout';
-import { VideoLessonIntroScene } from '../../lib/video/templates/opening/VideoLessonIntroScene';
+import { VideoLessonIntroScene } from '../../lib/video/templates/opening/lesson-intro/VideoLessonIntroScene';
 import { Player } from '@remotion/player';
 import { MonitorPlay, ShieldAlert, Square } from 'lucide-react';
 import type { ShowcaseAspectId } from '../showcase/components/FocusStageView';
