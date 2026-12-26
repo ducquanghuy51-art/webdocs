@@ -77,6 +77,12 @@ export {
   BookChemistryReactionSection,
   BookChemistryMolecularSection,
   BookAlgorithmTraceSection,
+  bookFunctionAnalysisProfile,
+  bookPhysicsForceDiagramProfile,
+  bookPhysicsExperimentLabProfile,
+  bookChemistryReactionProfile,
+  bookChemistryMolecularProfile,
+  bookAlgorithmTraceProfile,
 } from "./book/index.ts";
 export { BOOK_READING_MODES, DEFAULT_READING_MODE, isReadingMode, type ReadingMode } from "./core/tokens/index.ts";
 export {

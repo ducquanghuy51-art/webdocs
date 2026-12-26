@@ -1,58 +1,28 @@
-import { CANONICAL_TEMPLATE_SAMPLES } from "@webdocs/domain-visuals/templates";
+import type { TemplateProps } from "@webdocs/domain-visuals/contracts";
+
 import { BookVariationTable } from "../../../domains/index.ts";
-import { BookRichMathText } from "../../../primitives/typography/index.ts";
-import { useBookTheme } from "../../themes/book-theme.tsx";
-import { BookTemplateFrame } from "../shared/book-template-frame.tsx";
-import type { BookSectionTemplateBaseProps } from "../shared/book-template-helpers.ts";
+import { BookTemplateSection } from "../shared/book-template-section.tsx";
+import { BookDisplayFormula } from "../shared/book-template-text.tsx";
+import { bookFunctionAnalysisProfile } from "./book-function-analysis-profile.ts";
+import { BookStemFigure, BookStemStyles } from "./book-stem-parts.tsx";
 
-export interface BookFunctionAnalysisSectionProps extends BookSectionTemplateBaseProps {
-  expression?: string;
-}
-
-const SAMPLE = CANONICAL_TEMPLATE_SAMPLES["function-analysis"];
-const PAYLOAD = (SAMPLE.domainPayload ?? {}) as {
-  xValues?: readonly string[];
-  derivativeSigns?: readonly ("+" | "-" | "0" | "||")[];
-  yValues?: readonly string[];
-};
+export type BookFunctionAnalysisSectionProps = TemplateProps<"book", "function-analysis">;
 
 export function BookFunctionAnalysisSection(props: BookFunctionAnalysisSectionProps) {
-  const theme = useBookTheme();
-  const { title, subtitle, eyebrow, highlights, caption, footer, style, children } = props;
-  const formula = props.expression ?? SAMPLE.formulaLatex ?? "";
   return (
-    <BookTemplateFrame
-      id="function-analysis"
-      anchorId={props.anchorId}
-      eyebrow={eyebrow ?? SAMPLE.defaultEyebrow}
-      title={title ?? SAMPLE.defaultTitle}
-      subtitle={subtitle}
-      highlights={highlights}
-      caption={caption}
-      footer={footer}
-      style={style}
-    >
-      <div
-        style={{
-          padding: "10px 14px",
-          borderRadius: 8,
-          backgroundColor: theme.accentSoft,
-          border: `1px solid ${theme.border}`,
-        }}
-      >
-        <BookRichMathText content={`$$${formula}$$`} align="center" />
-      </div>
-      <div style={{ display: "flex", justifyContent: "center" }}>
-        <BookVariationTable
-          xValues={PAYLOAD.xValues ?? ["-∞", "-1", "2", "+∞"]}
-          derivativeSigns={PAYLOAD.derivativeSigns ?? ["+", "0", "-", "0", "+"]}
-          yValues={PAYLOAD.yValues ?? ["-∞", "13/6", "-7/3", "+∞"]}
-          width={560}
-          height={210}
-          title="Bảng biến thiên f(x)"
-        />
-      </div>
-      {children}
-    </BookTemplateFrame>
+    <BookTemplateSection
+      profile={bookFunctionAnalysisProfile}
+      props={props}
+      eyebrow="Khảo sát hàm số"
+      body={() => (
+        <>
+          <BookStemStyles />
+          <BookDisplayFormula latex={props.formulaLatex} />
+          {props.variationTable ? (
+            <BookStemFigure max={640}>{(width) => <BookVariationTable {...props.variationTable!} width={width} />}</BookStemFigure>
+          ) : null}
+        </>
+      )}
+    />
   );
 }

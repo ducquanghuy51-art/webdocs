@@ -45,6 +45,12 @@ import {
   BookFunctionAnalysisSection,
   BookPhysicsExperimentLabSection,
   BookPhysicsForceDiagramSection,
+  bookFunctionAnalysisProfile,
+  bookPhysicsForceDiagramProfile,
+  bookPhysicsExperimentLabProfile,
+  bookChemistryReactionProfile,
+  bookChemistryMolecularProfile,
+  bookAlgorithmTraceProfile,
 } from "./stem/index.ts";
 
 const SECTION_COMPONENT_BY_PURPOSE: Record<
@@ -78,12 +84,36 @@ const SECTION_COMPONENT_BY_PURPOSE: Record<
   "summary-checklist": { componentName: "BookSummaryChecklistSection", component: BookSummaryChecklistSection },
   "closing-qa": { componentName: "BookClosingQaSection", component: BookClosingQaSection },
   "system-architecture": { componentName: "BookSystemArchitectureSection", component: BookSystemArchitectureSection },
-  "function-analysis": { componentName: "BookFunctionAnalysisSection", component: BookFunctionAnalysisSection },
-  "physics-force-diagram": { componentName: "BookPhysicsForceDiagramSection", component: BookPhysicsForceDiagramSection },
-  "physics-experiment-lab": { componentName: "BookPhysicsExperimentLabSection", component: BookPhysicsExperimentLabSection },
-  "chemistry-reaction": { componentName: "BookChemistryReactionSection", component: BookChemistryReactionSection },
-  "chemistry-molecular": { componentName: "BookChemistryMolecularSection", component: BookChemistryMolecularSection },
-  "algorithm-trace": { componentName: "BookAlgorithmTraceSection", component: BookAlgorithmTraceSection },
+  "function-analysis": {
+    componentName: "BookFunctionAnalysisSection",
+    component: BookFunctionAnalysisSection as FC<BookSectionTemplateBaseProps>,
+    profile: bookFunctionAnalysisProfile,
+  },
+  "physics-force-diagram": {
+    componentName: "BookPhysicsForceDiagramSection",
+    component: BookPhysicsForceDiagramSection as FC<BookSectionTemplateBaseProps>,
+    profile: bookPhysicsForceDiagramProfile,
+  },
+  "physics-experiment-lab": {
+    componentName: "BookPhysicsExperimentLabSection",
+    component: BookPhysicsExperimentLabSection as FC<BookSectionTemplateBaseProps>,
+    profile: bookPhysicsExperimentLabProfile,
+  },
+  "chemistry-reaction": {
+    componentName: "BookChemistryReactionSection",
+    component: BookChemistryReactionSection as FC<BookSectionTemplateBaseProps>,
+    profile: bookChemistryReactionProfile,
+  },
+  "chemistry-molecular": {
+    componentName: "BookChemistryMolecularSection",
+    component: BookChemistryMolecularSection as FC<BookSectionTemplateBaseProps>,
+    profile: bookChemistryMolecularProfile,
+  },
+  "algorithm-trace": {
+    componentName: "BookAlgorithmTraceSection",
+    component: BookAlgorithmTraceSection as FC<BookSectionTemplateBaseProps>,
+    profile: bookAlgorithmTraceProfile,
+  },
 };
 
 export const BOOK_TEMPLATE_REGISTRY: ReadonlyArray<BookTemplateRegistryEntry> =

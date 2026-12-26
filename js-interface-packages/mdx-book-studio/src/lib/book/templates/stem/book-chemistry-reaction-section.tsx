@@ -1,60 +1,28 @@
-import { CANONICAL_TEMPLATE_SAMPLES } from "@webdocs/domain-visuals/templates";
+import type { TemplateProps } from "@webdocs/domain-visuals/contracts";
+
 import { BookEnergyProfile } from "../../../domains/index.ts";
-import { BookRichMathText } from "../../../primitives/typography/index.ts";
-import { useBookTheme } from "../../themes/book-theme.tsx";
-import { BookTemplateFrame } from "../shared/book-template-frame.tsx";
-import type { BookSectionTemplateBaseProps } from "../shared/book-template-helpers.ts";
+import { BookTemplateSection } from "../shared/book-template-section.tsx";
+import { BookDisplayFormula } from "../shared/book-template-text.tsx";
+import { bookChemistryReactionProfile } from "./book-chemistry-reaction-profile.ts";
+import { BookStemFigure, BookStemStyles } from "./book-stem-parts.tsx";
 
-export interface BookChemistryReactionSectionProps extends BookSectionTemplateBaseProps {
-  equation?: string;
-}
-
-const SAMPLE = CANONICAL_TEMPLATE_SAMPLES["chemistry-reaction"];
-const PAYLOAD = (SAMPLE.domainPayload ?? {}) as {
-  reactantsEnergy?: number;
-  activationEnergy?: number;
-  productsEnergy?: number;
-};
+export type BookChemistryReactionSectionProps = TemplateProps<"book", "chemistry-reaction">;
 
 export function BookChemistryReactionSection(props: BookChemistryReactionSectionProps) {
-  const theme = useBookTheme();
-  const { title, subtitle, eyebrow, highlights, caption, footer, style, children } = props;
-  const formula = props.equation ?? SAMPLE.formulaLatex ?? "";
   return (
-    <BookTemplateFrame
-      id="chemistry-reaction"
-      anchorId={props.anchorId}
-      eyebrow={eyebrow ?? SAMPLE.defaultEyebrow}
-      title={title ?? SAMPLE.defaultTitle}
-      subtitle={subtitle}
-      highlights={highlights}
-      caption={caption}
-      footer={footer}
-      style={style}
-    >
-      <div
-        style={{
-          padding: "8px 14px",
-          borderRadius: 8,
-          backgroundColor: theme.accentSoft,
-          border: `1px solid ${theme.border}`,
-        }}
-      >
-        <BookRichMathText content={`$$${formula}$$`} align="center" />
-      </div>
-      <div style={{ display: "flex", justifyContent: "center" }}>
-        <BookEnergyProfile
-          reactantsEnergy={PAYLOAD.reactantsEnergy ?? 60}
-          activationEnergy={PAYLOAD.activationEnergy ?? 45}
-          productsEnergy={PAYLOAD.productsEnergy ?? 22}
-          reactantsLabel="Chất đầu"
-          productsLabel="Sản phẩm"
-          deltaHLabel="ΔH < 0"
-          width={500}
-          height={230}
-        />
-      </div>
-      {children}
-    </BookTemplateFrame>
+    <BookTemplateSection
+      profile={bookChemistryReactionProfile}
+      props={props}
+      eyebrow="Phản ứng hóa học"
+      body={() => (
+        <>
+          <BookStemStyles />
+          <BookDisplayFormula latex={props.formulaLatex} />
+          <BookStemFigure max={560}>
+            {(width) => <BookEnergyProfile {...props.energyProfile} width={width} height={Math.max(260, Math.round(width * 0.55))} />}
+          </BookStemFigure>
+        </>
+      )}
+    />
   );
 }

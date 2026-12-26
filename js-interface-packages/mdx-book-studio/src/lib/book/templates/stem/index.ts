@@ -1,6 +1,12 @@
 export { BookFunctionAnalysisSection, type BookFunctionAnalysisSectionProps } from "./book-function-analysis-section.tsx";
+export { bookFunctionAnalysisProfile } from "./book-function-analysis-profile.ts";
 export { BookPhysicsForceDiagramSection, type BookPhysicsForceDiagramSectionProps } from "./book-physics-force-diagram-section.tsx";
+export { bookPhysicsForceDiagramProfile } from "./book-physics-force-diagram-profile.ts";
 export { BookPhysicsExperimentLabSection, type BookPhysicsExperimentLabSectionProps } from "./book-physics-experiment-lab-section.tsx";
+export { bookPhysicsExperimentLabProfile } from "./book-physics-experiment-lab-profile.ts";
 export { BookChemistryReactionSection, type BookChemistryReactionSectionProps } from "./book-chemistry-reaction-section.tsx";
+export { bookChemistryReactionProfile } from "./book-chemistry-reaction-profile.ts";
 export { BookChemistryMolecularSection, type BookChemistryMolecularSectionProps } from "./book-chemistry-molecular-section.tsx";
+export { bookChemistryMolecularProfile } from "./book-chemistry-molecular-profile.ts";
 export { BookAlgorithmTraceSection, type BookAlgorithmTraceSectionProps } from "./book-algorithm-trace-section.tsx";
+export { bookAlgorithmTraceProfile } from "./book-algorithm-trace-profile.ts";

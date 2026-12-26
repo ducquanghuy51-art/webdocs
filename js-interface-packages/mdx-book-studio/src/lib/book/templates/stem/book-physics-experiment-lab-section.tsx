@@ -1,65 +1,33 @@
-import { CANONICAL_TEMPLATE_SAMPLES } from "@webdocs/domain-visuals/templates";
-import { BookSpringOscillator } from "../../../domains/index.ts";
-import { BookRichMathText } from "../../../primitives/typography/index.ts";
-import { useBookTheme } from "../../themes/book-theme.tsx";
-import { BookTemplateFrame } from "../shared/book-template-frame.tsx";
-import type { BookSectionTemplateBaseProps } from "../shared/book-template-helpers.ts";
+import type { TemplateProps } from "@webdocs/domain-visuals/contracts";
 
-export interface BookPhysicsExperimentLabSectionProps extends BookSectionTemplateBaseProps {
-  measurement?: string;
-}
+import { BookElectricCircuit } from "../../../domains/index.ts";
+import { BookTemplateSection } from "../shared/book-template-section.tsx";
+import { BookDisplayFormula } from "../shared/book-template-text.tsx";
+import { bookPhysicsExperimentLabProfile } from "./book-physics-experiment-lab-profile.ts";
+import { BookStemFacts, BookStemFigure, BookStemStyles, BookStemTable } from "./book-stem-parts.tsx";
 
-const SAMPLE = CANONICAL_TEMPLATE_SAMPLES["physics-experiment-lab"];
-const PAYLOAD = (SAMPLE.domainPayload ?? {}) as {
-  amplitude?: number;
-  unit?: string;
-  period?: number;
-  massLabel?: string;
-  springConstantLabel?: string;
-};
+export type BookPhysicsExperimentLabSectionProps = TemplateProps<"book", "physics-experiment-lab">;
 
 export function BookPhysicsExperimentLabSection(props: BookPhysicsExperimentLabSectionProps) {
-  const theme = useBookTheme();
-  const { title, subtitle, eyebrow, highlights, caption, footer, style, children } = props;
   return (
-    <BookTemplateFrame
-      id="physics-experiment-lab"
-      anchorId={props.anchorId}
-      eyebrow={eyebrow ?? SAMPLE.defaultEyebrow}
-      title={title ?? SAMPLE.defaultTitle}
-      subtitle={subtitle}
-      highlights={highlights}
-      caption={caption}
-      footer={footer}
-      style={style}
-    >
-      <div
-        style={{
-          padding: "8px 14px",
-          borderRadius: 8,
-          backgroundColor: theme.accentSoft,
-          border: `1px solid ${theme.border}`,
-        }}
-      >
-        <BookRichMathText content={`$$${SAMPLE.formulaLatex ?? ""}$$`} align="center" />
-      </div>
-      <div style={{ display: "flex", justifyContent: "center" }}>
-        <BookSpringOscillator
-          amplitude={PAYLOAD.amplitude ?? 0.12}
-          unit={PAYLOAD.unit ?? "m"}
-          period={PAYLOAD.period ?? 2}
-          massLabel={PAYLOAD.massLabel ?? "m = 0.5 kg"}
-          springConstantLabel={PAYLOAD.springConstantLabel ?? "k = 5 N/m"}
-          width={500}
-          height={230}
-        />
-      </div>
-      {props.measurement ? (
-        <div style={{ fontSize: 13, fontWeight: 600, color: theme.accent }}>
-          {props.measurement}
-        </div>
-      ) : null}
-      {children}
-    </BookTemplateFrame>
+    <BookTemplateSection
+      profile={bookPhysicsExperimentLabProfile}
+      props={props}
+      eyebrow="Thí nghiệm"
+      body={() => (
+        <>
+          <BookStemStyles />
+          {props.formulaLatex ? <BookDisplayFormula latex={props.formulaLatex} /> : null}
+          {props.circuit ? (
+            <BookStemFigure max={520}>
+              {(width) => <BookElectricCircuit {...props.circuit!} width={width} height={Math.max(230, Math.round(width * 0.5))} />}
+            </BookStemFigure>
+          ) : null}
+          {props.visual ? <div data-part="stem-figure">{props.visual}</div> : null}
+          {props.dataTable ? <BookStemTable data={props.dataTable} /> : null}
+          <BookStemFacts items={props.measurements} />
+        </>
+      )}
+    />
   );
 }

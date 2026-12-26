@@ -59,8 +59,15 @@ function DrawEnergyProfile({
 
   // Từ trên xuống: tiêu đề, chú giải xúc tác, nhãn đỉnh, vùng vẽ, nhãn dưới mức thấp nhất, trục, tên trục.
   const legendY = (title ? 46 : 12) + line / 2;
-  const axisTop = catalyzedActivationEnergy === undefined ? legendY - line / 2 + 4 : legendY + line * 0.8;
-  const peakTop = axisTop + line * 1.25;
+  // Khung hẹp không đủ chỗ cho hai mục chú giải cạnh nhau thì xếp thành hai dòng.
+  const stacked =
+    catalyzedActivationEnergy !== undefined && at(0.02) + 38 * scale + runsWidth(theme, [{ text: 'Không xúc tác' }], fontSize) + 8 * scale > at(0.4);
+  const [secondX, secondY] = stacked ? [at(0.02), legendY + line] : [at(0.4), legendY];
+  const axisTop = catalyzedActivationEnergy === undefined ? legendY - line / 2 + 4 : secondY + line * 0.8;
+  // Mũi tên Ea đứng ở khoảng trống bên trái đường cong. Khung hẹp không đủ chỗ cho nhãn ở đó thì nhãn lên hàng riêng trên đỉnh.
+  const activationX = at(0.07);
+  const raisedLabel = activationX + 8 * scale + runsWidth(theme, quantityRuns(labels.activation), fontSize) > at(0.36);
+  const peakTop = axisTop + line * (raisedLabel ? 3 : 1.25);
   const axisY = h - line * 1.6;
   const deltaH = productsEnergy - reactantsEnergy;
   const productBelow = deltaH <= 0;
@@ -77,8 +84,6 @@ function DrawEnergyProfile({
   const curve = (y: number) =>
     `M ${axisX} ${yReactants} L ${x1} ${yReactants} C ${at(0.36)} ${yReactants}, ${at(0.39)} ${y}, ${xPeak} ${y} C ${at(0.57)} ${y}, ${at(0.6)} ${yProducts}, ${x2} ${yProducts} L ${right} ${yProducts}`;
 
-  // Mũi tên Ea đứng ở khoảng trống bên trái đường cong, nhãn không chạm đường nào.
-  const activationX = at(0.07);
   const enthalpyX = right - 8 * scale;
   const enthalpyGap = Math.abs(yProducts - yReactants);
   // Hai mức quá sát nhau thì nhãn ΔH đứng ngoài khe, ở phía đường gióng mức chất đầu.
@@ -120,8 +125,8 @@ function DrawEnergyProfile({
         <g data-part="catalyst-legend" opacity={p}>
           <line x1={at(0.02)} y1={legendY} x2={at(0.02) + 30 * scale} y2={legendY} stroke={colors.accent} strokeWidth={stroke.primary} strokeLinecap="round" />
           <ChemLabel {...text} x={at(0.02) + 38 * scale} y={legendY} runs={[{ text: 'Không xúc tác' }]} fill={colors.textPrimary} textAnchor="start" latexMode="none" />
-          <line x1={at(0.4)} y1={legendY} x2={at(0.4) + 34 * scale} y2={legendY} {...catalyzedStyle} />
-          <ChemLabel {...text} x={at(0.4) + 42 * scale} y={legendY} runs={[{ text: 'Có xúc tác: ' }, ...quantityRuns(labels.catalyzed)]} fill={colors.textPrimary} textAnchor="start" latexMode="none" />
+          <line x1={secondX} y1={secondY} x2={secondX + 34 * scale} y2={secondY} {...catalyzedStyle} />
+          <ChemLabel {...text} x={secondX + 42 * scale} y={secondY} runs={[{ text: 'Có xúc tác: ' }, ...quantityRuns(labels.catalyzed)]} fill={colors.textPrimary} textAnchor="start" latexMode="none" />
         </g>
       ) : null}
 
@@ -135,7 +140,7 @@ function DrawEnergyProfile({
       {p > 0.4 ? (
         <g opacity={p}>
           <line data-part="activation-arrow" x1={activationX} y1={yReactants - 2} x2={activationX} y2={yPeak + 1} stroke={colors.highlight} strokeWidth={stroke.axis} markerStart={`url(#${arrowId})`} markerEnd={`url(#${arrowId})`} />
-          <ChemLabel {...text} part="activation-label" x={activationX + 8 * scale} y={yPeak + Math.min((yReactants - yPeak) / 2, line * 1.4)} runs={quantityRuns(labels.activation)} fill={activationInk} textAnchor="start" latexMode={modeOf(labels.activation)} />
+          <ChemLabel {...text} part="activation-label" x={raisedLabel ? activationX - 8 * scale : activationX + 8 * scale} y={raisedLabel ? yPeak - line * 1.8 : yPeak + Math.min((yReactants - yPeak) / 2, line * 1.4)} runs={quantityRuns(labels.activation)} fill={activationInk} textAnchor="start" latexMode={modeOf(labels.activation)} />
         </g>
       ) : null}
 
