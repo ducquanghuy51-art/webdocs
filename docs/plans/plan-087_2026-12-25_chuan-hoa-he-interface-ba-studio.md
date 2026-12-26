@@ -380,3 +380,5 @@ Giai đoạn sau mẫu vàng được bắt đầu.
 **Nghiệm thu vòng 2 (26/12/2026):** KHÔNG ĐẠT, xem [rev-122](../reviews/rev-122_2026-12-26_nghiem-thu-plan-087-vong-2.md). plan-087 chưa đóng.
 
 **Quyết định của chủ dự án (26/12/2026):** màn Ví dụ của ba studio lệch khung 0,89–0,90% (trên ngưỡng 0,5%) được giữ nguyên, là ngoại lệ, vì mỗi studio phân nhóm ví dụ theo một kiểu riêng.
+
+**Đợt sửa 7 và bàn giao (26/12/2026):** P1, P2, P3 sửa các lỗi nặng và cao của rev-122 (bảng xét dấu, bộ slide ví dụ, video IMO và tiếp tuyến, hình trên nền tối, hình bị cắt ở SlideKit, tên trang bị cắt, đường nhập MDX, nhớ sáng/tối, sáu lỗi mẫu). Sau khi ghép: build và test sáu gói đạt, `interface:check` xanh; không chạy lại `interface-gates` sau khi ghép; chưa nghiệm thu lại. **Còn mở:** lỗi trung bình và thấp của rev-122; số rút gọn vẫn dùng dấu chấm (`14.5k`, test cũ đang đòi, chờ chủ dự án quyết); thẻ JSX của Remotion còn alias `@lib/...`; sổ lỗi chưa rỗng.
