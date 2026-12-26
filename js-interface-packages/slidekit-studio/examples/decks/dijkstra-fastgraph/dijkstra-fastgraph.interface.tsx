@@ -8,8 +8,8 @@ const DIJKSTRA_CODE = `function dijkstra(graph, source, target) {
   while (!pq.isEmpty()) {
     const [u, d] = pq.popMin();
     if (u === target) return pathTo(u, d);
-    for (const [v, weight] of graph.neighbors(u)) {
-      if (d + weight < dist[v]) pq.push([v, d + weight]);
+    for (const [v, w] of graph.neighbors(u)) {
+      if (d + w < dist[v]) pq.push([v, dist[v] = d + w]);
     }
   }
 }`;
