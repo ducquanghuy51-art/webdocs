@@ -8,14 +8,12 @@ import {
 import {
   VideoStageLayout,
 } from '@lib/video';
-import {SplitFrame} from '@lib/general';
 import {VideoTitleCard} from '@lib/primitives';
 import {
   GeoPolygon,
   GeoSegment,
   GeometryCanvas,
   GeoPoint,
-  AlgStepDerivation,
   type DerivationStep,
   type GeoBoundableInput,
 } from '@lib/math';
@@ -27,6 +25,7 @@ import {
   createTriangle,
   intersectLines,
 } from 'fastgeo';
+import {ProofScene} from './shared/ProofScene';
 
 export const HSG_GERGONNE_DURATION_FRAMES = 230;
 
@@ -74,11 +73,11 @@ const HsgGergonneScene: React.FC = () => {
   ];
 
   return (
-    <SplitFrame
-      ratio={[1.2, 1]}
-      primary={
+    <ProofScene
+      title={'Hình học HSG · Định lý Gergonne'}
+      figure={
         <Fade inFrames={12}>
-          <GeometryCanvas entities={model.bounds} width={920} height={720} ariaLabel="Minh họa định lý Gergonne bằng fastgeo">
+          <GeometryCanvas entities={model.bounds} width={760} height={640} ariaLabel="Minh họa định lý Gergonne">
             <GeoPolygon triangle={model.triangle} stroke={theme.colors.textPrimary} strokeWidth={2.6} delayFrames={4} durationFrames={22} />
             <GeoSegment from={model.A} to={model.D} color={palette[0]} strokeWidth={2.4} delayFrames={16} durationFrames={22} />
             <GeoSegment from={model.B} to={model.E} color={palette[1]} strokeWidth={2.4} delayFrames={20} durationFrames={22} />
@@ -90,16 +89,11 @@ const HsgGergonneScene: React.FC = () => {
           </GeometryCanvas>
         </Fade>
       }
-      secondary={
-        <div style={{display: 'flex', flexDirection: 'column', gap: 20, paddingRight: 24}}>
-          <AlgStepDerivation steps={steps} fontSize={23} alignRelations={false} focusMode="active-bright" />
-          <Fade delayFrames={76} inFrames={18}>
-            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textSecondary, fontFamily: theme.fonts.body, fontSize: 16, lineHeight: 1.65}}>
-              <div>Hình học HSG · 3.1 Định lý Gergonne (100% fastgeo)</div>
-              <strong style={{color: theme.colors.tones.success.ink}}>PD/AD + PE/BE + PF/CF = {model.sum.toFixed(6)}</strong>
-            </div>
-          </Fade>
-        </div>
+      steps={steps}
+      verdict={
+        <>
+          <div>PD/AD + PE/BE + PF/CF = {model.sum.toFixed(6)}</div>
+        </>
       }
     />
   );

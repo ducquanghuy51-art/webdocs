@@ -8,7 +8,6 @@ import {
 import {
   VideoStageLayout,
 } from '@lib/video';
-import {SplitFrame} from '@lib/general';
 import {VideoTitleCard} from '@lib/primitives';
 import {
   GeoAngle,
@@ -17,7 +16,6 @@ import {
   GeometryCanvas,
   GeoPoint,
   GeoSegment,
-  AlgStepDerivation,
   type DerivationStep,
 } from '@lib/math';
 import {
@@ -36,6 +34,7 @@ import {
   projectPointOnLine,
   type CircleEntity,
 } from 'fastgeo';
+import {ProofScene, yesNo} from './shared/ProofScene';
 
 export const IMO2024_GEOMETRY_DURATION_FRAMES = 300;
 
@@ -101,19 +100,19 @@ const IMO2024GeometryScene: React.FC = () => {
   }, []);
 
   const steps: DerivationStep[] = [
-    {id: 'triangle', left: 'AB<AC<BC', relation: '', right: 'I,\\;\\omega', note: 'Dựng tam giác và tâm nội tiếp bằng fastgeo-ver-2; bộ điểm minh họa có độ dài 5 < √41 < 8.', delayFrames: 8},
+    {id: 'triangle', left: 'AB<AC<BC', relation: '', right: 'I,\\;\\omega', note: 'Dựng tam giác và tâm nội tiếp; bộ điểm minh họa có độ dài 5 < √41 < 8.', delayFrames: 8},
     {id: 'tangents', left: 'X,Y\\in BC', relation: ',\\quad XY\\parallel', right: 'AC,AB', note: 'Tính hai tiếp tuyến song song với AC, AB ở phía đối diện; X,Y là giao điểm với BC.', delayFrames: 42},
     {id: 'points', left: 'P=AI\\cap(ABC)', relation: ',\\quad K,L', right: '\\text{trung điểm }AC,AB', note: 'Lấy P là giao điểm thứ hai của phân giác AI với đường tròn ngoại tiếp, rồi dựng trung điểm K,L.', accent: 'highlight', delayFrames: 76},
-    {id: 'result', left: '\\angle KIL+\\angle YPX', relation: '=', right: '180^\\circ', note: 'fastgeo tính hai góc và kiểm tra tổng trên cấu hình số; đây là minh họa tính toán, không thay cho chứng minh tổng quát.', accent: 'result', delayFrames: 112},
+    {id: 'result', left: '\\angle KIL+\\angle YPX', relation: '=', right: '180^\\circ', note: 'Tính hai góc và kiểm tra tổng trên cấu hình số; đây là minh họa tính toán, không thay cho chứng minh tổng quát.', accent: 'result', delayFrames: 112},
   ];
 
   const palette = theme.colors.series;
   return (
-    <SplitFrame
-      ratio={[1.2, 1]}
-      primary={
+    <ProofScene
+      title={'IMO 2024 · Bài 4'}
+      figure={
         <Fade inFrames={12}>
-          <GeometryCanvas entities={geometry.bounds} width={920} height={720} ariaLabel="Mô hình bài hình học IMO 2024 Problem 4 với hai tiếp tuyến song song và tổng góc 180 độ">
+          <GeometryCanvas entities={geometry.bounds} width={760} height={640} ariaLabel="Mô hình bài hình học IMO 2024 Problem 4 với hai tiếp tuyến song song và tổng góc 180 độ">
             <GeoCircle circle={geometry.circumcircle} stroke={theme.colors.textSecondary} strokeWidth={1.8} dashed delayFrames={4} durationFrames={30} />
             <GeoCircle circle={geometry.incircle} stroke={palette[1]} strokeWidth={2.4} delayFrames={20} durationFrames={30} label="ω" />
             <GeoSegment from={geometry.points.A} to={geometry.points.B} color={theme.colors.textPrimary} strokeWidth={2.5} delayFrames={4} durationFrames={24} />
@@ -132,19 +131,14 @@ const IMO2024GeometryScene: React.FC = () => {
           </GeometryCanvas>
         </Fade>
       }
-      secondary={
-        <div style={{display: 'flex', flexDirection: 'column', gap: 24, paddingRight: 24}}>
-          <AlgStepDerivation steps={steps} fontSize={24} alignRelations={false} focusMode="active-bright" />
-          <Fade delayFrames={118} inFrames={18}>
-            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textSecondary, fontFamily: theme.fonts.body, fontSize: 17, lineHeight: 1.7}}>
-              <div>IMO 2024 · Bài 4 · mô hình số bằng fastgeo-ver-2</div>
-              <strong style={{color: theme.colors.tones.success.ink}}>∠KIL + ∠YPX = {geometry.angleSum.toFixed(6)}°</strong>
+      steps={steps}
+      verdict={
+        <>
+          <div>∠KIL + ∠YPX = {geometry.angleSum.toFixed(6)}°</div>
               <div>Sai số so với 180°: {geometry.residual.toExponential(2)}</div>
-              <div>isTangent(∥AC, ω) = {String(geometry.tangentX)} · isTangent(∥AB, ω) = {String(geometry.tangentY)}</div>
+              <div>Hai đường song song với AC, AB tiếp xúc ω: {yesNo(geometry.tangentX && geometry.tangentY)}</div>
               <div>AB={geometry.lengths[0]?.toFixed(2)}, AC={geometry.lengths[1]?.toFixed(2)}, BC={geometry.lengths[2]?.toFixed(2)}</div>
-            </div>
-          </Fade>
-        </div>
+        </>
       }
     />
   );

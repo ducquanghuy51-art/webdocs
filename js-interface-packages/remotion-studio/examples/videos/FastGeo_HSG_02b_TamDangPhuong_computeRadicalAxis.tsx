@@ -8,14 +8,12 @@ import {
 import {
   VideoStageLayout,
 } from '@lib/video';
-import {SplitFrame} from '@lib/general';
 import {VideoTitleCard} from '@lib/primitives';
 import {
   GeoCircle,
   GeoLine,
   GeometryCanvas,
   GeoPoint,
-  AlgStepDerivation,
   type DerivationStep,
   type GeoBoundableInput,
 } from '@lib/math';
@@ -26,6 +24,7 @@ import {
   createCircle,
   createPoint,
 } from 'fastgeo';
+import {ProofScene} from './shared/ProofScene';
 
 export const HSG_RADICAL_CENTER_DURATION_FRAMES = 230;
 
@@ -76,11 +75,11 @@ const HsgRadicalCenterScene: React.FC = () => {
   ];
 
   return (
-    <SplitFrame
-      ratio={[1.2, 1]}
-      primary={
+    <ProofScene
+      title={'Hình học HSG · Tâm đẳng phương'}
+      figure={
         <Fade inFrames={12}>
-          <GeometryCanvas entities={model.bounds} width={920} height={720} ariaLabel="Minh họa tâm đẳng phương của ba đường tròn bằng fastgeo">
+          <GeometryCanvas entities={model.bounds} width={760} height={640} ariaLabel="Minh họa tâm đẳng phương của ba đường tròn">
             <GeoCircle circle={model.c1} stroke={palette[0]} strokeWidth={2.4} delayFrames={4} durationFrames={22} label="(O₁)" />
             <GeoCircle circle={model.c2} stroke={palette[1]} strokeWidth={2.4} delayFrames={8} durationFrames={22} label="(O₂)" />
             <GeoCircle circle={model.c3} stroke={palette[2]} strokeWidth={2.4} delayFrames={12} durationFrames={22} label="(O₃)" />
@@ -91,16 +90,11 @@ const HsgRadicalCenterScene: React.FC = () => {
           </GeometryCanvas>
         </Fade>
       }
-      secondary={
-        <div style={{display: 'flex', flexDirection: 'column', gap: 20, paddingRight: 24}}>
-          <AlgStepDerivation steps={steps} fontSize={22} alignRelations={false} focusMode="active-bright" />
-          <Fade delayFrames={76} inFrames={18}>
-            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textSecondary, fontFamily: theme.fonts.body, fontSize: 16, lineHeight: 1.65}}>
-              <div>Hình học HSG · 3.2 Tâm đẳng phương (100% fastgeo)</div>
-              <strong style={{color: theme.colors.tones.success.ink}}>K({model.K.x.toFixed(2)}, {model.K.y.toFixed(2)}) · P = {model.p1.toFixed(3)}</strong>
-            </div>
-          </Fade>
-        </div>
+      steps={steps}
+      verdict={
+        <>
+          <div>K({model.K.x.toFixed(2)}, {model.K.y.toFixed(2)}) · P = {model.p1.toFixed(3)}</div>
+        </>
       }
     />
   );

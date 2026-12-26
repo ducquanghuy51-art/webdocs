@@ -8,14 +8,12 @@ import {
 import {
   VideoStageLayout,
 } from '@lib/video';
-import {SplitFrame} from '@lib/general';
 import {VideoTitleCard} from '@lib/primitives';
 import {
   GeoCircle,
   GeoLine,
   GeometryCanvas,
   GeoPoint,
-  AlgStepDerivation,
   type DerivationStep,
   type GeoBoundableInput,
 } from '@lib/math';
@@ -26,6 +24,7 @@ import {
   createSimilarityCenter,
   isCollinear,
 } from 'fastgeo';
+import {ProofScene, yesNo} from './shared/ProofScene';
 
 export const OLY_MONGE_DALEMBERT_DURATION_FRAMES = 230;
 
@@ -34,9 +33,9 @@ const OlyMongeDAlembertScene: React.FC = () => {
   const palette = theme.colors.series;
 
   const model = useMemo(() => {
-    const c1 = createCircle('c1', createPoint('O1', -2.4, -0.6), 0.7);
-    const c2 = createCircle('c2', createPoint('O2', 0.1, 1.2), 1.1);
-    const c3 = createCircle('c3', createPoint('O3', 2.2, -0.4), 1.6);
+    const c1 = createCircle('c1', createPoint('O1', -2.6, -0.8), 0.5);
+    const c2 = createCircle('c2', createPoint('O2', -0.2, 1.8), 1.2);
+    const c3 = createCircle('c3', createPoint('O3', 2.4, -0.9), 2.4);
 
     const E12 = createSimilarityCenter('E12', c1, c2, {kind: 'external'});
     const E23 = createSimilarityCenter('E23', c2, c3, {kind: 'external'});
@@ -55,7 +54,7 @@ const OlyMongeDAlembertScene: React.FC = () => {
       left: 'E_{12}, E_{23}, E_{31}',
       relation: '=',
       right: '\\text{ba tâm vị tự ngoài}',
-      note: 'Dựng trực tiếp bằng createSimilarityCenter(..., {type: "external"}).',
+      note: 'Mỗi cặp đường tròn có một tâm vị tự ngoài.',
       delayFrames: 8,
     },
     {
@@ -63,39 +62,37 @@ const OlyMongeDAlembertScene: React.FC = () => {
       left: 'E_{12}, E_{23}, E_{31}',
       relation: '\\in',
       right: '\\text{một đường thẳng}',
-      note: `Kiểm chứng bằng fastgeo: isCollinear(E₁₂, E₂₃, E₃₁) = ${String(model.collinear)}.`,
+      note: `Kiểm tra số: E₁₂, E₂₃, E₃₁ thẳng hàng là ${yesNo(model.collinear)}.`,
       accent: 'result',
       delayFrames: 64,
     },
   ];
 
   return (
-    <SplitFrame
-      ratio={[1.2, 1]}
-      primary={
+    <ProofScene
+      title={"Hình học Olympiad · Định lý Monge–D'Alembert"}
+      figure={
         <Fade inFrames={12}>
-          <GeometryCanvas entities={model.bounds} width={920} height={720} ariaLabel="Minh họa định lý Monge-D'Alembert bằng fastgeo">
-            <GeoCircle circle={model.c1} stroke={palette[0]} strokeWidth={2.4} delayFrames={4} durationFrames={20} label="(O₁)" />
-            <GeoCircle circle={model.c2} stroke={palette[2]} strokeWidth={2.4} delayFrames={8} durationFrames={20} label="(O₂)" />
-            <GeoCircle circle={model.c3} stroke={theme.colors.textPrimary} strokeWidth={2.4} delayFrames={12} durationFrames={20} label="(O₃)" />
-            <GeoLine line={model.mongeLine} color={palette[1]} strokeWidth={2.6} delayFrames={46} durationFrames={22} label="Monge" />
+          <GeometryCanvas entities={model.bounds} width={760} height={640} ariaLabel="Minh họa định lý Monge-D'Alembert">
+            <GeoCircle circle={model.c1} stroke={palette[0]} strokeWidth={2.4} delayFrames={4} durationFrames={20} />
+            <GeoCircle circle={model.c2} stroke={palette[2]} strokeWidth={2.4} delayFrames={8} durationFrames={20} />
+            <GeoCircle circle={model.c3} stroke={theme.colors.textPrimary} strokeWidth={2.4} delayFrames={12} durationFrames={20} />
+            <GeoLine line={model.mongeLine} color={palette[1]} strokeWidth={2.6} delayFrames={46} durationFrames={22} />
 
-            <GeoPoint at={model.E12} label="E₁₂" color={palette[1]} radius={6} delayFrames={30} />
+<GeoPoint at={model.c1.center} label="O₁" radius={4} />
+            <GeoPoint at={model.c2.center} label="O₂" radius={4} />
+            <GeoPoint at={model.c3.center} label="O₃" radius={4} />
+                        <GeoPoint at={model.E12} label="E₁₂" color={palette[1]} radius={6} delayFrames={30} />
             <GeoPoint at={model.E23} label="E₂₃" color={palette[1]} radius={6} delayFrames={34} />
             <GeoPoint at={model.E31} label="E₃₁" color={palette[1]} radius={6} delayFrames={38} />
           </GeometryCanvas>
         </Fade>
       }
-      secondary={
-        <div style={{display: 'flex', flexDirection: 'column', gap: 20, paddingRight: 24}}>
-          <AlgStepDerivation steps={steps} fontSize={23} alignRelations={false} focusMode="active-bright" />
-          <Fade delayFrames={76} inFrames={18}>
-            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textSecondary, fontFamily: theme.fonts.body, fontSize: 16, lineHeight: 1.65}}>
-              <div>Hình học Olympiad · 4.3 Định lý Monge–D&apos;Alembert (100% fastgeo)</div>
-              <strong style={{color: theme.colors.tones.success.ink}}>E₁₂, E₂₃, E₃₁ thẳng hàng: {String(model.collinear)}</strong>
-            </div>
-          </Fade>
-        </div>
+      steps={steps}
+      verdict={
+        <>
+          <div>E₁₂, E₂₃, E₃₁ thẳng hàng: {yesNo(model.collinear)}</div>
+        </>
       }
     />
   );

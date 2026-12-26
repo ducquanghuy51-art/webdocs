@@ -8,14 +8,12 @@ import {
 import {
   VideoStageLayout,
 } from '@lib/video';
-import {SplitFrame} from '@lib/general';
 import {VideoTitleCard} from '@lib/primitives';
 import {
   GeoLine,
   GeoPoint,
   GeoSegment,
   GeometryCanvas,
-  AlgStepDerivation,
   type DerivationStep,
   type GeoBoundableInput,
 } from '@lib/math';
@@ -27,6 +25,7 @@ import {
   intersectLines,
   isCollinear,
 } from 'fastgeo';
+import {ProofScene, yesNo} from './shared/ProofScene';
 
 export const HSG_CEVA_DURATION_FRAMES = 270;
 
@@ -62,18 +61,18 @@ const CevaScene: React.FC = () => {
   }, []);
 
   const steps: DerivationStep[] = [
-    {id: 'construction', left: 'D\\in BC, E\\in CA, F\\in AB', relation: '', right: 'AD, BE, CF', note: 'Đặt ba điểm trên các cạnh và dựng ba đường cevian bằng FastGeo.', delayFrames: 8},
+    {id: 'construction', left: 'D\\in BC, E\\in CA, F\\in AB', relation: '', right: 'AD, BE, CF', note: 'Đặt ba điểm trên các cạnh và dựng ba đường cevian.', delayFrames: 8},
     {id: 'ratios', left: '\\frac{BD}{DC}', relation: '\\cdot\\frac{CE}{EA}\\cdot\\frac{AF}{FB}', right: '= 2\\cdot\\frac32\\cdot\\frac13 = 1', note: 'Tích ba tỉ số cạnh bằng 1, đúng điều kiện Ceva.', delayFrames: 42},
-    {id: 'intersection', left: 'P=AD\\cap BE', relation: '\\Longrightarrow', right: 'P\\in CF', note: 'FastGeo tính giao điểm P của hai đường đầu; kiểm tra P, C, F thẳng hàng.', accent: 'highlight', delayFrames: 82},
+    {id: 'intersection', left: 'P=AD\\cap BE', relation: '\\Longrightarrow', right: 'P\\in CF', note: 'Tính giao điểm P của hai đường đầu; kiểm tra P, C, F thẳng hàng.', accent: 'highlight', delayFrames: 82},
     {id: 'theorem', left: 'AD, BE, CF', relation: '\\text{đồng quy}', right: '\\text{(Định lý Ceva)}', note: 'Đây là một cấu hình số minh họa định lý và chiều đảo; chứng minh tổng quát dựa trên định lý Ceva.', accent: 'result', delayFrames: 124},
   ];
 
   return (
-    <SplitFrame
-      ratio={[1.2, 1]}
-      primary={
+    <ProofScene
+      title={'HSG · Ceva thuận và đảo'}
+      figure={
         <Fade inFrames={12}>
-          <GeometryCanvas entities={model.bounds} width={920} height={720} ariaLabel="Minh họa định lý Ceva với ba đường cevian đồng quy">
+          <GeometryCanvas entities={model.bounds} width={760} height={640} ariaLabel="Minh họa định lý Ceva với ba đường cevian đồng quy">
             <GeoSegment from={model.A} to={model.B} color={theme.colors.textPrimary} strokeWidth={2.5} delayFrames={4} />
             <GeoSegment from={model.B} to={model.C} color={theme.colors.textPrimary} strokeWidth={2.5} delayFrames={10} />
             <GeoSegment from={model.C} to={model.A} color={theme.colors.textPrimary} strokeWidth={2.5} delayFrames={16} />
@@ -86,20 +85,15 @@ const CevaScene: React.FC = () => {
           </GeometryCanvas>
         </Fade>
       }
-      secondary={
-        <div style={{display: 'flex', flexDirection: 'column', gap: 24, paddingRight: 24}}>
-          <AlgStepDerivation steps={steps} fontSize={24} alignRelations={false} focusMode="active-bright" />
-          <Fade delayFrames={132} inFrames={18}>
-            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textSecondary, fontFamily: theme.fonts.body, fontSize: 17, lineHeight: 1.7}}>
-              <div>HSG · Ceva thuận và đảo · tính toán bằng fastgeo-ver-2</div>
-              <strong style={{color: model.concurrent ? theme.colors.tones.success.ink : theme.colors.tones.danger.ink}}>
+      steps={steps}
+      verdict={
+        <>
+          <div>
                 BD/DC · CE/EA · AF/FB = {model.product.toFixed(6)}
-              </strong>
+              </div>
               <div>AD ∩ BE = P({model.P.x.toFixed(2)}, {model.P.y.toFixed(2)})</div>
-              <div>P, C, F thẳng hàng: {String(model.concurrent)}</div>
-            </div>
-          </Fade>
-        </div>
+              <div>P, C, F thẳng hàng: {yesNo(model.concurrent)}</div>
+        </>
       }
     />
   );

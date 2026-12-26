@@ -8,7 +8,6 @@ import {
 import {
   VideoStageLayout,
 } from '@lib/video';
-import {SplitFrame} from '@lib/general';
 import {VideoTitleCard} from '@lib/primitives';
 import {
   GeoCircle,
@@ -16,7 +15,6 @@ import {
   GeoSegment,
   GeometryCanvas,
   GeoPoint,
-  AlgStepDerivation,
   type DerivationStep,
   type GeoBoundableInput,
 } from '@lib/math';
@@ -29,6 +27,7 @@ import {
   intersectLineCircle,
   intersectLines,
 } from 'fastgeo';
+import {ProofScene} from './shared/ProofScene';
 
 export const OLY_POLE_POLAR_DURATION_FRAMES = 230;
 
@@ -86,11 +85,11 @@ const OlyPolePolarScene: React.FC = () => {
   ];
 
   return (
-    <SplitFrame
-      ratio={[1.2, 1]}
-      primary={
+    <ProofScene
+      title={'Hình học Olympiad · Cực, Đối cực & La Hire'}
+      figure={
         <Fade inFrames={12}>
-          <GeometryCanvas entities={model.bounds} width={920} height={720} ariaLabel="Minh họa cực, đối cực và định lý La Hire bằng fastgeo">
+          <GeometryCanvas entities={model.bounds} width={760} height={640} ariaLabel="Minh họa cực, đối cực và định lý La Hire">
             <GeoCircle circle={model.circle} stroke={theme.colors.textPrimary} strokeWidth={2.4} delayFrames={4} durationFrames={22} label="(O)" />
             <GeoSegment from={model.O} to={model.P} color={theme.colors.textSecondary} dashed strokeWidth={1.6} delayFrames={14} durationFrames={18} />
             <GeoSegment from={model.P} to={model.T1} color={palette[0]} dashed strokeWidth={1.8} delayFrames={20} durationFrames={18} />
@@ -104,16 +103,11 @@ const OlyPolePolarScene: React.FC = () => {
           </GeometryCanvas>
         </Fade>
       }
-      secondary={
-        <div style={{display: 'flex', flexDirection: 'column', gap: 20, paddingRight: 24}}>
-          <AlgStepDerivation steps={steps} fontSize={23} alignRelations={false} focusMode="active-bright" />
-          <Fade delayFrames={76} inFrames={18}>
-            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textSecondary, fontFamily: theme.fonts.body, fontSize: 16, lineHeight: 1.65}}>
-              <div>Hình học Olympiad · 4.1 Cực, Đối cực &amp; La Hire (100% fastgeo)</div>
-              <strong style={{color: theme.colors.tones.success.ink}}>OH·OP = {model.opOh.toFixed(2)} = R² ({model.rSq.toFixed(2)}) · P ∈ d_Q</strong>
-            </div>
-          </Fade>
-        </div>
+      steps={steps}
+      verdict={
+        <>
+          <div>OH·OP = {model.opOh.toFixed(2)} = R² ({model.rSq.toFixed(2)}) · P ∈ d_Q</div>
+        </>
       }
     />
   );

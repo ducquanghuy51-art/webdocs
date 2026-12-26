@@ -8,18 +8,17 @@ import {
 import {
   VideoStageLayout,
 } from '@lib/video';
-import {SplitFrame} from '@lib/general';
 import {VideoTitleCard} from '@lib/primitives';
 import {
   GeoLine,
   GeoSegment,
   GeometryCanvas,
   GeoPoint,
-  AlgStepDerivation,
   type DerivationStep,
   type GeoBoundableInput,
 } from '@lib/math';
 import {createLine, createMidpoint, createPoint, intersectLines, isCollinear} from 'fastgeo';
+import {ProofScene, yesNo} from './shared/ProofScene';
 
 export const OLY_NEWTON_GAUSS_DURATION_FRAMES = 230;
 
@@ -28,10 +27,10 @@ const OlyNewtonGaussScene: React.FC = () => {
   const palette = theme.colors.series;
 
   const model = useMemo(() => {
-    const A = createPoint('A', -1.4, 1.5);
-    const B = createPoint('B', 1.2, 1.8);
-    const C = createPoint('C', 2.2, -1.0);
-    const D = createPoint('D', -2.2, -1.2);
+    const A = createPoint('A', -0.7, 1.6);
+    const B = createPoint('B', 1.8, -1.9);
+    const C = createPoint('C', -0.6, -2.8);
+    const D = createPoint('D', -2.5, -2.3);
 
     const E = intersectLines('E', createLine('AB', A, B), createLine('CD', C, D));
     const F = intersectLines('F', createLine('AD', A, D), createLine('BC', B, C));
@@ -61,18 +60,18 @@ const OlyNewtonGaussScene: React.FC = () => {
       left: 'M_1, M_2, M_3',
       relation: '\\in',
       right: '\\text{đường thẳng Newton–Gauss}',
-      note: `Kiểm chứng bằng fastgeo: isCollinear(M₁, M₂, M₃) = ${String(model.collinear)}.`,
+      note: `Kiểm tra số: M₁, M₂, M₃ thẳng hàng là ${yesNo(model.collinear)}.`,
       accent: 'result',
       delayFrames: 64,
     },
   ];
 
   return (
-    <SplitFrame
-      ratio={[1.2, 1]}
-      primary={
+    <ProofScene
+      title={'Hình học Olympiad · Đường thẳng Newton–Gauss'}
+      figure={
         <Fade inFrames={12}>
-          <GeometryCanvas entities={model.bounds} width={920} height={720} ariaLabel="Minh họa đường thẳng Newton-Gauss bằng fastgeo">
+          <GeometryCanvas entities={model.bounds} width={760} height={640} ariaLabel="Minh họa đường thẳng Newton-Gauss">
             <GeoSegment from={model.A} to={model.E} color={theme.colors.textSecondary} strokeWidth={1.7} delayFrames={4} durationFrames={18} />
             <GeoSegment from={model.D} to={model.E} color={theme.colors.textSecondary} strokeWidth={1.7} delayFrames={6} durationFrames={18} />
             <GeoSegment from={model.A} to={model.F} color={theme.colors.textSecondary} strokeWidth={1.7} delayFrames={8} durationFrames={18} />
@@ -90,16 +89,11 @@ const OlyNewtonGaussScene: React.FC = () => {
           </GeometryCanvas>
         </Fade>
       }
-      secondary={
-        <div style={{display: 'flex', flexDirection: 'column', gap: 20, paddingRight: 24}}>
-          <AlgStepDerivation steps={steps} fontSize={22} alignRelations={false} focusMode="active-bright" />
-          <Fade delayFrames={76} inFrames={18}>
-            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textSecondary, fontFamily: theme.fonts.body, fontSize: 16, lineHeight: 1.65}}>
-              <div>Hình học Olympiad · 4.2 Đường thẳng Newton–Gauss (100% fastgeo)</div>
-              <strong style={{color: theme.colors.tones.success.ink}}>M₁, M₂, M₃ thẳng hàng: {String(model.collinear)}</strong>
-            </div>
-          </Fade>
-        </div>
+      steps={steps}
+      verdict={
+        <>
+          <div>M₁, M₂, M₃ thẳng hàng: {yesNo(model.collinear)}</div>
+        </>
       }
     />
   );

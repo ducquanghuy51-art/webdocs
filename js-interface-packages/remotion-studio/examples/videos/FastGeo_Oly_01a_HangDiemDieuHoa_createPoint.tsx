@@ -8,17 +8,16 @@ import {
 import {
   VideoStageLayout,
 } from '@lib/video';
-import {SplitFrame} from '@lib/general';
 import {VideoTitleCard} from '@lib/primitives';
 import {
   GeoSegment,
   GeometryCanvas,
   GeoPoint,
-  AlgStepDerivation,
   type DerivationStep,
   type GeoBoundableInput,
 } from '@lib/math';
 import {computeDistance, createMidpoint, createPoint} from 'fastgeo';
+import {ProofScene} from './shared/ProofScene';
 
 export const OLY_HARMONIC_RANGE_DURATION_FRAMES = 220;
 
@@ -69,11 +68,11 @@ const OlyHarmonicRangeScene: React.FC = () => {
   ];
 
   return (
-    <SplitFrame
-      ratio={[1.2, 1]}
-      primary={
+    <ProofScene
+      title={'Hình học Olympiad · Hàng điểm & Chùm điều hòa'}
+      figure={
         <Fade inFrames={12}>
-          <GeometryCanvas entities={model.bounds} width={920} height={720} ariaLabel="Minh họa hàng điểm điều hòa và chùm điều hòa bằng fastgeo">
+          <GeometryCanvas entities={model.bounds} width={760} height={640} ariaLabel="Minh họa hàng điểm điều hòa và chùm điều hòa">
             <GeoSegment from={model.A} to={model.D} color={theme.colors.textPrimary} strokeWidth={2.6} delayFrames={4} durationFrames={20} />
             <GeoSegment from={model.O} to={model.A} color={palette[0]} strokeWidth={2.0} delayFrames={14} durationFrames={20} />
             <GeoSegment from={model.O} to={model.B} color={palette[0]} strokeWidth={2.0} delayFrames={16} durationFrames={20} />
@@ -89,16 +88,11 @@ const OlyHarmonicRangeScene: React.FC = () => {
           </GeometryCanvas>
         </Fade>
       }
-      secondary={
-        <div style={{display: 'flex', flexDirection: 'column', gap: 20, paddingRight: 24}}>
-          <AlgStepDerivation steps={steps} fontSize={23} alignRelations={false} focusMode="active-bright" />
-          <Fade delayFrames={76} inFrames={18}>
-            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textSecondary, fontFamily: theme.fonts.body, fontSize: 16, lineHeight: 1.65}}>
-              <div>Hình học Olympiad · 4.1 Hàng điểm &amp; Chùm điều hòa (100% fastgeo)</div>
-              <strong style={{color: theme.colors.tones.success.ink}}>CA/CB = DA/DB = {model.ratio1.toFixed(2)} · IA² = IC·ID = {model.iaSq.toFixed(2)}</strong>
-            </div>
-          </Fade>
-        </div>
+      steps={steps}
+      verdict={
+        <>
+          <div>CA/CB = DA/DB = {model.ratio1.toFixed(2)} · IA² = IC·ID = {model.iaSq.toFixed(2)}</div>
+        </>
       }
     />
   );

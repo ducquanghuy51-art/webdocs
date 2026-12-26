@@ -8,14 +8,12 @@ import {
 import {
   VideoStageLayout,
 } from '@lib/video';
-import {SplitFrame} from '@lib/general';
 import {VideoTitleCard} from '@lib/primitives';
 import {
   GeoCircle,
   GeoSegment,
   GeometryCanvas,
   GeoPoint,
-  AlgStepDerivation,
   type DerivationStep,
   type GeoBoundableInput,
 } from '@lib/math';
@@ -28,6 +26,7 @@ import {
   isCollinear,
   rotate,
 } from 'fastgeo';
+import {ProofScene, yesNo} from './shared/ProofScene';
 
 export const OLY_BRIANCHON_DURATION_FRAMES = 230;
 
@@ -79,18 +78,18 @@ const OlyBrianchonScene: React.FC = () => {
       left: 'AD \\cap BE \\cap CF',
       relation: '=',
       right: '\\{K\\}',
-      note: `Kiểm chứng bằng fastgeo: K ∈ CF = ${String(model.concurrentCheck)}.`,
+      note: `Kiểm tra số: K thuộc CF là ${yesNo(model.concurrentCheck)}.`,
       accent: 'result',
       delayFrames: 64,
     },
   ];
 
   return (
-    <SplitFrame
-      ratio={[1.2, 1]}
-      primary={
+    <ProofScene
+      title={'Hình học Olympiad · Định lý Brianchon'}
+      figure={
         <Fade inFrames={12}>
-          <GeometryCanvas entities={model.bounds} width={920} height={720} ariaLabel="Minh họa định lý Brianchon bằng fastgeo">
+          <GeometryCanvas entities={model.bounds} width={760} height={640} ariaLabel="Minh họa định lý Brianchon">
             <GeoCircle circle={model.circle} stroke={theme.colors.textPrimary} strokeWidth={2.4} delayFrames={4} durationFrames={22} label="(O)" />
             <GeoSegment from={model.A} to={model.B} color={palette[0]} strokeWidth={2.2} delayFrames={10} durationFrames={18} />
             <GeoSegment from={model.B} to={model.C} color={palette[0]} strokeWidth={2.2} delayFrames={12} durationFrames={18} />
@@ -107,16 +106,11 @@ const OlyBrianchonScene: React.FC = () => {
           </GeometryCanvas>
         </Fade>
       }
-      secondary={
-        <div style={{display: 'flex', flexDirection: 'column', gap: 20, paddingRight: 24}}>
-          <AlgStepDerivation steps={steps} fontSize={23} alignRelations={false} focusMode="active-bright" />
-          <Fade delayFrames={76} inFrames={18}>
-            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textSecondary, fontFamily: theme.fonts.body, fontSize: 16, lineHeight: 1.65}}>
-              <div>Hình học Olympiad · 4.1 Định lý Brianchon (100% fastgeo)</div>
-              <strong style={{color: theme.colors.tones.success.ink}}>AD, BE, CF đồng quy tại K: {String(model.concurrentCheck)}</strong>
-            </div>
-          </Fade>
-        </div>
+      steps={steps}
+      verdict={
+        <>
+          <div>AD, BE, CF đồng quy tại K: {yesNo(model.concurrentCheck)}</div>
+        </>
       }
     />
   );
