@@ -80,7 +80,7 @@ test('ví dụ JSX giữ đúng công thức sau khi dịch', async () => {
 test('SlideCallout: năm sắc thái phân biệt được bằng nhãn và biểu tượng, không chỉ bằng màu', () => {
   const tones = ['neutral', 'info', 'success', 'warning', 'danger'] as const;
   const markup = tones.map((tone) => renderToStaticMarkup(<SlideCallout tone={tone}>Nội dung</SlideCallout>));
-  const icons = markup.map((html) => html.match(/lucide-[a-z0-9-]+/g)?.join(' '));
+  const icons = markup.map((html) => html.match(/<svg[\s\S]*?<\/svg>/)?.[0]);
   const labels = markup.map((html) => html.match(/data-callout-title[^>]*>([^<]+)/)?.[1]);
   assert.equal(new Set(icons).size, 5);
   assert.equal(new Set(labels).size, 5);

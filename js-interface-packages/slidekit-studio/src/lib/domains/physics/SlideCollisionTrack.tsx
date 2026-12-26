@@ -6,8 +6,7 @@ import {
   type CollisionTrackViewProps as BaseCollisionTrackViewProps,
 } from '@webdocs/domain-visuals/physics';
 import {
-  useSlideDomainTheme,
-  useSlideDomainProgress,
+  useSlideDomainContext,
   type SlideDomainBaseProps,
 } from '../shared/theme';
 
@@ -19,13 +18,6 @@ export const SlideCollisionTrack: React.FC<SlideCollisionTrackProps> = ({
   step,
   ...rest
 }) => {
-  const progress = useSlideDomainProgress(animateOnStep, step);
-  const visualTheme = useSlideDomainTheme(theme);
-  return (
-    <BaseCollisionTrackView
-      theme={visualTheme}
-      progress={progress}
-      {...rest}
-    />
-  );
+  const context = useSlideDomainContext(theme, animateOnStep, step);
+  return <BaseCollisionTrackView {...context} {...rest} />;
 };

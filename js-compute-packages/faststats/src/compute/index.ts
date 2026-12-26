@@ -261,6 +261,29 @@ export function statMedian(ds: Dataset, options?: ComputeOptions): number {
   return statQuantile(ds, 0.5, options);
 }
 
+/**
+ * Nơi duy nhất định nghĩa Q1 và Q3 (không xuất ở điểm vào công khai). Mẫu số liệu: trung vị của nửa dưới và nửa trên
+ * như sách giáo khoa, cỡ mẫu lẻ thì trung vị không thuộc nửa nào; mẫu một phần tử có Q1 = Q3 = giá trị đó.
+ * Mẫu ghép nhóm (công thức ghép nhóm) và biến ngẫu nhiên lấy theo statQuantile.
+ */
+export function datasetQuartiles(ds: Dataset, operation: string): { readonly q1: number; readonly q3: number } {
+  if (ds.kind === 'grouped' || ds.kind === 'rv') {
+    return { q1: statQuantile(ds, 0.25), q3: statQuantile(ds, 0.75) };
+  }
+  const sorted = [...extractNumericValues(ds, operation)].sort((a, b) => a - b);
+  if (sorted.length === 0) {
+    throw new FastStatsError(FASTSTATS_ERROR_CODES.COMPUTATION_FAILED, operation, 'Cannot compute quartiles of empty dataset.');
+  }
+  const half = Math.floor(sorted.length / 2);
+  if (half === 0) return { q1: sorted[0] ?? 0, q3: sorted[0] ?? 0 };
+  return { q1: medianOfSorted(sorted.slice(0, half)), q3: medianOfSorted(sorted.slice(-half)) };
+}
+
+function medianOfSorted(sorted: readonly number[]): number {
+  const mid = (sorted.length - 1) / 2;
+  return ((sorted[Math.floor(mid)] ?? 0) + (sorted[Math.ceil(mid)] ?? 0)) / 2;
+}
+
 export function statMode(ds: Dataset, options?: ComputeOptions): readonly number[] {
   assertDataset(ds, 'statMode');
   checkComputeOpts(options, ['signal'], 'statMode');
@@ -407,16 +430,14 @@ export function statMAD(ds: Dataset, options?: MADOptions): number {
   }
   const med = statMedian(ds);
   const absDevs = vals.map((v) => Math.abs(v - med)).sort((a, b) => a - b);
-  const mid = (absDevs.length - 1) / 2;
-  const lo = absDevs[Math.floor(mid)] ?? 0;
-  const hi = absDevs[Math.ceil(mid)] ?? 0;
-  return ((lo + hi) / 2) * scale;
+  return medianOfSorted(absDevs) * scale;
 }
 
 export function statIQR(ds: Dataset, options?: ComputeOptions): number {
   assertDataset(ds, 'statIQR');
   checkComputeOpts(options, ['signal'], 'statIQR');
-  return statQuantile(ds, 0.75, options) - statQuantile(ds, 0.25, options);
+  const { q1, q3 } = datasetQuartiles(ds, 'statIQR');
+  return q3 - q1;
 }
 
 export function statSkewness(ds: Dataset, options?: VarianceOptions): number {
@@ -482,9 +503,8 @@ export function statSummary(ds: Dataset, options?: VarianceOptions): StatSummary
   checkComputeOpts(options, ['population', 'signal'], 'statSummary');
   const n = statN(ds);
   const min = statQuantile(ds, 0);
-  const q1 = statQuantile(ds, 0.25);
+  const { q1, q3 } = datasetQuartiles(ds, 'statSummary');
   const median = statQuantile(ds, 0.5);
-  const q3 = statQuantile(ds, 0.75);
   const max = statQuantile(ds, 1);
   const mean = statMean(ds);
   const isPop = options?.population ?? (ds.kind === 'rv' || n < 2);
@@ -843,9 +863,7 @@ export function statOutliers(ds: Dataset, options: OutlierOptions = {}): Outlier
 
   if (method === 'iqr') {
     const k = options.k !== undefined ? validateFinite(options.k, 'statOutliers', 'k') : 1.5;
-    const rawTmp: RawDataset = { kind: 'raw', id: 'tmp', values };
-    const q1 = statQuantile(rawTmp, 0.25);
-    const q3 = statQuantile(rawTmp, 0.75);
+    const { q1, q3 } = datasetQuartiles(ds, 'statOutliers');
     const iqr = q3 - q1;
     lowerFence = q1 - k * iqr;
     upperFence = q3 + k * iqr;

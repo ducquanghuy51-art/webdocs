@@ -1,3 +1,4 @@
+import {FILTER_CATALOGS, navEntry, templateEntry} from '@webdocs/studio-shell';
 import {Layers, LayoutGrid, List} from 'lucide-react';
 import {ShowcaseCard} from '../showcase/components/ShowcaseCard';
 import {ShowcaseListView} from '../showcase/components/ShowcaseListView';
@@ -5,23 +6,26 @@ import {PAGE_SIZE} from '../studio/useStudioApp';
 import type {StudioApp} from '../studio/useStudioApp';
 
 export default function CatalogGalleryScreen({app}: {app: StudioApp}) {
-  const {showcaseMode, galleryGrouping, setGalleryGrouping, setVisibleCount, activeItem, filteredItems, groupedSections, handleResetFilters, handleSelectItem, visibleFlatItems, remainingCount} = app;
+  const {galleryGrouping, setGalleryGrouping, setVisibleCount, activeItem, filteredItems, handleResetFilters, handleSelectItem, visibleFlatItems, remainingCount, canonicalTheme} = app;
+
+  const groupedSections = FILTER_CATALOGS.templates.flatMap((group) => {
+    const items = filteredItems.filter((item) => templateEntry(item.templatePurpose!)?.group.id === group.id);
+    return items.length ? [{id: group.id, label: group.labelVi, items}] : [];
+  });
 
   return (
     <div className="max-w-7xl w-full mx-auto space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-xl sm:text-2xl font-semibold tracking-tight text-slate-900">
-            {showcaseMode === 'examples'
-              ? 'Danh mục Examples & Bài giảng'
-              : 'Danh mục Components (@lib/*)'}
+            {navEntry('templates').labelVi}
           </h1>
           <p className="mt-1 text-xs sm:text-sm text-slate-500">
             Hiển thị{' '}
             <span className="font-mono font-semibold text-slate-800">
               {filteredItems.length}
             </span>{' '}
-            mục phù hợp · Nhấn vào thẻ để mở Live Preview
+            mẫu phù hợp · Nhấn vào thẻ để mở bản xem trực tiếp
           </p>
         </div>
 
@@ -89,6 +93,7 @@ export default function CatalogGalleryScreen({app}: {app: StudioApp}) {
               <ShowcaseCard
                 key={item.id}
                 item={item}
+                themeId={canonicalTheme}
                 isSelected={item.id === activeItem.id}
                 onSelect={handleSelectItem}
               />
@@ -130,6 +135,7 @@ export default function CatalogGalleryScreen({app}: {app: StudioApp}) {
                   <ShowcaseCard
                     key={item.id}
                     item={item}
+                    themeId={canonicalTheme}
                     isSelected={item.id === activeItem.id}
                     onSelect={handleSelectItem}
                   />

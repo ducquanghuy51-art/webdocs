@@ -6,8 +6,7 @@ import {
   type UnitCircleViewProps as BaseUnitCircleViewProps,
 } from '@webdocs/domain-visuals/math';
 import {
-  useSlideDomainTheme,
-  useSlideDomainProgress,
+  useSlideDomainContext,
   type SlideDomainBaseProps,
 } from '../shared/theme';
 
@@ -19,13 +18,6 @@ export const SlideUnitCircle: React.FC<SlideUnitCircleProps> = ({
   step,
   ...rest
 }) => {
-  const progress = useSlideDomainProgress(animateOnStep, step);
-  const visualTheme = useSlideDomainTheme(theme);
-  return (
-    <BaseUnitCircleView
-      theme={visualTheme}
-      progress={progress}
-      {...rest}
-    />
-  );
+  const context = useSlideDomainContext(theme, animateOnStep, step);
+  return <BaseUnitCircleView {...context} {...rest} />;
 };

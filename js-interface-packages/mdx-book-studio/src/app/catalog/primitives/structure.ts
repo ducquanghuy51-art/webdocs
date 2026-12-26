@@ -2,16 +2,16 @@ import type { PrimitiveCatalogItem } from "./types";
 
 /** Nhóm diagrams, overlays và phần đặc thù. Mã dựng mẫu nằm ở screens/components/primitives/structure-demos.tsx. */
 export const STRUCTURE_PRIMITIVES: readonly PrimitiveCatalogItem[] = [
-  { id: "BookSectionHeader", audited: true, titleVi: "Tiêu đề mục sách", descriptionVi: "Cụm mở đầu chương/mục gồm số thứ tự, kicker, tiêu đề chính và phụ đề." },
+  { id: "BookSectionHeader", audited: true, titleVi: "Tiêu đề mục", descriptionVi: "Cụm mở đầu chương/mục gồm dòng dẫn, số hiệu mục, tên mục và phụ đề." },
   { id: "BookFootnoteBar", audited: true, titleVi: "Thanh chú thích cuối mục", descriptionVi: "Ghi nguồn tham khảo, lưu ý biên tập hoặc chú thích chân trang dạng đánh số." },
-  { id: "BookQuotePullBlock", audited: true, titleVi: "Trích dẫn nổi bật", descriptionVi: "Khối trích dẫn nhận định học thuật hoặc câu nói kinh điển kèm tên tác giả." },
+  { id: "BookQuoteBlock", audited: true, titleVi: "Trích dẫn", descriptionVi: "Khối trích dẫn nhận định học thuật hoặc câu nói kinh điển kèm tên tác giả." },
   { id: "BookTopicPillBar", audited: true, titleVi: "Thanh nhãn chủ đề", descriptionVi: "Dải tag phân loại nhánh kiến thức, bài học hoặc từ khóa cần nhấn mạnh." },
-  { id: "BookCallout", audited: true, titleVi: "Hộp lưu ý / Định lý", descriptionVi: "Khung nhấn mạnh định lý, mẹo nhớ, cảnh báo lỗi sai thường gặp trong sách." },
-  { id: "BookTimelineRail", audited: true, titleVi: "Trục thời gian", descriptionVi: "Sơ đồ các mốc sự kiện, lịch sử phát triển hoặc tiến trình theo thời gian." },
-  { id: "BookProcessChevronFlow", audited: true, titleVi: "Sơ đồ quy trình bước", descriptionVi: "Chuỗi bước dạng mũi tên nối tiếp minh họa thuật toán hoặc quy trình thực hành." },
-  { id: "BookCycleRadialDiagram", audited: true, titleVi: "Sơ đồ chu trình tròn", descriptionVi: "Trực quan hóa vòng lặp, chu trình phản ứng hoặc phản hồi khép kín." },
-  { id: "BookHierarchyTreeGraph", audited: true, titleVi: "Sơ đồ cây phân cấp", descriptionVi: "Biểu diễn cấu trúc thư mục, phân loại khái niệm hoặc cây quyết định." },
-  { id: "BookMatrixQuadrant2x2", audited: true, titleVi: "Ma trận 4 góc phần tư", descriptionVi: "So sánh phân nhóm theo hai trục tiêu chí dạng bảng 2×2 có điểm nhấn." },
-  { id: "BookVennOverlapDiagram", audited: true, titleVi: "Biểu đồ Venn giao thoa", descriptionVi: "Minh họa quan hệ giao, hợp giữa hai tập hợp hoặc miền khái niệm." },
-  { id: "BookConnectorAnnotation", audited: true, titleVi: "Chú thích mũi tên nối", descriptionVi: "Đường nối SVG gắn nhãn trỏ tới điểm cực trị hoặc vị trí cần chú ý." },
+  { id: "BookCallout", audited: true, titleVi: "Hộp ghi chú", descriptionVi: "Khung nhấn mạnh định lý, mẹo nhớ, cảnh báo lỗi sai thường gặp trong sách." },
+  { id: "BookTimelineRail", audited: true, titleVi: "Dòng thời gian", descriptionVi: "Sơ đồ các mốc sự kiện, lịch sử phát triển hoặc tiến trình theo thời gian." },
+  { id: "BookProcessChevronFlow", audited: true, titleVi: "Quy trình nối tiếp", descriptionVi: "Chuỗi bước dạng mũi tên nối tiếp minh họa thuật toán hoặc quy trình thực hành." },
+  { id: "BookCycleRadialDiagram", audited: true, titleVi: "Chu trình", descriptionVi: "Trực quan hóa vòng lặp, chu trình phản ứng hoặc phản hồi khép kín." },
+  { id: "BookHierarchyTreeGraph", audited: true, titleVi: "Cây phân cấp", descriptionVi: "Biểu diễn cấu trúc thư mục, phân loại khái niệm hoặc cây quyết định." },
+  { id: "BookMatrixQuadrant2x2", audited: true, titleVi: "Ma trận 2×2", descriptionVi: "So sánh phân nhóm theo hai trục tiêu chí dạng bảng 2×2 có điểm nhấn." },
+  { id: "BookVennOverlapDiagram", audited: true, titleVi: "Biểu đồ Venn", descriptionVi: "Minh họa quan hệ giao, hợp giữa hai tập hợp hoặc miền khái niệm." },
+  { id: "BookConnectorAnnotation", audited: true, titleVi: "Mũi tên chú thích", descriptionVi: "Đường nối SVG gắn nhãn trỏ tới điểm cực trị hoặc vị trí cần chú ý." },
 ];

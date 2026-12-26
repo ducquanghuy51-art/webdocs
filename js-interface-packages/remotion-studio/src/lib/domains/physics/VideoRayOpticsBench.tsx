@@ -16,5 +16,5 @@ export const VideoRayOpticsBench: React.FC<VideoRayOpticsBenchProps> = ({
   ...rest
 }) => {
   const ctx = useResolvedVideoDomainContext({startFrame, durationFrames, progress, theme});
-  return <BaseRayOpticsBenchView {...rest} progress={ctx.progress} theme={ctx.theme} />;
+  return <BaseRayOpticsBenchView {...ctx} {...rest} />;
 };

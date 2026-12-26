@@ -7,7 +7,7 @@ import {
   BookBeforeAfterCompare,
   BookEquationDerivation,
   BookFootnoteBar,
-  BookQuotePullBlock,
+  BookQuoteBlock,
   BookRichMathText,
   BookScientificNumber,
   BookSectionHeader,
@@ -23,7 +23,7 @@ it("9 primitives mdx-book render SSR", async () => {
   assert.match(htmlRich, /katex/);
 
   const htmlNum = renderToStaticMarkup(
-    <BookScientificNumber label="Tốc độ ánh sáng" value="2.998" exponent={8} unit="m/s" />,
+    <BookScientificNumber title="Tốc độ ánh sáng" value={2.998e8} exponent={8} unit="m/s" />,
   );
   assert.match(htmlNum, /data-block="book-scientific-number"/);
   assert.match(htmlNum, /tabular-nums/);
@@ -32,7 +32,7 @@ it("9 primitives mdx-book render SSR", async () => {
     <BookAnnotatedEquation
       title="Định luật II Newton"
       latex="F = m \cdot a"
-      annotations={[{ symbol: "F", meaning: "Hợp lực tác dụng", unit: "N" }]}
+      annotations={[{ symbolLatex: "F", meaning: "Hợp lực tác dụng", unit: "N" }]}
     />,
   );
   assert.match(htmlAnn, /data-block="book-annotated-equation"/);
@@ -41,15 +41,15 @@ it("9 primitives mdx-book render SSR", async () => {
     <BookEquationDerivation
       title="Biến đổi tương đương"
       steps={[
-        { latex: "x^2 - 4 = 0", reason: "Phương trình ban đầu" },
-        { latex: "(x - 2)(x + 2) = 0", reason: "Hằng đẳng thức", highlight: true },
+        { latex: "x^2 - 4 = 0", detail: "Phương trình ban đầu" },
+        { latex: "(x - 2)(x + 2) = 0", detail: "Hằng đẳng thức", emphasis: true },
       ]}
     />,
   );
   assert.match(htmlDeriv, /data-block="book-equation-derivation"/);
 
   const htmlHeader = renderToStaticMarkup(
-    <BookSectionHeader stepBadge="01" kicker="Chương 1" title="Khái niệm Bất biến" subtitle="Tóm tắt mở đầu" />,
+    <BookSectionHeader badge="01" eyebrow="Chương 1" title="Khái niệm Bất biến" subtitle="Tóm tắt mở đầu" />,
   );
   assert.match(htmlHeader, /data-block="book-section-header"/);
 
@@ -59,12 +59,12 @@ it("9 primitives mdx-book render SSR", async () => {
   assert.match(htmlFoot, /data-block="book-footnote-bar"/);
 
   const htmlQuote = renderToStaticMarkup(
-    <BookQuotePullBlock quote="Toán học là nghệ thuật đặt cùng một cái tên cho những sự vật khác nhau." author="H. Poincaré" />,
+    <BookQuoteBlock quote="Toán học là nghệ thuật đặt cùng một cái tên cho những sự vật khác nhau." author="H. Poincaré" />,
   );
-  assert.match(htmlQuote, /data-block="book-quote-pull-block"/);
+  assert.match(htmlQuote, /data-block="book-quote-block"/);
 
   const htmlPills = renderToStaticMarkup(
-    <BookTopicPillBar items={[{ label: "Giải tích" }, { label: "Đạo hàm", highlighted: true }]} metaBadge="15 phút" />,
+    <BookTopicPillBar items={[{ label: "Giải tích" }, { label: "Đạo hàm", emphasis: true }]} metaBadge="15 phút" />,
   );
   assert.match(htmlPills, /data-block="book-topic-pill-bar"/);
 

@@ -16,5 +16,5 @@ export const VideoVectorField2D: React.FC<VideoVectorField2DProps> = ({
   ...rest
 }) => {
   const ctx = useResolvedVideoDomainContext({startFrame, durationFrames, progress, theme});
-  return <BaseVectorField2DView {...rest} progress={ctx.progress} theme={ctx.theme} />;
+  return <BaseVectorField2DView {...ctx} {...rest} />;
 };

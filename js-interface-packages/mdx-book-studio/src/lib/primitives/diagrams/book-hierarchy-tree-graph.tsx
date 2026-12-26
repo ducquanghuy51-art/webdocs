@@ -1,79 +1,56 @@
-import type { CSSProperties } from "react";
+import type { CorePrimitiveProps, TreeItem } from "@webdocs/domain-visuals/contracts";
 
-export interface BookHierarchyTreeNode {
-  id: string;
-  label: string;
-  children?: readonly BookHierarchyTreeNode[];
+import { BookPrimitiveFrame } from "../surfaces/book-primitive-frame.tsx";
+import { ItemText, PLAIN_LIST, itemBox } from "./book-diagram-item.tsx";
+
+export type BookHierarchyTreeGraphProps = CorePrimitiveProps<"book", "HierarchyTreeGraph">;
+
+function Node({ node }: { node: TreeItem }) {
+  return (
+    <div data-part="node" data-emphasis={node.emphasis || undefined} style={itemBox(node.emphasis)}>
+      <ItemText item={node} />
+    </div>
+  );
 }
 
-export interface BookHierarchyTreeGraphProps {
-  root: BookHierarchyTreeNode;
-  className?: string;
-  style?: CSSProperties;
+/** Tầng thứ ba trở đi: danh sách thụt vào theo đường nối bên trái, sâu bao nhiêu cũng được. */
+function Branch({ nodes }: { nodes: readonly TreeItem[] }) {
+  return (
+    <ul style={{ ...PLAIN_LIST, display: "flex", flexDirection: "column", gap: "var(--theme-space-8)", marginTop: "var(--theme-space-8)", marginLeft: "var(--theme-space-8)", paddingLeft: "var(--theme-space-8)", borderLeft: "2px solid var(--theme-border-strong)" }}>
+      {nodes.map((node) => (
+        <li key={node.id} style={{ minWidth: 0 }}>
+          <Node node={node} />
+          {node.children?.length ? <Branch nodes={node.children} /> : null}
+        </li>
+      ))}
+    </ul>
+  );
 }
 
-export function BookHierarchyTreeGraph({
-  root,
-  className,
-  style,
-}: BookHierarchyTreeGraphProps) {
+/** Cây phân cấp: gốc ở trên, mỗi nhánh một cột, cột tự xuống hàng khi hẹp. */
+export function BookHierarchyTreeGraph({ root, title, caption, className, style }: BookHierarchyTreeGraphProps) {
   const children = root.children ?? [];
   return (
-    <div
-      className={className}
-      data-block="book-hierarchy-tree-graph"
-      style={{
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        gap: "var(--theme-space-16)",
-        ...style,
-      }}
-    >
-      <div
-        data-part="root"
-        style={{
-          padding: "var(--theme-space-8) var(--theme-space-24)",
-          borderRadius: "0.5rem",
-          background: "var(--theme-surface-elevated)",
-          border: "2px solid var(--theme-accent)",
-          fontWeight: 700,
-        }}
-      >
-        {root.label.normalize("NFC")}
+    <BookPrimitiveFrame block="book-hierarchy-tree-graph" title={title} caption={caption} className={className} style={style}>
+      <div style={{ alignSelf: "center", maxWidth: "100%", textAlign: "center" }}>
+        <Node node={root} />
       </div>
       {children.length > 0 ? (
-        <div
-          data-part="branches"
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))",
-            gap: "var(--theme-space-12)",
-            width: "100%",
-          }}
-        >
-          {children.map((child) => (
-            <div
-              key={child.id}
-              style={{
-                padding: "var(--theme-space-12) var(--theme-space-16)",
-                borderRadius: "0.5rem",
-                background: "var(--theme-surface)",
-                border: "1px solid var(--theme-border)",
-              }}
-            >
-              <div style={{ fontWeight: 700 }}>{child.label.normalize("NFC")}</div>
-              {child.children && child.children.length > 0 ? (
-                <ul style={{ margin: "6px 0 0", paddingLeft: "1.1rem", color: "var(--theme-text-secondary)" }}>
-                  {child.children.map((leaf) => (
-                    <li key={leaf.id}>{leaf.label.normalize("NFC")}</li>
-                  ))}
-                </ul>
-              ) : null}
-            </div>
-          ))}
-        </div>
+        <>
+          <div aria-hidden="true" style={{ alignSelf: "center", width: 2, height: "var(--theme-space-12)", background: "var(--theme-border-strong)" }} />
+          <ul
+            data-part="branches"
+            style={{ ...PLAIN_LIST, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(170px, 100%), 1fr))", gap: "var(--theme-space-12)", borderTop: "2px solid var(--theme-border-strong)", paddingTop: "var(--theme-space-12)" }}
+          >
+            {children.map((child) => (
+              <li key={child.id} style={{ minWidth: 0 }}>
+                <Node node={child} />
+                {child.children?.length ? <Branch nodes={child.children} /> : null}
+              </li>
+            ))}
+          </ul>
+        </>
       ) : null}
-    </div>
+    </BookPrimitiveFrame>
   );
 }

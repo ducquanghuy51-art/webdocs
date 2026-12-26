@@ -16,5 +16,5 @@ export const VideoTraceTable: React.FC<VideoTraceTableProps> = ({
   ...rest
 }) => {
   const ctx = useResolvedVideoDomainContext({startFrame, durationFrames, progress, theme});
-  return <BaseTraceTableView {...rest} progress={ctx.progress} theme={ctx.theme} />;
+  return <BaseTraceTableView {...ctx} {...rest} />;
 };

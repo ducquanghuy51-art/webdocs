@@ -160,7 +160,11 @@ const figureRoles = ({ accent, secondary, highlight, tones }: ThemeColors) =>
  */
 const RED_GREEN_EXCEPTIONS = [
   'editorial.screen: accent và success',
+  'editorial.screen: accent và warning',
+  'editorial.screen: highlight và warning',
   'editorial.paper: accent và success',
+  'editorial.paper: accent và warning',
+  'editorial.paper: highlight và warning',
   'editorial.sepia: accent và success',
   'editorial.sepia: secondary và danger',
   'editorial.sepia: highlight và success',
@@ -168,18 +172,35 @@ const RED_GREEN_EXCEPTIONS = [
   'chalkboard.sepia: success và warning',
 ];
 
+/**
+ * Ngoại lệ chủ dự án duyệt ngày 25/12/2026: cảnh báo của Editorial là hổ phách đậm, gần màu nhấn đỏ gạch và màu
+ * nổi bật hơn ngưỡng, kể cả với người mù màu
+ * đỏ–lục (bốn cặp đó cũng nằm trong RED_GREEN_EXCEPTIONS). Cảnh báo luôn đi kèm biểu tượng tam giác và nhãn chữ, nên không chỉ dựa vào màu.
+ */
+const WARNING_HUE_EXCEPTIONS = [
+  'editorial.screen: accent và warning',
+  'editorial.screen: highlight và warning',
+  'editorial.paper: accent và warning',
+  'editorial.paper: highlight và warning',
+];
+
 test('Vai trò vẽ cạnh nhau trong hình tách nhau như màu chuỗi, kể cả với người mù màu đỏ–lục', () => {
   const failures: string[] = [];
   const redGreenFailures: string[] = [];
+  const closeToWarning: string[] = [];
   for (const { name, colors } of cases) {
     for (const [[a, first], [b, second]] of pairs(figureRoles(colors))) {
       const normal = deltaE(first, second);
-      if (normal < MIN_SERIES_DELTA) failures.push(`${name}: ${a} và ${b} cách ${normal.toFixed(1)}`);
+      if (normal < MIN_SERIES_DELTA) {
+        if (WARNING_HUE_EXCEPTIONS.includes(`${name}: ${a} và ${b}`)) closeToWarning.push(`${name}: ${a} và ${b}`);
+        else failures.push(`${name}: ${a} và ${b} cách ${normal.toFixed(1)}`);
+      }
       if (deltaRedGreen(first, second) < MIN_SERIES_DELTA_RED_GREEN) redGreenFailures.push(`${name}: ${a} và ${b}`);
     }
   }
   assert.deepEqual(failures, []);
   assert.deepEqual(redGreenFailures, RED_GREEN_EXCEPTIONS);
+  assert.deepEqual(closeToWarning, WARNING_HUE_EXCEPTIONS);
 });
 
 test('Editorial: màu chuỗi đủ đậm cho nhãn nhỏ trên thẻ', () => {

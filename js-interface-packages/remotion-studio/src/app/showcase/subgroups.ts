@@ -1,3 +1,4 @@
+import {FILTER_CATALOGS} from '@webdocs/studio-shell';
 import {CANONICAL_TEMPLATE_PURPOSES} from '@webdocs/domain-visuals/schemas';
 
 export type ShowcaseLibraryId =
@@ -52,11 +53,11 @@ export const LIBRARY_SUBGROUPS: LibrarySubgroup[] = [
   {id: 'general-compute', libraryId: 'general', label: 'Hiển thị Dữ liệu js-compute (FastSceneView / FastTableView)'},
 
   // Video Templates (5 Pedagogical Groups)
-  {id: 'templates-opening', libraryId: 'templates', label: 'Mở bài & Dẫn nhập'},
-  {id: 'templates-theory', libraryId: 'templates', label: 'Lý thuyết & Định lý'},
-  {id: 'templates-analysis', libraryId: 'templates', label: 'Phân tích & Trực quan'},
-  {id: 'templates-practice', libraryId: 'templates', label: 'Thực hành & Mã nguồn'},
-  {id: 'templates-stem', libraryId: 'templates', label: 'Kịch bản STEM'},
+  ...FILTER_CATALOGS.templates.map((group) => ({
+    id: `templates-${group.id}`,
+    libraryId: 'templates' as const,
+    label: group.labelVi,
+  })),
 
   // Math & Coordinates
   {id: 'math-fastgeo', libraryId: 'math', label: 'Hình học Phẳng & Tọa độ (FastGeo)'},

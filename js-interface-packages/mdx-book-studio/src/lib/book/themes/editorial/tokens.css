@@ -83,9 +83,9 @@
     --theme-tone-success-ink: #033f00;
     --theme-tone-success-soft: rgba(3, 63, 0, 0.08);
     --theme-tone-success-border: rgba(3, 63, 0, 0.4);
-    --theme-tone-warning-ink: #351300;
-    --theme-tone-warning-soft: rgba(53, 19, 0, 0.08);
-    --theme-tone-warning-border: rgba(53, 19, 0, 0.4);
+    --theme-tone-warning-ink: #874b08;
+    --theme-tone-warning-soft: rgba(135, 75, 8, 0.08);
+    --theme-tone-warning-border: rgba(135, 75, 8, 0.4);
     --theme-tone-danger-ink: #ba006b;
     --theme-tone-danger-soft: rgba(186, 0, 107, 0.08);
     --theme-tone-danger-border: rgba(186, 0, 107, 0.4);
@@ -129,9 +129,9 @@
     --theme-tone-success-ink: #033f00;
     --theme-tone-success-soft: rgba(3, 63, 0, 0.07);
     --theme-tone-success-border: rgba(3, 63, 0, 0.4);
-    --theme-tone-warning-ink: #351300;
-    --theme-tone-warning-soft: rgba(53, 19, 0, 0.07);
-    --theme-tone-warning-border: rgba(53, 19, 0, 0.4);
+    --theme-tone-warning-ink: #874b08;
+    --theme-tone-warning-soft: rgba(135, 75, 8, 0.07);
+    --theme-tone-warning-border: rgba(135, 75, 8, 0.4);
     --theme-tone-danger-ink: #ba006b;
     --theme-tone-danger-soft: rgba(186, 0, 107, 0.07);
     --theme-tone-danger-border: rgba(186, 0, 107, 0.4);
@@ -270,9 +270,9 @@
     --theme-tone-success-ink: #033f00;
     --theme-tone-success-soft: rgba(3, 63, 0, 0.07);
     --theme-tone-success-border: rgba(3, 63, 0, 0.4);
-    --theme-tone-warning-ink: #351300;
-    --theme-tone-warning-soft: rgba(53, 19, 0, 0.07);
-    --theme-tone-warning-border: rgba(53, 19, 0, 0.4);
+    --theme-tone-warning-ink: #874b08;
+    --theme-tone-warning-soft: rgba(135, 75, 8, 0.07);
+    --theme-tone-warning-border: rgba(135, 75, 8, 0.4);
     --theme-tone-danger-ink: #ba006b;
     --theme-tone-danger-soft: rgba(186, 0, 107, 0.07);
     --theme-tone-danger-border: rgba(186, 0, 107, 0.4);

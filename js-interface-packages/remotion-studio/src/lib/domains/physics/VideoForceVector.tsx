@@ -16,5 +16,5 @@ export const VideoForceVector: React.FC<VideoForceVectorProps> = ({
   ...rest
 }) => {
   const ctx = useResolvedVideoDomainContext({startFrame, durationFrames, progress, theme});
-  return <BaseForceVectorView {...rest} progress={ctx.progress} theme={ctx.theme} />;
+  return <BaseForceVectorView {...ctx} {...rest} />;
 };

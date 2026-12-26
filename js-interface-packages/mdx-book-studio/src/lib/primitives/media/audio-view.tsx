@@ -6,7 +6,7 @@ import type { ContentBlock } from "../../../schema/document.ts";
 import type { MediaUrl } from "../../core/links/links.ts";
 import { plainText } from "../../core/text/plain-text.ts";
 
-interface AudioViewProps {
+interface BookAudioViewProps {
   block: ContentBlock;
   title: ReactNode;
   /** Bản ghi lời (phần bên trong thẻ). */
@@ -14,7 +14,7 @@ interface AudioViewProps {
   mediaUrl?: MediaUrl;
 }
 
-export function AudioView({ block, title, children, mediaUrl }: AudioViewProps) {
+export function BookAudioView({ block, title, children, mediaUrl }: BookAudioViewProps) {
   const audio = block.audio!;
   const name = plainText(block.title) || "Âm thanh";
   return (

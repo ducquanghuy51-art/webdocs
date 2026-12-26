@@ -1,4 +1,5 @@
 import {StaticFrameProvider, VideoThemeProvider} from '@lib/core';
+import type {CanonicalShellThemeId} from '@webdocs/studio-shell';
 import React, {Component, useEffect, useRef, useState} from 'react';
 import {
   getItemAspectLabel,
@@ -40,7 +41,7 @@ class ThumbnailErrorBoundary extends Component<
   }
 }
 
-function LazyThumbnail({item}: {item: ShowcaseItem}) {
+function LazyThumbnail({item, themeId}: {item: ShowcaseItem; themeId: CanonicalShellThemeId}) {
   const hostRef = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState<boolean>(false);
   const demo = useDemoComponent(item, isVisible);
@@ -97,7 +98,7 @@ function LazyThumbnail({item}: {item: ShowcaseItem}) {
         fallback
       ) : (
         <ThumbnailErrorBoundary fallback={fallback}>
-          <VideoThemeProvider theme="modern">
+          <VideoThemeProvider theme={themeId}>
             <StaticFrameProvider
               frame={previewFrame}
               width={targetWidth}
@@ -153,12 +154,15 @@ function LazyThumbnail({item}: {item: ShowcaseItem}) {
 
 export interface ShowcaseCardProps {
   item: ShowcaseItem;
+  /** Theme của ảnh xem trước, theo ô chọn theme trên thanh trên. */
+  themeId: CanonicalShellThemeId;
   isSelected?: boolean;
   onSelect: (item: ShowcaseItem) => void;
 }
 
 export function ShowcaseCard({
   item,
+  themeId,
   isSelected = false,
   onSelect,
 }: ShowcaseCardProps) {
@@ -181,7 +185,7 @@ export function ShowcaseCard({
     >
       {/* Visual Thumbnail */}
       <div className="relative h-48 w-full bg-slate-950 border-b border-slate-200 overflow-hidden">
-        <LazyThumbnail item={item} />
+        <LazyThumbnail item={item} themeId={themeId} />
         <span className="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-md bg-slate-900/80 backdrop-blur-xs text-[10px] font-mono font-semibold text-slate-100 tabular-nums">
           {durationSeconds}s · {item.fps}fps
         </span>

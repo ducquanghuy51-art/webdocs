@@ -2,12 +2,12 @@ import type { ReactNode } from "react";
 
 import type { ContentBlock } from "../../../../schema/document.ts";
 import { BookImage } from "../../../primitives/media/book-image.tsx";
-import { AudioView } from "../../../primitives/media/audio-view.tsx";
+import { BookAudioView } from "../../../primitives/media/audio-view.tsx";
 import { FastSceneView } from "../../../compute/views/fast-scene-view.tsx";
 import { DomainFigureView } from "../../../domains/index.ts";
 import type { AssetUrl, MediaUrl, SimulationUrl } from "../../../core/links/links.ts";
-import { VideoView } from "../../../primitives/media/video-view.tsx";
-import { SimulationView } from "../../../primitives/media/simulation-view.tsx";
+import { BookVideoView } from "../../../primitives/media/video-view.tsx";
+import { BookSimulationView } from "../../../primitives/media/simulation-view.tsx";
 
 interface BlockViewProps {
   block: ContentBlock;
@@ -103,23 +103,23 @@ export function BookBlockView({ block, title, children, after, assetUrl, simulat
   }
   if (block.tag === "Audio" && block.audio) {
     return (
-      <AudioView block={block} title={title} mediaUrl={mediaUrl}>
+      <BookAudioView block={block} title={title} mediaUrl={mediaUrl}>
         {children}
-      </AudioView>
+      </BookAudioView>
     );
   }
   if (block.tag === "Video" && block.video) {
     return (
-      <VideoView block={block} title={title}>
+      <BookVideoView block={block} title={title}>
         {children}
-      </VideoView>
+      </BookVideoView>
     );
   }
   if (block.tag === "Simulation" && block.simulation) {
     return (
-      <SimulationView block={block} title={title} simulationUrl={simulationUrl}>
+      <BookSimulationView block={block} title={title} simulationUrl={simulationUrl}>
         {children}
-      </SimulationView>
+      </BookSimulationView>
     );
   }
   if (block.tag === "FastFigure" && block.fastScene) {
