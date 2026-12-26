@@ -1,6 +1,6 @@
 /**
  * Đo tương phản chữ trên HTML do React xuất: trộn đúng độ trong suốt, `opacity` và nền đang nằm dưới chữ.
- * Chữ trong SVG được so với hình (rect, circle, ellipse, polygon, path khép kín) vẽ trước và chứa điểm đặt chữ.
+ * Chữ trong SVG (kể cả HTML trong `foreignObject`) được so với hình (rect, circle, ellipse, polygon, path khép kín) vẽ trước và chứa điểm đặt chữ.
  */
 import { parseFragment } from 'parse5';
 import { contrastRatio } from 'fastcalc/themes';
@@ -188,6 +188,15 @@ export function measureTextContrast(html: string, background: string, ink: strin
         const under = next.shapes.filter((shape) => shape.contains(x, y));
         record(text, color, next, next.backs.map((base) => under.reduce((back, shape) => over(shape.fill, back), base)));
       }
+      return;
+    }
+    // Nhãn HTML trong `foreignObject` nằm trên các hình đã vẽ chứa tâm hộp nhãn.
+    if (next.shapes && node.nodeName === 'foreignObject') {
+      const x = Number(attr('x') || 0) + Number(attr('width') || 0) / 2 + next.dx;
+      const y = Number(attr('y') || 0) + Number(attr('height') || 0) / 2 + next.dy;
+      const under = next.shapes.filter((shape) => shape.contains(x, y));
+      const onShapes = next.backs.map((base) => under.reduce((back, shape) => over(shape.fill, back), base));
+      for (const child of node.childNodes ?? []) visit(child, { ...next, backs: onShapes, shapes: null });
       return;
     }
     if (next.shapes) {
