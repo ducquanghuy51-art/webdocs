@@ -12,6 +12,8 @@ const ROOT = '[data-block="book-section"]';
 const CSS = `
 /* Hình có bề rộng tối thiểu lớn hơn cột (bảng nhiều mốc trên điện thoại) thì cuộn ngang, không thu chữ. */
 ${ROOT} [data-part="stem-figure"] { width: 100%; min-width: 0; overflow-x: auto; break-inside: avoid; }
+/* Công thức trong đoạn dẫn không bị ngắt giữa chừng: cả công thức xuống dòng cùng nhau. */
+${ROOT} [data-part="stem-note"] .katex { white-space: nowrap; }
 /* Giấy không cuộn được, và khổ giấy có thể hẹp hơn lúc đo: hình thu lại, không bị cắt. */
 @media print { ${ROOT} [data-part="stem-figure"] svg[viewBox] { max-width: 100%; height: auto; } }
 ${ROOT} [data-part="stem-figure"] > * { margin-inline: auto; }

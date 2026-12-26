@@ -37,9 +37,9 @@ export const bookChemistryReactionProfile: TemplateProfile<"book", "chemistry-re
       },
       caption: "Xúc tác ion $\\mathrm{I^-}$ đi qua hai giai đoạn; giản đồ gộp thành một đỉnh để so độ cao rào năng lượng.",
       highlights: [
-        "$\\Delta_r H^{\\circ}_{298} = -98{,}0\\ \\text{kJ/mol}$",
-        "Chậm: $\\mathrm{H_2O_2 + I^- \\to H_2O + IO^-}$",
-        "Nhanh: $\\mathrm{H_2O_2 + IO^- \\to H_2O + O_2 + I^-}$",
+        "ΔH°₂₉₈ = −98,0 kJ/mol",
+        "Chậm: H₂O₂ + I⁻ → H₂O + IO⁻",
+        "Nhanh: H₂O₂ + IO⁻ → H₂O + O₂ + I⁻",
       ],
     },
     shortest: {

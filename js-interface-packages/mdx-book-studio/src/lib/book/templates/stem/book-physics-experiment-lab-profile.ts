@@ -48,8 +48,7 @@ export const bookPhysicsExperimentLabProfile: TemplateProfile<"book", "physics-e
         { label: "Độ cứng lò xo", value: "5,0", unit: "N/m" },
         { label: "Biên độ thả", value: "4", unit: "cm" },
       ],
-      caption: "Đo 10 dao động rồi chia 10 để giảm sai số bấm giờ.",
-      highlights: ["$T^2/m \\approx 7{,}9\\ \\text{s}^2/\\text{kg}$ ở cả bốn lần đo, khớp với $4\\pi^2/k$"],
+      caption: "Đo 10 dao động rồi chia 10 để giảm sai số. Cả bốn lần đo đều cho $T^2/m \\approx 7{,}9$ s²/kg, khớp với $4\\pi^2/k$.",
     },
     shortest: {
       anchorId: "thi-nghiem-do-chu-ki",
