@@ -4,7 +4,7 @@ export const keyTakeawayQuoteProfile: TemplateProfile<'video', 'key-takeaway-quo
   id: 'key-takeaway-quote',
   medium: 'video',
   purposeVi: 'Người học mang theo một câu đáng nhớ, biết ai nói, nói trong bối cảnh nào và rút ra điều gì.',
-  rules: {enterFrames: 170, holdFrames: 75, exitFrames: 0, reducedMotion: 'final-frame'},
+  rules: {enterFrames: 148, holdFrames: 75, exitFrames: 0, reducedMotion: 'final-frame'},
   fields: {
     quote: 'Câu cần nhớ, không kèm dấu ngoặc kép. Đặt cụm từ quan trọng trong ==…==.',
     author: 'Người nói câu đó.',

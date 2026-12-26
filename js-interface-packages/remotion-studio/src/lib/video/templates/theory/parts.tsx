@@ -88,3 +88,9 @@ export const NumberDot: React.FC<{scene: TemplateScene; value: React.ReactNode; 
 
 export const hairline = (scene: TemplateScene) =>
   `${Math.max(1, scene.theme.stroke.axis)}px solid ${scene.theme.colors.border}`;
+
+/** Khổ vuông và dọc ít chỗ hơn khổ ngang: cảnh nhiều nội dung dùng cỡ chữ thân bài. */
+export const isTight = (scene: TemplateScene, isDense: boolean) => isDense && !scene.stage.isLandscape;
+
+/** Khổ gần vuông vẫn đủ bề ngang cho hai cột. */
+export const isSquarish = ({stage}: TemplateScene) => !stage.isLandscape && stage.height / stage.width < 1.3;

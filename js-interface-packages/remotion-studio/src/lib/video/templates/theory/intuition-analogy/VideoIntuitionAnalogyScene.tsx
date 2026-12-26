@@ -1,7 +1,7 @@
 import React from 'react';
 import type {TemplateProps} from '@webdocs/domain-visuals/contracts';
 import {defineVideoTemplate, TemplateText, type TemplateBodyProps} from '../../shared';
-import {enter, hairline, ItemText, SectionLabel, toItem} from '../parts';
+import {enter, hairline, isSquarish, isTight, ItemText, SectionLabel, toItem} from '../parts';
 import {intuitionAnalogyProfile} from './profile';
 
 export type VideoIntuitionAnalogySceneProps = TemplateProps<'video', 'intuition-analogy'>;
@@ -14,8 +14,10 @@ const Body: React.FC<TemplateBodyProps<'intuition-analogy'>> = ({data, scene, st
   const {theme, stage, type, space, progress} = scene;
   const mappings = data.mappings ?? [];
   const isWide = stage.isLandscape;
-  const titleSize = Math.round(type.subtitle * 1.25);
-  const detailSize = mappings.length > 0 ? type.subtitle : Math.round(type.subtitle * 1.3);
+  const tight = isTight(scene, mappings.length > 0);
+  const titleSize = tight ? type.subtitle : Math.round(type.subtitle * 1.25);
+  const detailSize = tight ? type.body : mappings.length > 0 ? type.subtitle : Math.round(type.subtitle * 1.3);
+  const isSideBySide = isWide || isSquarish(scene);
   const side = (label: string, entry: VideoIntuitionAnalogySceneProps['analogy'], start: number, accent: boolean) => (
     <div
       style={{
@@ -36,11 +38,11 @@ const Body: React.FC<TemplateBodyProps<'intuition-analogy'>> = ({data, scene, st
   // Khổ dọc: mỗi cặp xếp hai tầng để chữ không bị ép vào cột hẹp.
   const isPairStacked = stage.height / stage.width > 1.5;
   return (
-    <div style={{display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: space(48)}}>
+    <div style={{display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: space(tight ? 24 : 48)}}>
       <div
         style={{
           display: 'grid',
-          gridTemplateColumns: isWide ? (data.visual ? '1fr 1fr 0.8fr' : '1fr 1fr') : 'minmax(0, 1fr)',
+          gridTemplateColumns: isSideBySide ? (data.visual && isWide ? '1fr 1fr 0.8fr' : '1fr 1fr') : 'minmax(0, 1fr)',
           gap: space(isWide ? 48 : 32),
         }}
       >
@@ -49,7 +51,7 @@ const Body: React.FC<TemplateBodyProps<'intuition-analogy'>> = ({data, scene, st
         {data.visual ? <div style={{alignSelf: 'center', ...enter(scene, ANALOGY_START, 20)}}>{data.visual}</div> : null}
       </div>
       {mappings.length > 0 ? (
-        <ul style={{margin: 0, padding: 0, listStyle: 'none', borderTop: hairline(scene), fontSize: type.subtitle, opacity: progress(MAPPING_START - 12, 12)}}>
+        <ul style={{margin: 0, padding: 0, listStyle: 'none', borderTop: hairline(scene), fontSize: tight ? type.body : type.subtitle, opacity: progress(MAPPING_START - 12, 12)}}>
           {mappings.map((pair, index) => {
             const start = MAPPING_START + index * stagger;
             return (
@@ -60,7 +62,7 @@ const Body: React.FC<TemplateBodyProps<'intuition-analogy'>> = ({data, scene, st
                   gridTemplateColumns: isPairStacked ? 'max-content minmax(0, 1fr)' : 'minmax(0, 1fr) max-content minmax(0, 1fr)',
                   columnGap: space(24),
                   alignItems: 'baseline',
-                  padding: `${space(12)}px 0`,
+                  padding: `${space(tight ? 8 : 12)}px 0`,
                   borderBottom: hairline(scene),
                   ...enter(scene, start),
                 }}

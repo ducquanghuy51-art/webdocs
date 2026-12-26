@@ -3,7 +3,7 @@ import type {ReasoningEntry, TemplateProps} from '@webdocs/domain-visuals/contra
 import {Latex} from '../../../../primitives/typography/Latex';
 import {VideoCallout} from '../../../../primitives/overlays/VideoCallout';
 import {defineVideoTemplate, TemplateText, type TemplateBodyProps} from '../../shared';
-import {enter, hairline, NumberDot, SectionLabel, toItem} from '../parts';
+import {enter, hairline, isSquarish, isTight, NumberDot, SectionLabel, toItem} from '../parts';
 import {theoremProofProfile} from './profile';
 
 export type VideoTheoremProofSceneProps = TemplateProps<'video', 'theorem-proof'>;
@@ -36,7 +36,8 @@ const Body: React.FC<TemplateBodyProps<'theorem-proof'>> = ({data, scene, stagge
   const isSplit = hasAside && stage.width / stage.height > 1.4;
   const active = data.activeIndex;
   // Ít nội dung thì chữ lớn hơn để khung không trống.
-  const textSize = Math.round(type.subtitle * (!hasAside && data.proofSteps.length < 3 ? 1.3 : 1));
+  const tight = isTight(scene, hasAside && data.proofSteps.length > 2);
+  const textSize = tight ? type.body : Math.round(type.subtitle * (!hasAside && data.proofSteps.length < 3 ? 1.3 : 1));
 
   const statement = (
     <div
@@ -49,14 +50,14 @@ const Body: React.FC<TemplateBodyProps<'theorem-proof'>> = ({data, scene, stagge
       }}
     >
       <SectionLabel scene={scene} color={theme.colors.accent}>Định lý</SectionLabel>
-      <div data-prose="true" style={{fontSize: Math.round(textSize * 1.2), lineHeight: 1.35, textWrap: 'pretty'}}>
+      <div data-prose="true" style={{fontSize: Math.round(textSize * (tight ? 1.1 : 1.2)), lineHeight: 1.35, textWrap: 'pretty'}}>
         <TemplateText>{data.statement}</TemplateText>
       </div>
     </div>
   );
 
   const proof = (
-    <div style={{display: 'grid', gap: space(16), fontSize: textSize}}>
+    <div style={{display: 'grid', gap: space(tight ? 8 : 16), fontSize: textSize}}>
       <div style={{display: 'grid', gap: space(8), ...enter(scene, STEP_START - 12)}}>
         <SectionLabel scene={scene}>{METHOD_LABEL[data.proofMethod ?? 'direct']}</SectionLabel>
         {data.lead ? (
@@ -65,7 +66,7 @@ const Body: React.FC<TemplateBodyProps<'theorem-proof'>> = ({data, scene, stagge
           </div>
         ) : null}
       </div>
-      <ol style={{margin: 0, padding: 0, listStyle: 'none', display: 'grid', gap: space(16)}}>
+      <ol style={{margin: 0, padding: 0, listStyle: 'none', display: 'grid', gap: space(tight ? 8 : 16)}}>
         {data.proofSteps.map((entry, index) => {
           const step = toStep(entry);
           const isActive = active === index || (active === undefined && Boolean(step.emphasis));
@@ -102,7 +103,16 @@ const Body: React.FC<TemplateBodyProps<'theorem-proof'>> = ({data, scene, stagge
   );
 
   const aside = hasAside ? (
-    <div style={{display: 'grid', gap: space(32), alignContent: 'start', fontSize: type.subtitle}}>
+    <div
+      style={{
+        display: 'grid',
+        gridTemplateColumns: isSquarish(scene) && corollaries.length > 0 && data.counterexample ? '1fr 1fr' : 'minmax(0, 1fr)',
+        gap: space(tight ? 16 : 32),
+        alignContent: 'start',
+        alignItems: 'start',
+        fontSize: textSize,
+      }}
+    >
       {data.visual ? <div style={enter(scene, STATEMENT_START, 20)}>{data.visual}</div> : null}
       {corollaries.length > 0 ? (
         <div style={{display: 'grid', gap: space(12), borderTop: hairline(scene), paddingTop: space(16), ...enter(scene, after)}}>
@@ -135,10 +145,10 @@ const Body: React.FC<TemplateBodyProps<'theorem-proof'>> = ({data, scene, stagge
       style={{
         display: 'grid',
         gridTemplateColumns: isSplit ? 'minmax(0, 1.6fr) minmax(0, 1fr)' : 'minmax(0, 1fr)',
-        gap: space(48),
+        gap: space(tight ? 24 : 48),
       }}
     >
-      <div style={{display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: space(32), alignContent: 'start'}}>
+      <div style={{display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: space(tight ? 16 : 32), alignContent: 'start'}}>
         {statement}
         {proof}
       </div>

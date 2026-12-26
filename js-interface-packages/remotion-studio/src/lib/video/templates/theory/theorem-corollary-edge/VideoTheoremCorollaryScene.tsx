@@ -2,7 +2,7 @@ import React from 'react';
 import type {TemplateProps} from '@webdocs/domain-visuals/contracts';
 import {VideoCallout} from '../../../../primitives/overlays/VideoCallout';
 import {defineVideoTemplate, TemplateText, type TemplateBodyProps} from '../../shared';
-import {enter, ItemText, SectionLabel, toItem} from '../parts';
+import {enter, isSquarish, isTight, ItemText, SectionLabel, toItem} from '../parts';
 import {theoremCorollaryProfile} from './profile';
 
 export type VideoTheoremCorollarySceneProps = TemplateProps<'video', 'theorem-corollary-edge'>;
@@ -23,14 +23,16 @@ const Body: React.FC<TemplateBodyProps<'theorem-corollary-edge'>> = ({data, scen
   const {corollaryStart, counterStart} = planBeats(data, stagger);
   const conditions = data.conditions ?? [];
   const count = data.corollaries.length;
-  const columns = !stage.isLandscape ? 1 : Math.min(4, count);
+  const tight = isTight(scene, count > 2 || (isSquarish(scene) && Boolean(data.counterexample)));
+  const columns = stage.isLandscape ? Math.min(4, count) : isSquarish(scene) || tight ? Math.min(2, count) : 1;
+  const textSize = tight ? type.body : type.subtitle;
   const isSparse = count <= 2 && !data.visual;
   const main = (
-    <div style={{fontSize: type.subtitle, display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: space(count > 3 ? 24 : 32), alignContent: 'start'}}>
+    <div style={{fontSize: textSize, display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: space(tight ? 12 : count > 3 ? 24 : 32), alignContent: 'start'}}>
       <div
         data-prose="true"
         style={{
-          fontSize: Math.round(type.title * (data.statement.length > 100 ? 0.82 : isSparse ? 1.25 : 1)),
+          fontSize: tight ? (count > 3 ? type.body : type.subtitle) : Math.round(type.title * (data.statement.length > 100 ? 0.82 : isSparse ? 1.25 : 1)),
           lineHeight: 1.35,
           textWrap: 'balance',
           ...enter(scene, STATEMENT_START, 24),
@@ -55,7 +57,7 @@ const Body: React.FC<TemplateBodyProps<'theorem-corollary-edge'>> = ({data, scen
         style={{
           display: 'grid',
           gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`,
-          gap: `${space(32)}px ${space(48)}px`,
+          gap: `${space(tight ? 16 : 32)}px ${space(tight ? 32 : 48)}px`,
         }}
       >
         {data.corollaries.map((entry, index) => (
@@ -74,8 +76,8 @@ const Body: React.FC<TemplateBodyProps<'theorem-corollary-edge'>> = ({data, scen
             <ItemText
               scene={scene}
               item={toItem(entry)}
-              titleSize={Math.round(type.subtitle * 1.2)}
-              detailSize={Math.round(type.subtitle * (count === 1 ? 1.3 : 1))}
+              titleSize={tight ? textSize : Math.round(type.subtitle * 1.2)}
+              detailSize={Math.round(textSize * (count === 1 ? 1.3 : 1))}
             />
           </div>
         ))}
