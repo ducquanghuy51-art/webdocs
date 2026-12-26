@@ -203,6 +203,10 @@ import {
   APPLIED_CFT_DURATION_FRAMES,
 } from '../examples';
 
+// Số composition ở đây khác số ví dụ trên web (101 và 97 ngày 26/12/2026) vì hai danh sách không trùng nhau:
+// 6 video minh họa gói tính toán (AppliedChemistryCft, ElectromagneticsWave, InorganicComplexGeometry,
+// MechanicsProjectileMotion, OrganicMoleculeBuilder, ThermoCarnotCycle) chỉ đăng ký ở đây;
+// 2 ví dụ FastStatsHypothesisTestVideo, FastStatsJointRVVideo chỉ có trên web.
 export const RemotionRoot: React.FC = () => {
   return (
     <>
