@@ -1,6 +1,7 @@
 export type { CanvasRenderOptions, CanvasRenderSummary, CanvasLike, Canvas2DContextLike, RenderOptions } from '../../types/index.js';
 import { FastGeoError as RenderError } from '../../errors/index.js';
 import { assertSceneIR, assertRenderOptions } from '../../internal/scene-viewport.js';
+import { circleRadiusPx } from '../../internal/scene-viewport.js';
 import { FastGeoError, FASTGEO_ERROR_CODES } from '../../errors/index.js';
 import { toViewportPoint } from '../../ir/index.js';
 import { toInternalViewport } from '../../internal/scene-viewport.js';
@@ -86,7 +87,7 @@ function drawPrimitiveCanvas(
       const [cx, cy] = toViewportPoint(vp, prim.center);
       ctx.beginPath();
       ctx.setLineDash([]);
-      ctx.arc(cx, cy, prim.radiusPx, 0, Math.PI * 2);
+      ctx.arc(cx, cy, circleRadiusPx(vp, prim), 0, Math.PI * 2);
       if (prim.fill && prim.fill !== 'none') {
         ctx.fillStyle = prim.fill;
         ctx.fill();

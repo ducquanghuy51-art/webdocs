@@ -1,3 +1,4 @@
+import type { CirclePrimitive } from '../types/index.js';
 import { FastGeoError } from '../errors/index.js';
 import type { SceneIR, Viewport } from '../types/index.js';
 
@@ -82,4 +83,13 @@ export function assertRenderOptions(value: unknown, medium: 'svg' | 'canvas', op
   if (value.background !== undefined && value.background !== null && typeof value.background !== 'string') return fail();
   if (medium === 'svg' && ((value.title !== undefined && value.title !== null && typeof value.title !== 'string') || (value.description !== undefined && value.description !== null && typeof value.description !== 'string'))) return fail();
   if (medium === 'canvas' && value.clear !== undefined && typeof value.clear !== 'boolean') return fail();
+}
+
+/** Bán kính vẽ ra: `radius` tính theo đơn vị toán, `radiusPx` là cỡ cố định của điểm đánh dấu. */
+export function circleRadiusPx(viewport: Viewport, circle: CirclePrimitive): number {
+  if (circle.radius === undefined) return circle.radiusPx ?? 4;
+  // `fitViewport` giữ tỉ lệ 1:1 nên chỉ cần tỉ lệ theo trục x.
+  const padding = viewport.padding as unknown as number | { left: number; right: number };
+  const sides = typeof padding === 'number' ? 2 * padding : padding.left + padding.right;
+  return Number(((circle.radius * Math.max(1, viewport.width - sides)) / (viewport.bounds.x[1] - viewport.bounds.x[0])).toFixed(3));
 }
