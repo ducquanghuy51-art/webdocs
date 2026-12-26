@@ -6,7 +6,7 @@ import type {
   LineAreaChartProps,
   ProgressBenchmarkBarProps,
   ScatterPlotMatrixProps,
-} from '../../../domains/charts';
+} from './types';
 import { escapeJsxString } from '../escape-jsx';
 import type { PrimitiveRegistryEntry } from '../types';
 

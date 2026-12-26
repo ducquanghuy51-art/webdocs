@@ -7,38 +7,7 @@ import { SlideMorphElement } from '../../../core/motion/SlideMorphElement';
 import { useSlideTheme } from '../../../core/tokens';
 import type { BarChartSeries } from '../../../primitives/shared/charts/types';
 import { computeNiceTicks, formatMetricValue } from '../../../primitives/shared/charts/utils';
-
-export interface BarChartBlockProps {
-  /** Category labels along the primary axis. */
-  categories: string[];
-  /** One or more numeric data series matching `categories.length`. */
-  series: BarChartSeries[];
-  /** Optional chart title. */
-  title?: string;
-  /** Optional subtitle or unit context. */
-  subtitle?: string;
-  /** Optional unit suffix for axis & direct value labels (e.g., `"%"`, `"ms"`). */
-  unit?: string;
-  /** Chart orientation (`'vertical'` columns or `'horizontal'` bars). Defaults to `'vertical'`. */
-  orientation?: 'vertical' | 'horizontal';
-  /** Multi-series layout mode (`'grouped'` or `'stacked'`). Defaults to `'grouped'`. */
-  variant?: 'grouped' | 'stacked';
-  /** Renders direct tabular value labels on bars. Defaults to `true`. */
-  showValues?: boolean;
-  /** Optional 0-based category index to emphasize statically. */
-  highlightCategoryIndex?: number;
-  /** Optional dashed reference baseline line. */
-  baseline?: { value: number; label?: string };
-  /** Connects series/category focus progression to `StepContext`. Defaults to `false`. */
-  stepSync?: boolean;
-  /** Optional explicit 1-based step override. */
-  activeStep?: number;
-  /** Optional Magic Move identifier for `SlideMorphElement`. */
-  morphId?: string;
-  /** Forces full static render for PDF/print export. */
-  printMode?: boolean;
-  className?: string;
-}
+import type { BarChartBlockProps } from '../../../primitives/shared/charts/types';
 
 /**
  * Pure-SVG vertical/horizontal, grouped/stacked bar chart primitive inspired by

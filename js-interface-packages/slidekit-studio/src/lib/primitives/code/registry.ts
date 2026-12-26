@@ -1,5 +1,5 @@
 import type { SlideCodeBlockProps } from './index';
-import type { DiffCodeBlockProps, TerminalBlockProps } from '../../domains/code';
+import type { DiffCodeBlockProps, TerminalBlockProps } from './types';
 import { escapeJsxString } from '../shared/escape-jsx';
 import type { PrimitiveRegistryEntry } from '../shared/types';
 

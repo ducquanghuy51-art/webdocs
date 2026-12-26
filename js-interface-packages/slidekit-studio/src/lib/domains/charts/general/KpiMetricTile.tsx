@@ -10,16 +10,7 @@ import {
   buildMonotoneSplinePath,
   formatMetricValue,
 } from '../../../primitives/shared/charts/utils';
-
-export interface KpiMetricTileProps {
-  /** One to four KPI metric items arranged in a clean single-elevation horizontal strip. */
-  items: KpiMetricItem[];
-  /** Optional Magic Move identifier for `SlideMorphElement`. */
-  morphId?: string;
-  /** Renders numerals immediately without odometer roll for print/PDF export. */
-  printMode?: boolean;
-  className?: string;
-}
+import type { KpiMetricTileProps } from '../../../primitives/shared/charts/types';
 
 function MiniSparkline({
   values,

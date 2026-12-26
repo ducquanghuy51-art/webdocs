@@ -17,7 +17,5 @@
   "js-interface-packages/remotion-studio/src/lib/primitives/effects/backdrops/VideoContourWaveBackdrop.tsx": {"primitives → video":1},
   "js-interface-packages/remotion-studio/src/lib/primitives/effects/backdrops/VideoDotGridBackdrop.tsx": {"primitives → video":1},
   "js-interface-packages/remotion-studio/src/lib/primitives/effects/backdrops/VideoParticleField.tsx": {"primitives → video":1},
-  "js-interface-packages/remotion-studio/src/lib/primitives/overlays/VideoTitleCard.tsx": {"primitives → video":1},
-  "js-interface-packages/slidekit-studio/src/lib/primitives/code/registry.ts": {"primitives → domains":1},
-  "js-interface-packages/slidekit-studio/src/lib/primitives/shared/charts/registry.ts": {"primitives → domains":1}
+  "js-interface-packages/remotion-studio/src/lib/primitives/overlays/VideoTitleCard.tsx": {"primitives → video":1}
 }
