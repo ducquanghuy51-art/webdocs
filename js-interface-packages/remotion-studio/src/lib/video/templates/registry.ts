@@ -8,7 +8,6 @@ import type {
   VideoSceneTemplateBaseProps,
   VideoTemplateRegistryEntry,
 } from './shared/video-template-helpers';
-import { withSample } from './shared/withSample';
 import {
   lessonIntroProfile,
   VideoLessonIntroScene,
@@ -78,119 +77,147 @@ import {
 
 const SCENE_COMPONENT_BY_PURPOSE: Record<
   string,
-  { componentName: string; component: React.FC<VideoSceneTemplateBaseProps> }
+  Pick<VideoTemplateRegistryEntry, 'componentName' | 'component' | 'profile'>
 > = {
   'lesson-intro': {
     componentName: 'VideoLessonIntroScene',
-    component: withSample(VideoLessonIntroScene, lessonIntroProfile),
+    component: VideoLessonIntroScene as React.FC<VideoSceneTemplateBaseProps>,
+    profile: lessonIntroProfile,
   },
   'agenda-roadmap': {
     componentName: 'VideoAgendaRoadmapScene',
-    component: withSample(VideoAgendaRoadmapScene, agendaRoadmapProfile),
+    component: VideoAgendaRoadmapScene as React.FC<VideoSceneTemplateBaseProps>,
+    profile: agendaRoadmapProfile,
   },
   'section-divider': {
     componentName: 'VideoSectionDividerScene',
-    component: withSample(VideoSectionDividerScene, sectionDividerProfile),
+    component: VideoSectionDividerScene as React.FC<VideoSceneTemplateBaseProps>,
+    profile: sectionDividerProfile,
   },
   'narrative-hook': {
     componentName: 'VideoNarrativeHookScene',
-    component: withSample(VideoNarrativeHookScene, narrativeHookProfile),
+    component: VideoNarrativeHookScene as React.FC<VideoSceneTemplateBaseProps>,
+    profile: narrativeHookProfile,
   },
   'concept-definition': {
     componentName: 'VideoConceptDefinitionScene',
-    component: withSample(VideoConceptDefinitionScene, conceptDefinitionProfile),
+    component: VideoConceptDefinitionScene as React.FC<VideoSceneTemplateBaseProps>,
+    profile: conceptDefinitionProfile,
   },
   'intuition-analogy': {
     componentName: 'VideoIntuitionAnalogyScene',
-    component: withSample(VideoIntuitionAnalogyScene, intuitionAnalogyProfile),
+    component: VideoIntuitionAnalogyScene as React.FC<VideoSceneTemplateBaseProps>,
+    profile: intuitionAnalogyProfile,
   },
   'key-takeaway-quote': {
     componentName: 'VideoKeyTakeawayQuoteScene',
-    component: withSample(VideoKeyTakeawayQuoteScene, keyTakeawayQuoteProfile),
+    component: VideoKeyTakeawayQuoteScene as React.FC<VideoSceneTemplateBaseProps>,
+    profile: keyTakeawayQuoteProfile,
   },
   'theorem-proof': {
     componentName: 'VideoTheoremProofScene',
-    component: withSample(VideoTheoremProofScene, theoremProofProfile),
+    component: VideoTheoremProofScene as React.FC<VideoSceneTemplateBaseProps>,
+    profile: theoremProofProfile,
   },
   'theorem-corollary-edge': {
     componentName: 'VideoTheoremCorollaryScene',
-    component: withSample(VideoTheoremCorollaryScene, theoremCorollaryProfile),
+    component: VideoTheoremCorollaryScene as React.FC<VideoSceneTemplateBaseProps>,
+    profile: theoremCorollaryProfile,
   },
   'property-axioms': {
     componentName: 'VideoPropertyAxiomsScene',
-    component: withSample(VideoPropertyAxiomsScene, propertyAxiomsProfile),
+    component: VideoPropertyAxiomsScene as React.FC<VideoSceneTemplateBaseProps>,
+    profile: propertyAxiomsProfile,
   },
   'split-comparison': {
     componentName: 'VideoSplitComparisonScene',
-    component: withSample(VideoSplitComparisonScene, splitComparisonProfile),
+    component: VideoSplitComparisonScene as React.FC<VideoSceneTemplateBaseProps>,
+    profile: splitComparisonProfile,
   },
   'pillar-grid': {
     componentName: 'VideoPillarGridScene',
-    component: withSample(VideoPillarGridScene, pillarGridProfile),
+    component: VideoPillarGridScene as React.FC<VideoSceneTemplateBaseProps>,
+    profile: pillarGridProfile,
   },
   'visual-spotlight': {
     componentName: 'VideoVisualSpotlightScene',
-    component: withSample(VideoVisualSpotlightScene, visualSpotlightProfile),
+    component: VideoVisualSpotlightScene as React.FC<VideoSceneTemplateBaseProps>,
+    profile: visualSpotlightProfile,
   },
   'timeline-evolution': {
     componentName: 'VideoTimelineEvolutionScene',
-    component: withSample(VideoTimelineEvolutionScene, timelineEvolutionProfile),
+    component: VideoTimelineEvolutionScene as React.FC<VideoSceneTemplateBaseProps>,
+    profile: timelineEvolutionProfile,
   },
   'data-story-chart': {
     componentName: 'VideoDataStoryChartScene',
-    component: withSample(VideoDataStoryChartScene, dataStoryChartProfile),
+    component: VideoDataStoryChartScene as React.FC<VideoSceneTemplateBaseProps>,
+    profile: dataStoryChartProfile,
   },
   'process-framework': {
     componentName: 'VideoProcessFrameworkScene',
-    component: withSample(VideoProcessFrameworkScene, processFrameworkProfile),
+    component: VideoProcessFrameworkScene as React.FC<VideoSceneTemplateBaseProps>,
+    profile: processFrameworkProfile,
   },
   'step-derivation': {
     componentName: 'VideoStepDerivationScene',
-    component: withSample(VideoStepDerivationScene, stepDerivationProfile),
+    component: VideoStepDerivationScene as React.FC<VideoSceneTemplateBaseProps>,
+    profile: stepDerivationProfile,
   },
   'code-walkthrough': {
     componentName: 'VideoCodeWalkthroughScene',
-    component: withSample(VideoCodeWalkthroughScene, codeWalkthroughProfile),
+    component: VideoCodeWalkthroughScene as React.FC<VideoSceneTemplateBaseProps>,
+    profile: codeWalkthroughProfile,
   },
   'worked-example': {
     componentName: 'VideoWorkedExampleScene',
-    component: withSample(VideoWorkedExampleScene, workedExampleProfile),
+    component: VideoWorkedExampleScene as React.FC<VideoSceneTemplateBaseProps>,
+    profile: workedExampleProfile,
   },
   'summary-checklist': {
     componentName: 'VideoSummaryChecklistScene',
-    component: withSample(VideoSummaryChecklistScene, summaryChecklistProfile),
+    component: VideoSummaryChecklistScene as React.FC<VideoSceneTemplateBaseProps>,
+    profile: summaryChecklistProfile,
   },
   'closing-qa': {
     componentName: 'VideoClosingQaScene',
-    component: withSample(VideoClosingQaScene, closingQaProfile),
+    component: VideoClosingQaScene as React.FC<VideoSceneTemplateBaseProps>,
+    profile: closingQaProfile,
   },
   'system-architecture': {
     componentName: 'VideoSystemArchitectureScene',
-    component: withSample(VideoSystemArchitectureScene, systemArchitectureProfile),
+    component: VideoSystemArchitectureScene as React.FC<VideoSceneTemplateBaseProps>,
+    profile: systemArchitectureProfile,
   },
   'function-analysis': {
     componentName: 'VideoFunctionAnalysisScene',
-    component: withSample(VideoFunctionAnalysisScene, functionAnalysisProfile),
+    component: VideoFunctionAnalysisScene as React.FC<VideoSceneTemplateBaseProps>,
+    profile: functionAnalysisProfile,
   },
   'physics-force-diagram': {
     componentName: 'VideoPhysicsForceDiagramScene',
-    component: withSample(VideoPhysicsForceDiagramScene, physicsForceDiagramProfile),
+    component: VideoPhysicsForceDiagramScene as React.FC<VideoSceneTemplateBaseProps>,
+    profile: physicsForceDiagramProfile,
   },
   'physics-experiment-lab': {
     componentName: 'VideoPhysicsExperimentLabScene',
-    component: withSample(VideoPhysicsExperimentLabScene, physicsExperimentLabProfile),
+    component: VideoPhysicsExperimentLabScene as React.FC<VideoSceneTemplateBaseProps>,
+    profile: physicsExperimentLabProfile,
   },
   'chemistry-reaction': {
     componentName: 'VideoChemistryReactionScene',
-    component: withSample(VideoChemistryReactionScene, chemistryReactionProfile),
+    component: VideoChemistryReactionScene as React.FC<VideoSceneTemplateBaseProps>,
+    profile: chemistryReactionProfile,
   },
   'chemistry-molecular': {
     componentName: 'VideoChemistryMolecularScene',
-    component: withSample(VideoChemistryMolecularScene, chemistryMolecularProfile),
+    component: VideoChemistryMolecularScene as React.FC<VideoSceneTemplateBaseProps>,
+    profile: chemistryMolecularProfile,
   },
   'algorithm-trace': {
     componentName: 'VideoAlgorithmTraceScene',
-    component: withSample(VideoAlgorithmTraceScene, algorithmTraceProfile),
+    component: VideoAlgorithmTraceScene as React.FC<VideoSceneTemplateBaseProps>,
+    profile: algorithmTraceProfile,
   },
 };
 
@@ -236,6 +263,7 @@ export const VIDEO_TEMPLATE_REGISTRY: ReadonlyArray<VideoTemplateRegistryEntry> 
       archetype: ARCHETYPE_BY_PURPOSE[spec.id] ?? 'asymmetric-split',
       componentName: entry.componentName,
       component: entry.component,
+      profile: entry.profile,
     };
   });
 

@@ -64,7 +64,7 @@ describe('Slot 6 Video Catalog & Symmetry Contracts', () => {
       const html = renderToStaticMarkup(
         <StaticFrameProvider frame={20} fps={30}>
           <VideoThemeProvider theme="chalkboard">
-            <SceneComponent title={spec.labelVi} />
+            <SceneComponent {...entry!.profile.samples.typical} title={spec.labelVi} />
           </VideoThemeProvider>
         </StaticFrameProvider>,
       );
@@ -184,18 +184,18 @@ describe('Slot 6 Video Catalog & Symmetry Contracts', () => {
   });
 
   it('drives deterministic frame progression and progress bar width across Video*Scene templates', () => {
-    const Agenda = getVideoTemplateByPurpose('agenda-roadmap')!.component;
+    const { component: Agenda, profile: agendaProfile } = getVideoTemplateByPurpose('agenda-roadmap')!;
     const html0 = renderToStaticMarkup(
       <StaticFrameProvider frame={0} fps={30} durationInFrames={100}>
         <VideoThemeProvider theme="modern">
-          <Agenda title="Lộ trình" />
+          <Agenda {...agendaProfile.samples.typical} title="Lộ trình" />
         </VideoThemeProvider>
       </StaticFrameProvider>,
     );
     const html50 = renderToStaticMarkup(
       <StaticFrameProvider frame={50} fps={30} durationInFrames={100}>
         <VideoThemeProvider theme="modern">
-          <Agenda title="Lộ trình" />
+          <Agenda {...agendaProfile.samples.typical} title="Lộ trình" />
         </VideoThemeProvider>
       </StaticFrameProvider>,
     );
