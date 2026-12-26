@@ -1,12 +1,4 @@
 {
-  "mdx-book-studio:ConnectorAnnotation": {"lạ label":1,"thiếu title":1,"thiếu tone":1},
-  "mdx-book-studio:CycleRadialDiagram": {"thiếu caption":1,"thiếu title":1},
-  "mdx-book-studio:HierarchyTreeGraph": {"thiếu caption":1,"thiếu title":1},
-  "mdx-book-studio:MatrixQuadrant2x2": {"thiếu caption":1,"thiếu title":1},
-  "mdx-book-studio:ProcessChevronFlow": {"thiếu caption":1,"thiếu orientation":1,"thiếu title":1},
-  "mdx-book-studio:SectionHeader": {"lạ kicker":1,"lạ stepBadge":1,"thiếu align":1,"thiếu badge":1,"thiếu eyebrow":1},
-  "mdx-book-studio:TimelineRail": {"thiếu caption":1,"thiếu orientation":1,"thiếu title":1},
-  "mdx-book-studio:VennOverlapDiagram": {"thiếu caption":1,"thiếu title":1},
   "remotion-studio:AtmosphericVignette": {"component: đang mang tên AtmosphericVignette, chuẩn là VideoAtmosphericVignette":1,"danh mục app: đang mang tên AtmosphericVignette, chuẩn là VideoAtmosphericVignette":1},
   "remotion-studio:AuroraMeshBackdrop": {"component: đang mang tên AuroraMeshBackdrop, chuẩn là VideoAuroraMeshBackdrop":1,"danh mục app: đang mang tên AuroraMeshBackdrop, chuẩn là VideoAuroraMeshBackdrop":1},
   "remotion-studio:BlueprintGridBackdrop": {"component: đang mang tên BlueprintGridBackdrop, chuẩn là VideoBlueprintGridBackdrop":1,"danh mục app: đang mang tên BlueprintGridBackdrop, chuẩn là VideoBlueprintGridBackdrop":1},

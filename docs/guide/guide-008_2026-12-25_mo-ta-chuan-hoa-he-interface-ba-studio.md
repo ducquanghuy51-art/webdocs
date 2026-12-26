@@ -137,11 +137,11 @@ Bản màn hình, chép theo nguồn duy nhất `js-interface-packages/scene-ren
 | Trạng thái trung tính | `#574c40` (7,0) | `#c4c4cc` (9,6) | `#b6c4d6` (7,7) | `#cfd9cf` (7,6) |
 | Thông tin | `#1a578a` (6,3) | `#9dc2ff` (9,2) | `#b0b6f9` (7,0) | `#a3cffd` (6,8) |
 | Thành công | `#033f00` (10,2) | `#2fde85` (9,4) | `#50e5aa` (8,5) | `#8fbf4b` (5,1) |
-| Cảnh báo | `#351300` (14,1) | `#fcdd49` (12,3) | `#f5f29f` (11,7) | `#ffe9cc` (9,4) |
+| Cảnh báo | `#874b08` (5,8) | `#fcdd49` (12,3) | `#f5f29f` (11,7) | `#ffe9cc` (9,4) |
 | Nguy hiểm | `#ba006b` (5,3) | `#f76c7f` (5,8) | `#f78485` (5,5) | `#f9a598` (5,7) |
 
 Hai điểm cần lưu ý:
-- Cảnh báo của Editorial đang gần nâu đen. Chủ dự án đã duyệt đổi sang hổ phách đậm, nhưng chưa đổi được: phép kiểm màu đòi cảnh báo cách nhấn chính và nổi bật ít nhất 15 (OKLab × 100), và trên nền sáng không màu hổ phách nào đạt cả điều đó lẫn tương phản 4,5.
+- Cảnh báo của Editorial là hổ phách đậm `#874b08` (chủ dự án duyệt 25/12/2026). Màu này cách nhấn chính 8,0 và nổi bật 7,1 (OKLab × 100), dưới ngưỡng 15: phép kiểm màu ghi riêng hai cặp này là ngoại lệ, vì cảnh báo luôn kèm biểu tượng tam giác và nhãn chữ.
 - Modern và Blueprint có **cùng màu nhấn**, nên ô chọn theme trông giống hệt nhau. Ô chọn phải thể hiện cả nền lẫn màu nhấn.
 
 **Mỗi theme có hai bản:** *bản màn hình* (bảng trên) và *bản giấy* (nền sáng, để in và đọc lâu). Bản giấy của Modern, Blueprint và Chalkboard phải giữ cùng tông nhấn, phông và kiểu nét, để vẫn nhận ra là theme đó. Cả hai bản nằm trong nguồn duy nhất.
