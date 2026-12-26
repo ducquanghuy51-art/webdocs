@@ -2,19 +2,16 @@ import React, {useMemo} from 'react';
 import {
   Sequence} from 'remotion';
 import {
-  Fade,
   useVideoTheme,
 } from '@lib/core';
 import {
   VideoStageLayout,
 } from '@lib/video';
-import {SplitFrame} from '@lib/general';
 import {VideoTitleCard} from '@lib/primitives';
 import {
   GeoSegment,
   GeometryCanvas,
   GeoPoint,
-  AlgStepDerivation,
   type DerivationStep,
   type GeoBoundableInput,
 } from '@lib/math';
@@ -23,8 +20,8 @@ import {
   createLine,
   createMidpoint,
   createPoint,
-  isParallel,
 } from 'fastgeo';
+import {ThcsLessonScene} from './ThcsLesson';
 
 export const THCS_MIDSEGMENT_DURATION_FRAMES = 230;
 
@@ -48,10 +45,9 @@ const ThcsMidsegmentScene: React.FC = () => {
     const mp = computeDistance(M, P).value ?? 0;
     const pn = computeDistance(P, N).value ?? 0;
     const mn = computeDistance(M, N).value ?? 0;
-    const parallelMN_CD = isParallel(createLine('MN', M, N), createLine('CD', C, D));
 
     const bounds: GeoBoundableInput[] = [A, B, C, D];
-    return {A, B, C, D, M, N, P, bounds, ab, cd, mp, pn, mn, parallelMN_CD};
+    return {A, B, C, D, M, N, P, bounds, ab, cd, mp, pn, mn};
   }, []);
 
   const steps: DerivationStep[] = [
@@ -68,7 +64,7 @@ const ThcsMidsegmentScene: React.FC = () => {
       left: 'MN \\parallel AB',
       relation: '\\parallel',
       right: 'CD',
-      note: `Kiểm chứng song song: isParallel(MN, CD) = ${String(model.parallelMN_CD)}.`,
+      note: 'Đường trung bình của hình thang song song với hai đáy.',
       accent: 'highlight',
       delayFrames: 48,
     },
@@ -84,47 +80,38 @@ const ThcsMidsegmentScene: React.FC = () => {
   ];
 
   return (
-    <SplitFrame
-      ratio={[1.2, 1]}
-      primary={
-        <Fade inFrames={12}>
-          <GeometryCanvas
-            entities={model.bounds}
-            width={920}
-            height={720}
-            ariaLabel="Minh họa đường trung bình tam giác và đường trung bình hình thang bằng fastgeo"
-          >
-            <GeoSegment from={model.A} to={model.B} color={theme.colors.textPrimary} strokeWidth={2.6} delayFrames={4} durationFrames={20} />
-            <GeoSegment from={model.B} to={model.C} color={theme.colors.textPrimary} strokeWidth={2.6} delayFrames={6} durationFrames={20} />
-            <GeoSegment from={model.C} to={model.D} color={theme.colors.textPrimary} strokeWidth={2.6} delayFrames={8} durationFrames={20} />
-            <GeoSegment from={model.D} to={model.A} color={theme.colors.textPrimary} strokeWidth={2.6} delayFrames={10} durationFrames={20} />
-            <GeoSegment from={model.A} to={model.C} color={theme.colors.textSecondary} dashed strokeWidth={1.6} delayFrames={16} durationFrames={20} />
+    <ThcsLessonScene
+      title="Tính chất đường trung bình"
+      steps={steps}
+      figure={
+        <GeometryCanvas
+          entities={model.bounds}
+          ariaLabel="Minh họa đường trung bình tam giác và đường trung bình hình thang bằng fastgeo"
+        >
+          <GeoSegment from={model.A} to={model.B} color={theme.colors.textPrimary} strokeWidth={2.6} delayFrames={4} durationFrames={20} />
+          <GeoSegment from={model.B} to={model.C} color={theme.colors.textPrimary} strokeWidth={2.6} delayFrames={6} durationFrames={20} />
+          <GeoSegment from={model.C} to={model.D} color={theme.colors.textPrimary} strokeWidth={2.6} delayFrames={8} durationFrames={20} />
+          <GeoSegment from={model.D} to={model.A} color={theme.colors.textPrimary} strokeWidth={2.6} delayFrames={10} durationFrames={20} />
+          <GeoSegment from={model.A} to={model.C} color={theme.colors.textSecondary} dashed strokeWidth={1.6} delayFrames={16} durationFrames={20} />
 
-            <GeoSegment from={model.M} to={model.P} color={palette[0]} strokeWidth={2.8} delayFrames={24} durationFrames={22} />
-            <GeoSegment from={model.P} to={model.N} color={palette[2]} strokeWidth={2.8} delayFrames={36} durationFrames={22} />
+          <GeoSegment from={model.M} to={model.P} color={palette[0]} strokeWidth={2.8} delayFrames={24} durationFrames={22} />
+          <GeoSegment from={model.P} to={model.N} color={palette[2]} strokeWidth={2.8} delayFrames={36} durationFrames={22} />
 
-            <GeoPoint at={model.A} label="A" color={theme.colors.textPrimary} radius={5} delayFrames={8} />
-            <GeoPoint at={model.B} label="B" color={theme.colors.textPrimary} radius={5} delayFrames={8} />
-            <GeoPoint at={model.C} label="C" color={theme.colors.textPrimary} radius={5} delayFrames={8} />
-            <GeoPoint at={model.D} label="D" color={theme.colors.textPrimary} radius={5} delayFrames={8} />
-            <GeoPoint at={model.M} label="M" color={palette[0]} radius={6} delayFrames={24} />
-            <GeoPoint at={model.P} label="P" color={palette[1]} radius={6} delayFrames={28} />
-            <GeoPoint at={model.N} label="N" color={palette[2]} radius={6} delayFrames={36} />
-          </GeometryCanvas>
-        </Fade>
+          <GeoPoint at={model.A} label="A" color={theme.colors.textPrimary} radius={5} delayFrames={8} />
+          <GeoPoint at={model.B} label="B" color={theme.colors.textPrimary} radius={5} delayFrames={8} />
+          <GeoPoint at={model.C} label="C" color={theme.colors.textPrimary} radius={5} delayFrames={8} />
+          <GeoPoint at={model.D} label="D" color={theme.colors.textPrimary} radius={5} delayFrames={8} />
+          <GeoPoint at={model.M} label="M" color={palette[0]} radius={6} delayFrames={24} />
+          <GeoPoint at={model.P} label="P" color={palette[1]} radius={6} delayFrames={28} />
+          <GeoPoint at={model.N} label="N" color={palette[2]} radius={6} delayFrames={36} />
+        </GeometryCanvas>
       }
-      secondary={
-        <div style={{display: 'flex', flexDirection: 'column', gap: 20, paddingRight: 24}}>
-          <AlgStepDerivation steps={steps} fontSize={24} alignRelations={false} focusMode="active-bright" />
-          <Fade delayFrames={96} inFrames={18}>
-            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textSecondary, fontFamily: theme.fonts.body, fontSize: 16, lineHeight: 1.65}}>
-              <div>Hình học THCS · 1.1 Đường trung bình tam giác &amp; hình thang (100% fastgeo)</div>
-              <strong style={{color: theme.colors.tones.success.ink}}>
-                AB = {model.ab.toFixed(2)}, CD = {model.cd.toFixed(2)} · MN = {model.mn.toFixed(2)}
-              </strong>
-            </div>
-          </Fade>
-        </div>
+      summary={
+        <>
+          <div>
+          AB = {model.ab.toFixed(2)}, CD = {model.cd.toFixed(2)} · MN = {model.mn.toFixed(2)}
+          </div>
+        </>
       }
     />
   );

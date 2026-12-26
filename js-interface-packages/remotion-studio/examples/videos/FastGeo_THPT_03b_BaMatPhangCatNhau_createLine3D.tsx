@@ -2,20 +2,17 @@ import React, {useMemo} from 'react';
 import {
   Sequence} from 'remotion';
 import {
-  Fade,
   useVideoTheme,
 } from '@lib/core';
 import {
   VideoStageLayout,
 } from '@lib/video';
-import {SplitFrame} from '@lib/general';
 import {VideoTitleCard} from '@lib/primitives';
+import {THPT_FIGURE, ThptLessonFrame, type ThptStep} from './ThptLessonFrame';
 import {
   GeoSegment,
   GeometryCanvas,
   GeoPoint,
-  AlgStepDerivation,
-  type DerivationStep,
   type GeoBoundableInput,
 } from '@lib/math';
 import {createPoint, createLine3D, computeDistance, type PointEntity} from 'fastgeo';
@@ -55,35 +52,28 @@ const ThptThreePlanesScene: React.FC = () => {
     return {pA, pB, pC, pS, bounds, distS};
   }, []);
 
-  const steps: DerivationStep[] = [
+  const steps: ThptStep[] = [
     {
-      id: 'three-planes',
-      left: '(P)\\cap(Q)=a,\\; (Q)\\cap(R)=b,\\; (R)\\cap(P)=c',
-      relation: '',
-      right: '',
-      note: 'Ba mặt phẳng phân biệt đôi một cắt nhau theo ba giao tuyến a, b, c.',
+      latex: '\\begin{gathered} (P)\\cap(Q)=a,\\; (Q)\\cap(R)=b, \\\\ (R)\\cap(P)=c \\end{gathered}',
+      note: 'Ba mặt phẳng đôi một cắt nhau theo ba giao tuyến phân biệt.',
       delayFrames: 8,
     },
     {
-      id: 'concurrent-or-parallel',
-      left: 'a, b, c',
-      relation: '\\Rightarrow',
-      right: '\\text{đồng quy hoặc đôi một song song}',
-      note: 'Trên hình chóp S.ABC, ba giao tuyến SA, SB, SC đồng quy tại đỉnh S.',
-      accent: 'result',
+      latex: '\\begin{gathered} a, b, c \\text{ đồng quy} \\\\ \\text{hoặc đôi một song song} \\end{gathered}',
+      note: 'Trên hình chóp S.ABC, ba giao tuyến SA, SB, SC đồng quy tại S.',
       delayFrames: 64,
     },
   ];
 
   return (
-    <SplitFrame
-      ratio={[1.2, 1]}
-      primary={
-        <Fade inFrames={12}>
+    <ThptLessonFrame
+      category="Đường thẳng và mặt phẳng trong không gian"
+      title="Ba giao tuyến"
+      steps={steps}
+      figure={
           <GeometryCanvas
             entities={model.bounds}
-            width={920}
-            height={720}
+            {...THPT_FIGURE}
             ariaLabel="Minh họa định lý ba mặt phẳng đôi một cắt nhau"
           >
             <GeoSegment from={model.pA} to={model.pC} color={theme.colors.textSecondary} dashed strokeWidth={1.8} delayFrames={6} durationFrames={20} />
@@ -94,25 +84,11 @@ const ThptThreePlanesScene: React.FC = () => {
             <GeoSegment from={model.pS} to={model.pB} color={palette[1]} strokeWidth={2.8} delayFrames={24} durationFrames={22} />
             <GeoSegment from={model.pS} to={model.pC} color={palette[2]} strokeWidth={2.8} delayFrames={28} durationFrames={22} />
 
-            <GeoPoint at={model.pS} label="S" color={theme.colors.tones.warning.ink} radius={7} delayFrames={24} />
-            <GeoPoint at={model.pA} label="A" color={palette[0]} radius={5} delayFrames={10} />
-            <GeoPoint at={model.pB} label="B" color={palette[1]} radius={5} delayFrames={12} />
-            <GeoPoint at={model.pC} label="C" color={palette[2]} radius={5} delayFrames={14} />
+            <GeoPoint at={model.pS} label="S" labelAngleDeg={90} color={theme.colors.tones.warning.ink} radius={7} delayFrames={24} />
+            <GeoPoint at={model.pA} label="A" labelAngleDeg={170} color={palette[0]} radius={5} delayFrames={10} />
+            <GeoPoint at={model.pB} label="B" labelAngleDeg={240} color={palette[1]} radius={5} delayFrames={12} />
+            <GeoPoint at={model.pC} label="C" labelAngleDeg={-20} color={palette[2]} radius={5} delayFrames={14} />
           </GeometryCanvas>
-        </Fade>
-      }
-      secondary={
-        <div style={{display: 'flex', flexDirection: 'column', gap: 20, paddingRight: 24}}>
-          <AlgStepDerivation steps={steps} fontSize={22} alignRelations={false} focusMode="active-bright" />
-          <Fade delayFrames={76} inFrames={18}>
-            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textSecondary, fontFamily: theme.fonts.body, fontSize: 16, lineHeight: 1.65}}>
-              <div>Hình học THPT · 2.3 Định lý ba mặt phẳng đôi một cắt nhau (3D fastgeo)</div>
-              <strong style={{color: theme.colors.tones.success.ink}}>
-                SA, SB, SC đồng quy tại S (d(S, SA) = {model.distS.toFixed(2)})
-              </strong>
-            </div>
-          </Fade>
-        </div>
       }
     />
   );

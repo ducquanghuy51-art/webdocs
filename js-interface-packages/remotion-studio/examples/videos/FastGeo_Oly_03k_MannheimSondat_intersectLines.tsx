@@ -8,7 +8,6 @@ import {
 import {
   VideoStageLayout,
 } from '@lib/video';
-import {SplitFrame} from '@lib/general';
 import {VideoTitleCard} from '@lib/primitives';
 import {
   GeoAngle,
@@ -17,7 +16,6 @@ import {
   GeoSegment,
   GeometryCanvas,
   GeoPoint,
-  AlgStepDerivation,
   type DerivationStep,
   type GeoBoundableInput,
 } from '@lib/math';
@@ -31,6 +29,7 @@ import {
   isPerpendicular,
   projectPointOnLine,
 } from 'fastgeo';
+import {ProofScene, yesNo} from './shared/ProofScene';
 
 export const OLY_MANNHEIM_SONDAT_DURATION_FRAMES = 240;
 
@@ -39,7 +38,7 @@ const OlyMannheimSondatScene: React.FC = () => {
   const palette = theme.colors.series;
 
   const model = useMemo(() => {
-    const A = createPoint('A', -0.9, 2.3);
+    const A = createPoint('A', 1.3, 2.2);
     const B = createPoint('B', -2.4, -1.2);
     const C = createPoint('C', 2.4, -1.0);
     const triABC = createTriangle('ABC', A, B, C);
@@ -96,7 +95,7 @@ const OlyMannheimSondatScene: React.FC = () => {
       left: '\\triangle ABC \\stackrel{H}{\\sim} \\triangle H_aH_bH_c',
       relation: '',
       right: '',
-      note: `Hai tam giác thấu xạ tại H; X, Y, Z thẳng hàng trên trục thấu xạ Δ: ${String(model.collinearXYZ)}.`,
+      note: `Hai tam giác thấu xạ tại H; X, Y, Z thẳng hàng trên trục thấu xạ Δ: ${yesNo(model.collinearXYZ)}.`,
       delayFrames: 8,
     },
     {
@@ -104,7 +103,7 @@ const OlyMannheimSondatScene: React.FC = () => {
       left: 'OA \\perp H_bH_c,\\; HH_a \\perp BC',
       relation: '',
       right: '',
-      note: `Hai tam giác trực giao với hai tâm trực giao là O và H (OA ⊥ HbHc: ${String(model.perpOA)}).`,
+      note: `Hai tam giác trực giao với hai tâm trực giao là O và H (OA ⊥ HbHc: ${yesNo(model.perpOA)}).`,
       accent: 'highlight',
       delayFrames: 50,
     },
@@ -113,16 +112,16 @@ const OlyMannheimSondatScene: React.FC = () => {
       left: 'OH',
       relation: '\\perp',
       right: '\\Delta',
-      note: `Định lý Sondat: đường nối hai tâm trực giao OH vuông góc trục thấu xạ Δ (${String(model.perpSondat)}).`,
+      note: `Định lý Sondat: đường nối hai tâm trực giao OH vuông góc trục thấu xạ Δ (${yesNo(model.perpSondat)}).`,
       accent: 'result',
       delayFrames: 92,
     },
   ];
 
   return (
-    <SplitFrame
-      ratio={[1.2, 1]}
-      primary={
+    <ProofScene
+      title={'Hình học Olympiad · Định lý Sondat & Mannheim'}
+      figure={
         <Fade inFrames={12}>
           <GeometryCanvas
             entities={model.bounds}
@@ -156,18 +155,13 @@ const OlyMannheimSondatScene: React.FC = () => {
           </GeometryCanvas>
         </Fade>
       }
-      secondary={
-        <div style={{display: 'flex', flexDirection: 'column', gap: 20, paddingRight: 24}}>
-          <AlgStepDerivation steps={steps} fontSize={21} alignRelations={false} focusMode="active-bright" />
-          <Fade delayFrames={104} inFrames={18}>
-            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textSecondary, fontFamily: theme.fonts.body, fontSize: 16, lineHeight: 1.65}}>
-              <div>Hình học Olympiad · 4.3 Định lý Sondat &amp; Mannheim (100% fastgeo)</div>
-              <strong style={{color: theme.colors.tones.success.ink}}>
-                X, Y, Z ∈ Δ ({String(model.collinearXYZ)}) · OH ⊥ Δ ({String(model.perpSondat)})
-              </strong>
-            </div>
-          </Fade>
-        </div>
+      steps={steps}
+      verdict={
+        <>
+          <div>
+                X, Y, Z ∈ Δ ({yesNo(model.collinearXYZ)}) · OH ⊥ Δ ({yesNo(model.perpSondat)})
+              </div>
+        </>
       }
     />
   );

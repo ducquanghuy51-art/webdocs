@@ -10,14 +10,12 @@ import {
 import {
   VideoStageLayout,
 } from '@lib/video';
-import {SplitFrame} from '@lib/general';
 import {VideoTitleCard} from '@lib/primitives';
 import {
   GeoCircle,
   GeoSegment,
   GeometryCanvas,
   GeoPoint,
-  AlgStepDerivation,
   type DerivationStep,
   type GeoBoundableInput,
 } from '@lib/math';
@@ -29,6 +27,7 @@ import {
   intersectLines,
   rotate,
 } from 'fastgeo';
+import {ProofScene} from './shared/ProofScene';
 
 export const HSG_HARUKI_DURATION_FRAMES = 230;
 
@@ -55,77 +54,72 @@ const HsgHarukiScene: React.FC = () => {
     const ptAt = (id: string, deg: number) =>
       rotate(createPoint(`${id}0`, R, 0), (deg * Math.PI) / 180, O);
 
-    // 2 dây cố định AB, CD cắt tại P; dây EF di động cắt AB tại X, CD tại Y (tức 3 dây tạo tam giác)
-    // Dạng chuẩn Haruki: 3 dây AB, CD, EF đôi một cắt nhau trên (O): E trên cung nhỏ AC, F trên cung BD...
-    const A = ptAt('A', 155);
-    const B = ptAt('B', -15);
-    const C = ptAt('C', 35);
-    const D = ptAt('D', -135);
-    const E = ptAt('E', 100 + shiftDeg);
-    const F = ptAt('F', -75 + shiftDeg);
+    // Hai dây AB, CD cố định và không cắt nhau; P chạy trên cung AB không chứa C, D.
+    // PD, PC cắt AB tại E, F: AE·BF/EF không đổi khi P di động.
+    const A = ptAt('A', 205);
+    const B = ptAt('B', 335);
+    const C = ptAt('C', 50);
+    const D = ptAt('D', 130);
+    const P = ptAt('P', 270 + shiftDeg);
 
     const lAB = createLine('AB', A, B);
-    const lCD = createLine('CD', C, D);
-    const lEF = createLine('EF', E, F);
-    const P = intersectLines('P', lAB, lEF);
-    const Q = intersectLines('Q', lCD, lEF);
+    const E = intersectLines('E', lAB, createLine('PD', P, D));
+    const F = intersectLines('F', lAB, createLine('PC', P, C));
 
-    // Trên dây EF: độ dài x = EP, z = PQ, y = QF -> xy/z không đổi khi E,F di động sao cho dây khác cố định!
-    const x = computeDistance(E, P).value ?? 0;
-    const z = computeDistance(P, Q).value ?? 1;
-    const y = computeDistance(Q, F).value ?? 0;
+    const ae = computeDistance(A, E).value ?? 0;
+    const bf = computeDistance(B, F).value ?? 0;
+    const ef = computeDistance(E, F).value ?? 1;
 
-    return {O, A, B, C, D, E, F, P, Q, circle, x, y, z, val: (x * y) / z};
+    return {O, A, B, C, D, E, F, P, circle, ae, bf, ef, val: (ae * bf) / ef};
   }, [shiftDeg]);
 
   const steps: DerivationStep[] = [
     {
       id: 'haruki',
-      left: '\\frac{EP \\cdot QF}{PQ}',
+      left: '\\frac{AE \\cdot BF}{EF}',
       relation: '=',
       right: '\\text{hằng số}',
-      note: 'Bổ đề Haruki cho ba dây cung cắt nhau trên đường tròn.',
+      note: 'AB, CD là hai dây cố định; PD, PC cắt AB tại E, F.',
       accent: 'highlight',
       delayFrames: 8,
     },
     {
       id: 'measure',
-      left: `x=${model.x.toFixed(2)},\\; y=${model.y.toFixed(2)},\\; z=${model.z.toFixed(2)}`,
+      left: `AE=${model.ae.toFixed(2)},\\; BF=${model.bf.toFixed(2)},\\; EF=${model.ef.toFixed(2)}`,
       relation: '\\Rightarrow',
-      right: `\\frac{xy}{z} = ${model.val.toFixed(3)}`,
-      note: 'Đo trực tiếp bằng computeDistance của fastgeo.',
+      right: `\\frac{AE\\cdot BF}{EF} = ${model.val.toFixed(3)}`,
+      note: 'P di chuyển, ba độ dài đổi nhưng tỉ số giữ nguyên.',
       accent: 'result',
       delayFrames: 64,
     },
   ];
 
   return (
-    <SplitFrame
-      ratio={[1.2, 1]}
-      primary={
+    <ProofScene
+      title={'Hình học HSG · Bổ đề Haruki'}
+      figure={
         <Fade inFrames={12}>
-          <GeometryCanvas entities={unionBounds} width={920} height={720} ariaLabel="Minh họa bổ đề Haruki bằng fastgeo">
+          <GeometryCanvas entities={unionBounds} width={760} height={640} ariaLabel="Minh họa bổ đề Haruki">
             <GeoCircle circle={model.circle} stroke={theme.colors.textPrimary} strokeWidth={2.4} delayFrames={4} durationFrames={22} label="(O)" />
             <GeoSegment from={model.A} to={model.B} color={palette[0]} strokeWidth={2.4} delayFrames={10} durationFrames={20} />
             <GeoSegment from={model.C} to={model.D} color={palette[2]} strokeWidth={2.4} delayFrames={14} durationFrames={20} />
-            <GeoSegment from={model.E} to={model.F} color={palette[1]} strokeWidth={2.8} delayFrames={22} durationFrames={20} />
-            <GeoPoint at={model.E} label="E" color={palette[1]} radius={5} delayFrames={22} />
-            <GeoPoint at={model.F} label="F" color={palette[1]} radius={5} delayFrames={24} />
-            <GeoPoint at={model.P} label="P" color={theme.colors.tones.warning.ink} radius={6} delayFrames={28} />
-            <GeoPoint at={model.Q} label="Q" color={theme.colors.tones.warning.ink} radius={6} delayFrames={30} />
+            <GeoSegment from={model.P} to={model.D} color={palette[1]} strokeWidth={2.4} delayFrames={22} durationFrames={20} />
+            <GeoSegment from={model.P} to={model.C} color={palette[1]} strokeWidth={2.4} delayFrames={24} durationFrames={20} />
+            <GeoPoint at={model.A} label="A" labelAngleDeg={200} color={palette[0]} radius={6} delayFrames={10} />
+            <GeoPoint at={model.B} label="B" labelAngleDeg={-20} color={palette[0]} radius={6} delayFrames={10} />
+            <GeoPoint at={model.C} label="C" labelAngleDeg={45} color={palette[2]} radius={6} delayFrames={14} />
+            <GeoPoint at={model.D} label="D" labelAngleDeg={135} color={palette[2]} radius={6} delayFrames={14} />
+            <GeoPoint at={model.P} label="P" labelAngleDeg={270} color={theme.colors.tones.warning.ink} radius={6} delayFrames={22} />
+            <GeoPoint at={model.E} label="E" labelAngleDeg={135} color={palette[1]} radius={6} delayFrames={28} />
+            <GeoPoint at={model.F} label="F" labelAngleDeg={45} color={palette[1]} radius={6} delayFrames={30} />
           </GeometryCanvas>
         </Fade>
       }
-      secondary={
-        <div style={{display: 'flex', flexDirection: 'column', gap: 20, paddingRight: 24}}>
-          <AlgStepDerivation steps={steps} fontSize={23} alignRelations={false} focusMode="active-bright" />
-          <Fade delayFrames={76} inFrames={18}>
-            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textSecondary, fontFamily: theme.fonts.body, fontSize: 16, lineHeight: 1.65}}>
-              <div>Hình học HSG · 3.2 Bổ đề Haruki (100% fastgeo)</div>
-              <strong style={{color: theme.colors.tones.success.ink}}>xy / z = {model.val.toFixed(4)}</strong>
-            </div>
-          </Fade>
-        </div>
+      steps={steps}
+      verdict={
+        <>
+          <div>AE·BF / EF = {model.val.toFixed(4)}</div>
+        </>
       }
     />
   );
@@ -134,7 +128,7 @@ const HsgHarukiScene: React.FC = () => {
 export const HsgHaruki: React.FC = () => (
   <VideoStageLayout>
     <Sequence from={0} durationInFrames={50}>
-      <VideoTitleCard title="Bổ đề Haruki" subtitle="Tỉ số xy / z của ba dây cung cắt nhau" fadeInFrames={15} outFrames={10} totalFrames={50} />
+      <VideoTitleCard title="Bổ đề Haruki" subtitle="Tỉ số AE·BF / EF không đổi khi P chạy trên cung AB" fadeInFrames={15} outFrames={10} totalFrames={50} />
     </Sequence>
     <Sequence from={50} durationInFrames={HSG_HARUKI_DURATION_FRAMES - 50}>
       <HsgHarukiScene />

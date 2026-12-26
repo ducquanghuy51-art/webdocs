@@ -8,14 +8,12 @@ import {
 import {
   VideoStageLayout,
 } from '@lib/video';
-import {SplitFrame} from '@lib/general';
 import {VideoTitleCard} from '@lib/primitives';
 import {
   GeoCircle,
   GeoSegment,
   GeometryCanvas,
   GeoPoint,
-  AlgStepDerivation,
   type DerivationStep,
   type GeoBoundableInput,
 } from '@lib/math';
@@ -29,6 +27,7 @@ import {
   intersectLines,
   isCollinear,
 } from 'fastgeo';
+import {ProofScene, yesNo} from './shared/ProofScene';
 
 export const OLY_HARMONIC_QUAD_DURATION_FRAMES = 230;
 
@@ -78,18 +77,18 @@ const OlyHarmonicQuadScene: React.FC = () => {
       left: '\\text{Tiếp tuyến tại }A, C\\text{ và }BD',
       relation: '\\text{đồng quy tại }',
       right: 'P',
-      note: `Kiểm chứng: P, B, D thẳng hàng = ${String(model.concurrentCheck)}.`,
+      note: `Kiểm chứng: P, B, D thẳng hàng = ${yesNo(model.concurrentCheck)}.`,
       accent: 'result',
       delayFrames: 64,
     },
   ];
 
   return (
-    <SplitFrame
-      ratio={[1.2, 1]}
-      primary={
+    <ProofScene
+      title={'Hình học Olympiad · Tứ giác điều hòa'}
+      figure={
         <Fade inFrames={12}>
-          <GeometryCanvas entities={model.bounds} width={920} height={720} ariaLabel="Minh họa tứ giác điều hòa bằng fastgeo">
+          <GeometryCanvas entities={model.bounds} width={760} height={640} ariaLabel="Minh họa tứ giác điều hòa">
             <GeoCircle circle={model.circle} stroke={theme.colors.textPrimary} strokeWidth={2.4} delayFrames={4} durationFrames={22} label="(O)" />
             <GeoSegment from={model.A} to={model.B} color={palette[0]} strokeWidth={2.4} delayFrames={12} durationFrames={20} />
             <GeoSegment from={model.B} to={model.C} color={palette[0]} strokeWidth={2.4} delayFrames={14} durationFrames={20} />
@@ -107,16 +106,11 @@ const OlyHarmonicQuadScene: React.FC = () => {
           </GeometryCanvas>
         </Fade>
       }
-      secondary={
-        <div style={{display: 'flex', flexDirection: 'column', gap: 20, paddingRight: 24}}>
-          <AlgStepDerivation steps={steps} fontSize={23} alignRelations={false} focusMode="active-bright" />
-          <Fade delayFrames={76} inFrames={18}>
-            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textSecondary, fontFamily: theme.fonts.body, fontSize: 16, lineHeight: 1.65}}>
-              <div>Hình học Olympiad · 4.1 Tứ giác điều hòa (100% fastgeo)</div>
-              <strong style={{color: theme.colors.tones.success.ink}}>AB·CD = {model.abCd.toFixed(4)} = AD·BC ({model.adBc.toFixed(4)})</strong>
-            </div>
-          </Fade>
-        </div>
+      steps={steps}
+      verdict={
+        <>
+          <div>AB·CD = {model.abCd.toFixed(4)} = AD·BC ({model.adBc.toFixed(4)})</div>
+        </>
       }
     />
   );

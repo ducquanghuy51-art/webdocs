@@ -8,14 +8,12 @@ import {
 import {
   VideoStageLayout,
 } from '@lib/video';
-import {SplitFrame} from '@lib/general';
 import {VideoTitleCard} from '@lib/primitives';
 import {
   GeoCircle,
   GeoPolygon,
   GeometryCanvas,
   GeoPoint,
-  AlgStepDerivation,
   type DerivationStep,
   type GeoBoundableInput,
 } from '@lib/math';
@@ -28,6 +26,7 @@ import {
   createTriangleCenter,
   projectPointOnLine,
 } from 'fastgeo';
+import {ProofScene} from './shared/ProofScene';
 
 export const HSG_NINE_POINT_DURATION_FRAMES = 230;
 
@@ -99,38 +98,33 @@ const HsgNinePointCircleScene: React.FC = () => {
   ];
 
   return (
-    <SplitFrame
-      ratio={[1.2, 1]}
-      primary={
+    <ProofScene
+      title={'Hình học HSG · Đường tròn Euler (9 điểm)'}
+      figure={
         <Fade inFrames={12}>
-          <GeometryCanvas entities={model.bounds} width={920} height={720} ariaLabel="Minh họa đường tròn Euler 9 điểm bằng fastgeo">
+          <GeometryCanvas entities={model.bounds} width={760} height={640} ariaLabel="Minh họa đường tròn Euler 9 điểm">
             <GeoCircle circle={model.circum} stroke={theme.colors.textSecondary} dashed strokeWidth={1.6} delayFrames={4} durationFrames={22} label="(O; R)" />
             <GeoPolygon triangle={model.triangle} stroke={theme.colors.textPrimary} strokeWidth={2.5} delayFrames={8} durationFrames={22} />
-            <GeoCircle circle={model.ninePt} stroke={palette[1]} strokeWidth={2.8} delayFrames={24} durationFrames={26} label="(N₉)" />
+            <GeoCircle circle={model.ninePt} stroke={palette[1]} strokeWidth={2.8} delayFrames={24} durationFrames={26} />
 
             <GeoPoint at={model.N9} label="N₉" color={palette[1]} radius={6} delayFrames={26} />
             {[model.Ma, model.Mb, model.Mc].map((p, i) => (
-              <GeoPoint key={p.id} at={p} label={p.id} color={palette[0]} radius={5} delayFrames={30 + i * 4} />
+              <GeoPoint key={p.id} at={p} label={`${p.id[0]}_${p.id[1]}`} labelAngleDeg={(Math.atan2(p.y - model.N9.y, p.x - model.N9.x) * 180) / Math.PI} color={palette[0]} radius={5} delayFrames={30 + i * 4} />
             ))}
             {[model.Ha, model.Hb, model.Hc].map((p, i) => (
-              <GeoPoint key={p.id} at={p} label={p.id} color={palette[2]} radius={5} delayFrames={42 + i * 4} />
+              <GeoPoint key={p.id} at={p} label={`${p.id[0]}_${p.id[1]}`} labelAngleDeg={(Math.atan2(p.y - model.N9.y, p.x - model.N9.x) * 180) / Math.PI} color={palette[2]} radius={5} delayFrames={42 + i * 4} />
             ))}
             {[model.Ea, model.Eb, model.Ec].map((p, i) => (
-              <GeoPoint key={p.id} at={p} label={p.id} color={theme.colors.tones.warning.ink} radius={5} delayFrames={54 + i * 4} />
+              <GeoPoint key={p.id} at={p} label={`${p.id[0]}_${p.id[1]}`} labelAngleDeg={(Math.atan2(p.y - model.N9.y, p.x - model.N9.x) * 180) / Math.PI} color={theme.colors.tones.warning.ink} radius={5} delayFrames={54 + i * 4} />
             ))}
           </GeometryCanvas>
         </Fade>
       }
-      secondary={
-        <div style={{display: 'flex', flexDirection: 'column', gap: 20, paddingRight: 24}}>
-          <AlgStepDerivation steps={steps} fontSize={22} alignRelations={false} focusMode="active-bright" />
-          <Fade delayFrames={76} inFrames={18}>
-            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textSecondary, fontFamily: theme.fonts.body, fontSize: 16, lineHeight: 1.65}}>
-              <div>Hình học HSG · 3.3 Đường tròn Euler (9 điểm) (100% fastgeo)</div>
-              <strong style={{color: theme.colors.tones.success.ink}}>R₉ = {model.ninePt.radius.toFixed(3)} = R/2 ({(model.circum.radius / 2).toFixed(3)})</strong>
-            </div>
-          </Fade>
-        </div>
+      steps={steps}
+      verdict={
+        <>
+          <div>R₉ = {model.ninePt.radius.toFixed(3)} = R/2 ({(model.circum.radius / 2).toFixed(3)})</div>
+        </>
       }
     />
   );

@@ -8,14 +8,12 @@ import {
 import {
   VideoStageLayout,
 } from '@lib/video';
-import {SplitFrame} from '@lib/general';
 import {VideoTitleCard} from '@lib/primitives';
 import {
   GeoPolygon,
   GeoSegment,
   GeometryCanvas,
   GeoPoint,
-  AlgStepDerivation,
   type DerivationStep,
   type GeoBoundableInput,
 } from '@lib/math';
@@ -28,6 +26,7 @@ import {
   intersectLines,
   rotate,
 } from 'fastgeo';
+import {ProofScene} from './shared/ProofScene';
 
 export const OLY_MORLEY_DURATION_FRAMES = 230;
 
@@ -80,18 +79,18 @@ const OlyMorleyScene: React.FC = () => {
       left: '\\triangle PQR',
       relation: '',
       right: '\\text{là tam giác đều}',
-      note: `Đo cạnh bằng fastgeo: PQ = ${model.pq.toFixed(3)}, QR = ${model.qr.toFixed(3)}, RP = ${model.rp.toFixed(3)}.`,
+      note: `Đo cạnh: PQ = ${model.pq.toFixed(3)}, QR = ${model.qr.toFixed(3)}, RP = ${model.rp.toFixed(3)}.`,
       accent: 'result',
       delayFrames: 64,
     },
   ];
 
   return (
-    <SplitFrame
-      ratio={[1.2, 1]}
-      primary={
+    <ProofScene
+      title={'Hình học Olympiad · Định lý Morley'}
+      figure={
         <Fade inFrames={12}>
-          <GeometryCanvas entities={model.bounds} width={920} height={720} ariaLabel="Minh họa định lý Morley bằng fastgeo">
+          <GeometryCanvas entities={model.bounds} width={760} height={640} ariaLabel="Minh họa định lý Morley">
             <GeoPolygon triangle={model.triABC} stroke={theme.colors.textPrimary} strokeWidth={2.6} delayFrames={4} durationFrames={22} />
             <GeoSegment from={model.B} to={model.P} color={theme.colors.textSecondary} dashed strokeWidth={1.4} delayFrames={14} durationFrames={18} />
             <GeoSegment from={model.C} to={model.P} color={theme.colors.textSecondary} dashed strokeWidth={1.4} delayFrames={16} durationFrames={18} />
@@ -107,16 +106,11 @@ const OlyMorleyScene: React.FC = () => {
           </GeometryCanvas>
         </Fade>
       }
-      secondary={
-        <div style={{display: 'flex', flexDirection: 'column', gap: 20, paddingRight: 24}}>
-          <AlgStepDerivation steps={steps} fontSize={23} alignRelations={false} focusMode="active-bright" />
-          <Fade delayFrames={76} inFrames={18}>
-            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textSecondary, fontFamily: theme.fonts.body, fontSize: 16, lineHeight: 1.65}}>
-              <div>Hình học Olympiad · 4.3 Định lý Morley (100% fastgeo)</div>
-              <strong style={{color: theme.colors.tones.success.ink}}>PQ = QR = RP = {model.pq.toFixed(3)}</strong>
-            </div>
-          </Fade>
-        </div>
+      steps={steps}
+      verdict={
+        <>
+          <div>PQ = QR = RP = {model.pq.toFixed(3)}</div>
+        </>
       }
     />
   );

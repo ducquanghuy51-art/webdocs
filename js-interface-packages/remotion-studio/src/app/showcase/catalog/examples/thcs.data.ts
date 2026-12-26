@@ -23,7 +23,7 @@ import {GeometryCanvas, GeoPolygon, GeoSegment, GeoAngle, GeoPoint} from '@lib/m
 const H = projectPointOnLine('H', A, lineBC);
 const M = createMidpoint('M', B, C);
 const N = createMidpoint('N', A, C);
-const D = createAngleBisectorFoot('D', A, B, C);`,
+const D = createAngleBisectorFoot('D', B, A, C);`,
     scenes: [
       {label: '1. Tiêu đề', frame: 25},
       {label: '2. Pythagore & Hệ thức lượng', frame: 100},
@@ -370,7 +370,7 @@ const N = createMidpoint('N', B, C);`,
     supportsMultiAspect: true,
     loadDemo: () => import('../../../../../examples/videos/FastGeo_THCS_01h_DuongPhanGiac_intersectLines').then((m) => m.ThcsAngleBisector),
     usageCode: `import {createAngleBisectorFoot, createPerpendicularLine, intersectLines} from 'fastgeo';
-const D = createAngleBisectorFoot('D', A, B, C);
+const D = createAngleBisectorFoot('D', B, A, C);
 const E = intersectLines('E', createPerpendicularLine('AE', lineAD, A), lineBC);`,
     scenes: [
       {label: '1. Tiêu đề', frame: 20},

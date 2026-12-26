@@ -2,21 +2,18 @@ import React, {useMemo} from 'react';
 import {
   Sequence} from 'remotion';
 import {
-  Fade,
   useVideoTheme,
 } from '@lib/core';
 import {
   VideoStageLayout,
 } from '@lib/video';
-import {SplitFrame} from '@lib/general';
 import {VideoTitleCard} from '@lib/primitives';
+import {THPT_FIGURE, ThptLessonFrame, type ThptStep} from './ThptLessonFrame';
 import {
   GeoPolygon,
   GeoVector,
   GeometryCanvas,
   GeoPoint,
-  AlgStepDerivation,
-  type DerivationStep,
   type GeoBoundableInput,
 } from '@lib/math';
 import {
@@ -53,37 +50,29 @@ const ThptCentroidVectorScene: React.FC = () => {
     return {A, B, C, M, G, triangle, vGA, vGB, vGC, vMG, bounds, sumG, sumMx, sumMy};
   }, []);
 
-  const steps: DerivationStep[] = [
+  const steps: ThptStep[] = [
     {
-      id: 'centroid-zero',
-      left: '\\overrightarrow{GA} + \\overrightarrow{GB} + \\overrightarrow{GC}',
-      relation: '=',
-      right: '\\vec{0}',
-      note: `Kiểm chứng độ dài tổng vector tại G: |Σ| = ${model.sumG.toExponential(1)}.`,
-      accent: 'highlight',
+      latex: '\\overrightarrow{GA} + \\overrightarrow{GB} + \\overrightarrow{GC} = \\vec{0}',
+      note: 'G là trọng tâm tam giác ABC.',
       delayFrames: 8,
     },
     {
-      id: 'any-m',
-      left: '\\overrightarrow{MA} + \\overrightarrow{MB} + \\overrightarrow{MC}',
-      relation: '=',
-      right: '3\\overrightarrow{MG}',
-      note: `Tổng = (${model.sumMx.toFixed(2)}, ${model.sumMy.toFixed(2)}) = 3·(${model.vMG.dx.toFixed(2)}, ${model.vMG.dy.toFixed(2)}).`,
-      accent: 'result',
+      latex: '\\overrightarrow{MA} + \\overrightarrow{MB} + \\overrightarrow{MC} = 3\\overrightarrow{MG}',
+      note: 'Đúng với mọi điểm M trong mặt phẳng.',
       delayFrames: 64,
     },
   ];
 
   return (
-    <SplitFrame
-      ratio={[1.2, 1]}
-      primary={
-        <Fade inFrames={12}>
+    <ThptLessonFrame
+      category="Vectơ trong mặt phẳng"
+      title="Quy tắc trọng tâm"
+      steps={steps}
+      figure={
           <GeometryCanvas
             entities={model.bounds}
-            width={920}
-            height={720}
-            ariaLabel="Minh họa quy tắc trọng tâm vector bằng fastgeo"
+            {...THPT_FIGURE}
+            ariaLabel="Minh họa quy tắc trọng tâm vector"
           >
             <GeoPolygon triangle={model.triangle} stroke={theme.colors.textPrimary} strokeWidth={2.6} delayFrames={4} durationFrames={24} />
             <GeoVector vector={model.vGA} color={palette[0]} strokeWidth={2.5} delayFrames={16} durationFrames={20} label="GA" />
@@ -91,26 +80,12 @@ const ThptCentroidVectorScene: React.FC = () => {
             <GeoVector vector={model.vGC} color={palette[0]} strokeWidth={2.5} delayFrames={24} durationFrames={20} label="GC" />
             <GeoVector vector={model.vMG} color={palette[1]} strokeWidth={2.8} delayFrames={58} durationFrames={22} label="MG" />
 
-            <GeoPoint at={model.A} label="A" color={theme.colors.textPrimary} radius={5} delayFrames={8} />
-            <GeoPoint at={model.B} label="B" color={theme.colors.textPrimary} radius={5} delayFrames={10} />
-            <GeoPoint at={model.C} label="C" color={theme.colors.textPrimary} radius={5} delayFrames={12} />
-            <GeoPoint at={model.G} label="G" color={palette[0]} radius={6} delayFrames={16} />
-            <GeoPoint at={model.M} label="M" color={palette[1]} radius={6} delayFrames={54} />
+            <GeoPoint at={model.A} label="A" labelAngleDeg={90} color={theme.colors.textPrimary} radius={5} delayFrames={8} />
+            <GeoPoint at={model.B} label="B" labelAngleDeg={215} color={theme.colors.textPrimary} radius={5} delayFrames={10} />
+            <GeoPoint at={model.C} label="C" labelAngleDeg={-35} color={theme.colors.textPrimary} radius={5} delayFrames={12} />
+            <GeoPoint at={model.G} label="G" labelAngleDeg={20} color={palette[0]} radius={6} delayFrames={16} />
+            <GeoPoint at={model.M} label="M" labelAngleDeg={135} color={palette[1]} radius={6} delayFrames={54} />
           </GeometryCanvas>
-        </Fade>
-      }
-      secondary={
-        <div style={{display: 'flex', flexDirection: 'column', gap: 20, paddingRight: 24}}>
-          <AlgStepDerivation steps={steps} fontSize={23} alignRelations={false} focusMode="active-bright" />
-          <Fade delayFrames={76} inFrames={18}>
-            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textSecondary, fontFamily: theme.fonts.body, fontSize: 16, lineHeight: 1.65}}>
-              <div>Hình học THPT · 2.2 Quy tắc trọng tâm vector (100% fastgeo)</div>
-              <strong style={{color: theme.colors.tones.success.ink}}>
-                |GA + GB + GC| = {model.sumG.toExponential(1)} · 3MG = ({(3 * model.vMG.dx).toFixed(2)}, {(3 * model.vMG.dy).toFixed(2)})
-              </strong>
-            </div>
-          </Fade>
-        </div>
       }
     />
   );
