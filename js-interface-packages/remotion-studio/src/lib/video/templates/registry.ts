@@ -19,10 +19,15 @@ import {
   conceptDefinitionProfile,
   VideoConceptDefinitionScene,
   VideoIntuitionAnalogyScene,
+  intuitionAnalogyProfile,
   VideoKeyTakeawayQuoteScene,
+  keyTakeawayQuoteProfile,
   VideoTheoremProofScene,
+  theoremProofProfile,
   VideoTheoremCorollaryScene,
+  theoremCorollaryProfile,
   VideoPropertyAxiomsScene,
+  propertyAxiomsProfile,
 } from './theory';
 import {
   VideoSplitComparisonScene,
@@ -34,11 +39,17 @@ import {
 } from './analysis';
 import {
   VideoStepDerivationScene,
+  stepDerivationProfile,
   VideoCodeWalkthroughScene,
+  codeWalkthroughProfile,
   VideoWorkedExampleScene,
+  workedExampleProfile,
   VideoSummaryChecklistScene,
+  summaryChecklistProfile,
   VideoClosingQaScene,
+  closingQaProfile,
   VideoSystemArchitectureScene,
+  systemArchitectureProfile,
 } from './practice';
 import {
   VideoFunctionAnalysisScene,
@@ -75,23 +86,23 @@ const SCENE_COMPONENT_BY_PURPOSE: Record<
   },
   'intuition-analogy': {
     componentName: 'VideoIntuitionAnalogyScene',
-    component: VideoIntuitionAnalogyScene,
+    component: withSample(VideoIntuitionAnalogyScene, intuitionAnalogyProfile),
   },
   'key-takeaway-quote': {
     componentName: 'VideoKeyTakeawayQuoteScene',
-    component: VideoKeyTakeawayQuoteScene,
+    component: withSample(VideoKeyTakeawayQuoteScene, keyTakeawayQuoteProfile),
   },
   'theorem-proof': {
     componentName: 'VideoTheoremProofScene',
-    component: VideoTheoremProofScene,
+    component: withSample(VideoTheoremProofScene, theoremProofProfile),
   },
   'theorem-corollary-edge': {
     componentName: 'VideoTheoremCorollaryScene',
-    component: VideoTheoremCorollaryScene,
+    component: withSample(VideoTheoremCorollaryScene, theoremCorollaryProfile),
   },
   'property-axioms': {
     componentName: 'VideoPropertyAxiomsScene',
-    component: VideoPropertyAxiomsScene,
+    component: withSample(VideoPropertyAxiomsScene, propertyAxiomsProfile),
   },
   'split-comparison': {
     componentName: 'VideoSplitComparisonScene',
@@ -119,27 +130,27 @@ const SCENE_COMPONENT_BY_PURPOSE: Record<
   },
   'step-derivation': {
     componentName: 'VideoStepDerivationScene',
-    component: VideoStepDerivationScene,
+    component: withSample(VideoStepDerivationScene, stepDerivationProfile),
   },
   'code-walkthrough': {
     componentName: 'VideoCodeWalkthroughScene',
-    component: VideoCodeWalkthroughScene,
+    component: withSample(VideoCodeWalkthroughScene, codeWalkthroughProfile),
   },
   'worked-example': {
     componentName: 'VideoWorkedExampleScene',
-    component: VideoWorkedExampleScene,
+    component: withSample(VideoWorkedExampleScene, workedExampleProfile),
   },
   'summary-checklist': {
     componentName: 'VideoSummaryChecklistScene',
-    component: VideoSummaryChecklistScene,
+    component: withSample(VideoSummaryChecklistScene, summaryChecklistProfile),
   },
   'closing-qa': {
     componentName: 'VideoClosingQaScene',
-    component: VideoClosingQaScene,
+    component: withSample(VideoClosingQaScene, closingQaProfile),
   },
   'system-architecture': {
     componentName: 'VideoSystemArchitectureScene',
-    component: VideoSystemArchitectureScene,
+    component: withSample(VideoSystemArchitectureScene, systemArchitectureProfile),
   },
   'function-analysis': {
     componentName: 'VideoFunctionAnalysisScene',

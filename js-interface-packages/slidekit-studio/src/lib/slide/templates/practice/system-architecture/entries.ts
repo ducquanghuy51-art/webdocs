@@ -1,47 +1,15 @@
 import type { SlideRegistryEntry } from '../../../../core/types';
-import {
-  SystemArchitectureEditorial,
-  systemArchitectureEditorialSampleProps,
-  buildSystemArchitectureEditorialMdx,
-  buildSystemArchitectureEditorialJsx,
-  SystemArchitectureKinetic,
-  systemArchitectureKineticSampleProps,
-  buildSystemArchitectureKineticMdx,
-  buildSystemArchitectureKineticJsx,
-  SystemArchitectureBlueprint,
-  systemArchitectureBlueprintSampleProps,
-  buildSystemArchitectureBlueprintMdx,
-  buildSystemArchitectureBlueprintJsx,
-  type SystemArchitectureEditorialProps,
-  type SystemArchitectureKineticProps,
-  type SystemArchitectureBlueprintProps,
-} from './index';
-import {
-  systemArchitectureEditorialEntryMeta,
-  systemArchitectureKineticEntryMeta,
-  systemArchitectureBlueprintEntryMeta,
-} from './meta';
+import { SystemArchitectureBlueprint, SystemArchitectureEditorial, SystemArchitectureKinetic } from './index';
+import { systemArchitectureEntryMetas } from './meta';
+import { buildSlideSystemArchitectureJsx, buildSlideSystemArchitectureMdx } from './profile';
+import { systemArchitectureSamples } from './samples';
 
-export const systemArchitectureEntries: SlideRegistryEntry<any>[] = [
-  {
-    ...systemArchitectureEditorialEntryMeta,
-    component: SystemArchitectureEditorial,
-    defaultProps: systemArchitectureEditorialSampleProps,
-    buildMdxSnippet: buildSystemArchitectureEditorialMdx,
-    buildJsxSnippet: buildSystemArchitectureEditorialJsx,
-  } satisfies SlideRegistryEntry<SystemArchitectureEditorialProps>,
-  {
-    ...systemArchitectureKineticEntryMeta,
-    component: SystemArchitectureKinetic,
-    defaultProps: systemArchitectureKineticSampleProps,
-    buildMdxSnippet: buildSystemArchitectureKineticMdx,
-    buildJsxSnippet: buildSystemArchitectureKineticJsx,
-  } satisfies SlideRegistryEntry<SystemArchitectureKineticProps>,
-  {
-    ...systemArchitectureBlueprintEntryMeta,
-    component: SystemArchitectureBlueprint,
-    defaultProps: systemArchitectureBlueprintSampleProps,
-    buildMdxSnippet: buildSystemArchitectureBlueprintMdx,
-    buildJsxSnippet: buildSystemArchitectureBlueprintJsx,
-  } satisfies SlideRegistryEntry<SystemArchitectureBlueprintProps>,
-];
+export const systemArchitectureEntries: SlideRegistryEntry<any>[] = [SystemArchitectureEditorial, SystemArchitectureKinetic, SystemArchitectureBlueprint].map(
+  (component, index) => ({
+    ...systemArchitectureEntryMetas[index],
+    component,
+    defaultProps: systemArchitectureSamples.typical,
+    buildMdxSnippet: buildSlideSystemArchitectureMdx,
+    buildJsxSnippet: buildSlideSystemArchitectureJsx,
+  }),
+);

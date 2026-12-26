@@ -4,10 +4,15 @@ import {
   conceptDefinitionProfile,
   VideoConceptDefinitionScene,
   VideoIntuitionAnalogyScene,
+  intuitionAnalogyProfile,
   VideoKeyTakeawayQuoteScene,
+  keyTakeawayQuoteProfile,
   VideoTheoremProofScene,
+  theoremProofProfile,
   VideoTheoremCorollaryScene,
+  theoremCorollaryProfile,
   VideoPropertyAxiomsScene,
+  propertyAxiomsProfile,
 } from '../../../../lib/video/templates/theory';
 
 export const VideoConceptDefinitionSceneDemo: React.FC = () => (
@@ -18,30 +23,30 @@ export const VideoConceptDefinitionSceneDemo: React.FC = () => (
 
 export const VideoIntuitionAnalogySceneDemo: React.FC = () => (
   <AbsoluteFill>
-    <VideoIntuitionAnalogyScene />
+    <VideoIntuitionAnalogyScene {...intuitionAnalogyProfile.samples.typical} />
   </AbsoluteFill>
 );
 
 export const VideoKeyTakeawayQuoteSceneDemo: React.FC = () => (
   <AbsoluteFill>
-    <VideoKeyTakeawayQuoteScene />
+    <VideoKeyTakeawayQuoteScene {...keyTakeawayQuoteProfile.samples.typical} />
   </AbsoluteFill>
 );
 
 export const VideoTheoremProofSceneDemo: React.FC = () => (
   <AbsoluteFill>
-    <VideoTheoremProofScene />
+    <VideoTheoremProofScene {...theoremProofProfile.samples.typical} />
   </AbsoluteFill>
 );
 
 export const VideoTheoremCorollarySceneDemo: React.FC = () => (
   <AbsoluteFill>
-    <VideoTheoremCorollaryScene />
+    <VideoTheoremCorollaryScene {...theoremCorollaryProfile.samples.typical} />
   </AbsoluteFill>
 );
 
 export const VideoPropertyAxiomsSceneDemo: React.FC = () => (
   <AbsoluteFill>
-    <VideoPropertyAxiomsScene />
+    <VideoPropertyAxiomsScene {...propertyAxiomsProfile.samples.typical} />
   </AbsoluteFill>
 );
