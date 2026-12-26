@@ -122,7 +122,7 @@ export const RadarChartView = defineDomainVisualView<RadarChartData>(
             y={cy - r * ring}
             size={size}
             anchor="start"
-            fill={colors.textSecondary}
+            fill={colors.textPrimary}
             font={fonts.mono}
             halo={colors.background}
           />

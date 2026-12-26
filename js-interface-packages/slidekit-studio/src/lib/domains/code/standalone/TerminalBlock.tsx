@@ -109,7 +109,7 @@ export function TerminalBlock({
           borderColor: theme.colors.border,
           color: theme.colors.textSecondary,
         }}
-        className="px-4 py-2 border-b flex items-center justify-between gap-4 text-[11.5px]"
+        className="px-4 py-2 border-b flex items-center justify-between gap-4 text-[14px]"
       >
         <div className="flex items-center gap-2 min-w-0">
           <span style={{ color: theme.colors.textPrimary }} className="font-semibold truncate">
@@ -146,7 +146,7 @@ export function TerminalBlock({
       </div>
 
       {/* Terminal Body */}
-      <div className="px-4 py-3.5 text-[13px] leading-[1.68] space-y-0.5 overflow-x-auto">
+      <div className="px-4 py-3.5 text-[14px] leading-[1.68] space-y-0.5 overflow-x-auto">
         {resolvedEntries.map((entry, idx) => {
           const entryStep = entry.step ?? 1;
           const isVisible = effectivePrintMode || entryStep <= effectiveStep;

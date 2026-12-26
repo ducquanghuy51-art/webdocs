@@ -33,8 +33,8 @@ title: "Nguyên lý Bất biến & Ứng dụng Giải thuật"
 theme: "editorial"
 lessonNumber: "08"
 eyebrow: "Mở đầu Bài học"
-subtitle: "Xây dựng lập luận chặt chẽ về tính đúng đắn, điều kiện dừng và giới hạn trạng thái của hệ rời rạc."
-course: "CS204 · Toán Rời Rạc & Giải Thuật"
+subtitle: "Chứng minh tính đúng, điều kiện dừng và giới hạn của hệ rời rạc."
+course: "CS204 · Toán rời rạc"
 author: "TS. Nguyễn Minh Quân"
 duration: "90 phút · 2 tiết"
 transition: "directional-slide"
@@ -63,8 +63,8 @@ const DEFAULT_FRONTMATTER: CanonicalCompilerFrontmatter = {
   theme: 'editorial',
   lessonNumber: '08',
   eyebrow: 'Mở đầu Bài học',
-  subtitle: 'Xây dựng lập luận chặt chẽ về tính đúng đắn, điều kiện dừng và giới hạn trạng thái của hệ rời rạc.',
-  courseLabel: 'CS204 · Toán Rời Rạc & Giải Thuật',
+  subtitle: 'Chứng minh tính đúng, điều kiện dừng và giới hạn của hệ rời rạc.',
+  courseLabel: 'CS204 · Toán rời rạc',
   instructor: 'TS. Nguyễn Minh Quân',
   durationLabel: '90 phút · 2 tiết',
   transition: 'directional-slide',

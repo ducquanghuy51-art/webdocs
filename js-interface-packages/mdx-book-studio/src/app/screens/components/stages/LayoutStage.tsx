@@ -23,7 +23,7 @@ const slotBox = (label: string, sub: string, accent = false) => (
     }}
   >
     <div className="ws-mono" style={{ fontSize: 12, fontWeight: 700 }}>{label}</div>
-    <div style={{ fontSize: 11.5, opacity: 0.78, marginTop: 4 }}>{sub}</div>
+    <div style={{ fontSize: 12, opacity: 0.78, marginTop: 4 }}>{sub}</div>
   </div>
 );
 
@@ -66,7 +66,7 @@ export function LayoutStage({ wbItem }: SlotStageProps) {
           gap={16}
           style={{ borderRadius: 12, border: "2px dashed color-mix(in srgb, currentColor 35%, transparent)", padding: 20 }}
           header={<div style={{ fontSize: 18, fontWeight: 700 }}>header · Phần đầu của mục</div>}
-          footer={<div className="ws-mono" style={{ borderTop: "1px dashed currentColor", paddingTop: 8, fontSize: 11 }}>footer · Nguồn trích dẫn / Số trang / Tiến độ đọc</div>}
+          footer={<div className="ws-mono" style={{ borderTop: "1px dashed currentColor", paddingTop: 8, fontSize: 12 }}>footer · Nguồn trích dẫn / Số trang / Tiến độ đọc</div>}
         >
           {slotBox("children", "Nội dung chính của mục", true)}
         </BookSectionShell>

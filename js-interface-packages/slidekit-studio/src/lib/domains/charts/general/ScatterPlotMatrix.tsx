@@ -148,19 +148,19 @@ export function ScatterPlotMatrix({
             {title && (
               <div
                 style={{ color: theme.colors.textPrimary }}
-                className="text-[13.5px] font-semibold tracking-[-0.01em] truncate"
+                className="text-[14px] font-semibold tracking-[-0.01em] truncate"
               >
                 {title}
               </div>
             )}
             {subtitle && (
-              <div style={{ color: theme.colors.textSecondary }} className="text-[11.5px] truncate">
+              <div style={{ color: theme.colors.textSecondary }} className="text-[14px] truncate">
                 {subtitle}
               </div>
             )}
           </div>
 
-          <div className="flex items-center gap-3 shrink-0 text-[11px]">
+          <div className="flex items-center gap-3 shrink-0 text-[14px]">
             {showGroupLegend &&
               groups.map((grp, idx) => (
                 <span
@@ -218,7 +218,7 @@ export function ScatterPlotMatrix({
                 y={y + 3.5}
                 textAnchor="end"
                 fill={theme.colors.textSecondary}
-                fontSize="10"
+                fontSize="14"
                 fontFamily={theme.fonts.mono}
               >
                 {formatMetricValue(tick, '')}
@@ -244,7 +244,7 @@ export function ScatterPlotMatrix({
                 y={pad.top + plotH + 15}
                 textAnchor="middle"
                 fill={theme.colors.textSecondary}
-                fontSize="10"
+                fontSize="14"
                 fontFamily={theme.fonts.mono}
               >
                 {formatMetricValue(tick, '')}
@@ -260,7 +260,7 @@ export function ScatterPlotMatrix({
             y={viewH - 4}
             textAnchor="middle"
             fill={theme.colors.textSecondary}
-            fontSize="10.5"
+            fontSize="14"
             fontWeight="500"
           >
             {xLabel}
@@ -273,7 +273,7 @@ export function ScatterPlotMatrix({
             y={pad.top + plotH / 2}
             textAnchor="middle"
             fill={theme.colors.textSecondary}
-            fontSize="10.5"
+            fontSize="14"
             fontWeight="500"
             transform={`rotate(-90 13 ${pad.top + plotH / 2})`}
           >
@@ -366,7 +366,7 @@ export function ScatterPlotMatrix({
                   strokeWidth="3.5"
                   paintOrder="stroke"
                   opacity={focused ? 1 : 0.25}
-                  fontSize="10.5"
+                  fontSize="14"
                   fontWeight="600"
                 >
                   {pt.label}
