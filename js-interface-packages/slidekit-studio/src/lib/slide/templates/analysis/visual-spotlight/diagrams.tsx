@@ -89,7 +89,7 @@ export function SpotlightDiagramSvg({
               y="362"
               textAnchor="middle"
               fill={idx === 3 ? palette.secondary : palette.ink}
-              fontSize="14"
+              fontSize="17"
               fontWeight="600"
               fontFamily="var(--theme-font-mono)"
             >
@@ -101,7 +101,7 @@ export function SpotlightDiagramSvg({
           x="520"
           y="74"
           fill={palette.primary}
-          fontSize="15"
+          fontSize="18"
           fontWeight="600"
           fontFamily="var(--theme-font-mono)"
         >
@@ -111,7 +111,7 @@ export function SpotlightDiagramSvg({
           x="356"
           y="272"
           fill={palette.secondary}
-          fontSize="13.5"
+          fontSize="16"
           fontWeight="600"
           fontFamily="var(--theme-font-mono)"
         >
@@ -121,7 +121,7 @@ export function SpotlightDiagramSvg({
           x="78"
           y="58"
           fill={palette.muted}
-          fontSize="13"
+          fontSize="15.5"
           fontFamily="var(--theme-font-mono)"
         >
           Loss L(θ)
@@ -177,10 +177,10 @@ export function SpotlightDiagramSvg({
           stroke={palette.secondary}
           strokeOpacity="0.4"
         />
-        <text x="64" y="164" fill={palette.primary} fontSize="12" fontWeight="600" fontFamily="var(--theme-font-mono)">
+        <text x="64" y="164" fill={palette.primary} fontSize="15" fontWeight="600" fontFamily="var(--theme-font-mono)">
           prev[j] — Hàng i−1
         </text>
-        <text x="64" y="264" fill={palette.secondary} fontSize="12" fontWeight="600" fontFamily="var(--theme-font-mono)">
+        <text x="64" y="264" fill={palette.secondary} fontSize="15" fontWeight="600" fontFamily="var(--theme-font-mono)">
           curr[j] — Hàng i (đang tính)
         </text>
 
@@ -206,7 +206,7 @@ export function SpotlightDiagramSvg({
               y={n.y + 5}
               textAnchor="middle"
               fill={n.id === '2,2' ? '#FFFFFF' : palette.ink}
-              fontSize="13"
+              fontSize="15.5"
               fontWeight="600"
               fontFamily="var(--theme-font-mono)"
             >
@@ -215,7 +215,7 @@ export function SpotlightDiagramSvg({
           </g>
         ))}
 
-        <text x="320" y="54" textAnchor="middle" fill={palette.muted} fontSize="13" fontFamily="var(--theme-font-mono)">
+        <text x="320" y="54" textAnchor="middle" fill={palette.muted} fontSize="15.5" fontFamily="var(--theme-font-mono)">
           dp[i][j] chỉ phụ thuộc vào prev[j] và prev[j−w] ⇒ Khử chiều bộ nhớ O(W)
         </text>
       </svg>
@@ -265,16 +265,16 @@ export function SpotlightDiagramSvg({
       <text x="230" y="196" fill={palette.primary} fontSize="18" fontWeight="700" fontFamily="var(--theme-font-mono)">
         u
       </text>
-      <text x="434" y="218" fill={palette.secondary} fontSize="15" fontWeight="600" fontFamily="var(--theme-font-mono)">
+      <text x="434" y="218" fill={palette.secondary} fontSize="18" fontWeight="600" fontFamily="var(--theme-font-mono)">
         e = u − proj_v(u) ⊥ v
       </text>
-      <text x="218" y="356" fill={palette.secondary} fontSize="15" fontWeight="700" fontFamily="var(--theme-font-mono)">
+      <text x="218" y="356" fill={palette.secondary} fontSize="18" fontWeight="700" fontFamily="var(--theme-font-mono)">
         proj_v(u) = (u·v / ‖v‖²) v
       </text>
       <text x="550" y="328" fill={palette.ink} fontSize="16" fontWeight="600" fontFamily="var(--theme-font-mono)">
         v
       </text>
-      <text x="58" y="346" fill={palette.muted} fontSize="14" fontFamily="var(--theme-font-mono)">
+      <text x="58" y="346" fill={palette.muted} fontSize="17" fontFamily="var(--theme-font-mono)">
         O
       </text>
     </svg>

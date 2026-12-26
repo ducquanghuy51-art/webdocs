@@ -377,29 +377,28 @@ export function PropsEditor({ entry, values, onChange, onReset }: PropsEditorPro
                   <button
                     type="button"
                     onClick={() => {
-                      if (comparisonRows.length >= 4) return;
+                      if (comparisonRows.length >= 5) return;
                       updateField('rows', [
                         ...comparisonRows,
                         {
-                          id: `row-${Date.now()}`,
                           criterion: `Tiêu chí 0${comparisonRows.length + 1}`,
-                          leftValue: 'Đặc tính phương án A',
-                          rightValue: 'Đặc tính phương án B',
+                          left: 'Đặc tính phương án A',
+                          right: 'Đặc tính phương án B',
                         },
                       ]);
                     }}
-                    disabled={comparisonRows.length >= 4}
+                    disabled={comparisonRows.length >= 5}
                     className="inline-flex items-center gap-1 text-[12px] font-medium text-zinc-700 hover:text-zinc-950 disabled:opacity-40 px-2 py-1 rounded-md hover:bg-zinc-100 transition-colors"
                   >
                     <Plus className="w-3.5 h-3.5" />
-                    Thêm ({comparisonRows.length}/4)
+                    Thêm ({comparisonRows.length}/5)
                   </button>
                 </div>
 
                 <div className="space-y-2.5">
                   {comparisonRows.map((row, idx) => (
                     <div
-                      key={row.id || idx}
+                      key={idx}
                       className="p-3 rounded-lg bg-zinc-50 border border-zinc-200 space-y-2"
                     >
                       <div className="flex items-center justify-between">
@@ -441,10 +440,10 @@ export function PropsEditor({ entry, values, onChange, onReset }: PropsEditorPro
                           <textarea
                             id={`cmp-left-${idx}`}
                             rows={2}
-                            value={row.leftValue}
+                            value={row.left}
                             onChange={(e) =>
                               updateArrayItem('rows', comparisonRows, idx, {
-                                leftValue: e.target.value,
+                                left: e.target.value,
                               })
                             }
                             placeholder="Bên trái..."
@@ -458,10 +457,10 @@ export function PropsEditor({ entry, values, onChange, onReset }: PropsEditorPro
                           <textarea
                             id={`cmp-right-${idx}`}
                             rows={2}
-                            value={row.rightValue}
+                            value={row.right}
                             onChange={(e) =>
                               updateArrayItem('rows', comparisonRows, idx, {
-                                rightValue: e.target.value,
+                                right: e.target.value,
                               })
                             }
                             placeholder="Bên phải..."
@@ -491,7 +490,7 @@ export function PropsEditor({ entry, values, onChange, onReset }: PropsEditorPro
                         ...annotations,
                         {
                           id: `ann-${Date.now()}`,
-                          code: nextNum,
+                          badge: nextNum,
                           title: `Điểm chú giải ${nextNum}`,
                           detail: 'Giải thích trực quan ý nghĩa thành phần trong sơ đồ.',
                         },
@@ -513,7 +512,7 @@ export function PropsEditor({ entry, values, onChange, onReset }: PropsEditorPro
                     >
                       <div className="flex items-center justify-between">
                         <span className="font-mono text-[11px] font-semibold text-zinc-500 tabular-nums">
-                          Chú giải {ann.code || String(idx + 1).padStart(2, '0')}
+                          Chú giải {ann.badge || String(idx + 1).padStart(2, '0')}
                         </span>
                         <button
                           type="button"
@@ -533,10 +532,10 @@ export function PropsEditor({ entry, values, onChange, onReset }: PropsEditorPro
                           <input
                             id={`ann-code-${idx}`}
                             type="text"
-                            value={ann.code}
+                            value={ann.badge}
                             onChange={(e) =>
                               updateArrayItem('annotations', annotations, idx, {
-                                code: e.target.value,
+                                badge: e.target.value,
                               })
                             }
                             placeholder="01"
@@ -911,9 +910,9 @@ export function PropsEditor({ entry, values, onChange, onReset }: PropsEditorPro
                         ...pillars,
                         {
                           id: `pil-${Date.now()}`,
-                          index: nextIdx,
+                          badge: nextIdx,
                           title: `Trụ cột ${nextIdx}`,
-                          description: 'Mô tả tính chất trọng tâm của trụ cột hệ thống.',
+                          detail: 'Mô tả tính chất trọng tâm của trụ cột hệ thống.',
                           metric: 'Tiêu chuẩn mới',
                         },
                       ]);
@@ -938,7 +937,7 @@ export function PropsEditor({ entry, values, onChange, onReset }: PropsEditorPro
                     >
                       <div className="flex items-center justify-between">
                         <span className="font-mono text-[11px] font-semibold text-zinc-500 tabular-nums">
-                          Cột {pillar.index || String(idx + 1).padStart(2, '0')}
+                          Cột {pillar.badge || String(idx + 1).padStart(2, '0')}
                         </span>
                         <button
                           type="button"
@@ -954,9 +953,9 @@ export function PropsEditor({ entry, values, onChange, onReset }: PropsEditorPro
                         <input
                           type="text"
                           aria-label={`Số hiệu trụ cột ${idx + 1}`}
-                          value={pillar.index}
+                          value={pillar.badge}
                           onChange={(e) =>
-                            updateArrayItem('pillars', pillars, idx, { index: e.target.value })
+                            updateArrayItem('pillars', pillars, idx, { badge: e.target.value })
                           }
                           placeholder="01"
                           className="px-2 py-1.5 font-mono text-[12px] text-zinc-900 bg-white border border-zinc-200 rounded-md focus:outline-none focus:border-zinc-900"
@@ -975,10 +974,10 @@ export function PropsEditor({ entry, values, onChange, onReset }: PropsEditorPro
                       <textarea
                         rows={2}
                         aria-label={`Mô tả trụ cột ${idx + 1}`}
-                        value={pillar.description}
+                        value={pillar.detail}
                         onChange={(e) =>
                           updateArrayItem('pillars', pillars, idx, {
-                            description: e.target.value,
+                            detail: e.target.value,
                           })
                         }
                         placeholder="Mô tả..."
@@ -1015,9 +1014,9 @@ export function PropsEditor({ entry, values, onChange, onReset }: PropsEditorPro
                         ...milestones,
                         {
                           id: `ms-${Date.now()}`,
-                          marker: `Mốc ${milestones.length + 1}`,
+                          time: `Mốc ${milestones.length + 1}`,
                           title: `Giai đoạn 0${milestones.length + 1}`,
-                          summary: 'Tóm tắt bước ngoặt quan trọng tại cột mốc này.',
+                          detail: 'Tóm tắt bước ngoặt quan trọng tại cột mốc này.',
                         },
                       ]);
                     }}
@@ -1053,10 +1052,10 @@ export function PropsEditor({ entry, values, onChange, onReset }: PropsEditorPro
                         <input
                           type="text"
                           aria-label={`Nhãn mốc ${idx + 1}`}
-                          value={ms.marker}
+                          value={ms.time}
                           onChange={(e) =>
                             updateArrayItem('milestones', milestones, idx, {
-                              marker: e.target.value,
+                              time: e.target.value,
                             })
                           }
                           placeholder="2024"
@@ -1078,10 +1077,10 @@ export function PropsEditor({ entry, values, onChange, onReset }: PropsEditorPro
                       <textarea
                         rows={2}
                         aria-label={`Mô tả mốc ${idx + 1}`}
-                        value={ms.summary}
+                        value={ms.detail}
                         onChange={(e) =>
                           updateArrayItem('milestones', milestones, idx, {
-                            summary: e.target.value,
+                            detail: e.target.value,
                           })
                         }
                         placeholder="Mô tả..."

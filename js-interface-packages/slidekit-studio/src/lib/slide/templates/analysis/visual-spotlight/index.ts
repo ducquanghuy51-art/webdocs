@@ -1,45 +1,20 @@
 import { createElement } from 'react';
-import {
-  SlideVisualSpotlightTemplate,
-  slideVisualSpotlightSampleProps,
-  buildSlideVisualSpotlightMdx,
-  buildSlideVisualSpotlightJsx,
-  type SlideVisualSpotlightTemplateProps,
-} from './SlideVisualSpotlightTemplate';
+import { SlideVisualSpotlightTemplate, type SlideVisualSpotlightTemplateProps } from './SlideVisualSpotlightTemplate';
 
 export { visualSpotlightMeta } from './meta';
-export { SpotlightDiagramSvg, type DiagramPalette, type VisualDiagramPreset } from './diagrams';
-export {
-  SlideVisualSpotlightTemplate,
-  slideVisualSpotlightSampleProps,
-  buildSlideVisualSpotlightMdx,
-  buildSlideVisualSpotlightJsx,
-  type SlideVisualSpotlightTemplateProps,
-} from './SlideVisualSpotlightTemplate';
+export { visualSpotlightProfile, buildSlideVisualSpotlightMdx, buildSlideVisualSpotlightJsx } from './profile';
+export { visualSpotlightSamples } from './samples';
+export { SlideVisualSpotlightTemplate, type SlideVisualSpotlightTemplateProps } from './SlideVisualSpotlightTemplate';
 
-export type VisualSpotlightEditorialProps = SlideVisualSpotlightTemplateProps;
-export type VisualSpotlightKineticProps = SlideVisualSpotlightTemplateProps;
-export type VisualSpotlightBlueprintProps = SlideVisualSpotlightTemplateProps;
-
-export const visualSpotlightEditorialSampleProps = slideVisualSpotlightSampleProps;
-export const visualSpotlightKineticSampleProps = slideVisualSpotlightSampleProps;
-export const visualSpotlightBlueprintSampleProps = slideVisualSpotlightSampleProps;
-
-export const buildVisualSpotlightEditorialMdx = buildSlideVisualSpotlightMdx;
-export const buildVisualSpotlightEditorialJsx = buildSlideVisualSpotlightJsx;
-export const buildVisualSpotlightKineticMdx = buildSlideVisualSpotlightMdx;
-export const buildVisualSpotlightKineticJsx = buildSlideVisualSpotlightJsx;
-export const buildVisualSpotlightBlueprintMdx = buildSlideVisualSpotlightMdx;
-export const buildVisualSpotlightBlueprintJsx = buildSlideVisualSpotlightJsx;
-
-export function VisualSpotlightEditorial(props: VisualSpotlightEditorialProps) {
+/** Ba mục danh mục của cùng một component, mỗi mục mở sẵn một theme. */
+export function VisualSpotlightEditorial(props: SlideVisualSpotlightTemplateProps) {
   return createElement(SlideVisualSpotlightTemplate, { ...props, theme: props.theme ?? 'editorial' });
 }
 
-export function VisualSpotlightKinetic(props: VisualSpotlightKineticProps) {
+export function VisualSpotlightKinetic(props: SlideVisualSpotlightTemplateProps) {
   return createElement(SlideVisualSpotlightTemplate, { ...props, theme: props.theme ?? 'modern' });
 }
 
-export function VisualSpotlightBlueprint(props: VisualSpotlightBlueprintProps) {
+export function VisualSpotlightBlueprint(props: SlideVisualSpotlightTemplateProps) {
   return createElement(SlideVisualSpotlightTemplate, { ...props, theme: props.theme ?? 'blueprint' });
 }

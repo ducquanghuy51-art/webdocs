@@ -15,10 +15,10 @@ export function createChuTrinhCarnotSlides(): ReactNode[] {
   return [
     createElement(VisualSpotlightEditorial, {
       key: 'chu-trinh-carnot-01',
-      kicker: 'Vật lý · Nhiệt động lực học (fastthermodynamics)',
+      eyebrow: 'Vật lý · Nhiệt động lực học (fastthermodynamics)',
       title: 'Chu trình Carnot trên Giản đồ P-V',
       figureNumber: 'Hình ND.1',
-      caption: `Động cơ Carnot làm việc giữa hai nguồn nhiệt T_H = ${CARNOT_TH_K} K và T_C = ${CARNOT_TC_K} K có hiệu suất η = ${(data.efficiency * 100).toFixed(1)}% và công sinh ra A = ${data.netWorkJ} J.`,
+      figureCaption: `Động cơ Carnot làm việc giữa hai nguồn nhiệt T_H = ${CARNOT_TH_K} K và T_C = ${CARNOT_TC_K} K có hiệu suất η = ${(data.efficiency * 100).toFixed(1)}% và công sinh ra A = ${data.netWorkJ} J.`,
       diagramPreset: 'vector-projection',
       visual: createElement(FastSceneView, {
         scene: data.scene as never,
@@ -27,13 +27,13 @@ export function createChuTrinhCarnotSlides(): ReactNode[] {
       annotations: [
         {
           id: 'carnot-eff',
-          code: 'N1',
+          badge: 'N1',
           title: `Hiệu suất lý tưởng η = ${(data.efficiency * 100).toFixed(1)}%`,
           detail: 'Phụ thuộc duy nhất vào tỉ số nhiệt độ tuyệt đối 1 - T_C / T_H.',
         },
         {
           id: 'carnot-work',
-          code: 'N2',
+          badge: 'N2',
           title: `Công cơ học A = ${data.netWorkJ} J`,
           detail: 'Tương ứng với diện tích hình kín giới hạn bởi 2 đường đẳng nhiệt và 2 đường đoạn nhiệt.',
         },

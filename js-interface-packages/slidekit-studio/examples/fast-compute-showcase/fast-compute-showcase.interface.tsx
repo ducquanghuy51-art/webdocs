@@ -13,10 +13,10 @@ export function createFastComputeShowcaseSlides(): ReactNode[] {
     return envelopes.map((env, idx) =>
       createElement(VisualSpotlightEditorial, {
         key: `showcase-${env.engine}`,
-        kicker: `Showcase 12/12 · ${env.engine}`,
+        eyebrow: `Showcase 12/12 · ${env.engine}`,
         title: `Minh họa Chuẩn ${idx + 1}: ${env.engine}`,
         figureNumber: `Hình SC.${idx + 1}`,
-        caption: `Kết xuất thống nhất bằng <FastSceneView /> cho gói ${env.engine}.`,
+        figureCaption: `Kết xuất thống nhất bằng <FastSceneView /> cho gói ${env.engine}.`,
         diagramPreset: 'vector-projection',
         visual: env.table
           ? createElement(
@@ -32,7 +32,7 @@ export function createFastComputeShowcaseSlides(): ReactNode[] {
         annotations: [
           {
             id: `ann-${env.engine}`,
-            code: `S${idx + 1}`,
+            badge: `S${idx + 1}`,
             title: `Engine: ${env.engine}`,
             detail: `Metrics: ${JSON.stringify(env.metrics ?? {})}`,
           },
