@@ -127,3 +127,47 @@ describe('Kiểu gốc của template video', () => {
     expect(checkTemplateProps('video', profile.id, {...typical}, profile.capacity)).toEqual([]);
   });
 });
+
+import * as THEORY from '../../../src/lib/video/templates/theory';
+
+describe.each([
+  ['intuition-analogy', THEORY.intuitionAnalogyProfile, THEORY.VideoIntuitionAnalogyScene],
+  ['key-takeaway-quote', THEORY.keyTakeawayQuoteProfile, THEORY.VideoKeyTakeawayQuoteScene],
+  ['theorem-proof', THEORY.theoremProofProfile, THEORY.VideoTheoremProofScene],
+  ['theorem-corollary-edge', THEORY.theoremCorollaryProfile, THEORY.VideoTheoremCorollaryScene],
+  ['property-axioms', THEORY.propertyAxiomsProfile, THEORY.VideoPropertyAxiomsScene],
+] as const)('Template lý thuyết %s', (id, lesson, component) => {
+  const Scene = component as unknown as React.FC<Record<string, unknown>>;
+  const draw = (props: object, frame = 599, reducedMotion = false) =>
+    withoutProgress(
+      renderToStaticMarkup(
+        <RenderCapabilitiesProvider reducedMotion={reducedMotion}>
+          <StaticFrameProvider frame={frame} fps={30} durationInFrames={600}>
+            <VideoThemeProvider theme="editorial">
+              <Scene {...(props as Record<string, unknown>)} />
+            </VideoThemeProvider>
+          </StaticFrameProvider>
+        </RenderCapabilitiesProvider>,
+      ),
+    );
+
+  it('hồ sơ đủ và khớp ba mẫu', () => {
+    expect(validateTemplateProfile(lesson as never)).toEqual([]);
+  });
+
+  it('ba mẫu dựng được, giữ yên khung cuối và theo giảm chuyển động', () => {
+    for (const sample of Object.values(lesson.samples)) {
+      const last = draw(sample);
+      expect(last).not.toContain('role="alert"');
+      expect(last).toContain(`data-video-scene-purpose="${id}"`);
+      expect(last).not.toMatch(/opacity:0[;"]/);
+      expect(draw(sample, 600 - MIN_HOLD_FRAMES)).toBe(last);
+      expect(draw(sample, 0, true)).toBe(last);
+    }
+    expect(draw(lesson.samples.typical, lesson.rules.enterFrames)).toBe(draw(lesson.samples.typical));
+  });
+
+  it('dữ liệu thiếu thì báo lỗi, không tự lấy nội dung mặc định', () => {
+    expect(draw({title: 'Thiếu dữ liệu'})).toContain('role="alert"');
+  });
+});

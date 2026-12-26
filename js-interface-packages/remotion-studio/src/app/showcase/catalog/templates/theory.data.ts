@@ -1,7 +1,34 @@
+import type {TemplateProfile} from '@webdocs/domain-visuals/contracts';
+import {intuitionAnalogyProfile} from '../../../../lib/video/templates/theory/intuition-analogy/profile';
+import {keyTakeawayQuoteProfile} from '../../../../lib/video/templates/theory/key-takeaway-quote/profile';
+import {theoremProofProfile} from '../../../../lib/video/templates/theory/theorem-proof/profile';
+import {theoremCorollaryProfile} from '../../../../lib/video/templates/theory/theorem-corollary-edge/profile';
+import {propertyAxiomsProfile} from '../../../../lib/video/templates/theory/property-axioms/profile';
 import type {RawShowcaseItem} from '../../types';
 import {createTemplateItem} from './createTemplateItem';
 
 const demos = () => import('./theory.demos');
+
+type AnyProfile = Pick<TemplateProfile<'video', 'property-axioms'>, 'purposeVi' | 'rules'> & {
+  readonly fields: Readonly<Record<string, string>>;
+  readonly docs: {readonly jsx: string};
+};
+
+/** Trang demo lấy mô tả và ví dụ thẳng từ hồ sơ của template. */
+const contractOf = (profile: AnyProfile, types: Readonly<Record<string, string>>) => ({
+  summary: profile.purposeVi,
+  durationInFrames: profile.rules.enterFrames + profile.rules.holdFrames + 60,
+  usageCode: profile.docs.jsx,
+  props: [
+    {name: 'title', type: 'string', defaultValue: 'bắt buộc', description: 'Tiêu đề của cảnh.'},
+    ...Object.entries(types).map(([name, type]) => ({
+      name,
+      type,
+      defaultValue: 'xem hợp đồng',
+      description: profile.fields[name],
+    })),
+  ],
+});
 
 export const TEMPLATES_THEORY_ITEMS: readonly RawShowcaseItem[] = [
   createTemplateItem({
@@ -42,29 +69,63 @@ export const Example = () => (
     componentName: 'VideoIntuitionAnalogyScene',
     order: 3280,
     loadDemo: () => demos().then((m) => m.VideoIntuitionAnalogySceneDemo),
+    contract: contractOf(intuitionAnalogyProfile, {
+      analogy: 'ContentEntry',
+      concept: 'ContentEntry',
+      mappings: '{intuition, concept}[]',
+      visual: 'ReactNode',
+    }),
   }),
   createTemplateItem({
     purpose: 'key-takeaway-quote',
     componentName: 'VideoKeyTakeawayQuoteScene',
     order: 3290,
     loadDemo: () => demos().then((m) => m.VideoKeyTakeawayQuoteSceneDemo),
+    contract: contractOf(keyTakeawayQuoteProfile, {
+      quote: 'string',
+      author: 'string',
+      source: 'string',
+      context: 'string',
+      takeaways: 'string[]',
+    }),
   }),
   createTemplateItem({
     purpose: 'theorem-proof',
     componentName: 'VideoTheoremProofScene',
     order: 3300,
     loadDemo: () => demos().then((m) => m.VideoTheoremProofSceneDemo),
+    contract: contractOf(theoremProofProfile, {
+      statement: 'string',
+      proofSteps: 'ReasoningEntry[]',
+      lead: 'string',
+      proofMethod: 'string',
+      visual: 'ReactNode',
+      corollaries: 'ContentEntry[]',
+      counterexample: 'string',
+      activeIndex: 'number',
+    }),
   }),
   createTemplateItem({
     purpose: 'theorem-corollary-edge',
     componentName: 'VideoTheoremCorollaryScene',
     order: 3310,
     loadDemo: () => demos().then((m) => m.VideoTheoremCorollarySceneDemo),
+    contract: contractOf(theoremCorollaryProfile, {
+      statement: 'string',
+      corollaries: 'ContentEntry[]',
+      conditions: 'string[]',
+      counterexample: 'string',
+      visual: 'ReactNode',
+    }),
   }),
   createTemplateItem({
     purpose: 'property-axioms',
     componentName: 'VideoPropertyAxiomsScene',
     order: 3320,
     loadDemo: () => demos().then((m) => m.VideoPropertyAxiomsSceneDemo),
+    contract: contractOf(propertyAxiomsProfile, {
+      axioms: 'ContentItem[]',
+      activeIndex: 'number',
+    }),
   }),
 ];
