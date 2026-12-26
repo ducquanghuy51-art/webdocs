@@ -31,6 +31,7 @@ export function ScatterPlotMatrix({
   activeStep: activeStepProp,
   morphId,
   printMode: printModeProp,
+  viewSize = { width: 520, height: 228 },
   className = '',
 }: ScatterPlotMatrixProps) {
   const { currentStep, registerStep, isWithinDeck, printMode: contextPrintMode } = useSlideStep();
@@ -103,8 +104,7 @@ export function ScatterPlotMatrix({
     [showRegression, points],
   );
 
-  const viewW = 520;
-  const viewH = 228;
+  const { width: viewW, height: viewH } = viewSize;
   const pad = { top: 18, right: 24, bottom: 38, left: 52 };
   const plotW = viewW - pad.left - pad.right;
   const plotH = viewH - pad.top - pad.bottom;

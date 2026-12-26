@@ -222,6 +222,11 @@ export interface ScatterPlotMatrixProps {
   morphId?: string;
   /** Forces complete static output for print/PDF export. */
   printMode?: boolean;
+  /**
+   * Hệ toạ độ của hình, mặc định 520×228. Nơi đặt đồ thị vào cột hẹp truyền đúng bề rộng cột
+   * để chữ trục giữ nguyên cỡ, không co theo hình.
+   */
+  viewSize?: { width: number; height: number };
   className?: string;
 }
 
