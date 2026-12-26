@@ -33,10 +33,8 @@ export {
   type VideoIntuitionAnalogySceneProps,
   type VideoKeyTakeawayQuoteSceneProps,
   type VideoTheoremProofSceneProps,
-  type ProofMethod,
   type VideoTheoremCorollarySceneProps,
   type VideoPropertyAxiomsSceneProps,
-  type PropertyAxiomItem,
 } from './theory';
 export {
   VideoSplitComparisonScene,
