@@ -1,6 +1,6 @@
 # Kế hoạch `plan-087`: Chuẩn hóa hệ Interface ba studio, chạy song song tối đa
 
-- **Trạng thái:** 🔵 Đang làm Giai đoạn 6 và 7 (65 trên 69 gói đã ghép). Chủ dự án cho phép bắt đầu với 8 subagent và đồng ý Q1–Q3 ngày 25/12/2026
+- **Trạng thái:** 🔵 Đã nghiệm thu, chưa đạt (69 trên 69 gói đã làm; nghiệm thu chưa đạt). Chủ dự án cho phép bắt đầu với 8 subagent và đồng ý Q1–Q3 ngày 25/12/2026
 - **Ngày tạo:** 2026-12-25
 - **Phạm vi:** `remotion-studio` · `slidekit-studio` · `mdx-book-studio` · `studio-shell` · `scene-renderer` · `domain-visuals` · `fastdocs` (chỉ gói `mdx-books` và lockfile) · `scripts/`, `.github/`, `docs/` ở gốc
 - **Tiền nhiệm (Trước đó):** [guide-008 — Mô tả chuẩn hóa](../guide/guide-008_2026-12-25_mo-ta-chuan-hoa-he-interface-ba-studio.md) (đã duyệt) · [rev-118 — Kiểm toán ba studio](../reviews/rev-118_2026-12-25_kiem-toan-toan-dien-ba-studio.md) · [plan-086](plan-086_2026-12-25_xu-ly-rev-118-ba-studio.md) (đã đóng, nhập vào kế hoạch này)
@@ -164,7 +164,7 @@ Sáu gói, mỗi studio hai. Bắt đầu khi mẫu vàng được duyệt.
 **Nghiệm thu**
 - [ ] PRI-1 đến PRI-4 đạt, 18/18 khối lõi ở ba studio.
 
-### Giai đoạn 6 — 28 template và ví dụ — 🔵 Đang làm (mẫu sách xong; còn mẫu Remotion, slide và ví dụ)
+### Giai đoạn 6 — 28 template và ví dụ — ✅ Đã ghép đủ gói, chờ sửa theo rev-121
 
 Phần rộng nhất: 15 gói template và 6 gói ví dụ, không chung tệp.
 
@@ -196,7 +196,7 @@ Phần rộng nhất: 15 gói template và 6 gói ví dụ, không chung tệp.
 - [ ] TPL-1 đến TPL-5 đạt 28/28 ở mỗi studio.
 - [ ] 97 video, 5 bộ slide, 7 sách mở được, không lỗi công thức.
 
-### Giai đoạn 7 — Cổng kiểm tra, cấu trúc, tài liệu — 🔵 Đang làm (C1, C2 xong; còn E1–E4)
+### Giai đoạn 7 — Cổng kiểm tra, cấu trúc, tài liệu — ✅ Đã ghép đủ gói, chờ sửa theo rev-121
 
 C1, C2 chạy sớm ngay khi có bộ đo. E1–E3 đổi import khắp studio nên chạy **sau cùng**, khi không còn ai sửa studio đó.
 
@@ -214,16 +214,16 @@ C1, C2 chạy sớm ngay khi có bộ đo. E1–E3 đổi import khắp studio n
 - [ ] 0 chu trình, 0 import ngược; JavaScript lần đầu của Remotion và SlideKit giảm ít nhất một nửa.
 - [ ] CI xanh trên GitHub; danh sách lỗi còn mở rỗng.
 
-### Giai đoạn 8 — Nghiệm thu độc lập — ⬜ Chưa làm
+### Giai đoạn 8 — Nghiệm thu độc lập — 🔴 Đã nghiệm thu, chưa đạt
 
 Bốn agent không tham gia sửa, làm từ bản sao sạch, chạy cùng lúc.
 
 | Gói | Sở hữu | Việc | Chờ gói | Đóng |
 | --- | --- | --- | --- | --- |
-| Z1 | Không sửa mã | App trình diễn và theme ở ba studio, từ bản sao sạch | E1, E2, E3, E4, C1 | APP, THM |
-| Z2 | Không sửa mã | 48 hình và 18 primitives lõi | E1, E2, E3, E4, C1 | DOM, PRI, LAY |
-| Z3 | Không sửa mã | 28 template × 3 studio, chấm thẩm mỹ | E1, E2, E3, E4, C1 | TPL |
-| Z4 | Không sửa mã | Xuất MP4, PDF, trang đọc; cài sạch; cài 9 lỗi mới để thử cổng | E1, E2, E3, E4, C1 | F-01 đến F-07 |
+| ✅ Z1 | Không sửa mã | App trình diễn và theme ở ba studio, từ bản sao sạch | E1, E2, E3, E4, C1 | APP, THM |
+| ✅ Z2 | Không sửa mã | 48 hình và 18 primitives lõi | E1, E2, E3, E4, C1 | DOM, PRI, LAY |
+| ✅ Z3 | Không sửa mã | 28 template × 3 studio, chấm thẩm mỹ | E1, E2, E3, E4, C1 | TPL |
+| ✅ Z4 | Không sửa mã | Xuất MP4, PDF, trang đọc; cài sạch; cài 9 lỗi mới để thử cổng | E1, E2, E3, E4, C1 | F-01 đến F-07 |
 
 **Nghiệm thu**
 - [ ] Đủ bằng chứng cho mọi dòng ở mục 6.
@@ -356,3 +356,7 @@ Giai đoạn sau mẫu vàng được bắt đầu.
 - `mdx-book-studio/docs/project/progress.md` chưa ghi các gói B.
 
 **Cập nhật V5 (26/12/2026):** đã ghép. 5 bộ slide ví dụ theo mẫu mới; `fastgeo` vẽ đường tròn theo đơn vị toán và `fitViewport` giữ tỉ lệ 1:1 (mục đường tròn ngoại tiếp/đường thẳng Euler ở trên đã hết: so ảnh trước/sau hình slide và sách đều đúng hơn). Video hình học dùng `GeometryCanvas` riêng nên không đổi. Bản ghi biên dịch của `fast-compute-showcase` cập nhật theo hình mới. Chưa dựng lại ảnh video `FastComputeShowcase`; chưa in PDF sách.
+
+## Kết quả nghiệm thu (26/12/2026)
+
+Đủ 69 gói đã làm. [rev-121](../reviews/rev-121_2026-12-26_nghiem-thu-plan-087.md) kết luận **chưa đạt**; kế hoạch còn mở cho tới khi sửa và nghiệm thu lại.
