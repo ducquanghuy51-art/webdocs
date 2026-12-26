@@ -1,6 +1,6 @@
 # Kế hoạch `plan-087`: Chuẩn hóa hệ Interface ba studio, chạy song song tối đa
 
-- **Trạng thái:** 🔵 Đang làm Giai đoạn 6 và 7 (61 trên 69 gói đã ghép). Chủ dự án cho phép bắt đầu với 8 subagent và đồng ý Q1–Q3 ngày 25/12/2026
+- **Trạng thái:** 🔵 Đang làm Giai đoạn 6 và 7 (62 trên 69 gói đã ghép). Chủ dự án cho phép bắt đầu với 8 subagent và đồng ý Q1–Q3 ngày 25/12/2026
 - **Ngày tạo:** 2026-12-25
 - **Phạm vi:** `remotion-studio` · `slidekit-studio` · `mdx-book-studio` · `studio-shell` · `scene-renderer` · `domain-visuals` · `fastdocs` (chỉ gói `mdx-books` và lockfile) · `scripts/`, `.github/`, `docs/` ở gốc
 - **Tiền nhiệm (Trước đó):** [guide-008 — Mô tả chuẩn hóa](../guide/guide-008_2026-12-25_mo-ta-chuan-hoa-he-interface-ba-studio.md) (đã duyệt) · [rev-118 — Kiểm toán ba studio](../reviews/rev-118_2026-12-25_kiem-toan-toan-dien-ba-studio.md) · [plan-086](plan-086_2026-12-25_xu-ly-rev-118-ba-studio.md) (đã đóng, nhập vào kế hoạch này)
@@ -189,7 +189,7 @@ Phần rộng nhất: 15 gói template và 6 gói ví dụ, không chung tệp.
 | ✅ V2 | `remotion-studio/examples`: nhóm THPT | Sửa video trống, công thức, nhãn chồng, hình quá nhỏ | P1, P2 | F-10, F-11, F-12 |
 | ✅ V3 | `remotion-studio/examples`: nhóm HSG và Olympiad | Sửa video trống, công thức, nhãn chồng, hình quá nhỏ | P1, P2 | F-10, F-11, F-12 |
 | ✅ V4 | `remotion-studio/examples`: nhóm Giải tích, đồ thị, thống kê | Sửa video trống, công thức, nhãn chồng, hình quá nhỏ | P1, P2 | F-10, F-11, F-12 |
-| V5 | `slidekit-studio/examples` | 5 bộ slide theo chuẩn mới; in PDF | P3, P4 | APP-5 |
+| ✅ V5 | `slidekit-studio/examples` | 5 bộ slide theo chuẩn mới; in PDF | P3, P4 | APP-5 |
 | ✅ V6 | `mdx-book-studio/examples` | 7 sách theo theme mới, công thức A4 không bị cắt | P5, P6 | F-13, APP-5 |
 
 **Nghiệm thu**
@@ -322,7 +322,7 @@ Giai đoạn sau mẫu vàng được bắt đầu.
 
 ## Bàn giao ngày 26/12/2026 (dừng vì hết quota)
 
-**Tiến độ:** 61/69 gói (thêm S1–S5, R1–R5, V1–V4, E1) đã ghép và push lên `claude/trusting-volta-enuo1k`. Chưa mở pull request.
+**Tiến độ:** 62/69 gói (thêm S1–S5, R1–R5, V1–V5, E1) đã ghép và push lên `claude/trusting-volta-enuo1k`. Chưa mở pull request.
 
 **Làm tiếp theo thứ tự:**
 
