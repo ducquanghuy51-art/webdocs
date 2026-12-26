@@ -46,11 +46,17 @@ export {
 } from "./theory/index.ts";
 export {
   BookSplitComparisonSection,
+  bookSplitComparisonProfile,
   BookPillarGridSection,
+  bookPillarGridProfile,
   BookVisualSpotlightSection,
+  bookVisualSpotlightProfile,
   BookTimelineEvolutionSection,
+  bookTimelineEvolutionProfile,
   BookDataStoryChartSection,
+  bookDataStoryChartProfile,
   BookProcessFrameworkSection,
+  bookProcessFrameworkProfile,
   type BookSplitComparisonSectionProps,
   type BookPillarGridSectionProps,
   type BookVisualSpotlightSectionProps,

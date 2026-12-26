@@ -91,7 +91,7 @@ export function BookGeometryAuditView({
           const SectionComponent = entry.component;
           return (
             <div key={`tpl-${entry.purpose}`} data-audit-item={entry.purpose} data-audit-group="templates">
-              <SectionComponent title={entry.viLabel} />
+              <SectionComponent {...(entry.profile ? entry.profile.samples.typical : { title: entry.viLabel })} />
             </div>
           );
         })}

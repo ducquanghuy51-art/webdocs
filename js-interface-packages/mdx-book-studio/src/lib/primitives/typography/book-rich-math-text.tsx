@@ -8,13 +8,13 @@ import { katexHtml } from "./katex-html.ts";
 export type BookRichMathTextProps = RichMathTextProps;
 
 /** Từ đậm và từ nhấn có thể chứa công thức, nên được tách tiếp. */
-function renderTokens(content: string): ReactNode {
+export function renderRichTokens(content: string): ReactNode {
   return parseRichMathTokens(content).map((token, index) => {
     switch (token.kind) {
       case "text":
         return <span key={index}>{token.content}</span>;
       case "bold":
-        return <strong key={index}>{renderTokens(token.content)}</strong>;
+        return <strong key={index}>{renderRichTokens(token.content)}</strong>;
       case "highlight":
         return (
           <mark
@@ -26,7 +26,7 @@ function renderTokens(content: string): ReactNode {
               borderRadius: "var(--theme-radius-sm)",
             }}
           >
-            {renderTokens(token.content)}
+            {renderRichTokens(token.content)}
           </mark>
         );
       case "inline-math":
@@ -48,7 +48,7 @@ export function BookRichMathText({ content, align = "left", className, style }: 
       data-block="book-rich-math-text"
       style={{ textAlign: align, lineHeight: 1.75, color: "var(--theme-text-primary)", overflowWrap: "break-word", ...style }}
     >
-      {renderTokens(content)}
+      {renderRichTokens(content)}
     </div>
   );
 }

@@ -1,50 +1,56 @@
-import { useBookTheme } from "../../themes/book-theme.tsx";
-import { BookTemplateFrame } from "../shared/book-template-frame.tsx";
-import type { BookSectionTemplateBaseProps } from "../shared/book-template-helpers.ts";
+import type { TemplateProps } from "@webdocs/domain-visuals/contracts";
+import { GridBlockLayout } from "../../../layouts/grid/index.ts";
 
-export interface BookPillarGridSectionProps extends BookSectionTemplateBaseProps {
-  pillars?: ReadonlyArray<string>;
-}
+import { BookTemplateSection } from "../shared/book-template-section.tsx";
+import { BookText } from "../shared/book-template-text.tsx";
+import { BookAnalysisStyles, toPrimitiveItem } from "./book-analysis-shared.tsx";
+import { bookPillarGridProfile } from "./book-pillar-grid-profile.ts";
+
+export type BookPillarGridSectionProps = TemplateProps<"book", "pillar-grid">;
 
 export function BookPillarGridSection(props: BookPillarGridSectionProps) {
-  const theme = useBookTheme();
-  const { title, subtitle, eyebrow, highlights, caption, footer, style, children } = props;
-  const pillars = props.pillars ?? [
-    "01 · Khởi tạo: Bất biến P(s₀) đúng ngay trước lần lặp đầu tiên.",
-    "02 · Bảo toàn: P(k) ∧ B(k) ⇒ P(k + 1) sau mỗi thân vòng lặp.",
-    "03 · Kết thúc: P ∧ ¬B suy ra đúng kết quả bài toán yêu cầu.",
-  ];
   return (
-    <BookTemplateFrame
-      id="pillar-grid"
-      anchorId={props.anchorId}
-      eyebrow={eyebrow ?? "Hệ thống Trụ cột"}
-      title={title ?? "Ba Điều kiện Chứng minh Tính đúng đắn Vòng lặp"}
-      subtitle={subtitle}
-      highlights={highlights}
-      caption={caption}
-      footer={footer}
-      style={style}
-    >
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))", gap: 12 }}>
-        {pillars.map((item, idx) => (
-          <div
-            key={idx}
-            style={{
-              padding: 14,
-              borderRadius: 8,
-              backgroundColor: theme.codeBackground,
-              border: `1px solid ${theme.border}`,
-            }}
-          >
-            <div style={{ fontWeight: 800, color: theme.accent, marginBottom: 6 }}>
-              Trụ cột {String(idx + 1).padStart(2, "0")}
-            </div>
-            <div>{item}</div>
-          </div>
-        ))}
-      </div>
-      {children}
-    </BookTemplateFrame>
+    <>
+      <BookAnalysisStyles />
+      <BookTemplateSection
+        profile={bookPillarGridProfile}
+        props={props}
+        eyebrow="Các trụ cột"
+        body={() => (
+          <GridBlockLayout
+            columns={props.pillars.length === 2 || props.pillars.length === 4 ? 2 : 3}
+            gap={24}
+            align="stretch"
+            items={props.pillars.map((pillar, index) => {
+              const item = toPrimitiveItem(pillar);
+              const metric = typeof pillar === "string" ? undefined : pillar.metric;
+              return {
+                id: String(index),
+                content: (
+                  <div data-part="pillar">
+                    <div data-part="pillar-number">
+                      <BookText text={item.badge ?? String(index + 1).padStart(2, "0")} />
+                    </div>
+                    <div data-part="pillar-name">
+                      <BookText text={item.title} />
+                    </div>
+                    {item.detail ? (
+                      <div data-part="pillar-text">
+                        <BookText text={item.detail} />
+                      </div>
+                    ) : null}
+                    {metric ? (
+                      <div data-part="pillar-metric">
+                        <BookText text={metric} />
+                      </div>
+                    ) : null}
+                  </div>
+                ),
+              };
+            })}
+          />
+        )}
+      />
+    </>
   );
 }
