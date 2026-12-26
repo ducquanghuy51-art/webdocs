@@ -1,11 +1,16 @@
 import type { DomainCatalogItem } from '@webdocs/domain-visuals/catalog';
-import { CORE_PRIMITIVES, LAYOUT_GROUPS, LAYOUT_GROUP_IDS } from '@webdocs/domain-visuals/contracts';
+import { CORE_PRIMITIVES, CORE_PRIMITIVE_NAMES, LAYOUT_GROUPS, LAYOUT_GROUP_IDS } from '@webdocs/domain-visuals/contracts';
 import { FILTER_CATALOGS, matchesQuery, type ComponentSlotId, type StudioWorkbenchItem } from '@webdocs/studio-shell';
 import { PRIMITIVE_REGISTRY } from '../../../lib/primitives/shared/registry';
 import type { PrimitiveRegistryEntry } from '../../../lib/primitives/shared/types';
 import { SLIDE_COMPUTE_SPECS, SLIDE_CORE_SPECS, SLIDE_LAYOUT_SPECS } from './workbench-specs';
 
 type CoreSpec = (typeof CORE_PRIMITIVES)[keyof typeof CORE_PRIMITIVES];
+
+function coreRank(componentName: string): number {
+  const at = (CORE_PRIMITIVE_NAMES as readonly string[]).indexOf(componentName.replace(/^Slide/, ''));
+  return at < 0 ? CORE_PRIMITIVE_NAMES.length : at;
+}
 
 /** Khối trùng tên gốc với hợp đồng là khối lõi; còn lại là đặc thù của SlideKit. */
 function coreSpec(componentName: string): CoreSpec | undefined {
@@ -52,7 +57,8 @@ export function buildWorkbenchItems({
     }));
   }
   if (componentSlot === 'primitives') {
-    return PRIMITIVE_REGISTRY.map((entry) => {
+    // Khối lõi đứng trước theo thứ tự của hợp đồng, khối đặc thù giữ thứ tự danh mục.
+    return [...PRIMITIVE_REGISTRY].sort((a, b) => coreRank(a.componentName) - coreRank(b.componentName)).map((entry) => {
       const group = primitiveGroup(entry.componentName);
       return {
         id: entry.id,

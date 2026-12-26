@@ -724,11 +724,17 @@
   border-top: 1px solid var(--ws-border-subtle);
 }
 
+/* Một hàng ở mọi app: nhiều chip thì cuộn ngang, không đẩy lưới xuống. */
 .ws-chip-row {
   display: flex;
-  flex-wrap: wrap;
   gap: 4px;
   min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.ws-chip-row .ws-chip {
+  flex: none;
 }
 
 .ws-chip {

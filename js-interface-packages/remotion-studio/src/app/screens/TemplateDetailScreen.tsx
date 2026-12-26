@@ -10,7 +10,6 @@ export default function TemplateDetailScreen({app}: {app: StudioApp}) {
     <StudioTemplateWorkbench
       purpose={activeItem.templatePurpose!}
       title={name}
-      description={activeItem.summary}
       themeId={canonicalTheme}
       componentName={name}
       mdxSnippet={`import { ${name} } from '@webdocs/remotion-studio/video';\n\n<${name} />`}

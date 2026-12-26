@@ -7,12 +7,12 @@ import { TEMPLATE_CATALOG } from "../catalog/templates";
 import type { StudioState } from "../state/use-studio-state";
 
 export function OverviewScreen({ studio }: { studio: StudioState }) {
-  const { entries, openExamples, openSlot, openTemplate } = studio;
+  const { exampleCount, openExamples, openSlot, openTemplate } = studio;
   return (
     <StudioOverview
       studio="mdxbook"
       counts={{
-        examples: entries.length,
+        examples: exampleCount ?? 0,
         domains: DOMAIN_CATALOG_METADATA.length,
         primitives: PRIMITIVE_CATALOG.length,
         layouts: LAYOUT_CATALOG.length,

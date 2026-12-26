@@ -1,4 +1,5 @@
 // API thư viện sách cho web xem trước. Bản dev và bản build (`preview:lan`) dùng chung một bộ xử lý; chỉ đọc.
+import { existsSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 
@@ -12,6 +13,15 @@ const MODULES = {
 
 function booksRoot() {
   return path.resolve(process.env.MDX_BOOKS_DIR ?? "examples/books");
+}
+
+/** Số sách mẫu ghi vào trang, để số đếm đúng ngay từ lần vẽ đầu, trước khi tải xong thư viện. */
+export function exampleCountTag() {
+  const root = booksRoot();
+  const count = existsSync(root)
+    ? readdirSync(root, { withFileTypes: true }).filter((entry) => entry.isDirectory() && !entry.name.startsWith(".")).length
+    : 0;
+  return { tag: "meta", attrs: { name: "mdx-example-count", content: String(count) }, injectTo: /** @type {const} */ ("head") };
 }
 
 function sendJson(res, status, data) {

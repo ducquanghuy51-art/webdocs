@@ -1,11 +1,12 @@
 import path from "node:path";
 import { defineConfig } from "vite";
-import { attachDevApi, attachPreviewApi } from "./scripts/dev-api.mjs";
+import { attachDevApi, attachPreviewApi, exampleCountTag } from "./scripts/dev-api.mjs";
 
 export default defineConfig({
   plugins: [
     {
       name: "mdx-books-library-api",
+      transformIndexHtml: () => [exampleCountTag()],
       configureServer(server) {
         attachDevApi(server);
       },
