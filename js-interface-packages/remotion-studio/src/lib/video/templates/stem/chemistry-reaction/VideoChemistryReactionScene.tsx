@@ -3,7 +3,10 @@ import type {TemplateProps} from '@webdocs/domain-visuals/contracts';
 import {Latex} from '../../../../primitives/typography/Latex';
 import {VideoEnergyProfile} from '../../../../domains/chemistry/VideoEnergyProfile';
 import {defineVideoTemplate, FitFormula, HEADER_FRAMES, limitItems, risingStyle, type TemplateBodyProps} from '../../shared';
-import {FIGURE_FRAMES, FIGURE_START, ROWS_START, isSquarish, isWide, StemFigure, stemEnterFrames, StemRows, StemSplit} from '../StemParts';
+import {StemFigure} from '../StemFigure';
+import {StemRows} from '../StemRows';
+import {StemSplit} from '../StemSplit';
+import {FIGURE_FRAMES, FIGURE_START, ROWS_START, isSquarish, isWide, stemEnterFrames} from '../stemParts';
 import {chemistryReactionProfile} from './profile';
 
 export type VideoChemistryReactionSceneProps = TemplateProps<'video', 'chemistry-reaction'>;

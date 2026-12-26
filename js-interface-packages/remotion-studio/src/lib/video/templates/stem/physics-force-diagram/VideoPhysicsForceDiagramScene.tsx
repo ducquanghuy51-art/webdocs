@@ -2,7 +2,10 @@ import React from 'react';
 import type {TemplateProps} from '@webdocs/domain-visuals/contracts';
 import {VideoForceVector} from '../../../../domains/physics/VideoForceVector';
 import {defineVideoTemplate, limitItems, type TemplateBodyProps} from '../../shared';
-import {FIGURE_FRAMES, FIGURE_START, isWide, StemFigure, stemEnterFrames, StemRows, StemSplit} from '../StemParts';
+import {StemFigure} from '../StemFigure';
+import {StemRows} from '../StemRows';
+import {StemSplit} from '../StemSplit';
+import {FIGURE_FRAMES, FIGURE_START, isWide, stemEnterFrames} from '../stemParts';
 import {physicsForceDiagramProfile} from './profile';
 
 export type VideoPhysicsForceDiagramSceneProps = TemplateProps<'video', 'physics-force-diagram'>;

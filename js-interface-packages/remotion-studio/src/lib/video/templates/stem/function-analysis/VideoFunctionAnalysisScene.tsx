@@ -2,7 +2,10 @@ import React from 'react';
 import type {TemplateProps} from '@webdocs/domain-visuals/contracts';
 import {VideoVariationTable} from '../../../../domains/math/VideoVariationTable';
 import {defineVideoTemplate, FitFormula, HEADER_FRAMES, limitItems, type TemplateBodyProps} from '../../shared';
-import {FIGURE_FRAMES, FIGURE_START, isSquarish, isWide, StemFigure, stemEnterFrames, StemRows, StemSplit} from '../StemParts';
+import {StemFigure} from '../StemFigure';
+import {StemRows} from '../StemRows';
+import {StemSplit} from '../StemSplit';
+import {FIGURE_FRAMES, FIGURE_START, isSquarish, isWide, stemEnterFrames} from '../stemParts';
 import {functionAnalysisProfile} from './profile';
 
 export type VideoFunctionAnalysisSceneProps = TemplateProps<'video', 'function-analysis'>;

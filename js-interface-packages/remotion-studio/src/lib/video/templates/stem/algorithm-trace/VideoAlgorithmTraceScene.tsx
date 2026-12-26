@@ -2,7 +2,9 @@ import React from 'react';
 import type {TemplateProps} from '@webdocs/domain-visuals/contracts';
 import {VideoTraceTable} from '../../../../domains/code/VideoTraceTable';
 import {defineVideoTemplate, limitItems, type TemplateBodyProps} from '../../shared';
-import {FIGURE_FRAMES, FIGURE_START, isWide, StemFigure, stemEnterFrames, StemRows} from '../StemParts';
+import {StemFigure} from '../StemFigure';
+import {StemRows} from '../StemRows';
+import {FIGURE_FRAMES, FIGURE_START, isWide, stemEnterFrames} from '../stemParts';
 import {algorithmTraceProfile} from './profile';
 
 export type VideoAlgorithmTraceSceneProps = TemplateProps<'video', 'algorithm-trace'>;

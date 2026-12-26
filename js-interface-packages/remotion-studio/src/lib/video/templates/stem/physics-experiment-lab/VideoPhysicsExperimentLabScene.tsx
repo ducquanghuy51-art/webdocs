@@ -2,7 +2,10 @@ import React from 'react';
 import type {TemplateProps} from '@webdocs/domain-visuals/contracts';
 import {VideoTraceTable} from '../../../../domains/code/VideoTraceTable';
 import {defineVideoTemplate, FitFormula, HEADER_FRAMES, limitItems, risingStyle, TemplateText, type TemplateBodyProps} from '../../shared';
-import {FIGURE_FRAMES, FIGURE_START, ROWS_START, isSquarish, isWide, StemFigure, stemEnterFrames, StemRows, StemSplit} from '../StemParts';
+import {StemFigure} from '../StemFigure';
+import {StemRows} from '../StemRows';
+import {StemSplit} from '../StemSplit';
+import {FIGURE_FRAMES, FIGURE_START, ROWS_START, isSquarish, isWide, stemEnterFrames} from '../stemParts';
 import {physicsExperimentLabProfile} from './profile';
 
 export type VideoPhysicsExperimentLabSceneProps = TemplateProps<'video', 'physics-experiment-lab'>;
