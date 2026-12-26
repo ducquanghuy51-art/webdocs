@@ -70,6 +70,8 @@
     draw();
     requestAnimationFrame(frame);
   }
+  // Vẽ ngay một lần: khung nằm ngoài màn hình (hoặc đang in) thì trình duyệt không gọi requestAnimationFrame.
+  draw();
   requestAnimationFrame(frame);
 })();
 </script>

@@ -9,6 +9,7 @@
 @import "./navigation.css";
 @import "./book.css";
 @import "../paged.css";
+@import "../print.css";
 
 [data-style="modern"] {
   --font-size: var(--theme-size-body);

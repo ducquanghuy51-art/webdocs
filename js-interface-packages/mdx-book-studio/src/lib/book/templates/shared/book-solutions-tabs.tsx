@@ -73,7 +73,8 @@ export function BookSolutionsTabs({ label, tabs }: { label: string; tabs: Soluti
           tabIndex={ready ? 0 : undefined}
           hidden={ready && index !== selected}
         >
-          {ready ? null : <div data-part="way-title">{tab.title}</div>}
+          {/* Ẩn khi đã có tab; bản in bỏ tab nên hiện lại tên. */}
+          <div data-part="way-title" hidden={ready}>{tab.title}</div>
           <div data-part="body">{tab.content}</div>
         </div>
       ))}
