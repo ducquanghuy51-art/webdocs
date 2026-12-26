@@ -2,7 +2,7 @@ import type { SumiInkVariant } from './types';
 import { roundCoord } from '../shared/utils';
 
 /**
- * Generates deterministic, organic calligraphic SVG paths for `SumiInkAnnotation`
+ * Generates deterministic, organic calligraphic SVG paths for `SlideSumiInkAnnotation`
  * (`underline`, `circle`, `bracket`, or `highlight`) normalized to `(width, height)`.
  */
 export function buildSumiInkPath(

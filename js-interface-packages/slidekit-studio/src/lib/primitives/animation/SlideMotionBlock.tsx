@@ -5,7 +5,7 @@ import { motion, useReducedMotion } from 'motion/react';
 import { useSlideStep } from '../../core/state/StepContext';
 import { AnimationOverlayLayer, OdometerRollContent } from './AnimationOverlays';
 import { useAnimationSequence } from '../../core/animation/AnimationSequence';
-import { KineticText, type KineticTextMode } from './KineticText';
+import { SlideKineticText, type SlideKineticTextMode } from './SlideKineticText';
 import { clampAnimationDelayMs, clampAnimationDurationMs } from '../../core/motion/physics';
 import {
   buildResolvedAnimationContext,
@@ -16,7 +16,7 @@ import {
 import { isBuildItemActive } from '../../core/timeline/timeline';
 import type { AnimationName, AnimationRuntimeConfig, AnimationTrigger } from '../../core/animation/types';
 
-export interface MotionBlockProps {
+export interface SlideMotionBlockProps {
   /** Animation preset ID from the Animation Engine v2 registry. Defaults to `'float-in'`. */
   animation?: AnimationName;
   /** Runtime tuning overrides (duration, delay, direction, distance, easing, intensity, Slow-Mo). */
@@ -49,7 +49,7 @@ const MOTION_ELEMENTS = {
   article: motion.article,
 } as const;
 
-const KINETIC_TEXT_MODES = new Set<KineticTextMode>([
+const KINETIC_TEXT_MODES = new Set<SlideKineticTextMode>([
   'editorial-mask-rise',
   'kinetic-word-blur',
   'typewriter-cursor-cad',
@@ -61,7 +61,7 @@ const KINETIC_TEXT_MODES = new Set<KineticTextMode>([
  * `AnimationSequence`, Slow-Mo playback rate, `useReducedMotion()`, `?print=1` Print Mode,
  * and automatic post-settle VRAM filter/overlay release.
  */
-export function MotionBlock({
+export function SlideMotionBlock({
   animation = 'float-in',
   config,
   trigger = 'on-mount',
@@ -75,7 +75,7 @@ export function MotionBlock({
   style,
   dataAttributes,
   children,
-}: MotionBlockProps) {
+}: SlideMotionBlockProps) {
   const autoId = useId();
   const itemId = sequenceId ?? autoId;
   const [hovered, setHovered] = useState(false);
@@ -95,13 +95,13 @@ export function MotionBlock({
 
   const isKineticStringDelegate =
     typeof children === 'string' &&
-    KINETIC_TEXT_MODES.has(animation as KineticTextMode) &&
+    KINETIC_TEXT_MODES.has(animation as SlideKineticTextMode) &&
     !effectivePrintMode &&
     !prefersReducedMotion;
 
   const { isWithinSequence, registerItem } = sequence;
 
-  // Register with enclosing AnimationSequence (no-op when standalone or delegated to KineticText)
+  // Register with enclosing AnimationSequence (no-op when standalone or delegated to SlideKineticText)
   useEffect(() => {
     if (!isWithinSequence || isKineticStringDelegate) return;
     return registerItem({
@@ -221,12 +221,12 @@ export function MotionBlock({
     return targets.active;
   }, [effectivePrintMode, targets.active, resolution.preset.phase]);
 
-  // Delegate pure string children on kinetic typography presets straight to <KineticText />
+  // Delegate pure string children on kinetic typography presets straight to <SlideKineticText />
   if (isKineticStringDelegate) {
     return (
-      <KineticText
+      <SlideKineticText
         text={children}
-        mode={animation as KineticTextMode}
+        mode={animation as SlideKineticTextMode}
         as={as === 'span' ? 'span' : 'div'}
         config={config}
         trigger={trigger}

@@ -1,14 +1,15 @@
 'use client';
 
-import { useEffect, useId, useMemo, type ReactNode } from 'react';
+import { useEffect, useMemo, type ReactNode } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { useSlideStep } from '../../core/state/StepContext';
 import { SlideMorphElement } from '../../core/motion/SlideMorphElement';
 import { useSlideTheme } from '../../core/tokens';
+import { withAlpha } from '@webdocs/scene-renderer/theme';
 import type { SpotlightRegion } from './types';
 import { resolveSpotlightCallout } from './utils';
 
-export interface FocusSpotlightLensProps {
+export interface SlideFocusSpotlightLensProps {
   /** Underlying diagram, code, formula, or visual frame illuminated by the spotlight lens. */
   children: ReactNode;
   /** Sequence of normalized percentage regions (`0..100`) traversed by `StepContext` or interactive selector. */
@@ -33,7 +34,7 @@ export interface FocusSpotlightLensProps {
  * SVG mask aperture across `(x, y, width, height)` regions while anchoring a crisp explanation
  * card outside the focused region.
  */
-export function FocusSpotlightLens({
+export function SlideFocusSpotlightLens({
   children,
   regions,
   title,
@@ -43,13 +44,12 @@ export function FocusSpotlightLens({
   morphId,
   printMode: printModeProp,
   className = '',
-}: FocusSpotlightLensProps) {
+}: SlideFocusSpotlightLensProps) {
   const { currentStep, registerStep, isWithinDeck, printMode: contextPrintMode } = useSlideStep();
   const prefersReducedMotion = Boolean(useReducedMotion());
   const effectivePrintMode = Boolean(printModeProp ?? contextPrintMode);
   const disableMotion = effectivePrintMode || prefersReducedMotion;
   const theme = useSlideTheme();
-  const maskId = useId();
 
   useEffect(() => {
     if (!stepSync || !isWithinDeck) return;
@@ -93,14 +93,14 @@ export function FocusSpotlightLens({
         >
           <span
             style={{ color: theme.colors.textPrimary }}
-            className="text-[12.5px] font-semibold tracking-[-0.01em] truncate"
+            className="text-[14px] font-semibold tracking-[-0.01em] truncate"
           >
             {title}
           </span>
           {activeRegion && (
             <span
               style={{ color: theme.colors.accent, fontFamily: theme.fonts.mono }}
-              className="text-[10.5px] tabular-nums shrink-0"
+              className="text-[14px] tabular-nums shrink-0"
             >
               {effectivePrintMode
                 ? `${regions.length} vùng tiêu điểm`
@@ -123,37 +123,20 @@ export function FocusSpotlightLens({
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 w-full h-full"
             >
-              <defs>
-                <mask id={maskId}>
-                  <rect x="0" y="0" width="100" height="100" fill="white" />
-                  <motion.rect
-                    initial={false}
-                    animate={{
-                      x: callout.clamped.x,
-                      y: callout.clamped.y,
-                      width: callout.clamped.width,
-                      height: callout.clamped.height,
-                    }}
-                    transition={
-                      disableMotion
-                        ? { duration: 0 }
-                        : { type: 'spring', stiffness: 260, damping: 28 }
-                    }
-                    rx="2.4"
-                    ry="3.2"
-                    fill="black"
-                  />
-                </mask>
-              </defs>
-
-              <rect
-                x="0"
-                y="0"
-                width="100"
-                height="100"
-                fill={theme.mode === 'dark' ? '#030508' : '#0F172A'}
+              {/* Màn tối phủ cả hình, chừa lỗ đúng vùng đang soi. */}
+              <motion.path
+                initial={false}
+                animate={{
+                  d: `M 0 0 H 100 V 100 H 0 Z M ${callout.clamped.x} ${callout.clamped.y} h ${callout.clamped.width} v ${callout.clamped.height} h ${-callout.clamped.width} Z`,
+                }}
+                transition={
+                  disableMotion
+                    ? { duration: 0 }
+                    : { type: 'spring', stiffness: 260, damping: 28 }
+                }
+                fillRule="evenodd"
+                fill={theme.colors.scrim}
                 fillOpacity={clampedDim}
-                mask={`url(#${maskId})`}
               />
 
               {/* Crisp Illuminated Aperture Frame */}
@@ -197,7 +180,7 @@ export function FocusSpotlightLens({
                       : callout.calloutSide === 'right'
                         ? 'translate(0%, -50%)'
                         : 'translate(-100%, -50%)',
-                backgroundColor: theme.mode === 'dark' ? 'rgba(12, 16, 26, 0.94)' : 'rgba(255, 255, 255, 0.96)',
+                backgroundColor: withAlpha(theme.colors.surfaceElevated, 0.96),
                 borderColor: theme.colors.accent,
                 borderRadius: '6px',
               }}
@@ -205,14 +188,14 @@ export function FocusSpotlightLens({
             >
               <div
                 style={{ color: theme.colors.accent, fontFamily: theme.fonts.mono }}
-                className="text-[10px] font-semibold tracking-[0.03em]"
+                className="text-[14px] font-semibold tracking-[0.03em]"
               >
                 {activeRegion.label}
               </div>
               {activeRegion.detail && (
                 <div
                   style={{ color: theme.colors.textPrimary }}
-                  className="text-[10.5px] leading-snug mt-0.5"
+                  className="text-[14px] leading-snug mt-0.5"
                 >
                   {activeRegion.detail}
                 </div>

@@ -24,13 +24,13 @@ const COMPONENTS = lib as unknown as Record<string, ComponentType<Record<string,
 const { PRIMITIVE_REGISTRY, SLIDE_REGISTRY, SLIDE_TEMPLATE_REGISTRY, SlideThemeProvider } = lib;
 
 const DIAGRAM_NAMES = [
-  'TimelineRail',
-  'ProcessChevronFlow',
-  'CycleRadialDiagram',
-  'HierarchyTreeGraph',
-  'MatrixQuadrant2x2',
-  'VennOverlapDiagram',
-  'ConnectorAnnotation',
+  'SlideTimelineRail',
+  'SlideProcessChevronFlow',
+  'SlideCycleRadialDiagram',
+  'SlideHierarchyTreeGraph',
+  'SlideMatrixQuadrant2x2',
+  'SlideVennOverlapDiagram',
+  'SlideConnectorAnnotation',
 ];
 
 const SAMPLES = [
@@ -88,12 +88,12 @@ for (const theme of CANONICAL_THEME_IDS) {
 test('mỗi primitive có màu khác nhau giữa bốn theme', () => {
   const same: string[] = [];
   for (const [name, props] of SAMPLES) {
-    if (['SlideMathBlock', 'StepItem'].includes(name)) continue; // chỉ thừa hưởng màu của nơi chứa
+    if (['SlideMathBlock', 'SlideStepItem', 'SlideMotionBlock', 'SlideKineticText'].includes(name)) continue; // chỉ thừa hưởng màu của nơi chứa
     const colorsOf = (theme: CanonicalThemeId) =>
       (renderPrimitive(name, props, theme).match(/#[0-9a-f]{6}\b|rgba?\([^)]*\)/gi) ?? []).join('|');
-    // Nét mực chỉ dùng màu nhấn, mà Modern và Blueprint có chung màu nhấn.
+    // Nét mực và nét vẽ chỉ dùng màu nhấn, mà Modern và Blueprint có chung màu nhấn.
     const expected =
-      name === 'SumiInkAnnotation'
+      ['SlideSumiInkAnnotation', 'SlideSvgPathDraw', 'SlideMotionPathTrack'].includes(name)
         ? new Set(CANONICAL_THEME_IDS.map((id) => resolveTheme(id, 'screen', 'slide').colors.accent)).size
         : CANONICAL_THEME_IDS.length;
     if (new Set(CANONICAL_THEME_IDS.map(colorsOf)).size !== expected) same.push(name);
