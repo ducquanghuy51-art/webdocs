@@ -78,7 +78,7 @@ export const ThcsLessonScene: React.FC<ThcsLessonSceneProps> = ({title, figure, 
             opacity: fadeIn(frame, 90),
             fontSize: 32,
             lineHeight: 1.45,
-            fontWeight: 700,
+            fontWeight: theme.fonts.displayWeight,
             color: theme.colors.tones.success.ink,
           }}
         >
