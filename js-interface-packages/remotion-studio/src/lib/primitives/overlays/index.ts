@@ -1,21 +1,21 @@
 export {VideoCallout} from './VideoCallout';
 export type {VideoCalloutProps, VideoCalloutVariant} from './VideoCallout';
-export {TitleCard} from './TitleCard';
+export {VideoTitleCard} from './VideoTitleCard';
 export type {
-  TitleCardMotionPreset,
-  TitleCardProps,
-  TitleCardVariant,
-} from './TitleCard';
+  VideoTitleCardMotionPreset,
+  VideoTitleCardProps,
+  VideoTitleCardVariant,
+} from './VideoTitleCard';
 export {
   CALLOUT_TONE_LABELS,
   CalloutToneIcon,
   type CalloutToneIconProps,
 } from './calloutTone';
-export {SectionHeader} from './SectionHeader';
-export type {SectionHeaderProps} from './SectionHeader';
-export {FloatingNotice} from './FloatingNotice';
-export type {FloatingNoticeProps, FloatingNoticePosition} from './FloatingNotice';
-export {SpeechBubble} from './SpeechBubble';
-export type {SpeechBubbleProps, SpeechBubbleTail} from './SpeechBubble';
-export {TopicPillBar} from './TopicPillBar';
-export type {TopicPillBarProps, TopicPillItem} from './TopicPillBar';
+export {VideoSectionHeader} from './VideoSectionHeader';
+export type {VideoSectionHeaderProps} from './VideoSectionHeader';
+export {VideoFloatingNotice} from './VideoFloatingNotice';
+export type {VideoFloatingNoticeProps, VideoFloatingNoticePosition} from './VideoFloatingNotice';
+export {VideoSpeechBubble} from './VideoSpeechBubble';
+export type {VideoSpeechBubbleProps, VideoSpeechBubbleTail} from './VideoSpeechBubble';
+export {VideoTopicPillBar} from './VideoTopicPillBar';
+export type {VideoTopicPillBarProps, TopicPillItem} from './VideoTopicPillBar';

@@ -9,7 +9,7 @@ import {
   VideoStageLayout,
 } from '@lib/video';
 import {SplitFrame} from '@lib/general';
-import {TitleCard} from '@lib/primitives';
+import {VideoTitleCard} from '@lib/primitives';
 import {
   GeoCircle,
   GeoLine,
@@ -164,7 +164,7 @@ const MiquelScene: React.FC = () => {
 export const MiquelPoint: React.FC = () => (
   <VideoStageLayout>
     <Sequence from={0} durationInFrames={55}>
-      <TitleCard
+      <VideoTitleCard
         title="Điểm Miquel"
         subtitle="Bốn đường tròn của tứ giác toàn phần đồng quy tại một điểm"
         fadeInFrames={16}

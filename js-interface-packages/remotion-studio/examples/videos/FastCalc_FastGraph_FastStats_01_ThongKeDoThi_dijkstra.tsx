@@ -1,7 +1,7 @@
 ﻿import React, {useMemo} from 'react';
 import {AbsoluteFill} from 'remotion';
 import {VideoFrame} from '@lib/general';
-import {SectionHeader} from '@lib/primitives';
+import {VideoSectionHeader} from '@lib/primitives';
 import {CalcVariationTable} from '@lib/math';
 import {StatBoxPlot} from '@lib/charts';
 import {computeVariationTable, createFunction} from 'fastcalc';
@@ -59,7 +59,7 @@ export const JsComputeShowcase: React.FC = () => {
   return (
     <AbsoluteFill>
       <VideoFrame
-        header={<SectionHeader title="JS-Compute v2 Ã— Remotion-Studio"
+        header={<VideoSectionHeader title="JS-Compute v2 Ã— Remotion-Studio"
         subtitle="Headless Math/Stats/Graph Engines + Deterministic Remotion UI" />}
       >
         <div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 24, padding: 24}}>

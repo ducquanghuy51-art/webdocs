@@ -11,7 +11,7 @@ import {
   VideoStageLayout,
 } from '@lib/video';
 import {SplitFrame} from '@lib/general';
-import {TitleCard} from '@lib/primitives';
+import {VideoTitleCard} from '@lib/primitives';
 import {
   GeoPolygon,
   GeoSegment,
@@ -157,7 +157,7 @@ const ThcsThalesScene: React.FC = () => {
 export const ThcsThalesTheorem: React.FC = () => (
   <VideoStageLayout>
     <Sequence from={0} durationInFrames={50}>
-      <TitleCard
+      <VideoTitleCard
         title="Định lý Thales (Thuận, Đảo & Hệ quả)"
         subtitle="Đường thẳng song song định ra các đoạn thẳng tương ứng tỉ lệ"
         fadeInFrames={15}

@@ -9,7 +9,7 @@ import {
   VideoStageLayout,
 } from '@lib/video';
 import {SplitFrame} from '@lib/general';
-import {TitleCard} from '@lib/primitives';
+import {VideoTitleCard} from '@lib/primitives';
 import {
   GeoCircle,
   GeoLine,
@@ -118,7 +118,7 @@ const OlyInversionScene: React.FC = () => {
 export const OlyInversion: React.FC = () => (
   <VideoStageLayout>
     <Sequence from={0} durationInFrames={50}>
-      <TitleCard title="Phép nghịch đảo (Inversion)" subtitle="Biến đường tròn qua O thành đường thẳng & Công thức khoảng cách" fadeInFrames={15} outFrames={10} totalFrames={50} />
+      <VideoTitleCard title="Phép nghịch đảo (Inversion)" subtitle="Biến đường tròn qua O thành đường thẳng & Công thức khoảng cách" fadeInFrames={15} outFrames={10} totalFrames={50} />
     </Sequence>
     <Sequence from={50} durationInFrames={OLY_INVERSION_DURATION_FRAMES - 50}>
       <OlyInversionScene />

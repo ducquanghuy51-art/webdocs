@@ -82,7 +82,7 @@ export function renderComponentLibraryWorkbench(app: StudioApp) {
         syncNote:
           item.name === 'VideoEquationSweep'
             ? 'Biến thể quét hiệu ứng video; bản dùng chung ba studio là VideoEquationDerivation.'
-            : item.name === 'TitleCard'
+            : item.name === 'VideoTitleCard'
               ? 'Thẻ mở đầu video; mẫu đầy đủ ở Mẫu dựng sẵn, mục Mở đầu bài học.'
               : item.selectionHint,
       };

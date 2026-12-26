@@ -9,24 +9,24 @@ export const PRIMITIVES_CAMERA_ITEMS: readonly RawShowcaseItem[] = [
     libraryId: 'primitives',
     libraryLabel: 'Primitives (Nội dung & Hiệu ứng)',
     packageName: '@lib/core',
-    name: 'DepthParallaxStack',
-    filePath: 'src/lib/primitives/effects/camera/DepthParallaxStack.tsx',
+    name: 'VideoDepthParallaxStack',
+    filePath: 'src/lib/primitives/effects/camera/VideoDepthParallaxStack.tsx',
     summary: 'Multi-plane 2.5D Z-depth parallax stack preserving rest scale (preserveSize), optical DoF blur capped by quality tier, and seamless CameraContext coupling.',
     durationInFrames: 120,
     fps: 30,
     width: 1920,
     height: 1080,
-    loadDemo: () => demos().then((m) => m.DepthParallaxStackDemo),
-    usageCode: `import {DepthParallaxStack, ParallaxLayer} from '@lib/primitives';
+    loadDemo: () => demos().then((m) => m.VideoDepthParallaxStackDemo),
+    usageCode: `import {VideoDepthParallaxStack, ParallaxLayer} from '@lib/primitives';
 import {VideoStageLayout} from '@lib/video';
 
 export const Example = () => (
   <VideoStageLayout>
-    <DepthParallaxStack driftPx={{x: 40, y: 20}} focusZ={0} dofBlurMaxPx={3}>
+    <VideoDepthParallaxStack driftPx={{x: 40, y: 20}} focusZ={0} dofBlurMaxPx={3}>
       <ParallaxLayer z={-400} atmosphericFade={0.25}><div>Background</div></ParallaxLayer>
       <ParallaxLayer z={0}><div>Focal Subject</div></ParallaxLayer>
       <ParallaxLayer z={180}><div>Foreground Badge</div></ParallaxLayer>
-    </DepthParallaxStack>
+    </VideoDepthParallaxStack>
   </VideoStageLayout>
 );`,
     props: [
@@ -42,20 +42,20 @@ export const Example = () => (
     libraryId: 'primitives',
     libraryLabel: 'Primitives (Nội dung & Hiệu ứng)',
     packageName: '@lib/core',
-    name: 'CameraRig',
-    filePath: 'src/lib/primitives/effects/camera/CameraRig.tsx',
-    summary: 'Deterministic 2D/2.5D virtual camera orchestrating smooth keyframe pan/zoom/rotation, damped directional shakes, automatic DepthParallaxStack coupling, and vestibular-safe reducedMotion cuts.',
+    name: 'VideoCameraRig',
+    filePath: 'src/lib/primitives/effects/camera/VideoCameraRig.tsx',
+    summary: 'Deterministic 2D/2.5D virtual camera orchestrating smooth keyframe pan/zoom/rotation, damped directional shakes, automatic VideoDepthParallaxStack coupling, and vestibular-safe reducedMotion cuts.',
     durationInFrames: 165,
     fps: 30,
     width: 1920,
     height: 1080,
-    loadDemo: () => demos().then((m) => m.CameraRigDemo),
-    usageCode: `import {CameraRig} from '@lib/primitives';
+    loadDemo: () => demos().then((m) => m.VideoCameraRigDemo),
+    usageCode: `import {VideoCameraRig} from '@lib/primitives';
 import {VideoStageLayout} from '@lib/video';
 
 export const Example = () => (
   <VideoStageLayout padding={0}>
-    <CameraRig
+    <VideoCameraRig
       unit="percent"
       keyframes={[
         {atSec: 0, x: 50, y: 50, zoom: 1},
@@ -64,7 +64,7 @@ export const Example = () => (
       shakes={[{atSec: 1.5, durationSec: 0.35, amplitudePx: 8, direction: [1, 0]}]}
     >
       <div>STEM Diagram Content</div>
-    </CameraRig>
+    </VideoCameraRig>
   </VideoStageLayout>
 );`,
     props: [
@@ -80,25 +80,25 @@ export const Example = () => (
     libraryId: 'primitives',
     libraryLabel: 'Primitives (Nội dung & Hiệu ứng)',
     packageName: '@lib/core',
-    name: 'MotionBlurTrail',
-    filePath: 'src/lib/primitives/effects/temporal/MotionBlurTrail.tsx',
+    name: 'VideoMotionBlurTrail',
+    filePath: 'src/lib/primitives/effects/temporal/VideoMotionBlurTrail.tsx',
     summary: 'Temporal strobe echo trail v2 with stepSec timing, activeStart/activeEnd ghost gating, and neutral/chromatic/accent tint modes.',
     durationInFrames: 120,
     fps: 30,
     width: 1920,
     height: 1080,
-    loadDemo: () => demos().then((m) => m.MotionBlurTrailDemo),
+    loadDemo: () => demos().then((m) => m.VideoMotionBlurTrailDemo),
     usageCode: `import {SpringSlide} from '@lib/core';
-import {MotionBlurTrail} from '@lib/primitives';
+import {VideoMotionBlurTrail} from '@lib/primitives';
 import {VideoStageLayout} from '@lib/video';
 
 export const Example = () => (
   <VideoStageLayout>
-    <MotionBlurTrail ghostCount={4} stepFrames={2} tintMode="chromatic" activeEndFrame={30}>
+    <VideoMotionBlurTrail ghostCount={4} stepFrames={2} tintMode="chromatic" activeEndFrame={30}>
       <SpringSlide fromX={-240} fromY={0}>
         <div>Strobe Motion Trail</div>
       </SpringSlide>
-    </MotionBlurTrail>
+    </VideoMotionBlurTrail>
   </VideoStageLayout>
 );`,
     props: [

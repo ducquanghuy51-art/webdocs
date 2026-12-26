@@ -11,7 +11,7 @@ import {
   VideoStageLayout,
 } from '@lib/video';
 import {SplitFrame} from '@lib/general';
-import {TitleCard} from '@lib/primitives';
+import {VideoTitleCard} from '@lib/primitives';
 import {
   GeoAngle,
   GeoCircle,
@@ -147,7 +147,7 @@ const ThcsDiameterChordScene: React.FC = () => {
 export const ThcsDiameterChord: React.FC = () => (
   <VideoStageLayout>
     <Sequence from={0} durationInFrames={50}>
-      <TitleCard
+      <VideoTitleCard
         title="Đường kính & Dây cung"
         subtitle="Đường kính vuông góc với dây cung thì đi qua trung điểm dây ấy"
         fadeInFrames={15}

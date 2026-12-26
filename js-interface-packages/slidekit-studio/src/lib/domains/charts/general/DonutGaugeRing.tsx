@@ -3,7 +3,7 @@
 import { useEffect, useMemo } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { useSlideStep } from '../../../core/state/StepContext';
-import { MotionBlock } from '../../../primitives/animation/MotionBlock';
+import { SlideMotionBlock } from '../../../primitives/animation/SlideMotionBlock';
 import { SlideMorphElement } from '../../../core/motion/SlideMorphElement';
 import { useSlideTheme } from '../../../core/tokens';
 import type { DonutSegment } from '../../../primitives/shared/charts/types';
@@ -229,14 +229,14 @@ export function DonutGaugeRing({
               style={{ color: theme.colors.textPrimary, fontFamily: theme.fonts.mono }}
               className="text-[22px] font-bold tracking-[-0.03em] leading-none tabular-nums"
             >
-              <MotionBlock
+              <SlideMotionBlock
                 animation="number-counter-roll"
                 trigger="on-mount"
                 printMode={effectivePrintMode}
                 config={{ durationMs: 680 }}
               >
                 {resolvedCenterDisplay}
-              </MotionBlock>
+              </SlideMotionBlock>
             </div>
             {centerLabel && (
               <span

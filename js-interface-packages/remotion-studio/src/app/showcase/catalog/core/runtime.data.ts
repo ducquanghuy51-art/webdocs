@@ -61,7 +61,7 @@ export const Example = () => {
   packageName: '@lib/core',
   name: 'SeedProvider',
   filePath: 'src/lib/core/runtime/SeedContext.tsx',
-  summary: 'Hierarchical deterministic PRNG scope paired with useSvgId() so multiple sibling ParticleField or HighlighterSweep instances differ cleanly yet reproduce 100%.',
+  summary: 'Hierarchical deterministic PRNG scope paired with useSvgId() so multiple sibling VideoParticleField or VideoHighlighterSweep instances differ cleanly yet reproduce 100%.',
   durationInFrames: 90,
   fps: 30,
   width: 1920,
@@ -71,7 +71,7 @@ export const Example = () => {
   SeedProvider,
 } from '@lib/core';
 import {
-  ParticleField,
+  VideoParticleField,
 } from '@lib/primitives';
 import {
   VideoStageLayout,
@@ -80,8 +80,8 @@ import {
 export const Example = () => (
   <SeedProvider seed="lesson-gravity">
     <VideoStageLayout>
-      <ParticleField preset="electrons" />
-      <ParticleField preset="dust" />
+      <VideoParticleField preset="electrons" />
+      <VideoParticleField preset="dust" />
     </VideoStageLayout>
   </SeedProvider>
 );`,
@@ -250,7 +250,7 @@ export const Example = () => {
   );
 };`,
     props: [
-      {name: 'quality', type: "'fast' | 'balanced' | 'high'", defaultValue: "'balanced'", description: 'Default rasterization tier inherited by effects (ParticleField, FilmGrainOverlay, MotionBlurTrail, SpotlightMask, VideoTiltCard3D) unless overridden per component.'},
+      {name: 'quality', type: "'fast' | 'balanced' | 'high'", defaultValue: "'balanced'", description: 'Default rasterization tier inherited by effects (VideoParticleField, VideoFilmGrainOverlay, VideoMotionBlurTrail, VideoSpotlightMask, VideoTiltCard3D) unless overridden per component.'},
       {name: 'reducedMotion', type: 'boolean', defaultValue: 'false', description: 'Eliminates oscillations, motion blur ghosts, kinetic tilts, and slow entrance transitions, settling content cleanly.'},
       {name: 'staticBehavior', type: "'final' | 'rest' | 'disabled'", defaultValue: "'final'", description: 'Default fallback behavior outside Remotion when no explicit StaticFrameProvider frame is provided.'},
       {name: 'environment', type: "'remotion' | 'player' | 'static'", defaultValue: 'auto-detected', description: 'Explicit runtime tag or auto-detected via useSafeVideoConfig().isStatic.'},

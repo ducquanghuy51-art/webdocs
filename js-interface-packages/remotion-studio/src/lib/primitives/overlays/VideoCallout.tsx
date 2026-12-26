@@ -10,6 +10,7 @@ import {
 } from '@lib/core';
 import {computeStageType} from '../../layouts/math/layoutMath';
 import {VideoRichMathText} from '../typography/VideoRichMathText';
+import {richNode} from '../typography/richNode';
 import {CALLOUT_TONE_LABELS, CalloutToneIcon} from './calloutTone';
 
 export type VideoCalloutVariant = 'accent-bar' | 'subtle' | 'outline';
@@ -96,7 +97,7 @@ export const VideoCallout: React.FC<VideoCalloutProps> = ({
         </span>
       ) : null}
       <div style={{flex: '1 1 0%', minWidth: 0, maxWidth: `${measureCh}ch`, textWrap: 'pretty'}}>
-        {heading ? <div style={{fontWeight: 600, color: ink}}>{heading}</div> : null}
+        {heading ? <div style={{fontWeight: 600, color: ink}}>{richNode(heading)}</div> : null}
         {typeof children === 'string' ? (
           <VideoRichMathText
             content={children}

@@ -4,7 +4,7 @@ import {LIBRARY_GROUPS, LIBRARY_SUBGROUPS, SHOWCASE_ITEMS} from '../../../src/ap
 describe('Showcase Sidebar Functional Subgroups Contract', () => {
   it('assigns every Showcase item to a valid subgroup matching its libraryId', () => {
     const subgroupById = new Map(LIBRARY_SUBGROUPS.map((sg) => [sg.id, sg]));
-    expect(SHOWCASE_ITEMS.length).toBe(358);
+    expect(SHOWCASE_ITEMS.length).toBe(365);
 
     for (const item of SHOWCASE_ITEMS) {
       const subgroup = subgroupById.get(item.subgroupId);

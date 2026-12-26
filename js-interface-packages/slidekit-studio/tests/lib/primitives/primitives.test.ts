@@ -152,9 +152,9 @@ test('computeCodeDiffLines computes accurate LCS diff rows and line numbers', ()
   assert.equal(emptyDiff.lines.length, 0);
 });
 
-test('PRIMITIVE_REGISTRY registers all 10 P1 core primitives with unique IDs and valid snippets', () => {
+test('PRIMITIVE_REGISTRY registers all 14 core primitives with unique IDs and valid snippets', () => {
   const corePrimitives = getPrimitivesByCategory('core');
-  assert.equal(corePrimitives.length, 10);
+  assert.equal(corePrimitives.length, 14);
 
   const expectedIds = [
     'math-block',
@@ -182,12 +182,12 @@ test('PRIMITIVE_REGISTRY registers all 10 P1 core primitives with unique IDs and
   }
 
   const counts = getPrimitiveCategoryCounts();
-  assert.equal(counts.core, 10);
+  assert.equal(counts.core, 14);
   assert.equal(counts.data, 7);
   assert.equal(counts.diagrams, 7);
-  assert.equal(counts.media, 6);
+  assert.equal(counts.media, 7);
   assert.equal(counts.signature, 9);
-  assert.equal(PRIMITIVE_REGISTRY.length, 39);
+  assert.equal(PRIMITIVE_REGISTRY.length, 44);
 });
 
 test('computeNiceTicks produces clean axis ticks and safely handles edge bounds', () => {
@@ -298,20 +298,20 @@ test('layoutHierarchyTree produces non-overlapping depth-ordered coordinates and
   const layout = layoutHierarchyTree(
     {
       id: 'root',
-      label: 'Root',
+      title: 'Root',
       children: [
         {
           id: 'a',
-          label: 'A',
+          title: 'A',
           children: [
-            { id: 'a1', label: 'A1' },
-            { id: 'a2', label: 'A2' },
+            { id: 'a1', title: 'A1' },
+            { id: 'a2', title: 'A2' },
           ],
         },
         {
           id: 'b',
-          label: 'B',
-          children: [{ id: 'b1', label: 'B1' }],
+          title: 'B',
+          children: [{ id: 'b1', title: 'B1' }],
         },
       ],
     },
@@ -371,7 +371,7 @@ test('PRIMITIVE_REGISTRY registers all 7 P3 diagram and 6 P3 media primitives wi
   const diagramPrimitives = getPrimitivesByCategory('diagrams');
   const mediaPrimitives = getPrimitivesByCategory('media');
   assert.equal(diagramPrimitives.length, 7);
-  assert.equal(mediaPrimitives.length, 6);
+  assert.equal(mediaPrimitives.length, 7);
 
   const expectedP3Ids = [
     'process-chevron-flow',
@@ -385,7 +385,8 @@ test('PRIMITIVE_REGISTRY registers all 7 P3 diagram and 6 P3 media primitives wi
     'device-mockup-frame',
     'before-after-compare',
     'callout-box',
-    'quote-pull-block',
+    'quote-block',
+    'section-header',
     'footnote-reference-bar',
   ];
 
@@ -458,7 +459,7 @@ test('P4 pure geometry helpers produce valid Sumi-e paths, Bento spans, Spotligh
   assert.ok(w2.y >= w1.y + w1.height);
 });
 
-test('PRIMITIVE_REGISTRY registers all 9 P4 Ultra-Aesthetic Signature primitives (39 total) with valid snippets', () => {
+test('PRIMITIVE_REGISTRY registers all 9 P4 Ultra-Aesthetic Signature primitives (44 total) with valid snippets', () => {
   const sigPrimitives = getPrimitivesByCategory('signature');
   assert.equal(sigPrimitives.length, 9);
 
@@ -484,7 +485,7 @@ test('PRIMITIVE_REGISTRY registers all 9 P4 Ultra-Aesthetic Signature primitives
     assert.ok(mdx.includes(`<${entry.componentName}`), `MDX snippet should render <${entry.componentName}`);
   }
 
-  // Verify every segmented KaTeX fragment in LiveFormulaInspector parses cleanly without red error spans
+  // Verify every segmented KaTeX fragment in SlideLiveFormulaInspector parses cleanly without red error spans
   const formulaEntry = getPrimitiveById('live-formula-inspector')!;
   const formulaParts = (formulaEntry.defaultProps as { parts: Array<{ latex: string }> }).parts;
   assert.ok(formulaParts.length >= 4);

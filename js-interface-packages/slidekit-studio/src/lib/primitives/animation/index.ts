@@ -8,21 +8,21 @@ export type {
 } from './AnimationOverlays';
 
 export {
-  MotionBlock,
-} from './MotionBlock';
-export type { MotionBlockProps } from './MotionBlock';
+  SlideMotionBlock,
+} from './SlideMotionBlock';
+export type { SlideMotionBlockProps } from './SlideMotionBlock';
 
 export {
-  KineticText,
-} from './KineticText';
-export type { KineticTextMode, KineticTextProps } from './KineticText';
+  SlideKineticText,
+} from './SlideKineticText';
+export type { SlideKineticTextMode, SlideKineticTextProps } from './SlideKineticText';
 
 export {
-  SvgPathDraw,
-} from './SvgPathDraw';
-export type { SvgPathDrawProps } from './SvgPathDraw';
+  SlideSvgPathDraw,
+} from './SlideSvgPathDraw';
+export type { SlideSvgPathDrawProps } from './SlideSvgPathDraw';
 
 export {
-  MotionPathTrack,
-} from './MotionPathTrack';
-export type { MotionPathTrackMode, MotionPathTrackProps } from './MotionPathTrack';
+  SlideMotionPathTrack,
+} from './SlideMotionPathTrack';
+export type { SlideMotionPathTrackMode, SlideMotionPathTrackProps } from './SlideMotionPathTrack';

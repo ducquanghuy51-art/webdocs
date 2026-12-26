@@ -9,7 +9,7 @@ import {
   VideoStageLayout,
 } from '@lib/video';
 import {SplitFrame} from '@lib/general';
-import {TitleCard} from '@lib/primitives';
+import {VideoTitleCard} from '@lib/primitives';
 import {
   GeoAngle,
   GeoSegment,
@@ -128,7 +128,7 @@ const ThptThreePerpendicularsScene: React.FC = () => {
 export const ThptThreePerpendiculars: React.FC = () => (
   <VideoStageLayout>
     <Sequence from={0} durationInFrames={50}>
-      <TitleCard
+      <VideoTitleCard
         title="Định lý ba đường vuông góc"
         subtitle="a ⊥ b ⇔ a ⊥ hình chiếu b' trên mặt phẳng"
         fadeInFrames={15}

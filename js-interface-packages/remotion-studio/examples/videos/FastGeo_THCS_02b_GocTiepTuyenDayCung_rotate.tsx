@@ -11,7 +11,7 @@ import {
   VideoStageLayout,
 } from '@lib/video';
 import {SplitFrame} from '@lib/general';
-import {TitleCard} from '@lib/primitives';
+import {VideoTitleCard} from '@lib/primitives';
 import {
   GeoAngle,
   GeoCircle,
@@ -140,7 +140,7 @@ const ThcsTangentChordAngleScene: React.FC = () => {
 export const ThcsTangentChordAngle: React.FC = () => (
   <VideoStageLayout>
     <Sequence from={0} durationInFrames={50}>
-      <TitleCard
+      <VideoTitleCard
         title="Góc tạo bởi tia tiếp tuyến & dây cung"
         subtitle="Bằng góc nội tiếp cùng chắn một cung"
         fadeInFrames={15}

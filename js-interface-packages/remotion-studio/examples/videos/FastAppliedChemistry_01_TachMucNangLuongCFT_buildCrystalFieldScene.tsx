@@ -12,7 +12,7 @@ import {
   VideoStageLayout,
 } from '@lib/video';
 import {SplitFrame} from '@lib/general';
-import {TitleCard} from '@lib/primitives';
+import {VideoTitleCard} from '@lib/primitives';
 import {analyzeComplexCFT, createCoordinationComplex as createAppliedComplex} from 'fastappliedchemistry';
 import {FastSceneView, buildFastAppliedCftScene} from '../../src/lib/compute';
 
@@ -78,7 +78,7 @@ const AppliedCftScene: React.FC = () => {
 export const AppliedChemistryCft: React.FC = () => (
   <VideoStageLayout>
     <Sequence from={0} durationInFrames={60}>
-      <TitleCard
+      <VideoTitleCard
         title="Thuyết Trường tinh thể (CFT)"
         subtitle="Tính toán trực tiếp bằng fastappliedchemistry + FastSceneView"
       />

@@ -7,7 +7,7 @@ import { themeCssVars } from '@webdocs/scene-renderer/theme';
 import { SlideThemeProvider, useSlideTheme } from '../../../../core/tokens';
 import { Step, useSlideStep } from '../../../../core/state/StepContext';
 import type { ChemEnergyState } from '../../../../core/types';
-import { FootnoteReferenceBar, SlideMathBlock } from '../../../../primitives';
+import { SlideFootnoteReferenceBar, SlideMathBlock } from '../../../../primitives';
 import { buildReactionEnergyPath } from '../../shared/stem-geometry';
 import { SlideEnergyProfile, type SlideEnergyProfileProps } from '../../../../domains/chemistry';
 import { buildStandardJsxSnippet, buildStandardMdxSnippet } from '../../shared/snippet-helpers';
@@ -251,7 +251,7 @@ export function SlideChemistryReactionTemplate(props: SlideChemistryReactionTemp
           </div>
         </div>
 
-        <FootnoteReferenceBar
+        <SlideFootnoteReferenceBar
           sectionTag={merged.sectionTag}
           references={[{ id: 'ref-1', marker: '[1]', text: merged.sourceCitation }]}
         />

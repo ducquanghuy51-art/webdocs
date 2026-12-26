@@ -1,28 +1,7 @@
-export {
-  ProcessChevronFlow,
-} from './ProcessChevronFlow';
-export type { ProcessChevronFlowProps } from './ProcessChevronFlow';
-export {
-  HierarchyTreeGraph,
-} from './HierarchyTreeGraph';
-export type { HierarchyTreeGraphProps } from './HierarchyTreeGraph';
-export {
-  CycleRadialDiagram,
-} from './CycleRadialDiagram';
-export type { CycleRadialDiagramProps } from './CycleRadialDiagram';
-export {
-  MatrixQuadrant2x2,
-} from './MatrixQuadrant2x2';
-export type { MatrixQuadrant2x2Props } from './MatrixQuadrant2x2';
-export {
-  VennOverlapDiagram,
-} from './VennOverlapDiagram';
-export type { VennOverlapDiagramProps } from './VennOverlapDiagram';
-export {
-  TimelineRail,
-} from './TimelineRail';
-export type { TimelineRailProps } from './TimelineRail';
-export {
-  ConnectorAnnotation,
-} from './ConnectorAnnotation';
-export type { ConnectorAnnotationProps } from './ConnectorAnnotation';
+export { SlideTimelineRail, type SlideTimelineRailProps } from './SlideTimelineRail';
+export { SlideProcessChevronFlow, type SlideProcessChevronFlowProps } from './SlideProcessChevronFlow';
+export { SlideCycleRadialDiagram, type SlideCycleRadialDiagramProps } from './SlideCycleRadialDiagram';
+export { SlideHierarchyTreeGraph, type SlideHierarchyTreeGraphProps } from './SlideHierarchyTreeGraph';
+export { SlideMatrixQuadrant2x2, type SlideMatrixQuadrant2x2Props } from './SlideMatrixQuadrant2x2';
+export { SlideVennOverlapDiagram, type SlideVennOverlapDiagramProps } from './SlideVennOverlapDiagram';
+export { SlideConnectorAnnotation, type SlideConnectorAnnotationProps } from './SlideConnectorAnnotation';
