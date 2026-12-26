@@ -6,7 +6,7 @@ import type { CanonicalThemeId } from '@webdocs/scene-renderer';
 import { themeCssVars } from '@webdocs/scene-renderer/theme';
 import { SlideThemeProvider, useSlideTheme } from '../../../../core/tokens';
 import { useSlideStep } from '../../../../core/state/StepContext';
-import { FootnoteReferenceBar, SumiInkAnnotation } from '../../../../primitives';
+import { SlideFootnoteReferenceBar, SlideSumiInkAnnotation } from '../../../../primitives';
 import { buildStandardJsxSnippet, buildStandardMdxSnippet } from '../../shared/snippet-helpers';
 
 export interface SlideNarrativeHookTemplateProps {
@@ -127,11 +127,11 @@ export function SlideNarrativeHookTemplate(props: SlideNarrativeHookTemplateProp
               style={{ color: 'var(--theme-text-primary)', textWrap: 'balance' }}
             >
               {merged.headlineLead}{' '}
-              <SumiInkAnnotation variant="underline" printMode={printMode}>
+              <SlideSumiInkAnnotation variant="underline" printMode={printMode}>
                 <span className="italic" style={{ color: 'var(--theme-accent)' }}>
                   {merged.headlineHighlight}
                 </span>
-              </SumiInkAnnotation>{' '}
+              </SlideSumiInkAnnotation>{' '}
               {merged.headlineTail}
             </h1>
 
@@ -209,7 +209,7 @@ export function SlideNarrativeHookTemplate(props: SlideNarrativeHookTemplateProp
           </motion.aside>
         </div>
 
-        <FootnoteReferenceBar
+        <SlideFootnoteReferenceBar
           sectionTag={merged.sectionTag}
           references={[{ id: 'ref-1', marker: '[1]', text: merged.sourceCitation }]}
         />

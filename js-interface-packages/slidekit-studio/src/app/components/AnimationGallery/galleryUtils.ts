@@ -370,8 +370,8 @@ function formatObjectLiteralProp(
 }
 
 /**
- * Generates copy-ready JSX `<MotionBlock />`, `<StepItem />`, specialized helper
- * (`<KineticText />`, `<SvgPathDraw />`, `<MotionPathTrack />`, `<SlideCodeBlock />`, or `<AnimationSequence />`),
+ * Generates copy-ready JSX `<SlideMotionBlock />`, `<SlideStepItem />`, specialized helper
+ * (`<SlideKineticText />`, `<SlideSvgPathDraw />`, `<SlideMotionPathTrack />`, `<SlideCodeBlock />`, or `<AnimationSequence />`),
  * and MDX + JSON preset configuration from the active animation and tuning state.
  */
 export function buildAnimationExportSnippets(
@@ -388,7 +388,7 @@ export function buildAnimationExportSnippets(
     trigger === 'on-step' || trigger === 'with-previous' || trigger === 'after-previous';
   const orderLine = trigger === 'on-step' ? '\n  order={1}' : '';
 
-  // 1. JSX <MotionBlock />
+  // 1. JSX <SlideMotionBlock />
   const motionBlockSampleChild =
     preset.id === 'number-counter-roll'
       ? '  99.8%'
@@ -398,28 +398,28 @@ export function buildAnimationExportSnippets(
           ? '  Kiến trúc Chuyển động Học thuật Chuẩn 1280×720'
           : '  <div className="p-6 rounded-xl border border-zinc-200 bg-white">\n    Nội dung khối trình chiếu\n  </div>';
 
-  const motionBlockJsx = `import { MotionBlock } from '@/lib';\n\n<MotionBlock\n  animation="${preset.id}"\n  trigger="${trigger}"${orderLine}${configPropBlock}\n>\n${motionBlockSampleChild}\n</MotionBlock>`;
+  const motionBlockJsx = `import { SlideMotionBlock } from '@/lib';\n\n<SlideMotionBlock\n  animation="${preset.id}"\n  trigger="${trigger}"${orderLine}${configPropBlock}\n>\n${motionBlockSampleChild}\n</SlideMotionBlock>`;
 
-  // 2. Step-synced <StepItem />
+  // 2. Step-synced <SlideStepItem />
   const stepTriggerLine = trigger !== 'on-step' ? `\n  trigger="${trigger}"` : '';
-  const stepItemJsx = `import { StepItem } from '@/lib';\n\n<StepItem\n  order={1}\n  animation="${preset.id}"${stepTriggerLine}${stepConfigPropBlock}\n>\n  <p className="text-[20px] leading-relaxed">\n    Ý chính mở ra đồng bộ theo phím → trong SlideDeck.\n  </p>\n</StepItem>`;
+  const stepItemJsx = `import { SlideStepItem } from '@/lib';\n\n<SlideStepItem\n  order={1}\n  animation="${preset.id}"${stepTriggerLine}${stepConfigPropBlock}\n>\n  <p className="text-[20px] leading-relaxed">\n    Ý chính mở ra đồng bộ theo phím → trong SlideDeck.\n  </p>\n</SlideStepItem>`;
 
-  // 3. Specialized Helper (<KineticText />, <SvgPathDraw />, <MotionPathTrack />, <SlideCodeBlock />, or <AnimationSequence />)
+  // 3. Specialized Helper (<SlideKineticText />, <SlideSvgPathDraw />, <SlideMotionPathTrack />, <SlideCodeBlock />, or <AnimationSequence />)
   let specializedHelper = '';
   let specializedHelperLabel = '<AnimationSequence />';
   let specializedHelperFilename = 'BuildOrderSlide.tsx';
 
   if (KINETIC_PRESET_IDS.has(preset.id)) {
-    specializedHelperLabel = '<KineticText />';
+    specializedHelperLabel = '<SlideKineticText />';
     specializedHelperFilename = 'KineticHeading.tsx';
-    specializedHelper = `import { KineticText } from '@/lib';\n\n<KineticText\n  as="h1"\n  mode="${preset.id}"\n  text="Phân tích Độ phức tạp Thuật toán"\n  trigger="${trigger}"${orderLine}${configPropBlock}\n  className="text-[48px] font-semibold leading-[1.15]"\n/>`;
+    specializedHelper = `import { SlideKineticText } from '@/lib';\n\n<SlideKineticText\n  as="h1"\n  mode="${preset.id}"\n  text="Phân tích Độ phức tạp Thuật toán"\n  trigger="${trigger}"${orderLine}${configPropBlock}\n  className="text-[48px] font-semibold leading-[1.15]"\n/>`;
   } else if (preset.id === 'line-draw-stroke') {
-    specializedHelperLabel = '<SvgPathDraw />';
+    specializedHelperLabel = '<SlideSvgPathDraw />';
     specializedHelperFilename = 'KeynoteLineDraw.tsx';
-    specializedHelper = `import { SlideDiagramFrame, SvgPathDraw } from '@/lib';\n\n<SlideDiagramFrame aspectRatio="16/9" figureNumber="Fig. 1.1" caption="Đường cong đạo hàm">\n  <svg viewBox="0 0 480 220" className="w-full h-full">\n    <SvgPathDraw\n      d="M 32 184 Q 170 28 448 64"\n      stroke="${config.accentColor ?? DEFAULT_ANIMATION_ACCENT}"\n      strokeWidth={3}\n      showPenTip={true}\n      trigger="${trigger}"${orderLine}${configPropBlock}\n    />\n  </svg>\n</SlideDiagramFrame>`;
+    specializedHelper = `import { SlideDiagramFrame, SlideSvgPathDraw } from '@/lib';\n\n<SlideDiagramFrame aspectRatio="16/9" figureNumber="Fig. 1.1" caption="Đường cong đạo hàm">\n  <svg viewBox="0 0 480 220" className="w-full h-full">\n    <SlideSvgPathDraw\n      d="M 32 184 Q 170 28 448 64"\n      stroke="${config.accentColor ?? DEFAULT_ANIMATION_ACCENT}"\n      strokeWidth={3}\n      showPenTip={true}\n      trigger="${trigger}"${orderLine}${configPropBlock}\n    />\n  </svg>\n</SlideDiagramFrame>`;
   } else if (MOTION_PATH_TRACK_MAP[preset.id]) {
     const trackMode = MOTION_PATH_TRACK_MAP[preset.id]!;
-    specializedHelperLabel = '<MotionPathTrack />';
+    specializedHelperLabel = '<SlideMotionPathTrack />';
     specializedHelperFilename = 'MotionPathDemo.tsx';
     const modeProps =
       trackMode === 'orbit'
@@ -427,7 +427,7 @@ export function buildAnimationExportSnippets(
         : trackMode === 'waypoints'
           ? '\n  waypoints={[{ x: -96, y: 18 }, { x: -24, y: -32 }, { x: 0, y: 0 }]}\n  showGuidePath={true}'
           : '\n  from={{ x: -110, y: 24 }}\n  to={{ x: 0, y: 0 }}\n  curvaturePx={56}\n  showGuidePath={true}';
-    specializedHelper = `import { MotionPathTrack } from '@/lib';\n\n<MotionPathTrack\n  mode="${trackMode}"${modeProps}\n  trigger="${trigger}"${orderLine}${configPropBlock}\n>\n  <div className="px-4 py-2 rounded-lg bg-zinc-900 text-white font-mono text-sm">\n    Node A → B\n  </div>\n</MotionPathTrack>`;
+    specializedHelper = `import { SlideMotionPathTrack } from '@/lib';\n\n<SlideMotionPathTrack\n  mode="${trackMode}"${modeProps}\n  trigger="${trigger}"${orderLine}${configPropBlock}\n>\n  <div className="px-4 py-2 rounded-lg bg-zinc-900 text-white font-mono text-sm">\n    Node A → B\n  </div>\n</SlideMotionPathTrack>`;
   } else if (preset.id === 'code-line-spotlight') {
     specializedHelperLabel = '<SlideCodeBlock />';
     specializedHelperFilename = 'CodeSpotlight.tsx';
@@ -435,7 +435,7 @@ export function buildAnimationExportSnippets(
   } else {
     specializedHelperLabel = '<AnimationSequence />';
     specializedHelperFilename = 'BuildOrderChoreography.tsx';
-    specializedHelper = `import { AnimationSequence, MotionBlock } from '@/lib';\n\n<AnimationSequence baseOrder={1}>\n  <MotionBlock animation="editorial-mask-rise" trigger="on-step" order={1}>\n    Tiêu đề chính mở màn\n  </MotionBlock>\n  <MotionBlock\n    animation="${preset.id}"\n    trigger="${isStepBased ? 'after-previous' : trigger}"${configPropBlock}\n  >\n    Nội dung nối tiếp theo Build Order\n  </MotionBlock>\n</AnimationSequence>`;
+    specializedHelper = `import { AnimationSequence, SlideMotionBlock } from '@/lib';\n\n<AnimationSequence baseOrder={1}>\n  <SlideMotionBlock animation="editorial-mask-rise" trigger="on-step" order={1}>\n    Tiêu đề chính mở màn\n  </SlideMotionBlock>\n  <SlideMotionBlock\n    animation="${preset.id}"\n    trigger="${isStepBased ? 'after-previous' : trigger}"${configPropBlock}\n  >\n    Nội dung nối tiếp theo Build Order\n  </SlideMotionBlock>\n</AnimationSequence>`;
   }
 
   // 4. MDX + JSON Preset Config
@@ -462,9 +462,9 @@ export function buildAnimationExportSnippets(
           .join(', ')} }}`
       : '';
 
-  const mdxAndJson = `{/* MDX Slide Usage */}\n<MotionBlock animation="${preset.id}" trigger="${trigger}"${
+  const mdxAndJson = `{/* MDX Slide Usage */}\n<SlideMotionBlock animation="${preset.id}" trigger="${trigger}"${
     trigger === 'on-step' ? ' order={1}' : ''
-  }${mdxInlineConfig}>\n  **Luận điểm cốt lõi:** Hiển thị tức thì khi ?print=1 bật.\n</MotionBlock>\n\n/* JSON Preset Snapshot */\n${JSON.stringify(
+  }${mdxInlineConfig}>\n  **Luận điểm cốt lõi:** Hiển thị tức thì khi ?print=1 bật.\n</SlideMotionBlock>\n\n/* JSON Preset Snapshot */\n${JSON.stringify(
     jsonPayload,
     null,
     2,

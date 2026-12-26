@@ -6,7 +6,8 @@ import type { CanonicalThemeId } from '@webdocs/scene-renderer';
 import { themeCssVars } from '@webdocs/scene-renderer/theme';
 import { SlideThemeProvider, useSlideTheme } from '../../../../core/tokens';
 import { useSlideStep } from '../../../../core/state/StepContext';
-import { FootnoteReferenceBar, ProcessChevronFlow, type ProcessFlowStep } from '../../../../primitives';
+import type { PrimitiveItem } from '@webdocs/domain-visuals/contracts';
+import { SlideFootnoteReferenceBar, SlideProcessChevronFlow } from '../../../../primitives';
 import { buildStandardJsxSnippet, buildStandardMdxSnippet } from '../../shared/snippet-helpers';
 
 export interface SlideProcessFrameworkTemplateProps {
@@ -14,7 +15,7 @@ export interface SlideProcessFrameworkTemplateProps {
   readonly sectionCode?: string;
   readonly title?: string;
   readonly subtitle?: string;
-  readonly steps?: ProcessFlowStep[];
+  readonly steps?: PrimitiveItem[];
   readonly principleHeading?: string;
   readonly principleBody?: string;
   readonly constraintHeading?: string;
@@ -33,27 +34,27 @@ export const slideProcessFrameworkSampleProps: Required<Omit<SlideProcessFramewo
   steps: [
     {
       id: 'pf-1',
-      label: 'Phát biểu Giả thuyết',
-      description: 'Xác định biến độc lập, đại lượng bảo toàn và miền điều kiện biên.',
-      meta: 'Giai đoạn 01',
+      title: 'Phát biểu Giả thuyết',
+      detail: 'Xác định biến độc lập, đại lượng bảo toàn và miền điều kiện biên.',
+      badge: 'Giai đoạn 01',
     },
     {
       id: 'pf-2',
-      label: 'Mô hình hóa Toán học',
-      description: 'Xây dựng phương trình trạng thái và dự đoán định lượng trước khi đo.',
-      meta: 'Giai đoạn 02',
+      title: 'Mô hình hóa Toán học',
+      detail: 'Xây dựng phương trình trạng thái và dự đoán định lượng trước khi đo.',
+      badge: 'Giai đoạn 02',
     },
     {
       id: 'pf-3',
-      label: 'Thực nghiệm Đối chứng',
-      description: 'Thu thập tập mẫu đa lần với cảm biến hiệu chuẩn và khử nhiễu nền.',
-      meta: 'Giai đoạn 03',
+      title: 'Thực nghiệm Đối chứng',
+      detail: 'Thu thập tập mẫu đa lần với cảm biến hiệu chuẩn và khử nhiễu nền.',
+      badge: 'Giai đoạn 03',
     },
     {
       id: 'pf-4',
-      label: 'Kiểm định & Tổng quát',
-      description: 'Đối chiếu R², phân tích sai số hệ thống và phát biểu định luật tổng quát.',
-      meta: 'Giai đoạn 04',
+      title: 'Kiểm định & Tổng quát',
+      detail: 'Đối chiếu R², phân tích sai số hệ thống và phát biểu định luật tổng quát.',
+      badge: 'Giai đoạn 04',
     },
   ],
   principleHeading: 'Nguyên tắc kiểm soát sai số',
@@ -138,7 +139,7 @@ export function SlideProcessFrameworkTemplate(props: SlideProcessFrameworkTempla
           transition={{ duration: instant ? 0 : 0.5, ease: [0.22, 1, 0.36, 1] }}
           className="my-auto py-4 flex flex-col gap-6"
         >
-          <ProcessChevronFlow
+          <SlideProcessChevronFlow
             steps={merged.steps}
             orientation="horizontal"
             stepSync
@@ -174,7 +175,7 @@ export function SlideProcessFrameworkTemplate(props: SlideProcessFrameworkTempla
           </div>
         </motion.div>
 
-        <FootnoteReferenceBar
+        <SlideFootnoteReferenceBar
           sectionTag={merged.sectionTag}
           references={[{ id: 'ref-1', marker: '[1]', text: merged.sourceCitation }]}
         />

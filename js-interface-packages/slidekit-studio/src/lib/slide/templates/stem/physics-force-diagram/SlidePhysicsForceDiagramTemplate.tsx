@@ -7,7 +7,7 @@ import { themeCssVars } from '@webdocs/scene-renderer/theme';
 import { SlideThemeProvider, useSlideTheme } from '../../../../core/tokens';
 import { useSlideStep } from '../../../../core/state/StepContext';
 import type { PhysicsForceVector, PhysicsQuantityItem } from '../../../../core/types';
-import { SlideEquationDerivation, FootnoteReferenceBar } from '../../../../primitives';
+import { SlideEquationDerivation, SlideFootnoteReferenceBar } from '../../../../primitives';
 import type { EquationStepItem } from '@webdocs/domain-visuals/contracts';
 import { computeForceVectorGeometry } from '../../shared/stem-geometry';
 import { SlideForceVector } from '../../../../domains/physics';
@@ -269,7 +269,7 @@ export function SlidePhysicsForceDiagramTemplate(props: SlidePhysicsForceDiagram
           </motion.div>
         </div>
 
-        <FootnoteReferenceBar
+        <SlideFootnoteReferenceBar
           sectionTag={merged.sectionTag}
           references={[{ id: 'ref-1', marker: '[1]', text: merged.sourceCitation }]}
         />

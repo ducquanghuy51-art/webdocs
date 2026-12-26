@@ -4,7 +4,7 @@ import type { CSSProperties } from 'react';
 import type { CanonicalThemeId } from '@webdocs/scene-renderer';
 import { themeCssVars } from '@webdocs/scene-renderer/theme';
 import { SlideThemeProvider, useSlideTheme } from '../../../../core/tokens';
-import { FootnoteReferenceBar, SlideMathBlock } from '../../../../primitives';
+import { SlideFootnoteReferenceBar, SlideMathBlock } from '../../../../primitives';
 import { buildStandardJsxSnippet, buildStandardMdxSnippet } from '../../shared/snippet-helpers';
 
 export interface SlidePropertyAxiomItem {
@@ -112,7 +112,7 @@ export function SlidePropertyAxiomsTemplate(props: SlidePropertyAxiomsTemplatePr
           </div>
         </div>
 
-        <FootnoteReferenceBar
+        <SlideFootnoteReferenceBar
           sectionTag={merged.sectionTag}
           references={[{ id: 'ref-1', marker: '[1]', text: merged.sourceCitation }]}
         />

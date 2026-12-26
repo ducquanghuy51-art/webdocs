@@ -12,7 +12,6 @@ import {
   type Point2D,
 } from '../../core/animation/paths';
 import {
-  DEFAULT_ANIMATION_ACCENT,
   clampAnimationDelayMs,
   clampAnimationDurationMs,
   clampAnimationIntensity,
@@ -21,14 +20,15 @@ import {
   resolveEffectiveAnimationDelaySec,
   resolveEffectiveAnimationDurationSec,
 } from '../../core/motion/physics';
+import { useSlideTheme } from '../../core/tokens';
 import { isBuildItemActive } from '../../core/timeline/timeline';
 import type { AnimationRuntimeConfig, AnimationTrigger } from '../../core/animation/types';
 
-export type MotionPathTrackMode = 'arc' | 'orbit' | 'waypoints';
+export type SlideMotionPathTrackMode = 'arc' | 'orbit' | 'waypoints';
 
-export interface MotionPathTrackProps {
+export interface SlideMotionPathTrackProps {
   /** Motion path topology: curved Bezier `'arc'`, closed `'orbit'`, or elastic `'waypoints'`. */
-  mode?: MotionPathTrackMode;
+  mode?: SlideMotionPathTrackMode;
   /** Starting coordinate offset in stage pixels for `'arc'` mode. Defaults to `{ x: -96, y: 12 }`. */
   from?: Point2D;
   /** Ending coordinate offset in stage pixels for `'arc'` mode. Defaults to `{ x: 0, y: 0 }`. */
@@ -76,7 +76,7 @@ const DEFAULT_WAYPOINTS: Point2D[] = [
  * Moves child objects smoothly along sampled quadratic Bezier arcs, closed elliptical
  * orbits, or elastic spring waypoint sequences in `1280×720` stage pixel coordinates.
  */
-export function MotionPathTrack({
+export function SlideMotionPathTrack({
   mode = 'arc',
   from = { x: -96, y: 12 },
   to = { x: 0, y: 0 },
@@ -96,7 +96,8 @@ export function MotionPathTrack({
   printMode: printModeProp,
   className = '',
   children,
-}: MotionPathTrackProps) {
+}: SlideMotionPathTrackProps) {
+  const themeAccent = useSlideTheme().colors.accent;
   const autoId = useId();
   const itemId = sequenceId ?? autoId;
   const [hovered, setHovered] = useState(false);
@@ -167,7 +168,7 @@ export function MotionPathTrack({
         );
 
   const intensity = clampAnimationIntensity(config?.intensity);
-  const accentColor = config?.accentColor?.trim() || DEFAULT_ANIMATION_ACCENT;
+  const accentColor = config?.accentColor?.trim() || themeAccent;
   const effectiveDelayMs = scheduled ? scheduled.startMs : baseDelayMs;
 
   const durationSec = effectivePrintMode

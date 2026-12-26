@@ -3,21 +3,21 @@
 import { useEffect, useMemo, type CSSProperties, type ReactNode } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { useSlideStep } from '../../core/state/StepContext';
-import { MotionBlock } from '../../primitives/animation/MotionBlock';
+import { SlideMotionBlock } from '../../primitives/animation/SlideMotionBlock';
 import type {
   AnimationName,
   AnimationRuntimeConfig,
   AnimationTrigger,
 } from '../../core/animation/types';
 
-export type StepItemMode = 'fade-up' | 'fade' | 'highlight' | 'reveal';
+export type SlideStepItemMode = 'fade-up' | 'fade' | 'highlight' | 'reveal';
 
-export interface StepItemProps {
+export interface SlideStepItemProps {
   /** 1-based step index controlling when this item activates inside SlideDeck. */
   order: number;
   /** Legacy visual reveal mode (100% backward-compatible). Defaults to `'fade-up'`. */
-  mode?: StepItemMode;
-  /** Optional Animation Engine v2 preset ID. When set, upgrades this StepItem to `<MotionBlock />`. */
+  mode?: SlideStepItemMode;
+  /** Optional Animation Engine v2 preset ID. When set, upgrades this SlideStepItem to `<SlideMotionBlock />`. */
   animation?: AnimationName;
   /** Optional Animation Engine v2 runtime configuration (duration, delay, direction, easing, intensity). */
   animationConfig?: AnimationRuntimeConfig;
@@ -41,7 +41,7 @@ export interface StepItemProps {
  * Supports both legacy `mode` presets (`fade-up`, `fade`, `highlight`, `reveal`)
  * and full Animation Engine v2 presets via `animation` + `animationConfig`.
  */
-export function StepItem({
+export function SlideStepItem({
   order,
   mode = 'fade-up',
   animation,
@@ -54,13 +54,13 @@ export function StepItem({
   children,
   className = '',
   style,
-}: StepItemProps) {
+}: SlideStepItemProps) {
   const { currentStep, registerStep, isWithinDeck, printMode: contextPrintMode } = useSlideStep();
   const prefersReducedMotion = useReducedMotion();
 
   const effectivePrintMode = Boolean(printModeProp ?? contextPrintMode);
 
-  // Only register directly in legacy mode; MotionBlock handles registration when `animation` is set.
+  // Only register directly in legacy mode; SlideMotionBlock handles registration when `animation` is set.
   useEffect(() => {
     if (!isWithinDeck || animation) return;
     return registerStep(order);
@@ -80,7 +80,7 @@ export function StepItem({
 
   if (animation) {
     return (
-      <MotionBlock
+      <SlideMotionBlock
         animation={animation}
         config={mergedAnimationConfig}
         trigger={trigger}
@@ -97,7 +97,7 @@ export function StepItem({
         }}
       >
         {children}
-      </MotionBlock>
+      </SlideMotionBlock>
     );
   }
 
