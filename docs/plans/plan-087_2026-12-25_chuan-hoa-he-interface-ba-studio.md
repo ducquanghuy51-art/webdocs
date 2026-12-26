@@ -1,6 +1,6 @@
 # Kế hoạch `plan-087`: Chuẩn hóa hệ Interface ba studio, chạy song song tối đa
 
-- **Trạng thái:** 🔵 Đang làm Giai đoạn 6 và 7 (47 trên 69 gói đã ghép). Chủ dự án cho phép bắt đầu với 8 subagent và đồng ý Q1–Q3 ngày 25/12/2026
+- **Trạng thái:** 🔵 Đang làm Giai đoạn 6 và 7 (48 trên 69 gói đã ghép). Chủ dự án cho phép bắt đầu với 8 subagent và đồng ý Q1–Q3 ngày 25/12/2026
 - **Ngày tạo:** 2026-12-25
 - **Phạm vi:** `remotion-studio` · `slidekit-studio` · `mdx-book-studio` · `studio-shell` · `scene-renderer` · `domain-visuals` · `fastdocs` (chỉ gói `mdx-books` và lockfile) · `scripts/`, `.github/`, `docs/` ở gốc
 - **Tiền nhiệm (Trước đó):** [guide-008 — Mô tả chuẩn hóa](../guide/guide-008_2026-12-25_mo-ta-chuan-hoa-he-interface-ba-studio.md) (đã duyệt) · [rev-118 — Kiểm toán ba studio](../reviews/rev-118_2026-12-25_kiem-toan-toan-dien-ba-studio.md) · [plan-086](plan-086_2026-12-25_xu-ly-rev-118-ba-studio.md) (đã đóng, nhập vào kế hoạch này)
@@ -176,7 +176,7 @@ Phần rộng nhất: 15 gói template và 6 gói ví dụ, không chung tệp.
 | R4 | `remotion-studio`: `templates/practice` | Luyện tập 6 template: hồ sơ 9 phần, 3 dữ liệu mẫu, 4 theme, mọi khổ | P1, P2 | TPL-1 đến 5 |
 | R5 | `remotion-studio`: `templates/stem` | Chuyên ngành 6 template: hồ sơ 9 phần, 3 dữ liệu mẫu, 4 theme, mọi khổ | P1, P2, K1, K2 | TPL-1 đến 5 |
 | ✅ S1 | `slidekit-studio`: `templates/opening` | Mở đầu 4 template: hồ sơ 9 phần, 3 dữ liệu mẫu, 4 theme, mọi khổ | P3, P4 | TPL-1 đến 5 |
-| S2 | `slidekit-studio`: `templates/theory` | Lý thuyết 6 template: hồ sơ 9 phần, 3 dữ liệu mẫu, 4 theme, mọi khổ | P3, P4 | TPL-1 đến 5 |
+| ✅ S2 | `slidekit-studio`: `templates/theory` | Lý thuyết 6 template: hồ sơ 9 phần, 3 dữ liệu mẫu, 4 theme, mọi khổ | P3, P4 | TPL-1 đến 5 |
 | S3 | `slidekit-studio`: `templates/analysis` | Phân tích 6 template: hồ sơ 9 phần, 3 dữ liệu mẫu, 4 theme, mọi khổ | P3, P4 | TPL-1 đến 5 |
 | S4 | `slidekit-studio`: `templates/practice` | Luyện tập 6 template: hồ sơ 9 phần, 3 dữ liệu mẫu, 4 theme, mọi khổ | P3, P4 | TPL-1 đến 5 |
 | S5 | `slidekit-studio`: `templates/stem` | Chuyên ngành 6 template: hồ sơ 9 phần, 3 dữ liệu mẫu, 4 theme, mọi khổ | P3, P4, K1, K2 | TPL-1 đến 5 |
@@ -322,11 +322,11 @@ Giai đoạn sau mẫu vàng được bắt đầu.
 
 ## Bàn giao ngày 26/12/2026 (dừng vì hết quota)
 
-**Tiến độ:** 47/69 gói (thêm S1) đã ghép và push lên `claude/trusting-volta-enuo1k`. Chưa mở pull request.
+**Tiến độ:** 48/69 gói (thêm S1, S2) đã ghép và push lên `claude/trusting-volta-enuo1k`. Chưa mở pull request.
 
 **Làm tiếp theo thứ tự:**
 
-1. S2–S5: mẫu slide. S5 phải vẽ hình chuyên ngành theo dữ liệu truyền vào.
+1. S3–S5: mẫu slide. S5 phải vẽ hình chuyên ngành theo dữ liệu truyền vào.
 2. R1–R5: mẫu Remotion. R5 như S5.
 3. V1–V5: ví dụ còn lại (V6, bảy sách, đã xong).
 4. E1–E4: cổng kiểm tra, dọn thư viện, tài liệu.
@@ -336,6 +336,7 @@ Giai đoạn sau mẫu vàng được bắt đầu.
 
 **Còn nợ:**
 
+- S2: chưa chạy cổng trình duyệt cho slide; hình `cube-3d` trên slide chỉ hiện ghi chú chưa vẽ được.
 - Slide: chân trang không dựng công thức `$…$`; cổng a11y của mẫu mở đầu chưa kiểm.
 - Cổng trình duyệt còn đỏ (khoảng 30 lỗi mới, dòng cũ cần `--prune`); CI chưa chạy trên GitHub.
 - Sáu mẫu Remotion lỗi khi chạy dev do vòng import; `PeriodicTableHighlightView` bị cắt (E1).
