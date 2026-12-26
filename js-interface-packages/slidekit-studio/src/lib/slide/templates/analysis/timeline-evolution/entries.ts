@@ -1,47 +1,15 @@
 import type { SlideRegistryEntry } from '../../../../core/types';
-import {
-  TimelineEvolutionEditorial,
-  timelineEvolutionEditorialSampleProps,
-  buildTimelineEvolutionEditorialMdx,
-  buildTimelineEvolutionEditorialJsx,
-  TimelineEvolutionKinetic,
-  timelineEvolutionKineticSampleProps,
-  buildTimelineEvolutionKineticMdx,
-  buildTimelineEvolutionKineticJsx,
-  TimelineEvolutionBlueprint,
-  timelineEvolutionBlueprintSampleProps,
-  buildTimelineEvolutionBlueprintMdx,
-  buildTimelineEvolutionBlueprintJsx,
-  type TimelineEvolutionEditorialProps,
-  type TimelineEvolutionKineticProps,
-  type TimelineEvolutionBlueprintProps,
-} from './index';
-import {
-  timelineEvolutionEditorialEntryMeta,
-  timelineEvolutionKineticEntryMeta,
-  timelineEvolutionBlueprintEntryMeta,
-} from './meta';
+import { TimelineEvolutionBlueprint, TimelineEvolutionEditorial, TimelineEvolutionKinetic } from './index';
+import { timelineEvolutionEntryMetas } from './meta';
+import { buildSlideTimelineEvolutionJsx, buildSlideTimelineEvolutionMdx } from './profile';
+import { timelineEvolutionSamples } from './samples';
 
-export const timelineEvolutionEntries: SlideRegistryEntry<any>[] = [
-  {
-    ...timelineEvolutionEditorialEntryMeta,
-    component: TimelineEvolutionEditorial,
-    defaultProps: timelineEvolutionEditorialSampleProps,
-    buildMdxSnippet: buildTimelineEvolutionEditorialMdx,
-    buildJsxSnippet: buildTimelineEvolutionEditorialJsx,
-  } satisfies SlideRegistryEntry<TimelineEvolutionEditorialProps>,
-  {
-    ...timelineEvolutionKineticEntryMeta,
-    component: TimelineEvolutionKinetic,
-    defaultProps: timelineEvolutionKineticSampleProps,
-    buildMdxSnippet: buildTimelineEvolutionKineticMdx,
-    buildJsxSnippet: buildTimelineEvolutionKineticJsx,
-  } satisfies SlideRegistryEntry<TimelineEvolutionKineticProps>,
-  {
-    ...timelineEvolutionBlueprintEntryMeta,
-    component: TimelineEvolutionBlueprint,
-    defaultProps: timelineEvolutionBlueprintSampleProps,
-    buildMdxSnippet: buildTimelineEvolutionBlueprintMdx,
-    buildJsxSnippet: buildTimelineEvolutionBlueprintJsx,
-  } satisfies SlideRegistryEntry<TimelineEvolutionBlueprintProps>,
-];
+export const timelineEvolutionEntries: SlideRegistryEntry<any>[] = [TimelineEvolutionEditorial, TimelineEvolutionKinetic, TimelineEvolutionBlueprint].map(
+  (component, index) => ({
+    ...timelineEvolutionEntryMetas[index],
+    component,
+    defaultProps: timelineEvolutionSamples.typical,
+    buildMdxSnippet: buildSlideTimelineEvolutionMdx,
+    buildJsxSnippet: buildSlideTimelineEvolutionJsx,
+  }),
+);

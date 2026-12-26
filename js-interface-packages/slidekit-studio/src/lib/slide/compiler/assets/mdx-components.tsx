@@ -52,21 +52,25 @@ import {
   SplitComparisonBlueprint,
   SplitComparisonEditorial,
   SplitComparisonKinetic,
+  SlideSplitComparisonTemplate,
 } from '../../templates/analysis/split-comparison';
 import {
   PillarGridBlueprint,
   PillarGridEditorial,
   PillarGridKinetic,
+  SlidePillarGridTemplate,
 } from '../../templates/analysis/pillar-grid';
 import {
   VisualSpotlightBlueprint,
   VisualSpotlightEditorial,
   VisualSpotlightKinetic,
+  SlideVisualSpotlightTemplate,
 } from '../../templates/analysis/visual-spotlight';
 import {
   TimelineEvolutionBlueprint,
   TimelineEvolutionEditorial,
   TimelineEvolutionKinetic,
+  SlideTimelineEvolutionTemplate,
 } from '../../templates/analysis/timeline-evolution';
 import {
   SlideStepDerivationTemplate,
@@ -102,11 +106,13 @@ import {
   DataStoryChartBlueprint,
   DataStoryChartEditorial,
   DataStoryChartKinetic,
+  SlideDataStoryChartTemplate,
 } from '../../templates/analysis/data-story-chart';
 import {
   ProcessFrameworkBlueprint,
   ProcessFrameworkEditorial,
   ProcessFrameworkKinetic,
+  SlideProcessFrameworkTemplate,
 } from '../../templates/analysis/process-framework';
 import {
   SlideClosingQaTemplate,
@@ -345,18 +351,22 @@ export const slideMdxComponents: MdxComponentMap = {
   SplitComparisonEditorial,
   SplitComparisonKinetic,
   SplitComparisonBlueprint,
+  SlideSplitComparisonTemplate,
 
   PillarGridEditorial,
   PillarGridKinetic,
   PillarGridBlueprint,
+  SlidePillarGridTemplate,
 
   VisualSpotlightEditorial,
   VisualSpotlightKinetic,
   VisualSpotlightBlueprint,
+  SlideVisualSpotlightTemplate,
 
   TimelineEvolutionEditorial,
   TimelineEvolutionKinetic,
   TimelineEvolutionBlueprint,
+  SlideTimelineEvolutionTemplate,
 
   SlideStepDerivationTemplate,
   StepDerivationEditorial,
@@ -386,10 +396,12 @@ export const slideMdxComponents: MdxComponentMap = {
   DataStoryChartEditorial,
   DataStoryChartKinetic,
   DataStoryChartBlueprint,
+  SlideDataStoryChartTemplate,
 
   ProcessFrameworkEditorial,
   ProcessFrameworkKinetic,
   ProcessFrameworkBlueprint,
+  SlideProcessFrameworkTemplate,
 
   SlideClosingQaTemplate,
   ClosingQaEditorial,

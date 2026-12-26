@@ -18,14 +18,8 @@
   "slidekit-studio:algorithm-trace": {"lạ sourceCitation":1,"thiếu footer":1,"thiếu subtitle":1},
   "slidekit-studio:chemistry-molecular": {"lạ geometryNote":1,"lạ iupacFormula":1,"lạ polaritySummary":1,"lạ sourceCitation":1,"lạ specRows":1,"lạ specTitle":1,"thiếu footer":1,"thiếu formulaLatex":1,"thiếu subtitle":1},
   "slidekit-studio:chemistry-reaction": {"lạ conditionsLabel":1,"lạ energy":1,"lạ equationLatex":1,"lạ mechanismHeading":1,"lạ sourceCitation":1,"thiếu footer":1,"thiếu formulaLatex":1,"thiếu subtitle":1},
-  "slidekit-studio:data-story-chart": {"lạ baselineLabel":1,"lạ baselineValue":1,"lạ categories":1,"lạ chartSubtitle":1,"lạ chartTitle":1,"lạ insightBody":1,"lạ insightHeading":1,"lạ kpis":1,"lạ series":1,"lạ sourceCitation":1,"lạ unit":1,"thiếu chart":1,"thiếu footer":1,"thiếu insight":1,"thiếu subtitle":1},
   "slidekit-studio:function-analysis": {"lạ equationTag":1,"lạ formulaTitle":1,"lạ sourceCitation":1,"thiếu footer":1},
   "slidekit-studio:key-takeaway-quote": {"thiếu subtitle":1,"thiếu title":1},
   "slidekit-studio:physics-experiment-lab": {"lạ apparatusSummary":1,"lạ columns":1,"lạ conclusionBody":1,"lạ conclusionHeading":1,"lạ plotSubtitle":1,"lạ plotTitle":1,"lạ points":1,"lạ rows":1,"lạ sourceCitation":1,"lạ tableTitle":1,"lạ xLabel":1,"lạ xUnit":1,"lạ yLabel":1,"lạ yUnit":1,"thiếu conclusion":1,"thiếu dataTable":1,"thiếu footer":1,"thiếu scatterPlot":1,"thiếu subtitle":1},
-  "slidekit-studio:physics-force-diagram": {"lạ bodyLabel":1,"lạ diagramLabel":1,"lạ equationTitle":1,"lạ equations":1,"lạ inclineAngleDeg":1,"lạ sourceCitation":1,"lạ useDomainVisual":1,"lạ vectors":1,"thiếu footer":1,"thiếu forceDiagram":1,"thiếu subtitle":1},
-  "slidekit-studio:pillar-grid": {"lạ footerNote":1,"lạ kicker":1,"thiếu eyebrow":1,"thiếu footer":1},
-  "slidekit-studio:process-framework": {"lạ constraintBody":1,"lạ constraintHeading":1,"lạ principleBody":1,"lạ principleHeading":1,"lạ sourceCitation":1,"lạ steps":1,"thiếu footer":1,"thiếu stages":1},
-  "slidekit-studio:split-comparison": {"lạ kicker":1,"lạ leftSubtitle":1,"lạ leftTitle":1,"lạ rightSubtitle":1,"lạ rightTitle":1,"lạ takeaway":1,"thiếu eyebrow":1,"thiếu footer":1,"thiếu left":1,"thiếu right":1,"thiếu subtitle":1},
-  "slidekit-studio:timeline-evolution": {"lạ footerNote":1,"lạ kicker":1,"thiếu eyebrow":1,"thiếu footer":1},
-  "slidekit-studio:visual-spotlight": {"lạ caption":1,"lạ kicker":1,"thiếu eyebrow":1,"thiếu footer":1,"thiếu subtitle":1}
+  "slidekit-studio:physics-force-diagram": {"lạ bodyLabel":1,"lạ diagramLabel":1,"lạ equationTitle":1,"lạ equations":1,"lạ inclineAngleDeg":1,"lạ sourceCitation":1,"lạ useDomainVisual":1,"lạ vectors":1,"thiếu footer":1,"thiếu forceDiagram":1,"thiếu subtitle":1}
 }
