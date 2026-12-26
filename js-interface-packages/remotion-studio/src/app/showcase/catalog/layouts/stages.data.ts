@@ -112,8 +112,6 @@ export const Example = () => (
         heading="Definite Integrals"
         subheading="Section 02 · Fundamental Theorem"
         position="bottom-left"
-        outFrames={12}
-        totalFrames={90}
       />
     </Sequence>
   </VideoStageLayout>

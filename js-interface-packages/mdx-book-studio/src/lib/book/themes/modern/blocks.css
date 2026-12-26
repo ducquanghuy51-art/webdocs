@@ -386,7 +386,8 @@
   overflow-x: auto;
 }
 
-[data-style="modern"] table {
+/* Bảng của hình mã nguồn mang kiểu riêng, không theo bảng của sách. */
+[data-style="modern"] table:not(:where([data-domain-code] *)) {
   width: 100%;
   border-collapse: collapse;
   border-bottom: 1px solid var(--theme-text-secondary);
@@ -395,13 +396,13 @@
   line-height: 1.5;
 }
 
-[data-style="modern"] :is(th, td) {
+[data-style="modern"] :is(th, td):not(:where([data-domain-code] *)) {
   padding: 0.45em 0.7em;
   border-bottom: 1px solid var(--theme-border);
   text-align: left;
 }
 
-[data-style="modern"] table thead th {
+[data-style="modern"] table:not(:where([data-domain-code] *)) thead th {
   border-bottom: 2px solid var(--theme-text-secondary);
   vertical-align: bottom;
 }

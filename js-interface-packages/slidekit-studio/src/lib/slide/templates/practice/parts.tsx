@@ -11,9 +11,10 @@ export function entryParts<T extends object>(entry: string | T): T & { title?: s
   return (typeof entry === 'string' ? { detail: entry } : entry) as never;
 }
 
-/** Số thứ tự của một mục. */
-export function Marker({ children, size }: { readonly children: ReactNode; readonly size: number }) {
+/** Số thứ tự của một mục; nằm trong dòng chữ thân nên giữ sàn chữ thân 18px. */
+export function Marker({ children }: { readonly children: ReactNode }) {
   const theme = useSlideTheme();
+  const size = theme.textSizes.label + 2;
   return (
     <span
       style={{

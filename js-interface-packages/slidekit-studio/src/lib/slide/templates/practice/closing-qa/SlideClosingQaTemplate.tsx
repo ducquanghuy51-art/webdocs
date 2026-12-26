@@ -40,10 +40,10 @@ function ClosingQaBody({ questions, lead, instructor, instructorRole, contact, h
             <li key={index} style={{ borderTop: `${theme.stroke.grid}px solid ${colors.border}`, padding: `${spacing[dense ? 12 : 16]}px 0` }}>
               <TemplateStep order={index + 1}>
                 <div style={{ display: 'flex', alignItems: 'flex-start', gap: spacing[16] }}>
-                  <Marker size={textSizes.label}>{item.badge ?? index + 1}</Marker>
+                  <Marker>{item.badge ?? index + 1}</Marker>
                   <div style={{ minWidth: 0 }}>
                     <SlideRichMathText content={item.question} lineHeight={1.4} style={{ fontSize: size, fontWeight: 600 }} />
-                    {item.hint ? <SlideRichMathText content={item.hint} lineHeight={1.45} style={{ marginTop: spacing[4], fontSize: textSizes.label + 1, color: colors.textSecondary }} /> : null}
+                    {item.hint ? <SlideRichMathText content={item.hint} lineHeight={1.45} style={{ marginTop: spacing[4], fontSize: textSizes.label + 2, color: colors.textSecondary }} /> : null}
                   </div>
                 </div>
               </TemplateStep>

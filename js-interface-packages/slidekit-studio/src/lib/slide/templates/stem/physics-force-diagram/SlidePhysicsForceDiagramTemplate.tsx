@@ -21,7 +21,8 @@ function PhysicsForceDiagramBody({ quantities, forceDiagram, figureCaption, step
   const theme = useSlideTheme();
   const { colors, spacing, textSizes } = theme;
   const dense = quantities.length + steps.length > 5;
-  const small = { fontSize: textSizes.caption };
+  // Các bước là chữ thân, giữ sàn 18px của slide.
+  const small = { fontSize: textSizes.label + 2 };
 
   return (
     <SplitSlideLayout

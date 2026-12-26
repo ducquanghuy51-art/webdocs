@@ -20,7 +20,7 @@ function PropertyAxiomsBody({ axioms }: SlidePropertyAxiomsTemplateProps) {
   return (
     <ol style={{ display: 'grid', gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`, gap: spacing[dense ? 16 : 24], margin: 0, padding: 0, listStyle: 'none' }}>
       {axioms.map((axiom, index) => (
-        <li key={axiom.latex} style={{ ...panelStyle(theme, true, dense), display: 'flex', flexDirection: 'column', gap: spacing[dense ? 8 : 16] }}>
+        <li key={axiom.latex} style={{ ...panelStyle(theme, true, dense), ...(columns === 3 ? { paddingInline: spacing[12] } : {}), display: 'flex', flexDirection: 'column', gap: spacing[dense ? 8 : 16] }}>
           <div style={{ fontSize: dense ? textSizes.label + 1 : textSizes.body, fontWeight: 600 }}>
             <span style={{ color: colors.accent, marginRight: spacing[8] }}>{axiom.badge ?? index + 1}</span>
             {axiom.title}

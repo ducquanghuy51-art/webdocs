@@ -200,6 +200,17 @@
   /** Màu chữ và vị trí chữ so với góc của mục, để đối chiếu với ảnh nền đã giấu chữ. */
   function inks(root) {
     const origin = root.getBoundingClientRect();
+    const boxes = (selector) => [...root.querySelectorAll(selector)].map((node) => node.getBoundingClientRect());
+    const scrims = boxes('[data-spotlight-scrim]');
+    const apertures = boxes('[data-spotlight-aperture]');
+    const holds = (box, x, y) => x >= box.left && x <= box.right && y >= box.top && y <= box.bottom;
+    /** Chữ nằm dưới màn tối của đèn rọi, ngoài mọi ô tiêu điểm. Không thấy ô nào thì không coi là tối. */
+    const dimmed = (run) => {
+      if (!apertures.length || run.element.closest('[data-spotlight-note]')) return false;
+      const x = run.rect.left + run.rect.width / 2;
+      const y = run.rect.top + run.rect.height / 2;
+      return scrims.some((box) => holds(box, x, y)) && !apertures.some((box) => holds(box, x, y));
+    };
     return textRuns(root).map((run) => {
       const target = run.katex ? (run.element.querySelector('.katex-html') ?? run.element) : run.element;
       const style = getComputedStyle(target);
@@ -213,6 +224,7 @@
         rgb: value?.rgb ?? null,
         alpha: (value?.alpha ?? 1) * run.opacity,
         opacity: run.opacity,
+        dimmed: dimmed(run),
         x: run.rect.left - origin.left,
         y: run.rect.top - origin.top,
         width: run.rect.width,

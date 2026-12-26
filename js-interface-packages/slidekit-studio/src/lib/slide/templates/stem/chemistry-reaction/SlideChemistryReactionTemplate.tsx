@@ -18,7 +18,8 @@ export type SlideChemistryReactionTemplateProps = TemplateProps<'slide', 'chemis
 function ChemistryReactionBody({ formulaLatex, energyProfile, conditions = [], mechanismSteps = [], headings }: SlideChemistryReactionTemplateProps) {
   const theme = useSlideTheme();
   const { colors, spacing, textSizes } = theme;
-  const small = { fontSize: textSizes.caption };
+  // Các bước là chữ thân, giữ sàn 18px của slide.
+  const small = { fontSize: textSizes.label + 2 };
   const hasNotes = conditions.length > 0 || mechanismSteps.length > 0;
 
   const figure = (

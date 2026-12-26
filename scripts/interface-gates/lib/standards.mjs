@@ -10,6 +10,12 @@ export const MIN_FONT = {
 };
 
 export const MIN_CONTRAST = 4.5;
+/**
+ * THM-4, ngoại lệ chủ dự án đã quyết: ở hai khối đèn rọi, chữ nằm ngoài tiêu điểm là phần làm tối
+ * trang trí, cố ý khó đọc để mắt dồn vào tiêu điểm. Chỉ miễn chữ nằm dưới màn tối và ngoài mọi ô tiêu
+ * điểm; chữ trong tiêu điểm, nhãn chú thích và tiêu đề của hai khối vẫn đo đủ ngưỡng.
+ */
+export const DIMMED_EXEMPT = new Set(['primitive:VideoSpotlightMask', 'primitive:SlideFocusSpotlightLens']);
 /** APP-1: tỷ lệ điểm ảnh được lệch giữa hai app sau khi che các chỗ được phép khác. */
 export const MAX_SHELL_DIFF = 0.005;
 

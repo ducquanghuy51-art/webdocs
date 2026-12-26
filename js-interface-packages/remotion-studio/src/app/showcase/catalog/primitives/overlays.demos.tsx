@@ -30,8 +30,6 @@ export const VideoTitleCardDemo: React.FC = () => (
       meta="30 fps · Hỗ trợ đa tỷ lệ 16:9 / 9:16"
       showAccentRule
       fadeInFrames={18}
-      outFrames={12}
-      totalFrames={90}
     />
   </VideoStageLayout>
 );

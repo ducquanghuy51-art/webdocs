@@ -498,6 +498,7 @@ export const VideoSpotlightMask: React.FC<VideoSpotlightMaskProps> = ({
         </defs>
 
         <rect
+          data-spotlight-scrim
           x={0}
           y={0}
           width={canvasWidth}
@@ -520,6 +521,7 @@ export const VideoSpotlightMask: React.FC<VideoSpotlightMaskProps> = ({
             return box.shape === 'circle' ? (
               <circle
                 key={`ring-${idx}`}
+                data-spotlight-aperture
                 cx={box.cx}
                 cy={box.cy}
                 r={circleRadius}
@@ -531,6 +533,7 @@ export const VideoSpotlightMask: React.FC<VideoSpotlightMaskProps> = ({
             ) : (
               <rect
                 key={`ring-${idx}`}
+                data-spotlight-aperture
                 x={xPos}
                 y={yPos}
                 width={box.width}
@@ -562,6 +565,7 @@ export const VideoSpotlightMask: React.FC<VideoSpotlightMaskProps> = ({
         return (
           <div
             key={`spotlight-label-${idx}`}
+            data-spotlight-note
             style={{
               position: 'absolute',
               left: `${leftPct.toFixed(3)}%`,

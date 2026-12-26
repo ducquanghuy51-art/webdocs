@@ -84,6 +84,8 @@ export class MdxBookAdapter extends ShellAdapter {
       }, item.id);
       return card.asElement();
     }
+    // Xem riêng một mẫu: sân khấu có lề màu của khung app, nội dung sách bắt đầu từ phần mang theme.
+    if (part === 'template') return page.$(`${SELECTORS.stage} [data-style]`);
     return super.contentRoot(page, part, item);
   }
 }
