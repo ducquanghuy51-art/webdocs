@@ -1,6 +1,6 @@
 # Kế hoạch `plan-087`: Chuẩn hóa hệ Interface ba studio, chạy song song tối đa
 
-- **Trạng thái:** 🔵 Đang làm Giai đoạn 1, 2 và 4 song song (45 trên 69 gói đã ghép). Chủ dự án cho phép bắt đầu với 8 subagent và đồng ý Q1–Q3 ngày 25/12/2026
+- **Trạng thái:** 🔵 Đang làm Giai đoạn 6 và 7 (45 trên 69 gói đã ghép). Chủ dự án cho phép bắt đầu với 8 subagent và đồng ý Q1–Q3 ngày 25/12/2026
 - **Ngày tạo:** 2026-12-25
 - **Phạm vi:** `remotion-studio` · `slidekit-studio` · `mdx-book-studio` · `studio-shell` · `scene-renderer` · `domain-visuals` · `fastdocs` (chỉ gói `mdx-books` và lockfile) · `scripts/`, `.github/`, `docs/` ở gốc
 - **Tiền nhiệm (Trước đó):** [guide-008 — Mô tả chuẩn hóa](../guide/guide-008_2026-12-25_mo-ta-chuan-hoa-he-interface-ba-studio.md) (đã duyệt) · [rev-118 — Kiểm toán ba studio](../reviews/rev-118_2026-12-25_kiem-toan-toan-dien-ba-studio.md) · [plan-086](plan-086_2026-12-25_xu-ly-rev-118-ba-studio.md) (đã đóng, nhập vào kế hoạch này)
@@ -65,7 +65,7 @@ Chuỗi việc bắt buộc nối tiếp dài 8 lượt, nên dù có bao nhiêu
 
 Giai đoạn để theo dõi và nghiệm thu. Thứ tự chạy thật theo cột "Chờ gói".
 
-### Giai đoạn 1 — Mở khóa — 🔵 Đang làm
+### Giai đoạn 1 — Mở khóa — ✅ Đã ghép đủ gói, chờ nghiệm thu
 
 Khôi phục phần đang hỏng, chốt hợp đồng và **tách các tệp mà nhiều việc cùng chạm vào**. Mọi gói đều độc lập, chạy hết công suất ngay từ đầu.
 
@@ -94,7 +94,7 @@ Khôi phục phần đang hỏng, chốt hợp đồng và **tách các tệp m�
 - [ ] Ảnh chụp trước và sau khi tách tệp giống hệt nhau (N3, N6, N7, N8 không được đổi hành vi).
 - [ ] Hợp đồng N1 được một agent khác phản biện trước khi khóa.
 
-### Giai đoạn 2 — Theme và khung app — 🔵 Đang làm
+### Giai đoạn 2 — Theme và khung app — ✅ Đã ghép đủ gói, chờ nghiệm thu
 
 Một nguồn màu, một khung app.
 
@@ -114,7 +114,7 @@ Một nguồn màu, một khung app.
 - [ ] THM-1 đến THM-5 đạt trên trang thật.
 - [ ] APP-1 đến APP-5 đạt; ảnh ba app đặt cạnh nhau gửi chủ dự án.
 
-### Giai đoạn 3 — Mẫu vàng — ⬜ Chưa làm
+### Giai đoạn 3 — Mẫu vàng — ✅ Chủ dự án đã duyệt mẫu vàng
 
 Làm trọn vẹn **một** template, **một** primitive và một hình ở chất lượng cuối cùng, trước khi nhân ra hàng loạt. Đây là điểm chủ dự án duyệt thẩm mỹ. Trong lúc chờ duyệt, nhóm D và A vẫn chạy.
 
@@ -127,7 +127,7 @@ Làm trọn vẹn **một** template, **một** primitive và một hình ở ch
 **Nghiệm thu**
 - [ ] Chủ dự án duyệt bảng ảnh: Định nghĩa khái niệm × 3 studio × 4 theme, Callout và bảng biến thiên.
 
-### Giai đoạn 4 — 48 hình chuyên ngành — 🔵 Đang làm
+### Giai đoạn 4 — 48 hình chuyên ngành — ✅ Đã ghép đủ gói, chờ nghiệm thu
 
 Chín gói theo môn, không chung tệp. Người kiểm khoa học không phải người sửa.
 
@@ -148,7 +148,7 @@ Chín gói theo môn, không chung tệp. Người kiểm khoa học không ph�
 **Nghiệm thu**
 - [ ] DOM-1 đến DOM-7 đạt 48/48.
 
-### Giai đoạn 5 — Primitives — ⬜ Chưa làm
+### Giai đoạn 5 — Primitives — ✅ Đã ghép đủ gói, chờ nghiệm thu
 
 Sáu gói, mỗi studio hai. Bắt đầu khi mẫu vàng được duyệt.
 
@@ -164,7 +164,7 @@ Sáu gói, mỗi studio hai. Bắt đầu khi mẫu vàng được duyệt.
 **Nghiệm thu**
 - [ ] PRI-1 đến PRI-4 đạt, 18/18 khối lõi ở ba studio.
 
-### Giai đoạn 6 — 28 template và ví dụ — ⬜ Chưa làm
+### Giai đoạn 6 — 28 template và ví dụ — 🔵 Đang làm (mẫu sách xong; còn mẫu Remotion, slide và ví dụ)
 
 Phần rộng nhất: 15 gói template và 6 gói ví dụ, không chung tệp.
 
@@ -196,7 +196,7 @@ Phần rộng nhất: 15 gói template và 6 gói ví dụ, không chung tệp.
 - [ ] TPL-1 đến TPL-5 đạt 28/28 ở mỗi studio.
 - [ ] 97 video, 5 bộ slide, 7 sách mở được, không lỗi công thức.
 
-### Giai đoạn 7 — Cổng kiểm tra, cấu trúc, tài liệu — ⬜ Chưa làm
+### Giai đoạn 7 — Cổng kiểm tra, cấu trúc, tài liệu — 🔵 Đang làm (C1, C2 xong; còn E1–E4)
 
 C1, C2 chạy sớm ngay khi có bộ đo. E1–E3 đổi import khắp studio nên chạy **sau cùng**, khi không còn ai sửa studio đó.
 
