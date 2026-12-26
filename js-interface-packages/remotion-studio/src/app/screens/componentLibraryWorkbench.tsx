@@ -72,7 +72,6 @@ export function renderComponentLibraryWorkbench(app: StudioApp) {
         title: core?.labelVi ?? item.name,
         group: primitiveGroup(item.name),
         categoryLabel: FILTER_CATALOGS.primitives.find((entry) => entry.id === primitiveGroup(item.name))!.labelVi,
-        badges: undefined,
         // Nhóm "Đặc thù" của bộ lọc đã tách khối ngoài lõi; không thêm dải "Phạm vi" và nhãn phụ.
         syncTier: undefined,
         syncNote:
@@ -87,7 +86,7 @@ export function renderComponentLibraryWorkbench(app: StudioApp) {
     }
     if (componentSlot === 'layouts') {
       const {group, labelVi} = layoutSpec(item.name);
-      return {...base, badges: undefined, title: labelVi, group, categoryLabel: navEntry('layouts').labelVi, syncTier: undefined, syncNote: undefined};
+      return {...base, title: labelVi, group, categoryLabel: navEntry('layouts').labelVi, syncTier: undefined, syncNote: undefined};
     }
     if (componentSlot === 'compute') {
       return {
