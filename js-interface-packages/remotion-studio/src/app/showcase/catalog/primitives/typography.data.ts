@@ -422,7 +422,7 @@ export const Example = () => (
     props: [
       {name: 'latex / displayMode / textSize', type: 'string / boolean / TextSizeName', defaultValue: 'optional / false', description: 'LaTeX expression rendered cleanly via <Latex> (or custom children).'},
       {name: 'mode / direction', type: "'reveal' | 'sweep-highlight' | 'dual-wave' / 'ltr' | 'rtl'", defaultValue: "'reveal' / 'ltr'", description: 'Clipped beam reveal or dim-to-lit term spotlighting sweep.'},
-      {name: 'beamWidthPx / dimBaseOpacity', type: 'number / number', defaultValue: '44 / 0.28', description: 'Scan beam width and unread opacity for sweep-highlight.'},
+      {name: 'beamWidthPx', type: 'number', defaultValue: '44', description: 'Độ rộng dải quét.'},
       {name: 'delayFrames / durationFrames / exit', type: 'MotionTimingProps', defaultValue: '0 / 28 / auto|none', description: 'Timing in frames or *Sec variants with dual-phase exit.'},
     ],
   },

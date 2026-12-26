@@ -436,7 +436,6 @@ export const VideoEquationSweepDemo: React.FC = () => {
             displayMode
             textSize="title"
             mode="sweep-highlight"
-            dimBaseOpacity={0.28}
             delayFrames={36}
             durationFrames={50}
           />
