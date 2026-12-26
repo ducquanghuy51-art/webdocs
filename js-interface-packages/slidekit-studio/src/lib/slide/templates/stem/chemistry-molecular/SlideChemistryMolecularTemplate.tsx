@@ -34,7 +34,10 @@ function ChemistryMolecularBody({
 
   const figure = (
     <div style={{ display: 'flex', flexDirection: 'column', gap: spacing[12] }}>
-      <FitMath latex={formulaLatex} fontSize={textSizes.title} />
+      {/* Bỏ lề trên dưới của công thức riêng dòng: để nó lại thì cả slide bị thu, chỉ số trong hình xuống dưới sàn. */}
+      <div className="[&_.katex-display]:!my-0">
+        <FitMath latex={formulaLatex} fontSize={textSizes.title} />
+      </div>
       {atoms ? (
         <StemFigure max={620}>
           {(width) => <SlideMoleculeDiagram atoms={atoms} bonds={bonds} width={width} height={flat ? 260 : 340} />}

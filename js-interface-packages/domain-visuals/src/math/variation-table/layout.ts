@@ -48,6 +48,9 @@ export interface VariationLayout {
 }
 
 const OUTER = 20;
+/** Lề và khoảng cách giữa các mốc: bình thường, và khi khung hẹp đã ở cỡ chữ sàn mà vẫn không vừa. */
+const ROOMY = { outer: OUTER, edge: 0.9, interval: 2.8, leastInterval: 36 };
+const TIGHT = { outer: 2, edge: 0.4, interval: 2.1, leastInterval: 24 };
 
 /**
  * Độ cao của giá trị ở hai phía mỗi mốc: 0 là đáy, 1 là đỉnh. Theo cách trình bày của SGK, mỗi đoạn
@@ -94,7 +97,7 @@ export function layoutVariationTable(input: VariationLayoutInput): VariationLayo
   const floor = MEDIUM_TUNING_LIMITS[theme.medium].minTextPx.figureLabel;
 
   /** Đặt cột với một cỡ chữ; `spare` là phần bề rộng còn dư cho mỗi khoảng. */
-  const fit = (fontSize: number) => {
+  const fit = (fontSize: number, space = ROOMY) => {
     const measure = (text: string | undefined) =>
       text === undefined ? { width: 0, height: 0 } : measureMath(text, fontSize, latex);
     const gap = fontSize * 0.45;
@@ -109,18 +112,22 @@ export function layoutVariationTable(input: VariationLayoutInput): VariationLayo
       return { left: Math.max(x, left / 2), right: Math.max(x, left / 2) };
     });
     const content = sides.reduce((sum, side) => sum + side.left + side.right, 0);
-    const edge = fontSize * 0.9;
-    const least = labelWidth + edge * 2 + content + trends.length * Math.max(36, fontSize * 2.8);
-    return { fontSize, measure, gap, barHalf, labelWidth, sides, content, edge, least };
+    const edge = fontSize * space.edge;
+    const least = labelWidth + edge * 2 + content + trends.length * Math.max(space.leastInterval, fontSize * space.interval);
+    return { fontSize, measure, gap, barHalf, labelWidth, sides, content, edge, least, outer: space.outer };
   };
 
-  const room = input.width - OUTER * 2;
+  let room = input.width - OUTER * 2;
   let plan = fit(theme.textSizes.label);
   while (plan.least > room && plan.fontSize > floor) plan = fit(Math.max(floor, plan.fontSize - 0.5));
-  const { fontSize, measure, gap, barHalf, labelWidth, sides, content, edge } = plan;
+  if (plan.least > room) {
+    plan = fit(plan.fontSize, TIGHT);
+    room = input.width - TIGHT.outer * 2;
+  }
+  const { outer, fontSize, measure, gap, barHalf, labelWidth, sides, content, edge } = plan;
   // Chữ đã ở cỡ nhỏ nhất mà vẫn không vừa: hình rộng ra, không để chữ đè nhau.
   const tableWidth = Math.max(room, plan.least);
-  const labelRight = OUTER + labelWidth;
+  const labelRight = outer + labelWidth;
   const between = (tableWidth - labelWidth - edge * 2 - content) / trends.length;
 
   const centers: number[] = [];
@@ -169,10 +176,10 @@ export function layoutVariationTable(input: VariationLayoutInput): VariationLayo
   });
 
   return {
-    width: Math.max(input.width, tableWidth + OUTER * 2),
+    width: Math.max(input.width, tableWidth + outer * 2),
     height: Math.max(input.height ?? 0, rows[3] + OUTER),
     fontSize,
-    table: { x: OUTER, width: tableWidth, labelRight },
+    table: { x: outer, width: tableWidth, labelRight },
     rows,
     centers,
     columnBoxes: centers.map((center, index) => ({ left: center - sides[index].left, right: center + sides[index].right })),

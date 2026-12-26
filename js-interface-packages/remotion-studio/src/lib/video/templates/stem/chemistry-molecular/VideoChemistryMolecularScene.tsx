@@ -48,7 +48,7 @@ const Body: React.FC<TemplateBodyProps<'chemistry-molecular'>> = ({data, scene, 
         scene={scene}
         figure={
           atoms ? (
-            <StemFigure scene={scene} magnify={atoms.length > 6 ? 1.35 : 1.8} minSize={isLinear ? [360, 160] : [420, 340]} height={scene.stage.height * (isLinear ? (isWide(scene) ? 0.34 : 0.3) : isWide(scene) ? 0.56 : 0.38)}>
+            <StemFigure scene={scene} magnify={atoms.length > 6 ? 1.35 : 1.8} minZoom={1.6} minSize={isLinear ? [360, 160] : [420, 340]} height={scene.stage.height * (isLinear ? (isWide(scene) ? 0.34 : 0.3) : isWide(scene) ? 0.56 : 0.38)}>
               {(width, height) => (
                 <VideoMoleculeDiagram atoms={centerAtoms(atoms, width, height)} bonds={data.bonds ?? []} width={width} height={height} progress={scene.progress(FIGURE_START, FIGURE_FRAMES)} />
               )}

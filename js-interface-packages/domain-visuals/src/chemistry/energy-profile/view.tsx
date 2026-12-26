@@ -41,7 +41,6 @@ function DrawEnergyProfile({
   const line = fontSize * 1.35;
   const scale = theme.medium === 'video' ? 1.5 : 1;
   const w = width ?? 520 * scale;
-  const h = height ?? 300 * scale;
   const labels = energyLabels(data);
   // Bản nào màu nhấn quá nhạt để viết chữ thì nhãn dùng màu chữ chính; hình chỉ được dùng màu có sẵn của theme.
   const activationInk = inkFromColor(theme, colors.highlight) === colors.highlight ? colors.highlight : colors.textPrimary;
@@ -68,10 +67,12 @@ function DrawEnergyProfile({
   const activationX = at(0.07);
   const raisedLabel = activationX + 8 * scale + runsWidth(theme, quantityRuns(labels.activation), fontSize) > at(0.36);
   const peakTop = axisTop + line * (raisedLabel ? 3 : 1.25);
-  const axisY = h - line * 1.6;
   const deltaH = productsEnergy - reactantsEnergy;
   const productBelow = deltaH <= 0;
   const linesBelow = Math.max(deltaH >= 0 ? reactantLines.length : 0, productBelow ? productLines.length : 0, 1);
+  // Khung quá thấp thì hình cao thêm, để đường cong vẫn còn đọc ra rào năng lượng.
+  const h = Math.max(height ?? 300 * scale, peakTop + line * 6 + linesBelow * line + 8 + line * 1.6);
+  const axisY = h - line * 1.6;
   const plotBottom = axisY - linesBelow * line - 8;
 
   const peakEnergy = reactantsEnergy + activationEnergy;

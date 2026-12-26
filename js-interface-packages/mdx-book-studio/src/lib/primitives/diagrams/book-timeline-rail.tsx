@@ -29,6 +29,8 @@ export function BookTimelineRail({ items, orientation = "horizontal", title, cap
               flexDirection: "column",
               gap: "var(--theme-space-4)",
               minWidth: 0,
+              // Năm và thẻ của một mốc không bị ngắt đôi giữa hai trang giấy.
+              breakInside: "avoid",
               ...(vertical
                 ? { borderLeft: "var(--theme-stroke-emphasis) solid var(--theme-accent)", paddingLeft: "var(--theme-space-12)" }
                 : { borderTop: "var(--theme-stroke-emphasis) solid var(--theme-accent)", paddingTop: "var(--theme-space-8)" }),

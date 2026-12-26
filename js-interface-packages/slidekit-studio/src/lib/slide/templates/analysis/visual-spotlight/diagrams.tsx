@@ -215,8 +215,9 @@ export function SpotlightDiagramSvg({
           </g>
         ))}
 
-        <text x="320" y="54" textAnchor="middle" fill={palette.muted} fontSize="15.5" fontFamily="var(--theme-font-mono)">
-          dp[i][j] chỉ phụ thuộc vào prev[j] và prev[j−w] ⇒ Khử chiều bộ nhớ O(W)
+        <text textAnchor="middle" fill={palette.muted} fontSize="15.5" fontFamily="var(--theme-font-mono)">
+          <tspan x="320" y="40">dp[i][j] chỉ phụ thuộc vào prev[j] và prev[j−w]</tspan>
+          <tspan x="320" y="64">⇒ Khử chiều bộ nhớ O(W)</tspan>
         </text>
       </svg>
     );

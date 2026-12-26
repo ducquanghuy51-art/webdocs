@@ -197,7 +197,8 @@ export function formatMetricValue(
   } else if (Math.abs(value) >= 10_000) {
     formatted = `${(value / 1_000).toFixed(1).replace(/\.0$/, '')}k`;
   } else if (Number.isInteger(value)) {
-    formatted = value.toLocaleString('en-US');
+    // Không chèn dấu ngăn hàng nghìn: tiếng Việt đọc "2,016" thành số thập phân.
+    formatted = String(value);
   } else {
     formatted = value.toFixed(1).replace(/\.0$/, '');
   }
