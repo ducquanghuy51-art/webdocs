@@ -378,3 +378,5 @@ Giai đoạn sau mẫu vàng được bắt đầu.
 **Đợt sửa 6 (26/12/2026):** K1 đưa geometry Remotion từ 17 lỗi về 0 và thẻ Primitives về 170 px (bỏ tên nhóm khỏi thẻ và đầu trang chi tiết). K2 chạy đủ bảy cổng tại `ed22a61` (trước khi ghép K1): `source`, `open` (dev), `mutations` xanh; `open` (build) chỉ đỏ vì 22 dòng sổ đã hết; `shell`, `a11y`, `theme`, `geometry` đỏ. Ngoài phần K1 đã sửa, còn 4 lỗi mới ngoài sổ: mdx `screen:lab` (a11y, 390 px), `VideoLowerThird` tương phản 3,35, `SlideFocusSpotlightLens` 1,23 (đã được miễn, cần ghi vào sổ), slidekit `property-axioms` 4:3 chữ 17,7 px.
 
 **Nghiệm thu vòng 2 (26/12/2026):** KHÔNG ĐẠT, xem [rev-122](../reviews/rev-122_2026-12-26_nghiem-thu-plan-087-vong-2.md). plan-087 chưa đóng.
+
+**Quyết định của chủ dự án (26/12/2026):** màn Ví dụ của ba studio lệch khung 0,89–0,90% (trên ngưỡng 0,5%) được giữ nguyên, là ngoại lệ, vì mỗi studio phân nhóm ví dụ theo một kiểu riêng.
