@@ -8,9 +8,7 @@ import {
 import {
   Latex,
 } from '@lib/primitives';
-import {
-  VideoStageLayout,
-} from '@lib/video';
+import {PhoneStage} from '../shared/PhoneStage';
 import {SplitFrame} from '@lib/general';
 import {VideoTitleCard} from '@lib/primitives';
 import {
@@ -39,15 +37,16 @@ const TangentThroughScene: React.FC = () => {
         <Fade inFrames={10}>
           <CalcCoordinatePlane
             targets={[{fn: data.f, fromX: -2.6, toX: 3.8}, [1, -3]]}
-            domainOptions={{xDomain: [-2.6, 3.8], paddingRatio: 0.14}}
-            width={920}
-            height={700}
+            domainOptions={{xDomain: [-3, 4.8], paddingRatio: 0.14}}
+            width={700}
+            height={560}
             ariaLabel="Hai tiếp tuyến của parabol y = x^2 đi qua điểm A(1, -3)"
           >
             <CalcAnimatedCurve fn={data.f} fromX={-2.6} toX={3.8} delayFrames={6} durationFrames={30} />
             <CalcPointMarker
               at={[1, -3]}
               label="A(1, -3)"
+              labelPosition="bottom-right"
               color={theme.colors.accent}
               projectToAxes
               delayFrames={16}
@@ -67,6 +66,7 @@ const TangentThroughScene: React.FC = () => {
                   at={t.contactPoint}
                   label={`M_${idx + 1}(${Number(t.contactPoint[0].toFixed(2))}, ${Number(t.contactPoint[1].toFixed(2))})`}
                   color={idx === 0 ? theme.colors.tones.warning.ink : theme.colors.tones.success.ink}
+                  labelPosition="top-left"
                   delayFrames={32 + idx * 14}
                 />
               </React.Fragment>
@@ -111,11 +111,11 @@ const TangentThroughScene: React.FC = () => {
 };
 
 export const TangentThroughPointFastCalc: React.FC = () => (
-  <VideoStageLayout>
+  <PhoneStage>
     <Sequence from={0} durationInFrames={50}>
       <VideoTitleCard
         title="Tiếp tuyến Đi qua Một điểm"
-        subtitle="solveTangentLines(f, {through: [1, -3]})"
+        subtitle="Các tiếp tuyến của parabol đi qua A(1; −3)"
         fadeInFrames={14}
         outFrames={10}
         totalFrames={50}
@@ -124,5 +124,5 @@ export const TangentThroughPointFastCalc: React.FC = () => (
     <Sequence from={50} durationInFrames={TANGENT_THROUGH_DURATION_FRAMES - 50}>
       <TangentThroughScene />
     </Sequence>
-  </VideoStageLayout>
+  </PhoneStage>
 );

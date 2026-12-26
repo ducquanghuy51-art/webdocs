@@ -8,9 +8,7 @@ import {
 import {
   Latex,
 } from '@lib/primitives';
-import {
-  VideoStageLayout,
-} from '@lib/video';
+import {PhoneStage} from '../shared/PhoneStage';
 import {SplitFrame} from '@lib/general';
 import {VideoTitleCard} from '@lib/primitives';
 import {CalcAnimatedCurve, CalcCoordinatePlane} from '@lib/math';
@@ -35,8 +33,8 @@ const FourierFastCalcScene: React.FC = () => {
             targets={[{fn: (x) => x, fromX: -Math.PI, toX: Math.PI}, {fn: series.s8, fromX: -Math.PI, toX: Math.PI}]}
             domainOptions={{xDomain: [-Math.PI, Math.PI], paddingRatio: 0.14}}
             xTickFormat="pi"
-            width={920}
-            height={700}
+            width={700}
+            height={560}
             ariaLabel="Xấp xỉ chuỗi Fourier bậc 3 và bậc 8 cho hàm f(x) = x trên [-pi, pi]"
           >
             <CalcAnimatedCurve
@@ -98,11 +96,11 @@ const FourierFastCalcScene: React.FC = () => {
 };
 
 export const FourierFastCalc: React.FC = () => (
-  <VideoStageLayout>
+  <PhoneStage>
     <Sequence from={0} durationInFrames={60}>
       <VideoTitleCard
         title="Chuỗi Fourier & Hiện tượng Gibbs"
-        subtitle="computeFourierSeries trực tiếp trên CalcCoordinatePlane"
+        subtitle="Xấp xỉ f(x) = x bằng tổng riêng bậc 3 và bậc 8"
         fadeInFrames={16}
         outFrames={10}
         totalFrames={60}
@@ -111,5 +109,5 @@ export const FourierFastCalc: React.FC = () => (
     <Sequence from={60} durationInFrames={FOURIER_FASTCALC_DURATION_FRAMES - 60}>
       <FourierFastCalcScene />
     </Sequence>
-  </VideoStageLayout>
+  </PhoneStage>
 );

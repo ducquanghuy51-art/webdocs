@@ -1,10 +1,11 @@
 ﻿import React, {useMemo} from 'react';
-import {AbsoluteFill} from 'remotion';
+import {Sequence, useVideoConfig} from 'remotion';
+import {PhoneStage} from '../shared/PhoneStage';
 import {VideoFrame} from '@lib/general';
 import {VideoSectionHeader} from '@lib/primitives';
 import {CalcVariationTable} from '@lib/math';
 import {StatBoxPlot} from '@lib/charts';
-import {computeVariationTable, createFunction} from 'fastcalc';
+import {buildVariationModel, createFunction} from 'fastcalc';
 import {createRaw} from 'faststats';
 import {createGraph, dijkstra} from 'fastgraph';
 import {createSceneBuilder} from 'fastgraph/ir';
@@ -23,7 +24,7 @@ import {
 export const JsComputeShowcase: React.FC = () => {
   const variationProps = useMemo(() => {
     const fn = createFunction('x^3 - 3*x', {id: 'cubic'});
-    const vt = computeVariationTable(fn, {range: [-2.5, 2.5]});
+    const vt = buildVariationModel(fn, [-2.5, 2.5]);
     return fromFastCalcVariation(vt);
   }, []);
 
@@ -31,8 +32,8 @@ export const JsComputeShowcase: React.FC = () => {
     const g1 = createRaw([62, 68, 70, 72, 74, 76, 78, 95], {id: 'ClassA'});
     const g2 = createRaw([58, 64, 66, 69, 71, 75, 80, 84], {id: 'ClassB'});
     return [
-      fromFastStatsBoxGroup('a', 'Class A', g1),
-      fromFastStatsBoxGroup('b', 'Class B', g2),
+      fromFastStatsBoxGroup('a', 'Lớp A', g1),
+      fromFastStatsBoxGroup('b', 'Lớp B', g2),
     ];
   }, []);
 
@@ -42,38 +43,57 @@ export const JsComputeShowcase: React.FC = () => {
       edges: ['A--B/2', 'B--C/3', 'A--C/6', 'C--D/1'],
     });
     const sp = dijkstra(g, 'A', 'D');
-    return createSceneBuilder({
-      title: `Dijkstra A->D = ${sp.distance}`,
-      width: 480,
-      height: 280,
-      bounds: {x: [-1, 5], y: [-1, 3]},
-    })
-      .addLine({id: 'AB', from: [0, 1], to: [1.5, 2], stroke: '#1d4ed8', width: 3})
-      .addLine({id: 'BC', from: [1.5, 2], to: [3, 1], stroke: '#1d4ed8', width: 3})
-      .addLine({id: 'CD', from: [3, 1], to: [4.2, 1], stroke: '#1d4ed8', width: 3})
-      .addCircle({id: 'A', center: [0, 1], radiusPx: 10, fill: '#dbeafe', stroke: '#1d4ed8'})
-      .addCircle({id: 'D', center: [4.2, 1], radiusPx: 10, fill: '#dcfce7', stroke: '#047857'})
+    const at: Record<string, [number, number]> = {A: [0, 0], B: [2, 2], C: [4, 0], D: [6.5, 0]};
+    const onPath = new Set((sp.path ?? []).slice(1).map((to, i) => [sp.path![i], to].sort().join('')));
+    const builder = createSceneBuilder({
+      title: `Đường đi ngắn nhất từ A đến D: ${sp.distance}`,
+      width: 1100,
+      height: 420,
+      bounds: {x: [-0.6, 7.1], y: [-0.8, 2.6]},
+    });
+    for (const [from, to, weight] of [['A', 'B', 2], ['B', 'C', 3], ['A', 'C', 6], ['C', 'D', 1]] as const) {
+      const used = onPath.has(from + to);
+      const [p, q] = [at[from]!, at[to]!];
+      builder.addLine({id: from + to, from: p, to: q, stroke: used ? '#1d4ed8' : '#94a3b8', width: used ? 8 : 3});
+      builder.addText({id: `w-${from}${to}`, at: [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2 + 0.22], text: String(weight), fontSize: 34, align: 'middle'});
+    }
+    for (const [name, p] of Object.entries(at)) {
+      builder.addCircle({id: name, center: p, radiusPx: 18, fill: '#dbeafe', stroke: '#1d4ed8'});
+      builder.addText({id: `v-${name}`, at: [p[0], p[1] - 0.45], text: name, fontSize: 34, align: 'middle'});
+    }
+    return builder
       .build();
   }, []);
 
+  const {durationInFrames} = useVideoConfig();
+  const part = Math.floor(durationInFrames / 3);
+  const screens = [
+    {
+      title: 'Bảng biến thiên của y = x³ − 3x',
+      subtitle: 'Tính bằng fastcalc trên đoạn [−2,5; 2,5]',
+      body: <CalcVariationTable nodes={variationProps.nodes} intervals={variationProps.intervals} width={1050} />,
+    },
+    {
+      title: 'So sánh điểm hai lớp',
+      subtitle: 'Biểu đồ hộp và điểm ngoại lai, tính bằng faststats',
+      body: <StatBoxPlot groups={boxGroups} width={1050} height={460} title="Điểm hai lớp" />,
+    },
+    {
+      title: 'Thuật toán Dijkstra',
+      subtitle: 'Đường tô đậm là đường đi ngắn nhất, tính bằng fastgraph',
+      body: <FastSceneView scene={graphScene} delayFrames={6} durationFrames={24} />,
+    },
+  ];
+
   return (
-    <AbsoluteFill>
-      <VideoFrame
-        header={<VideoSectionHeader title="JS-Compute v2 Ã— Remotion-Studio"
-        subtitle="Headless Math/Stats/Graph Engines + Deterministic Remotion UI" />}
-      >
-        <div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 24, padding: 24}}>
-          <CalcVariationTable
-            nodes={variationProps.nodes}
-            intervals={variationProps.intervals}
-            width={560}
-          />
-          <StatBoxPlot groups={boxGroups} width={520} height={260} title="Class Scores (faststats)" />
-          <div style={{gridColumn: 'span 2', display: 'flex', justifyContent: 'center'}}>
-            <FastSceneView scene={graphScene} delayFrames={10} durationFrames={30} />
-          </div>
-        </div>
-      </VideoFrame>
-    </AbsoluteFill>
+    <PhoneStage>
+      {screens.map((screen, i) => (
+        <Sequence key={screen.title} from={i * part} durationInFrames={part}>
+          <VideoFrame header={<VideoSectionHeader title={screen.title} subtitle={screen.subtitle} />}>
+            <div style={{display: 'flex', justifyContent: 'center'}}>{screen.body}</div>
+          </VideoFrame>
+        </Sequence>
+      ))}
+    </PhoneStage>
   );
 };

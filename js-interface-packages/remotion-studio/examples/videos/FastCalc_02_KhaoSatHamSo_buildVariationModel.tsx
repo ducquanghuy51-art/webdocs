@@ -7,11 +7,10 @@ import {
 } from '@lib/core';
 import {
   Latex,
+  VideoSectionHeader,
 } from '@lib/primitives';
-import {
-  VideoStageLayout,
-} from '@lib/video';
-import {SplitFrame} from '@lib/general';
+import {PhoneStage} from '../shared/PhoneStage';
+import {SplitFrame, VideoFrame} from '@lib/general';
 import {VideoTitleCard} from '@lib/primitives';
 import {
   CalcAnimatedCurve,
@@ -28,7 +27,7 @@ import {fromFastCalcAsymptoteLines, fromFastCalcVariation} from '../../src/lib/c
 
 export const RATIONAL_SURVEY_DURATION_FRAMES = 300;
 
-const RationalSurveyScene: React.FC = () => {
+const RationalSurveyScene: React.FC<{view: 'graph' | 'table'}> = ({view}) => {
   const theme = useVideoTheme();
   const data = useMemo(() => {
     const f = createFunction('(x^2 + 1) / (x - 1)', {id: 'rational-survey'});
@@ -39,6 +38,32 @@ const RationalSurveyScene: React.FC = () => {
     return {f, asym, asymLines, variation};
   }, []);
 
+  const limits = (
+    <Latex
+      latex="\text{TCĐ: } x = 1 \qquad \text{TCX: } y = x + 1"
+      fontSize={28}
+      color={theme.colors.accent}
+    />
+  );
+
+  if (view === 'table') {
+    return (
+      <VideoFrame header={<VideoSectionHeader title="Bảng biến thiên" subtitle="y = (x² + 1) / (x − 1) trên đoạn [−3; 5]" />}>
+        <div style={{display: 'flex', flexDirection: 'column', gap: 32, alignItems: 'center'}}>
+          <CalcVariationTable
+            nodes={data.variation.nodes}
+            intervals={data.variation.intervals}
+            width={1100}
+            revealMode="sequential"
+            delayFrames={8}
+            stepFrames={8}
+          />
+          {limits}
+        </div>
+      </VideoFrame>
+    );
+  }
+
   return (
     <SplitFrame
       ratio={[1.1, 1.1]}
@@ -47,8 +72,8 @@ const RationalSurveyScene: React.FC = () => {
           <CalcCoordinatePlane
             targets={[{fn: data.f, fromX: -3, toX: 5, asymptotes: data.asym}]}
             domainOptions={{xDomain: [-3, 5], asymptotes: data.asym, maxAbsY: 16, paddingRatio: 0.12}}
-            width={880}
-            height={700}
+            width={640}
+            height={560}
             ariaLabel="Đồ thị hàm phân thức (x^2+1)/(x-1) cùng tiệm cận đứng và tiệm cận xiên"
           >
             {data.asymLines.map((line, idx) => (
@@ -72,21 +97,7 @@ const RationalSurveyScene: React.FC = () => {
             <div style={{color: theme.colors.textSecondary, fontSize: 20}}>Hàm phân thức hữu tỉ · fastcalc</div>
             <Latex latex="y = \frac{x^2 + 1}{x - 1}" mathStyle="display" fontSize={36} color={theme.colors.textPrimary} />
           </div>
-          <CalcVariationTable
-            nodes={data.variation.nodes}
-            intervals={data.variation.intervals}
-            width={760}
-            revealMode="sequential"
-            delayFrames={12}
-            stepFrames={8}
-          />
-          <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, background: theme.colors.surface}}>
-            <Latex
-              latex={`\\text{TCĐ: } x = 1 \\quad | \\quad \\text{Tiệm cận phát hiện: } ${data.asymLines.length}`}
-              fontSize={22}
-              color={theme.colors.accent}
-            />
-          </div>
+          {limits}
         </div>
       }
     />
@@ -94,18 +105,23 @@ const RationalSurveyScene: React.FC = () => {
 };
 
 export const RationalSurveyFastCalc: React.FC = () => (
-  <VideoStageLayout>
+  <PhoneStage>
     <Sequence from={0} durationInFrames={60}>
       <VideoTitleCard
         title="Khảo sát Hàm phân thức"
-        subtitle="buildVariationModel + computeAsymptotes + Auto Bounding Box"
+        subtitle="Tiệm cận và bảng biến thiên"
         fadeInFrames={16}
         outFrames={10}
         totalFrames={60}
       />
     </Sequence>
     <Sequence from={60} durationInFrames={RATIONAL_SURVEY_DURATION_FRAMES - 60}>
-      <RationalSurveyScene />
+      <Sequence durationInFrames={110}>
+        <RationalSurveyScene view="graph" />
+      </Sequence>
+      <Sequence from={110}>
+        <RationalSurveyScene view="table" />
+      </Sequence>
     </Sequence>
-  </VideoStageLayout>
+  </PhoneStage>
 );

@@ -8,9 +8,7 @@ import {
 import {
   Latex,
 } from '@lib/primitives';
-import {
-  VideoStageLayout,
-} from '@lib/video';
+import {PhoneStage} from '../shared/PhoneStage';
 import {SplitFrame} from '@lib/general';
 import {VideoTitleCard} from '@lib/primitives';
 import {
@@ -40,9 +38,9 @@ const TangentAtPointScene: React.FC = () => {
         <Fade inFrames={10}>
           <CalcCoordinatePlane
             targets={[{fn: data.f, fromX: -2.3, toX: 2.6}]}
-            domainOptions={{xDomain: [-2.3, 2.6], paddingRatio: 0.12}}
-            width={920}
-            height={700}
+            domainOptions={{xDomain: [-2.3, 3.6], paddingRatio: 0.12}}
+            width={700}
+            height={560}
             ariaLabel="Đồ thị hàm bậc ba và tiếp tuyến tại điểm x = 2"
           >
             <CalcAnimatedCurve fn={data.f} fromX={-2.3} toX={2.6} delayFrames={6} durationFrames={32} />
@@ -53,7 +51,6 @@ const TangentAtPointScene: React.FC = () => {
               span={2.4}
               showSlopeTriangle
               slopeTriangleDx={0.45}
-              label="y = 9x - 15"
               delayFrames={34}
               durationFrames={34}
             />
@@ -61,6 +58,7 @@ const TangentAtPointScene: React.FC = () => {
               <CalcPointMarker
                 at={data.line.contactPoint}
                 label="M(2, 3)"
+                labelPosition="top-left"
                 projectToAxes
                 delayFrames={30}
               />
@@ -96,11 +94,11 @@ const TangentAtPointScene: React.FC = () => {
 };
 
 export const TangentAtPointFastCalc: React.FC = () => (
-  <VideoStageLayout>
+  <PhoneStage>
     <Sequence from={0} durationInFrames={50}>
       <VideoTitleCard
         title="Tiếp tuyến tại Một điểm"
-        subtitle="solveTangentLines(f, {at: 2}) + Tam giác hệ số góc"
+        subtitle="Tiếp điểm, hệ số góc và phương trình tiếp tuyến"
         fadeInFrames={14}
         outFrames={10}
         totalFrames={50}
@@ -109,5 +107,5 @@ export const TangentAtPointFastCalc: React.FC = () => (
     <Sequence from={50} durationInFrames={TANGENT_AT_POINT_DURATION_FRAMES - 50}>
       <TangentAtPointScene />
     </Sequence>
-  </VideoStageLayout>
+  </PhoneStage>
 );
