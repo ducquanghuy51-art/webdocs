@@ -9,7 +9,7 @@ import {
   SplitFrame,
 } from '@lib/general';
 import {
-  TitleCard,
+  VideoTitleCard,
 } from '@lib/primitives';
 import {
   VideoVerticalShortStage,
@@ -95,7 +95,7 @@ const VerticalPythagoreScene: React.FC = () => {
 export const VerticalPythagoreShorts: React.FC = () => (
   <VideoVerticalShortStage platform="tiktok-9x16" hookBanner="Định lý Pythagore trong 6 giây">
     <Sequence from={0} durationInFrames={40}>
-      <TitleCard
+      <VideoTitleCard
         title="Pythagore 3–4–5"
         subtitle="Định dạng dọc 9:16 (TikTok · Shorts · Reels)"
         fadeInFrames={12}

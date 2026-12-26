@@ -9,7 +9,7 @@ import {
   VideoStageLayout,
 } from '@lib/video';
 import {SplitFrame} from '@lib/general';
-import {TitleCard} from '@lib/primitives';
+import {VideoTitleCard} from '@lib/primitives';
 import {
   GeoPolygon,
   GeoSegment,
@@ -108,7 +108,7 @@ const HsgGergonneScene: React.FC = () => {
 export const HsgGergonne: React.FC = () => (
   <VideoStageLayout>
     <Sequence from={0} durationInFrames={50}>
-      <TitleCard title="Định lý Gergonne" subtitle="PD/AD + PE/BE + PF/CF = 1" fadeInFrames={15} outFrames={10} totalFrames={50} />
+      <VideoTitleCard title="Định lý Gergonne" subtitle="PD/AD + PE/BE + PF/CF = 1" fadeInFrames={15} outFrames={10} totalFrames={50} />
     </Sequence>
     <Sequence from={50} durationInFrames={HSG_GERGONNE_DURATION_FRAMES - 50}>
       <HsgGergonneScene />

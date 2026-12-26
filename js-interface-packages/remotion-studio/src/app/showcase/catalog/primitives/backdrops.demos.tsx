@@ -6,26 +6,26 @@ import {
   VideoThemeProvider,
 } from '@lib/core';
 import {
-  AuroraMeshBackdrop,
+  VideoAuroraMeshBackdrop,
   VideoSurfaceCard,
   Latex,
-  DotGridBackdrop,
-  ParticleField,
-  FilmGrainOverlay,
-  BlueprintGridBackdrop,
-  ContourWaveBackdrop,
-  ConstellationBackdrop,
+  VideoDotGridBackdrop,
+  VideoParticleField,
+  VideoFilmGrainOverlay,
+  VideoBlueprintGridBackdrop,
+  VideoContourWaveBackdrop,
+  VideoConstellationBackdrop,
   type BackdropStagePreset,
-  CompositeBackdrop,
-  AtmosphericVignette,
+  VideoCompositeBackdrop,
+  VideoAtmosphericVignette,
 } from '@lib/primitives';
 import {VideoStageLayout} from '@lib/video';
 
-export const AuroraMeshBackdropDemo: React.FC = () => {
+export const VideoAuroraMeshBackdropDemo: React.FC = () => {
   const theme = useVideoTheme();
   return (
     <VideoStageLayout padding={80}>
-      <AuroraMeshBackdrop
+      <VideoAuroraMeshBackdrop
         variant="ribbons"
         angleDeg={-22}
         quietCenter={0.6}
@@ -51,7 +51,7 @@ export const AuroraMeshBackdropDemo: React.FC = () => {
         <div style={{fontSize: 38,
   fontWeight: 600,
   color: theme.colors.textPrimary}}>
-          AuroraMeshBackdrop v2
+          VideoAuroraMeshBackdrop v2
         </div>
         <div style={{fontSize: 20,
   color: theme.colors.textSecondary}}>
@@ -69,11 +69,11 @@ export const AuroraMeshBackdropDemo: React.FC = () => {
   );
 };
 
-export const DotGridBackdropDemo: React.FC = () => {
+export const VideoDotGridBackdropDemo: React.FC = () => {
   const theme = useVideoTheme();
   return (
     <VideoStageLayout padding={80}>
-      <DotGridBackdrop
+      <VideoDotGridBackdrop
         variant="ripple"
         shape="hex"
         spacing={48}
@@ -100,7 +100,7 @@ export const DotGridBackdropDemo: React.FC = () => {
         <div style={{fontSize: 34,
   fontWeight: 600,
   color: theme.colors.textPrimary}}>
-          DotGridBackdrop v2 (variant=&quot;ripple&quot; · shape=&quot;hex&quot;)
+          VideoDotGridBackdrop v2 (variant=&quot;ripple&quot; · shape=&quot;hex&quot;)
         </div>
         <div style={{fontSize: 20,
   color: theme.colors.textSecondary}}>
@@ -111,11 +111,11 @@ export const DotGridBackdropDemo: React.FC = () => {
   );
 };
 
-export const ParticleFieldDemo: React.FC = () => {
+export const VideoParticleFieldDemo: React.FC = () => {
   const theme = useVideoTheme();
   return (
     <VideoStageLayout padding={80}>
-      <ParticleField
+      <VideoParticleField
         preset="flow"
         shape="streak"
         count={48}
@@ -141,7 +141,7 @@ export const ParticleFieldDemo: React.FC = () => {
         <div style={{fontSize: 32,
   fontWeight: 600,
   color: theme.colors.textPrimary}}>
-          ParticleField v2 (preset=&quot;flow&quot; · shape=&quot;streak&quot;)
+          VideoParticleField v2 (preset=&quot;flow&quot; · shape=&quot;streak&quot;)
         </div>
         <div style={{fontSize: 21,
   color: theme.colors.textSecondary}}>
@@ -152,18 +152,18 @@ export const ParticleFieldDemo: React.FC = () => {
   );
 };
 
-export const FilmGrainOverlayDemo: React.FC = () => {
+export const VideoFilmGrainOverlayDemo: React.FC = () => {
   const theme = useVideoTheme();
   const grainVariant = theme.mode === 'light' ? 'paper-fibers' : 'silver-halide';
   return (
     <VideoStageLayout padding={80}>
-      <AuroraMeshBackdrop
+      <VideoAuroraMeshBackdrop
         variant="spotlight-wash"
         quietCenter={0.45}
         intensity={0.95}
         periodFrames={160}
       />
-      <FilmGrainOverlay
+      <VideoFilmGrainOverlay
         variant={grainVariant}
         opacity={0.1}
         quality="balanced"
@@ -183,7 +183,7 @@ export const FilmGrainOverlayDemo: React.FC = () => {
         <div style={{fontSize: 52,
   fontWeight: 600,
   color: theme.colors.textPrimary}}>
-          FilmGrainOverlay v2
+          VideoFilmGrainOverlay v2
         </div>
         <div style={{fontSize: 24,
   color: theme.colors.textSecondary}}>
@@ -194,7 +194,7 @@ export const FilmGrainOverlayDemo: React.FC = () => {
   );
 };
 
-export const BlueprintGridBackdropDemo: React.FC = () => {
+export const VideoBlueprintGridBackdropDemo: React.FC = () => {
   const frame = useSafeFrame();
   const baseTheme = useVideoTheme();
   const variant: 'polar' | 'horizon-3d' | 'graph-paper' =
@@ -205,7 +205,7 @@ export const BlueprintGridBackdropDemo: React.FC = () => {
   return (
     <VideoThemeProvider theme={activeTheme}>
       <VideoStageLayout padding={80}>
-        <BlueprintGridBackdrop
+        <VideoBlueprintGridBackdrop
           variant={variant}
           majorStepPx={120}
           subdivisions={5}
@@ -236,7 +236,7 @@ export const BlueprintGridBackdropDemo: React.FC = () => {
   color: activeTheme.colors.textPrimary,
   }}
           >
-            BlueprintGridBackdrop · variant=&quot;{variant}&quot;
+            VideoBlueprintGridBackdrop · variant=&quot;{variant}&quot;
           </div>
           <Latex
             latex={
@@ -259,14 +259,14 @@ export const BlueprintGridBackdropDemo: React.FC = () => {
   );
 };
 
-export const ContourWaveBackdropDemo: React.FC = () => {
+export const VideoContourWaveBackdropDemo: React.FC = () => {
   const frame = useSafeFrame();
   const theme = useVideoTheme();
   const variant = frame < 90 ? 'topographic' : 'silks';
 
   return (
     <VideoStageLayout padding={80}>
-      <ContourWaveBackdrop
+      <VideoContourWaveBackdrop
         variant={variant}
         levels={7}
         frequency={1}
@@ -294,7 +294,7 @@ export const ContourWaveBackdropDemo: React.FC = () => {
         <div style={{fontSize: 38,
   fontWeight: 600,
   color: theme.colors.textPrimary}}>
-          ContourWaveBackdrop · variant=&quot;{variant}&quot;
+          VideoContourWaveBackdrop · variant=&quot;{variant}&quot;
         </div>
         <Latex
           latex={
@@ -314,15 +314,15 @@ export const ContourWaveBackdropDemo: React.FC = () => {
   );
 };
 
-export const ConstellationBackdropDemo: React.FC = () => {
+export const VideoConstellationBackdropDemo: React.FC = () => {
   const frame = useSafeFrame();
   const theme = useVideoTheme();
   const variant = frame < 105 ? 'network' : 'flow-streams';
 
   return (
     <VideoStageLayout padding={80}>
-      <AuroraMeshBackdrop variant="spotlight-wash" intensity={0.55} quietCenter={0.5} />
-      <ConstellationBackdrop
+      <VideoAuroraMeshBackdrop variant="spotlight-wash" intensity={0.55} quietCenter={0.5} />
+      <VideoConstellationBackdrop
         variant={variant}
         count={variant === 'network' ? 28 : 22}
         connectRadiusPx={220}
@@ -349,7 +349,7 @@ export const ConstellationBackdropDemo: React.FC = () => {
         <div style={{fontSize: 38,
   fontWeight: 600,
   color: theme.colors.textPrimary}}>
-          ConstellationBackdrop · variant=&quot;{variant}&quot;
+          VideoConstellationBackdrop · variant=&quot;{variant}&quot;
         </div>
         <Latex
           latex={
@@ -392,7 +392,7 @@ export const BackdropStageDemo: React.FC = () => {
   return (
     <VideoThemeProvider theme={activeTheme}>
       <VideoStageLayout padding={80}>
-        <CompositeBackdrop
+        <VideoCompositeBackdrop
           preset={preset}
           quietCenter="strong"
           withVignette
@@ -428,7 +428,7 @@ export const BackdropStageDemo: React.FC = () => {
   color: activeTheme.colors.textPrimary,
   }}
               >
-                CompositeBackdrop · preset=&quot;{preset}&quot;
+                VideoCompositeBackdrop · preset=&quot;{preset}&quot;
               </div>
               <Latex
                 latex="\text{CR}(\text{text}, \text{bg}) \ge 7.0:1 \quad (\text{quietCenter}=\text{strong})"
@@ -442,18 +442,18 @@ export const BackdropStageDemo: React.FC = () => {
               </div>
             </VideoSurfaceCard>
           </div>
-        </CompositeBackdrop>
+        </VideoCompositeBackdrop>
       </VideoStageLayout>
     </VideoThemeProvider>
   );
 };
 
-export const AtmosphericVignetteDemo: React.FC = () => {
+export const VideoAtmosphericVignetteDemo: React.FC = () => {
   const theme = useVideoTheme();
   return (
     <VideoStageLayout padding={80}>
-      <AuroraMeshBackdrop intensity={1} periodFrames={180} />
-      <DotGridBackdrop variant="pattern" spacing={44} intensity={0.55} />
+      <VideoAuroraMeshBackdrop intensity={1} periodFrames={180} />
+      <VideoDotGridBackdrop variant="pattern" spacing={44} intensity={0.55} />
       <div
         style={{
           position: 'relative',
@@ -479,7 +479,7 @@ export const AtmosphericVignetteDemo: React.FC = () => {
             <div style={{fontSize: 40,
   fontWeight: 600,
   color: theme.colors.textPrimary}}>
-              AtmosphericVignette
+              VideoAtmosphericVignette
             </div>
             <div style={{fontSize: 24,
   color: theme.colors.textSecondary,
@@ -501,7 +501,7 @@ export const AtmosphericVignetteDemo: React.FC = () => {
           </div>
         </VideoSurfaceCard>
       </div>
-      <AtmosphericVignette
+      <VideoAtmosphericVignette
         focusCenter={[32,
   50]}
         innerRadiusPct={38}

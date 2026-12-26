@@ -9,7 +9,7 @@ import {
   VideoStageLayout,
 } from '@lib/video';
 import {SplitFrame} from '@lib/general';
-import {TitleCard} from '@lib/primitives';
+import {VideoTitleCard} from '@lib/primitives';
 import {
   GeoLine,
   GeoSegment,
@@ -110,7 +110,7 @@ const OlyPappusScene: React.FC = () => {
 export const OlyPappus: React.FC = () => (
   <VideoStageLayout>
     <Sequence from={0} durationInFrames={50}>
-      <TitleCard title="Định lý Pappus" subtitle="Giao điểm chéo của hai bộ ba điểm thẳng hàng luôn thẳng hàng" fadeInFrames={15} outFrames={10} totalFrames={50} />
+      <VideoTitleCard title="Định lý Pappus" subtitle="Giao điểm chéo của hai bộ ba điểm thẳng hàng luôn thẳng hàng" fadeInFrames={15} outFrames={10} totalFrames={50} />
     </Sequence>
     <Sequence from={50} durationInFrames={OLY_PAPPUS_DURATION_FRAMES - 50}>
       <OlyPappusScene />

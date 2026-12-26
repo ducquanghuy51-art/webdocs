@@ -1,20 +1,20 @@
 import React from 'react';
 import {useSafeVideoConfig} from '@lib/core';
 import {
-  TitleCard,
+  VideoTitleCard,
   Latex,
-  SectionHeader,
-  FloatingNotice,
-  SpeechBubble,
-  TopicPillBar,
+  VideoSectionHeader,
+  VideoFloatingNotice,
+  VideoSpeechBubble,
+  VideoTopicPillBar,
   VideoCallout,
   type VideoCalloutProps,
 } from '@lib/primitives';
 import {VideoSafeAreaBox, VideoStageLayout} from '@lib/video';
 
-export const TitleCardDemo: React.FC = () => (
+export const VideoTitleCardDemo: React.FC = () => (
   <VideoStageLayout safeArea="broadcast-title">
-    <TitleCard
+    <VideoTitleCard
       variant="glass-card"
       motionPreset="masked-rise"
       backdropPreset="studio-aurora"
@@ -38,19 +38,19 @@ export const TitleCardDemo: React.FC = () => (
 
 export const SectionHeaderDemo: React.FC = () => (
   <VideoStageLayout padding={84}>
-    <SectionHeader
-      stepBadge="01"
-      kicker="Khảo sát hàm số"
+    <VideoSectionHeader
+      badge="01"
+      eyebrow="Khảo sát hàm số"
       title="Tính đơn điệu và cực trị"
       subtitle="Xác định khoảng đồng biến, nghịch biến qua dấu của đạo hàm bậc nhất."
     />
   </VideoStageLayout>
 );
 
-export const FloatingNoticeDemo: React.FC = () => (
+export const VideoFloatingNoticeDemo: React.FC = () => (
   <VideoStageLayout padding={84}>
     <div style={{position: 'relative', width: '100%', height: '100%'}}>
-      <FloatingNotice
+      <VideoFloatingNotice
         tone="success"
         title="Mẹo giải nhanh"
         message="Ưu tiên đạo hàm tử số trước khi quy đồng."
@@ -62,22 +62,22 @@ export const FloatingNoticeDemo: React.FC = () => (
   </VideoStageLayout>
 );
 
-export const SpeechBubbleDemo: React.FC = () => (
+export const VideoSpeechBubbleDemo: React.FC = () => (
   <VideoStageLayout padding={84}>
     <div style={{display: 'flex', gap: 36, alignItems: 'center'}}>
-      <SpeechBubble speaker="Giảng viên" tail="bottom">
+      <VideoSpeechBubble speaker="Giảng viên" tail="bottom">
         Chú ý hệ số $a &gt; 0$ nên bề lõm parabol hướng lên trên!
-      </SpeechBubble>
-      <SpeechBubble speaker="Gợi ý" tail="left" delayFrames={12}>
+      </VideoSpeechBubble>
+      <VideoSpeechBubble speaker="Gợi ý" tail="left" delayFrames={12}>
         Thử thay $x = 0$ để tìm tung độ giao điểm với trục $Oy$.
-      </SpeechBubble>
+      </VideoSpeechBubble>
     </div>
   </VideoStageLayout>
 );
 
-export const TopicPillBarDemo: React.FC = () => (
+export const VideoTopicPillBarDemo: React.FC = () => (
   <VideoStageLayout padding={84}>
-    <TopicPillBar
+    <VideoTopicPillBar
       items={[
         {label: 'Giải tích 12'},
         {label: 'Chương I · Đạo hàm'},

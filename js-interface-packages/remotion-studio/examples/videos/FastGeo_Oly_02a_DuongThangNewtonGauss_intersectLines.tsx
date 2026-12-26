@@ -9,7 +9,7 @@ import {
   VideoStageLayout,
 } from '@lib/video';
 import {SplitFrame} from '@lib/general';
-import {TitleCard} from '@lib/primitives';
+import {VideoTitleCard} from '@lib/primitives';
 import {
   GeoLine,
   GeoSegment,
@@ -108,7 +108,7 @@ const OlyNewtonGaussScene: React.FC = () => {
 export const OlyNewtonGauss: React.FC = () => (
   <VideoStageLayout>
     <Sequence from={0} durationInFrames={50}>
-      <TitleCard title="Đường thẳng Newton–Gauss" subtitle="Trung điểm 3 đường chéo của tứ giác toàn phần thẳng hàng" fadeInFrames={15} outFrames={10} totalFrames={50} />
+      <VideoTitleCard title="Đường thẳng Newton–Gauss" subtitle="Trung điểm 3 đường chéo của tứ giác toàn phần thẳng hàng" fadeInFrames={15} outFrames={10} totalFrames={50} />
     </Sequence>
     <Sequence from={50} durationInFrames={OLY_NEWTON_GAUSS_DURATION_FRAMES - 50}>
       <OlyNewtonGaussScene />

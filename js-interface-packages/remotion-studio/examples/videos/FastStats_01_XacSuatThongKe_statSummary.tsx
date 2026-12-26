@@ -8,9 +8,9 @@ import {
   useVideoTheme,
 } from '@lib/core';
 import {
-  HighlighterSweep,
+  VideoHighlighterSweep,
   Latex,
-  SvgPulseWave,
+  VideoSvgPulseWave,
 } from '@lib/primitives';
 import {
   VideoStageLayout,
@@ -20,7 +20,7 @@ import {
 } from '@lib/general';
 import {
   VideoCallout,
-  TitleCard,
+  VideoTitleCard,
 } from '@lib/primitives';
 import {
   VideoLowerThird,
@@ -106,7 +106,7 @@ const standardNormalPdf = (z: number): number =>
 const NormalPeakPulse: React.FC<{color: string}> = ({color}) => {
   const {toSvgX, toSvgY} = useCoordinateSystem();
   return (
-    <SvgPulseWave
+    <VideoSvgPulseWave
       cx={toSvgX(0)}
       cy={toSvgY(standardNormalPdf(0))}
       rings={3}
@@ -259,7 +259,7 @@ export const ProbabilityStatisticsPresentation: React.FC = () => {
 
       {/* Slide 1 (0-119): Title Card */}
       <Sequence from={0} durationInFrames={120}>
-        <TitleCard
+        <VideoTitleCard
           title="Xác suất & Thống kê"
           subtitle="Từ biến cố ngẫu nhiên đến phân phối chuẩn và hồi quy tuyến tính"
           fadeInFrames={20}
@@ -326,7 +326,7 @@ export const ProbabilityStatisticsPresentation: React.FC = () => {
                   <div style={{display: 'flex', flexDirection: 'column', gap: 10}}>
                     <span>Khi biết biến cố B đã xảy ra, không gian mẫu thu hẹp về B:</span>
                     <div>
-                      <HighlighterSweep
+                      <VideoHighlighterSweep
                         variant="underline"
                         color={theme.colors.accent}
                         delayFrames={92}
@@ -338,7 +338,7 @@ export const ProbabilityStatisticsPresentation: React.FC = () => {
                           fontSize={28}
                           color={theme.colors.accent}
                         />
-                      </HighlighterSweep>
+                      </VideoHighlighterSweep>
                     </div>
                   </div>
                 </VideoCallout>
@@ -407,9 +407,9 @@ export const ProbabilityStatisticsPresentation: React.FC = () => {
                   delayFrames={108}
                 >
                   Dù xét nghiệm chính xác 95%, tỷ lệ bệnh nền thấp (
-                  <HighlighterSweep variant="marker" delayFrames={130} durationFrames={18} seed="bayes-2pct">
+                  <VideoHighlighterSweep variant="marker" delayFrames={130} durationFrames={18} seed="bayes-2pct">
                     <Latex latex="2\%" fontSize={24} />
-                  </HighlighterSweep>
+                  </VideoHighlighterSweep>
                   ) khiến phần lớn ca dương tính vẫn là dương tính giả.
                 </VideoCallout>
               </div>

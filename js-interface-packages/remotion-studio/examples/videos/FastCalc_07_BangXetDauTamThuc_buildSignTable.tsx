@@ -7,13 +7,13 @@ import {
 } from '@lib/core';
 import {
   Latex,
-  SectionHeader,
+  VideoSectionHeader,
 } from '@lib/primitives';
 import {
   VideoStageLayout,
 } from '@lib/video';
 import {VideoFrame} from '@lib/general';
-import {TitleCard} from '@lib/primitives';
+import {VideoTitleCard} from '@lib/primitives';
 import {CalcSignTable} from '@lib/math';
 import {buildSignTable, createFunction, solveEquation} from 'fastcalc';
 import {fromFastCalcSignTable} from '../../src/lib/compute';
@@ -33,7 +33,7 @@ const SignQuadraticScene: React.FC = () => {
   }, []);
 
   return (
-    <VideoFrame header={<SectionHeader title="Bảng xét dấu Tam thức bậc hai" subtitle="solveEquation + buildSignTable → <CalcSignTable />" />}>
+    <VideoFrame header={<VideoSectionHeader title="Bảng xét dấu Tam thức bậc hai" subtitle="solveEquation + buildSignTable → <CalcSignTable />" />}>
       <div style={{display: 'flex', flexDirection: 'column', gap: 28, alignItems: 'center', width: '100%'}}>
         <Fade inFrames={12}>
           <div style={{display: 'flex', flexDirection: 'column', gap: 10, alignItems: 'center'}}>
@@ -81,7 +81,7 @@ const SignQuadraticScene: React.FC = () => {
 export const SignTableQuadraticFastCalc: React.FC = () => (
   <VideoStageLayout>
     <Sequence from={0} durationInFrames={50}>
-      <TitleCard
+      <VideoTitleCard
         title="CalcSignTable · Tam thức bậc hai"
         subtitle="Nghiệm vô tỷ và tập nghiệm bất phương trình bậc hai"
         fadeInFrames={14}

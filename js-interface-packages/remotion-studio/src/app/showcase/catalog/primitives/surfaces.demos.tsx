@@ -1,8 +1,8 @@
 import React from 'react';
 import {useVideoTheme} from '@lib/core';
 import {
-  AuroraMeshBackdrop,
-  DotGridBackdrop,
+  VideoAuroraMeshBackdrop,
+  VideoDotGridBackdrop,
   VideoSurfaceCard,
   Latex,
   VideoShimmerSheen,
@@ -14,8 +14,8 @@ export const VideoSurfaceCardDemo: React.FC = () => {
   const theme = useVideoTheme();
   return (
     <VideoStageLayout padding={72}>
-      <AuroraMeshBackdrop intensity={1} periodFrames={180} />
-      <DotGridBackdrop variant="pattern" intensity={0.45} />
+      <VideoAuroraMeshBackdrop intensity={1} periodFrames={180} />
+      <VideoDotGridBackdrop variant="pattern" intensity={0.45} />
       <div
         style={{
           position: 'relative',
@@ -94,7 +94,7 @@ export const VideoShimmerSheenDemo: React.FC = () => {
   const theme = useVideoTheme();
   return (
     <VideoStageLayout padding={80}>
-      <AuroraMeshBackdrop intensity={0.85} periodFrames={180} />
+      <VideoAuroraMeshBackdrop intensity={0.85} periodFrames={180} />
       <div
         style={{
           position: 'relative',
@@ -154,7 +154,7 @@ export const VideoTiltCard3DDemo: React.FC = () => {
   const theme = useVideoTheme();
   return (
     <VideoStageLayout padding={80}>
-      <AuroraMeshBackdrop intensity={0.95} periodFrames={180} />
+      <VideoAuroraMeshBackdrop intensity={0.95} periodFrames={180} />
       <div style={{position: 'relative',
   zIndex: 1,
   display: 'flex',

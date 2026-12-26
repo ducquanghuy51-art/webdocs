@@ -9,7 +9,7 @@ import {
   VideoStageLayout,
 } from '@lib/video';
 import {SplitFrame} from '@lib/general';
-import {TitleCard} from '@lib/primitives';
+import {VideoTitleCard} from '@lib/primitives';
 import {
   GeoCircle,
   GeoLine,
@@ -122,7 +122,7 @@ const OlyPolePolarScene: React.FC = () => {
 export const OlyPolePolarLaHire: React.FC = () => (
   <VideoStageLayout>
     <Sequence from={0} durationInFrames={50}>
-      <TitleCard title="Cực, Đối cực & Định lý La Hire" subtitle="Q nằm trên đường đối cực của P ⇔ P nằm trên đường đối cực của Q" fadeInFrames={15} outFrames={10} totalFrames={50} />
+      <VideoTitleCard title="Cực, Đối cực & Định lý La Hire" subtitle="Q nằm trên đường đối cực của P ⇔ P nằm trên đường đối cực của Q" fadeInFrames={15} outFrames={10} totalFrames={50} />
     </Sequence>
     <Sequence from={50} durationInFrames={OLY_POLE_POLAR_DURATION_FRAMES - 50}>
       <OlyPolePolarScene />

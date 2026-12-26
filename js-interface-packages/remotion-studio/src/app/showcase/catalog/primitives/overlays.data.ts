@@ -9,26 +9,26 @@ export const PRIMITIVES_OVERLAYS_ITEMS: readonly RawShowcaseItem[] = [
     libraryId: 'primitives' as const,
     libraryLabel: 'Primitives (Nội dung & Hiệu ứng)',
     packageName: '@lib/general',
-    name: 'TitleCard',
-    filePath: 'src/lib/primitives/overlays/TitleCard.tsx',
-    summary: 'Studio title & chapter card v2 with 5 variants, ReactNode/LaTeX support, aspect-aware computeLayoutScale (sharp >= 60px on 9:16), optical centering, accent rule, and optional CompositeBackdrop.',
+    name: 'VideoTitleCard',
+    filePath: 'src/lib/primitives/overlays/VideoTitleCard.tsx',
+    summary: 'Studio title & chapter card v2 with 5 variants, ReactNode/LaTeX support, aspect-aware computeLayoutScale (sharp >= 60px on 9:16), optical centering, accent rule, and optional VideoCompositeBackdrop.',
     durationInFrames: 90,
     fps: 30,
     width: 1920,
     height: 1080,
     supportsMultiAspect: true,
-    loadDemo: () => demos().then((m) => m.TitleCardDemo),
+    loadDemo: () => demos().then((m) => m.VideoTitleCardDemo),
     usageCode: `import {Sequence} from 'remotion';
 import {Latex} from '@lib/primitives';
 import {VideoStageLayout} from '@lib/video';
 import {
-  TitleCard,
+  VideoTitleCard,
 } from '@lib/primitives';
 
 export const Example = () => (
   <VideoStageLayout safeArea="broadcast-title">
     <Sequence from={0} durationInFrames={90}>
-      <TitleCard
+      <VideoTitleCard
         variant="glass-card"
         motionPreset="masked-rise"
         backdropPreset="studio-aurora"
@@ -80,7 +80,7 @@ export const Example = () => (
   {name: 'backdropPreset',
   type: 'BackdropStagePreset',
   defaultValue: 'undefined',
-  description: 'Optional CompositeBackdrop rendered behind the title card.'},
+  description: 'Optional VideoCompositeBackdrop rendered behind the title card.'},
   {name: 'align',
   type: "'center' | 'left'",
   defaultValue: 'auto by variant',
@@ -140,18 +140,20 @@ export const Example = () => (
     libraryId: 'primitives',
     libraryLabel: 'Primitives (Nội dung & Hiệu ứng)',
     packageName: '@lib/primitives',
-    name: 'SectionHeader',
-    filePath: 'src/lib/primitives/overlays/SectionHeader.tsx',
-    summary: 'Compact scene/section header with step badge, kicker, animated accent rule, and subtitle.',
+    name: 'VideoSectionHeader',
+    filePath: 'src/lib/primitives/overlays/VideoSectionHeader.tsx',
+    summary: 'Tiêu đề mục đặt trên biểu đồ, mã nguồn hay sơ đồ, có số mục, dòng dẫn, nét nhấn và phụ đề.',
     durationInFrames: 90,
     fps: 30,
     width: 1920,
     height: 1080,
     loadDemo: () => demos().then((m) => m.SectionHeaderDemo),
-    usageCode: `import {SectionHeader} from '@lib/primitives';`,
+    usageCode: `import {VideoSectionHeader} from '@lib/primitives';`,
     props: [
-      {name: 'title', type: 'ReactNode', defaultValue: 'required', description: 'Section title.'},
-      {name: 'stepBadge / kicker', type: 'string / ReactNode', defaultValue: 'undefined', description: 'Optional step badge and uppercase kicker.'},
+      {name: 'title', type: 'ReactNode', defaultValue: 'bắt buộc', description: 'Tiêu đề; là chữ thì viết được $công thức$.'},
+      {name: 'eyebrow, badge', type: 'ReactNode, string', defaultValue: 'tùy chọn', description: 'Dòng dẫn và số mục phía trên tiêu đề.'},
+      {name: 'subtitle', type: 'ReactNode', defaultValue: 'tùy chọn', description: 'Dòng giải thích dưới tiêu đề.'},
+      {name: 'align', type: "'left' | 'center'", defaultValue: 'left', description: 'Căn lề.'},
     ],
   },
   {
@@ -160,15 +162,15 @@ export const Example = () => (
     libraryId: 'primitives',
     libraryLabel: 'Primitives (Nội dung & Hiệu ứng)',
     packageName: '@lib/primitives',
-    name: 'FloatingNotice',
-    filePath: 'src/lib/primitives/overlays/FloatingNotice.tsx',
+    name: 'VideoFloatingNotice',
+    filePath: 'src/lib/primitives/overlays/VideoFloatingNotice.tsx',
     summary: 'Timed slide-in / auto-dismiss floating notice toast anchored to 6 safe screen positions.',
     durationInFrames: 95,
     fps: 30,
     width: 1920,
     height: 1080,
-    loadDemo: () => demos().then((m) => m.FloatingNoticeDemo),
-    usageCode: `import {FloatingNotice} from '@lib/primitives';`,
+    loadDemo: () => demos().then((m) => m.VideoFloatingNoticeDemo),
+    usageCode: `import {VideoFloatingNotice} from '@lib/primitives';`,
     props: [
       {name: 'position', type: "'top-left' | 'top-center' | 'top-right' | 'bottom-left' | 'bottom-center' | 'bottom-right'", defaultValue: "'top-right'", description: 'Safe anchor corner.'},
       {name: 'holdFrames', type: 'number', defaultValue: '60', description: 'Visible duration before auto-dismiss.'},
@@ -180,15 +182,15 @@ export const Example = () => (
     libraryId: 'primitives',
     libraryLabel: 'Primitives (Nội dung & Hiệu ứng)',
     packageName: '@lib/primitives',
-    name: 'SpeechBubble',
-    filePath: 'src/lib/primitives/overlays/SpeechBubble.tsx',
+    name: 'VideoSpeechBubble',
+    filePath: 'src/lib/primitives/overlays/VideoSpeechBubble.tsx',
     summary: 'Directional speech/note bubble with a 4-way pointer tail for annotating diagrams or characters.',
     durationInFrames: 90,
     fps: 30,
     width: 1920,
     height: 1080,
-    loadDemo: () => demos().then((m) => m.SpeechBubbleDemo),
-    usageCode: `import {SpeechBubble} from '@lib/primitives';`,
+    loadDemo: () => demos().then((m) => m.VideoSpeechBubbleDemo),
+    usageCode: `import {VideoSpeechBubble} from '@lib/primitives';`,
     props: [
       {name: 'tail', type: "'top' | 'bottom' | 'left' | 'right' | 'none'", defaultValue: "'bottom'", description: 'Pointer tail direction.'},
     ],
@@ -199,15 +201,15 @@ export const Example = () => (
     libraryId: 'primitives',
     libraryLabel: 'Primitives (Nội dung & Hiệu ứng)',
     packageName: '@lib/primitives',
-    name: 'TopicPillBar',
-    filePath: 'src/lib/primitives/overlays/TopicPillBar.tsx',
+    name: 'VideoTopicPillBar',
+    filePath: 'src/lib/primitives/overlays/VideoTopicPillBar.tsx',
     summary: 'Compact breadcrumb/context pill bar for keeping multi-scene lessons oriented.',
     durationInFrames: 90,
     fps: 30,
     width: 1920,
     height: 1080,
-    loadDemo: () => demos().then((m) => m.TopicPillBarDemo),
-    usageCode: `import {TopicPillBar} from '@lib/primitives';`,
+    loadDemo: () => demos().then((m) => m.VideoTopicPillBarDemo),
+    usageCode: `import {VideoTopicPillBar} from '@lib/primitives';`,
     props: [
       {name: 'items', type: 'TopicPillItem[]', defaultValue: 'required', description: 'Breadcrumb items.'},
     ],
