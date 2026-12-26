@@ -285,16 +285,13 @@ export type SlidePropFieldType =
   | 'lines'
   | 'comparison-rows'
   | 'annotations'
-  | 'derivation-steps'
-  | 'code-steps'
-  | 'worked-steps'
   | 'pillars'
   | 'milestones'
   | 'agenda-items'
   | 'statistic'
   | 'content-item'
+  | 'records'
   | 'analogy-mappings'
-  | 'checklist-items'
   | 'select';
 
 export interface SlidePropFieldOption {
@@ -310,6 +307,8 @@ export interface SlidePropField {
   maxLength?: number;
   helperText?: string;
   options?: SlidePropFieldOption[];
+  /** Các ô chữ của mỗi mục khi `type` là `records`: [khóa, nhãn]. Ô đầu nhận chuỗi viết gọn. */
+  itemFields?: readonly (readonly [string, string])[];
   group?: 'header' | 'content' | 'objectives' | 'footer';
 }
 
