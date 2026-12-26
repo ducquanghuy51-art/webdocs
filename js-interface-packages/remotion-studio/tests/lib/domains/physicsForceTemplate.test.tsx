@@ -2,28 +2,25 @@ import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { StaticFrameProvider } from '../../../src/lib/core';
-import { VideoPhysicsForceDiagramScene } from '../../../src/lib/video';
+import { physicsForceDiagramProfile, VideoPhysicsForceDiagramScene } from '../../../src/lib/video/templates/stem';
 
-const textOf = (element: React.ReactElement) =>
-  renderToStaticMarkup(<StaticFrameProvider frame={120} fps={30}>{element}</StaticFrameProvider>)
-    .replace(/<[^>]+>/g, ' ')
-    .replace(/\s+/g, ' ');
 const htmlOf = (element: React.ReactElement) =>
-  renderToStaticMarkup(<StaticFrameProvider frame={120} fps={30}>{element}</StaticFrameProvider>);
+  renderToStaticMarkup(<StaticFrameProvider frame={299} fps={30} durationInFrames={300}>{element}</StaticFrameProvider>);
+const { typical } = physicsForceDiagramProfile.samples;
 
-describe('K2-03: sơ đồ lực của cảnh video khớp tiêu đề và danh sách', () => {
+describe('K2-03: sơ đồ lực của cảnh video vẽ theo dữ liệu truyền vào', () => {
   it('vẽ mặt nghiêng 30° với đúng bộ số đang liệt kê', () => {
-    const html = htmlOf(<VideoPhysicsForceDiagramScene />);
+    const html = htmlOf(<VideoPhysicsForceDiagramScene {...typical} />);
     expect(html).toContain('data-part="incline"');
     expect(html).not.toContain('data-part="resultant"');
-    expect(textOf(<VideoPhysicsForceDiagramScene />)).toContain('Phản lực N = 42,4 N');
+    expect(html).toContain('42,4');
   });
 
-  it('đổi góc nghiêng thì hình và danh sách tính lại cùng nhau', () => {
-    const text = textOf(<VideoPhysicsForceDiagramScene inclineDeg={45} />);
-    expect(text).toContain('α = 45°');
-    expect(text).toContain('Phản lực N = 34,6 N');
-    expect(text).toContain('Gia tốc a = 5,5 m/s²');
-    expect(text).not.toContain('42,4');
+  it('bỏ vectors thì hình tự dựng bộ lực theo góc nghiêng', () => {
+    const html = htmlOf(
+      <VideoPhysicsForceDiagramScene title="Mặt nghiêng" quantities={['$\\alpha = 45°$']} forceDiagram={{ inclineAngleDeg: 45 }} />,
+    );
+    expect(html).toContain('data-part="incline"');
+    expect(html).not.toContain('42,4');
   });
 });

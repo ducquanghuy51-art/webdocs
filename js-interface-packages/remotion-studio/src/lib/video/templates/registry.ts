@@ -47,6 +47,12 @@ import {
   VideoChemistryReactionScene,
   VideoChemistryMolecularScene,
   VideoAlgorithmTraceScene,
+  functionAnalysisProfile,
+  physicsForceDiagramProfile,
+  physicsExperimentLabProfile,
+  chemistryReactionProfile,
+  chemistryMolecularProfile,
+  algorithmTraceProfile,
 } from './stem';
 
 const SCENE_COMPONENT_BY_PURPOSE: Record<
@@ -143,27 +149,27 @@ const SCENE_COMPONENT_BY_PURPOSE: Record<
   },
   'function-analysis': {
     componentName: 'VideoFunctionAnalysisScene',
-    component: VideoFunctionAnalysisScene,
+    component: withSample(VideoFunctionAnalysisScene, functionAnalysisProfile),
   },
   'physics-force-diagram': {
     componentName: 'VideoPhysicsForceDiagramScene',
-    component: VideoPhysicsForceDiagramScene,
+    component: withSample(VideoPhysicsForceDiagramScene, physicsForceDiagramProfile),
   },
   'physics-experiment-lab': {
     componentName: 'VideoPhysicsExperimentLabScene',
-    component: VideoPhysicsExperimentLabScene,
+    component: withSample(VideoPhysicsExperimentLabScene, physicsExperimentLabProfile),
   },
   'chemistry-reaction': {
     componentName: 'VideoChemistryReactionScene',
-    component: VideoChemistryReactionScene,
+    component: withSample(VideoChemistryReactionScene, chemistryReactionProfile),
   },
   'chemistry-molecular': {
     componentName: 'VideoChemistryMolecularScene',
-    component: VideoChemistryMolecularScene,
+    component: withSample(VideoChemistryMolecularScene, chemistryMolecularProfile),
   },
   'algorithm-trace': {
     componentName: 'VideoAlgorithmTraceScene',
-    component: VideoAlgorithmTraceScene,
+    component: withSample(VideoAlgorithmTraceScene, algorithmTraceProfile),
   },
 };
 
