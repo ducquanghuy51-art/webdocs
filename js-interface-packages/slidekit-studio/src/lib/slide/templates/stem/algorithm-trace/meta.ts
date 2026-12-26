@@ -38,29 +38,13 @@ export const algorithmTraceMeta: SlidePurposeMeta = {
 };
 
 export const algorithmTraceSchema: SlidePropField[] = [
-  { key: 'eyebrow', label: 'Chuyên đề Tin học', type: 'text', group: 'header' },
-  { key: 'sectionCode', label: 'Mã giải thuật', type: 'text', group: 'header' },
-  { key: 'title', label: 'Tiêu đề truy vết', type: 'text', group: 'header' },
-  { key: 'filename', label: 'Tên tệp mã nguồn', type: 'text', group: 'content' },
-  { key: 'targetLabel', label: 'Dữ liệu đầu vào / Đích', type: 'text', group: 'content' },
-  { key: 'timeComplexity', label: 'Độ phức tạp thời gian', type: 'text', group: 'content' },
-  { key: 'spaceComplexity', label: 'Độ phức tạp không gian', type: 'text', group: 'content' },
-  { key: 'code', label: 'Mã nguồn minh họa', type: 'textarea', group: 'content' },
-  {
-    key: 'fastGraphSource',
-    label: 'Đỉnh nguồn fastgraph (Dijkstra)',
-    type: 'text',
-    placeholder: 'VD: A (nhập cùng đỉnh đích để bật đồ thị)',
-    group: 'content',
-  },
-  {
-    key: 'fastGraphTarget',
-    label: 'Đỉnh đích fastgraph',
-    type: 'text',
-    placeholder: 'VD: E',
-    group: 'content',
-  },
-  { key: 'sourceCitation', label: 'Nguồn giáo trình', type: 'text', group: 'footer' },
+  { key: 'eyebrow', label: 'Dòng trên tiêu đề', type: 'text', group: 'header' },
+  { key: 'sectionCode', label: 'Mã mục', type: 'text', group: 'header' },
+  { key: 'title', label: 'Tiêu đề', type: 'text', group: 'header' },
+  { key: 'subtitle', label: 'Phụ đề', type: 'text', group: 'header' },
+  { key: 'code', label: 'Mã nguồn', type: 'textarea', group: 'content' },
+  { key: 'targetLabel', label: 'Giá trị cần tìm', type: 'text', group: 'content' },
+  { key: 'source', label: 'Nguồn', type: 'text', group: 'footer' },
 ];
 
 export const algorithmTraceEditorialEntryMeta: SlideEntryMeta = {

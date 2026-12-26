@@ -33,7 +33,7 @@ export function createDijkstraSlides(): ReactNode[] {
       fastGraphSource: 'A',
       fastGraphTarget: 'E',
       frames: [],
-      sourceCitation: 'Truy vết & dựng đồ thị thời gian thực bởi fastgraph',
+      source: 'Truy vết & dựng đồ thị thời gian thực bởi fastgraph',
       sectionTag: 'Đồ thị · Dijkstra (1 Slide)',
     }),
   ];

@@ -15,7 +15,7 @@ export function createIntegralGaussSlides(): ReactNode[] {
       eyebrow: 'Toán · Giải tích Tích phân (fastcalc + faststats)',
       sectionCode: 'CALC · GAUSSIAN',
       title: 'Tích phân Xác định trên Đường cong Chuẩn Gauss',
-      subtitle: `Tính trực tiếp bằng fastcalc trên [${GAUSS_INTEGRAL_RANGE[0]}, ${GAUSS_INTEGRAL_RANGE[1]}]: diện tích ≈ ${data.integralValue.toFixed(3)}, chiều cao trung bình (${data.samplePointsCount} điểm) ≈ ${data.meanHeight.toFixed(3)} qua faststats.`,
+      subtitle: `Diện tích ≈ ${data.integralValue.toFixed(3)} trên [-1, 1], chiều cao trung bình ≈ ${data.meanHeight.toFixed(3)}`,
       fastCalcExpression: GAUSS_EXPRESSION,
       plot: {
         preset: 'gaussian-bell',
@@ -26,7 +26,7 @@ export function createIntegralGaussSlides(): ReactNode[] {
         xLabel: 'x',
         yLabel: 'f(x)',
         integralRange: GAUSS_INTEGRAL_RANGE,
-        keyPoints: [
+        points: [
           {
             id: 'gauss-peak',
             x: 0,
@@ -36,8 +36,7 @@ export function createIntegralGaussSlides(): ReactNode[] {
           },
         ],
       },
-      formulaTitle: 'Tích phân & Giá trị Trung bình Thực tế',
-      equationTag: `I = ${data.integralValue.toFixed(3)} · μ = ${data.meanHeight.toFixed(3)}`,
+      equationNumber: `I = ${data.integralValue.toFixed(3)} · μ = ${data.meanHeight.toFixed(3)}`,
       formulaParts: [
         { latex: '\\int_{-1}^{1} 3.2 e^{-0.5 x^2}\\,dx \\approx ' },
         { latex: data.integralValue.toFixed(3), termId: 'integral-area' },
@@ -46,19 +45,19 @@ export function createIntegralGaussSlides(): ReactNode[] {
         {
           id: 'integral-area',
           symbolLatex: 'I',
-          label: 'Diện tích tô màu',
-          description: `fastcalc.computeIntegral trên [-1, 1] cho kết quả ${data.integralValue.toFixed(3)}`,
-          colorIndex: 0,
+          title: 'Diện tích tô màu',
+          detail: `fastcalc.computeIntegral trên [-1, 1] cho kết quả ${data.integralValue.toFixed(3)}`,
+          seriesIndex: 1,
         },
         {
           id: 'mean-height',
           symbolLatex: '\\mu',
-          label: 'Chiều cao trung bình',
-          description: `faststats.statMean trên ${data.samplePointsCount} điểm lấy mẫu: ${data.meanHeight.toFixed(3)}`,
-          colorIndex: 1,
+          title: 'Chiều cao trung bình',
+          detail: `faststats.statMean trên ${data.samplePointsCount} điểm lấy mẫu: ${data.meanHeight.toFixed(3)}`,
+          seriesIndex: 2,
         },
       ],
-      sourceCitation: 'Tính toán thời gian thực bởi fastcalc & faststats',
+      source: 'Tính toán thời gian thực bởi fastcalc & faststats',
       sectionTag: 'Giải tích · Tích phân (1 Slide)',
     }),
   ];
