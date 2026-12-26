@@ -1,44 +1,20 @@
 import { createElement } from 'react';
-import {
-  SlideFunctionAnalysisTemplate,
-  slideFunctionAnalysisSampleProps,
-  buildSlideFunctionAnalysisMdx,
-  buildSlideFunctionAnalysisJsx,
-  type SlideFunctionAnalysisTemplateProps,
-} from './SlideFunctionAnalysisTemplate';
+import { SlideFunctionAnalysisTemplate, type SlideFunctionAnalysisTemplateProps } from './SlideFunctionAnalysisTemplate';
 
 export { functionAnalysisMeta } from './meta';
-export {
-  SlideFunctionAnalysisTemplate,
-  slideFunctionAnalysisSampleProps,
-  buildSlideFunctionAnalysisMdx,
-  buildSlideFunctionAnalysisJsx,
-  type SlideFunctionAnalysisTemplateProps,
-} from './SlideFunctionAnalysisTemplate';
+export { functionAnalysisProfile, buildSlideFunctionAnalysisMdx, buildSlideFunctionAnalysisJsx } from './profile';
+export { functionAnalysisSamples } from './samples';
+export { SlideFunctionAnalysisTemplate, type SlideFunctionAnalysisTemplateProps } from './SlideFunctionAnalysisTemplate';
 
-export type FunctionAnalysisEditorialProps = SlideFunctionAnalysisTemplateProps;
-export type FunctionAnalysisKineticProps = SlideFunctionAnalysisTemplateProps;
-export type FunctionAnalysisBlueprintProps = SlideFunctionAnalysisTemplateProps;
-
-export const functionAnalysisEditorialSampleProps = slideFunctionAnalysisSampleProps;
-export const functionAnalysisKineticSampleProps = slideFunctionAnalysisSampleProps;
-export const functionAnalysisBlueprintSampleProps = slideFunctionAnalysisSampleProps;
-
-export const buildFunctionAnalysisEditorialMdx = buildSlideFunctionAnalysisMdx;
-export const buildFunctionAnalysisEditorialJsx = buildSlideFunctionAnalysisJsx;
-export const buildFunctionAnalysisKineticMdx = buildSlideFunctionAnalysisMdx;
-export const buildFunctionAnalysisKineticJsx = buildSlideFunctionAnalysisJsx;
-export const buildFunctionAnalysisBlueprintMdx = buildSlideFunctionAnalysisMdx;
-export const buildFunctionAnalysisBlueprintJsx = buildSlideFunctionAnalysisJsx;
-
-export function FunctionAnalysisEditorial(props: FunctionAnalysisEditorialProps) {
+/** Ba mục danh mục của cùng một component, mỗi mục mở sẵn một theme. */
+export function FunctionAnalysisEditorial(props: SlideFunctionAnalysisTemplateProps) {
   return createElement(SlideFunctionAnalysisTemplate, { ...props, theme: props.theme ?? 'editorial' });
 }
 
-export function FunctionAnalysisKinetic(props: FunctionAnalysisKineticProps) {
+export function FunctionAnalysisKinetic(props: SlideFunctionAnalysisTemplateProps) {
   return createElement(SlideFunctionAnalysisTemplate, { ...props, theme: props.theme ?? 'modern' });
 }
 
-export function FunctionAnalysisBlueprint(props: FunctionAnalysisBlueprintProps) {
+export function FunctionAnalysisBlueprint(props: SlideFunctionAnalysisTemplateProps) {
   return createElement(SlideFunctionAnalysisTemplate, { ...props, theme: props.theme ?? 'blueprint' });
 }

@@ -2,20 +2,17 @@ import React, {useMemo} from 'react';
 import {
   Sequence} from 'remotion';
 import {
-  Fade,
   useVideoTheme,
 } from '@lib/core';
 import {
   VideoStageLayout,
 } from '@lib/video';
-import {SplitFrame} from '@lib/general';
 import {VideoTitleCard} from '@lib/primitives';
+import {THPT_FIGURE, ThptLessonFrame, type ThptStep} from './ThptLessonFrame';
 import {
   GeoPolygon,
   GeometryCanvas,
   GeoPoint,
-  AlgStepDerivation,
-  type DerivationStep,
   type GeoBoundableInput,
 } from '@lib/math';
 import {
@@ -29,6 +26,15 @@ import {
 } from 'fastgeo';
 
 export const THPT_TRANSFORMATIONS_DURATION_FRAMES = 240;
+
+/** Chỗ đặt số hiệu: tâm của ảnh; ảnh vị tự đặt cạnh đỉnh trên vì tâm trùng vùng ảnh gốc. */
+const tagPosition = (vertices: ReadonlyArray<{x: number; y: number}>, index: number): [number, number] => {
+  if (index === 4) return [vertices[2]!.x + 0.35, vertices[2]!.y + 0.1];
+  return [
+    vertices.reduce((sum, p) => sum + p.x, 0) / 3,
+    vertices.reduce((sum, p) => sum + p.y, 0) / 3,
+  ];
+};
 
 const ThptTransformationsScene: React.FC = () => {
   const theme = useVideoTheme();
@@ -85,59 +91,47 @@ const ThptTransformationsScene: React.FC = () => {
     return {O, triABC, triTranslated, triRotated, triReflected, triScaled, bounds};
   }, []);
 
-  const steps: DerivationStep[] = [
+  const steps: ThptStep[] = [
     {
-      id: 'isometries',
-      left: 'T_{\\vec{v}},\\; Q_{(O, 90^\\circ)},\\; \\text{Đ}_O',
-      relation: '',
-      right: '',
-      note: 'Tịnh tiến (translate), Phép quay (rotate) và Đối xứng (reflect) bảo toàn khoảng cách.',
-      accent: 'highlight',
+      latex: 'T_{\\vec{v}},\\quad Q_{(O,\\,90^\\circ)},\\quad \\text{Đ}_O',
+      note: '1: tịnh tiến, 2: quay 90°, 3: đối xứng tâm O. Cả ba giữ nguyên độ dài.',
       delayFrames: 8,
     },
     {
-      id: 'homothety',
-      left: 'V_{(O, k)}',
-      relation: '\\Rightarrow',
-      right: "\\triangle A'B'C' \\sim \\triangle ABC",
-      note: 'Phép vị tự (homothety) tỉ số k = 1.45 biến tam giác thành tam giác đồng dạng.',
-      accent: 'result',
-      delayFrames: 72,
+      latex: 'V_{(O,\\,k)},\\quad k = 1{,}45',
+      note: '4: phép vị tự biến tam giác ABC thành tam giác đồng dạng.',
+      delayFrames: 64,
     },
   ];
 
   return (
-    <SplitFrame
-      ratio={[1.2, 1]}
-      primary={
-        <Fade inFrames={12}>
+    <ThptLessonFrame
+      category="Phép dời hình và phép đồng dạng"
+      title="Phép biến hình phẳng"
+      steps={steps}
+      figure={
           <GeometryCanvas
             entities={model.bounds}
-            width={920}
-            height={720}
-            ariaLabel="Minh họa các phép biến hình phẳng bằng fastgeo"
+            {...THPT_FIGURE}
+            ariaLabel="Minh họa các phép biến hình phẳng"
           >
             <GeoPolygon triangle={model.triABC} stroke={theme.colors.textPrimary} strokeWidth={2.8} delayFrames={4} durationFrames={22} />
             <GeoPolygon triangle={model.triTranslated} stroke={palette[0]} strokeWidth={2.2} delayFrames={20} durationFrames={22} />
             <GeoPolygon triangle={model.triRotated} stroke={palette[1]} strokeWidth={2.2} delayFrames={36} durationFrames={22} />
             <GeoPolygon triangle={model.triReflected} stroke={palette[2]} strokeWidth={2.2} delayFrames={52} durationFrames={22} />
             <GeoPolygon triangle={model.triScaled} stroke={theme.colors.tones.warning.ink} strokeWidth={2.2} delayFrames={72} durationFrames={22} />
+            {[model.triABC, model.triTranslated, model.triRotated, model.triReflected, model.triScaled].map((triangle, index) => (
+              <GeoPoint
+                key={triangle.id}
+                at={createPoint(`label${index}`, ...tagPosition(triangle.vertices, index))}
+                label={['ABC', '1', '2', '3', '4'][index]}
+                radius={0}
+                labelDistance={0}
+                delayFrames={[14, 32, 48, 66, 86][index]!}
+              />
+            ))}
             <GeoPoint at={model.O} label="O" color={theme.colors.textSecondary} radius={5} delayFrames={8} />
           </GeometryCanvas>
-        </Fade>
-      }
-      secondary={
-        <div style={{display: 'flex', flexDirection: 'column', gap: 20, paddingRight: 24}}>
-          <AlgStepDerivation steps={steps} fontSize={23} alignRelations={false} focusMode="active-bright" />
-          <Fade delayFrames={84} inFrames={18}>
-            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textSecondary, fontFamily: theme.fonts.body, fontSize: 16, lineHeight: 1.65}}>
-              <div>Hình học THPT · 2.2 Phép biến hình phẳng (100% fastgeo)</div>
-              <strong style={{color: theme.colors.tones.success.ink}}>
-                translate · rotate · reflect · homothety
-              </strong>
-            </div>
-          </Fade>
-        </div>
       }
     />
   );

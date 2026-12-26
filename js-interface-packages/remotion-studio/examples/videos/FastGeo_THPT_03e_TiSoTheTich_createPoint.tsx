@@ -2,20 +2,17 @@ import React, {useMemo} from 'react';
 import {
   Sequence} from 'remotion';
 import {
-  Fade,
   useVideoTheme,
 } from '@lib/core';
 import {
   VideoStageLayout,
 } from '@lib/video';
-import {SplitFrame} from '@lib/general';
 import {VideoTitleCard} from '@lib/primitives';
+import {THPT_FIGURE, ThptLessonFrame, type ThptStep} from './ThptLessonFrame';
 import {
   GeoSegment,
   GeometryCanvas,
   GeoPoint,
-  AlgStepDerivation,
-  type DerivationStep,
   type GeoBoundableInput,
 } from '@lib/math';
 import {
@@ -84,37 +81,29 @@ const ThptVolumeRatioScene: React.FC = () => {
     };
   }, []);
 
-  const steps: DerivationStep[] = [
+  const steps: ThptStep[] = [
     {
-      id: 'simson-vol',
-      left: "\\frac{V_{S.A'B'C'}}{V_{S.ABC}}",
-      relation: '=',
-      right: "\\frac{SA'}{SA}\\cdot\\frac{SB'}{SB}\\cdot\\frac{SC'}{SC}",
-      note: `Tích tỉ số cạnh = ${model.k1} × ${model.k2} × ${model.k3} = ${model.prodK.toFixed(4)}.`,
-      accent: 'highlight',
+      latex: '\\frac{V_{S.A\'B\'C\'}}{V_{S.ABC}} = \\frac{SA\'}{SA}\\cdot\\frac{SB\'}{SB}\\cdot\\frac{SC\'}{SC}',
+      note: `A′, B′, C′ lần lượt thuộc SA, SB, SC. Công thức chỉ dùng cho khối chóp tam giác.`,
       delayFrames: 8,
     },
     {
-      id: 'verify',
-      left: `\\frac{${model.vSub.toFixed(3)}}{${model.vFull.toFixed(3)}}`,
-      relation: '=',
-      right: `${model.volRatio.toFixed(4)}`,
-      note: 'Khớp chính xác kết quả computeTetrahedronVolume của fastgeo.',
-      accent: 'result',
+      latex: `${model.k1} \\times ${model.k2} \\times ${model.k3} \\approx ${model.prodK.toFixed(3)}`,
+      note: `Tính trực tiếp hai thể tích cũng được ${model.vSub.toFixed(3)} / ${model.vFull.toFixed(3)} ≈ ${model.volRatio.toFixed(3)}.`,
       delayFrames: 64,
     },
   ];
 
   return (
-    <SplitFrame
-      ratio={[1.2, 1]}
-      primary={
-        <Fade inFrames={12}>
+    <ThptLessonFrame
+      category="Thể tích khối chóp"
+      title="Tỉ số thể tích"
+      steps={steps}
+      figure={
           <GeometryCanvas
             entities={model.bounds}
-            width={920}
-            height={720}
-            ariaLabel="Minh họa công thức tỉ số thể tích khối chóp tam giác bằng fastgeo"
+            {...THPT_FIGURE}
+            ariaLabel="Minh họa công thức tỉ số thể tích khối chóp tam giác"
           >
             <GeoSegment from={model.pA} to={model.pC} color={theme.colors.textSecondary} dashed strokeWidth={1.8} delayFrames={6} durationFrames={20} />
             <GeoSegment from={model.pA} to={model.pB} color={theme.colors.textPrimary} strokeWidth={2.3} delayFrames={8} durationFrames={20} />
@@ -127,28 +116,14 @@ const ThptVolumeRatioScene: React.FC = () => {
             <GeoSegment from={model.pA1} to={model.pB1} color={palette[1]} strokeWidth={2.8} delayFrames={38} durationFrames={20} />
             <GeoSegment from={model.pB1} to={model.pC1} color={palette[1]} strokeWidth={2.8} delayFrames={40} durationFrames={20} />
 
-            <GeoPoint at={model.pS} label="S" color={theme.colors.textPrimary} radius={6} delayFrames={14} />
-            <GeoPoint at={model.pA} label="A" color={theme.colors.textPrimary} radius={5} delayFrames={8} />
-            <GeoPoint at={model.pB} label="B" color={theme.colors.textPrimary} radius={5} delayFrames={10} />
-            <GeoPoint at={model.pC} label="C" color={theme.colors.textPrimary} radius={5} delayFrames={12} />
-            <GeoPoint at={model.pA1} label="A'" color={palette[1]} radius={6} delayFrames={36} />
-            <GeoPoint at={model.pB1} label="B'" color={palette[1]} radius={6} delayFrames={38} />
-            <GeoPoint at={model.pC1} label="C'" color={palette[1]} radius={6} delayFrames={40} />
+            <GeoPoint at={model.pS} label="S" labelAngleDeg={90} color={theme.colors.textPrimary} radius={6} delayFrames={14} />
+            <GeoPoint at={model.pA} label="A" labelAngleDeg={170} color={theme.colors.textPrimary} radius={5} delayFrames={8} />
+            <GeoPoint at={model.pB} label="B" labelAngleDeg={240} color={theme.colors.textPrimary} radius={5} delayFrames={10} />
+            <GeoPoint at={model.pC} label="C" labelAngleDeg={-20} color={theme.colors.textPrimary} radius={5} delayFrames={12} />
+            <GeoPoint at={model.pA1} label="A'" labelAngleDeg={170} color={palette[1]} radius={6} delayFrames={36} />
+            <GeoPoint at={model.pB1} label="B'" labelAngleDeg={-20} color={palette[1]} radius={6} delayFrames={38} />
+            <GeoPoint at={model.pC1} label="C'" labelAngleDeg={30} color={palette[1]} radius={6} delayFrames={40} />
           </GeometryCanvas>
-        </Fade>
-      }
-      secondary={
-        <div style={{display: 'flex', flexDirection: 'column', gap: 20, paddingRight: 24}}>
-          <AlgStepDerivation steps={steps} fontSize={23} alignRelations={false} focusMode="active-bright" />
-          <Fade delayFrames={76} inFrames={18}>
-            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textSecondary, fontFamily: theme.fonts.body, fontSize: 16, lineHeight: 1.65}}>
-              <div>Hình học THPT · 2.3 Công thức tỉ số thể tích (3D fastgeo)</div>
-              <strong style={{color: theme.colors.tones.success.ink}}>
-                V&apos;/V = {model.volRatio.toFixed(4)} = (SA&apos;/SA)·(SB&apos;/SB)·(SC&apos;/SC) = {model.prodK.toFixed(4)}
-              </strong>
-            </div>
-          </Fade>
-        </div>
       }
     />
   );
