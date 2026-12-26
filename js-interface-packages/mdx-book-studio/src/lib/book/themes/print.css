@@ -58,4 +58,14 @@
   [data-style] :is([data-part="start-row"], [data-part="done-count"], [data-part="done-mark"]) {
     display: none;
   }
+
+  /* Giấy trắng như sách in: bỏ nền màu và lưới của theme. Chalkboard giữ nền vì chữ sáng. */
+  [data-style]:not([data-style="chalkboard"]) {
+    background: none !important;
+  }
+
+  /* Mục lục mở trang riêng, không tràn vài dòng từ trang tên sách. */
+  [data-style] [data-part="contents"] {
+    break-before: page;
+  }
 }
