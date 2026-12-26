@@ -1,5 +1,5 @@
 // Lệnh đo tốc độ: `npm run perf`. Chỉ ĐO và in, không sửa gì. Xem docs/reviews/2026-12-02-reading-speed.md mục 2.
-//   npm run perf                         đo biên dịch từng cuốn trong books/ (mỗi cuốn 2 lần), in kích thước bài
+//   npm run perf                         đo biên dịch từng cuốn trong examples/ (mỗi cuốn 2 lần), in kích thước bài
 //   npm run perf -- --url http://localhost:3000   đo thêm thời gian mở bài ở web xem trước đang chạy (`npm run dev`)
 //   npm run perf -- --no-cache           như trên nhưng tắt bộ nhớ hình và mô phỏng trên đĩa (đo thời gian chạy thật)
 //   npm run perf -- --write-baseline    ghi lại dấu vân tay kết quả biên dịch (chỉ khi nội dung sách ĐỔI CÓ CHỦ Ý)
@@ -9,7 +9,8 @@ import { readdirSync, writeFileSync } from "node:fs";
 import { compileBook } from "../../src/lib/book/compiler/parser/read-book.ts";
 import { fingerprint } from "../support/fingerprint.ts";
 
-const BOOKS = "books";
+const BOOKS = "examples/books";
+const SHOWCASE = "examples/fast-compute-showcase";
 const BASELINE = "tests/support/compile-baseline.json";
 const args = process.argv.slice(2);
 // Bộ nhớ hình và mô phỏng trên đĩa (F2) mặc định bật như khi soạn sách thật; `--no-cache` tắt để đo lần chạy thật.
@@ -18,10 +19,13 @@ if (args.includes("--no-cache") || args.includes("--write-baseline")) process.en
 const urlIndex = args.indexOf("--url");
 const baseUrl = urlIndex >= 0 ? args[urlIndex + 1]?.replace(/\/$/, "") : undefined;
 
-const folders = readdirSync(BOOKS, { withFileTypes: true })
-  .filter((entry) => entry.isDirectory() && !entry.name.startsWith("."))
-  .map((entry) => entry.name)
-  .sort();
+// Tên cuốn là tên thư mục, cùng khóa với bản ghi dấu vân tay.
+const paths = new Map(
+  readdirSync(BOOKS, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory() && !entry.name.startsWith("."))
+    .map((entry) => [entry.name, `${BOOKS}/${entry.name}`]),
+).set("fast-compute-showcase", SHOWCASE);
+const folders = [...paths.keys()].sort();
 
 const ms = (value: number): string => `${value.toFixed(0)} ms`;
 const kb = (bytes: number): string => `${(bytes / 1024).toFixed(0)} KB`;
@@ -32,7 +36,7 @@ const firstLessons: { folder: string; id: string }[] = [];
 let total1 = 0;
 let total2 = 0;
 for (const folder of folders) {
-  const full = `${BOOKS}/${folder}`;
+  const full = paths.get(folder)!;
   const t1 = performance.now();
   const compiled = compileBook(full);
   const d1 = performance.now() - t1;

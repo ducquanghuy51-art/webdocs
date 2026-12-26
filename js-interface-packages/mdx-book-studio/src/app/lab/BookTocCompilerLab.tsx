@@ -115,7 +115,7 @@ export function BookTocCompilerLab({ entries }: BookTocCompilerLabProps) {
           <span className="ws-mono" style={{ flexShrink: 0 }}>theme: {parsed.frontmatter.theme}</span>
         </div>
       }
-      previewBackground={previewMode === "a4" ? "#cbd5e1" : undefined}
+      previewBackground={previewMode === "a4" ? "var(--ws-bg-muted)" : undefined}
       previewSlot={
         <div
           style={{
@@ -125,8 +125,8 @@ export function BookTocCompilerLab({ entries }: BookTocCompilerLabProps) {
             borderRadius: previewMode === "a4" ? 4 : 12,
             boxShadow:
               previewMode === "a4"
-                ? "0 8px 24px rgba(15,23,42,0.16)"
-                : "0 4px 16px rgba(15,23,42,0.06)",
+                ? "0 8px 24px color-mix(in srgb, var(--ws-scrim) 16%, transparent)"
+                : "0 4px 16px color-mix(in srgb, var(--ws-scrim) 6%, transparent)",
             overflow: "hidden",
           }}
         >
@@ -249,8 +249,8 @@ export function BookTocCompilerLab({ entries }: BookTocCompilerLabProps) {
                       textAlign: "left",
                       padding: "10px 12px",
                       borderRadius: 8,
-                      border: idx === selectedIdx ? "1.5px solid #2563eb" : "1px solid var(--ws-border)",
-                      background: idx === selectedIdx ? "#eff6ff" : "transparent",
+                      border: idx === selectedIdx ? "1.5px solid var(--ws-brand)" : "1px solid var(--ws-border)",
+                      background: idx === selectedIdx ? "var(--ws-brand-soft)" : "transparent",
                       cursor: "pointer",
                       display: "flex",
                       justifyContent: "space-between",
@@ -266,7 +266,7 @@ export function BookTocCompilerLab({ entries }: BookTocCompilerLabProps) {
                         {entry.folder} · {entry.ok ? "OK" : "ERROR"}
                       </div>
                     </div>
-                    <span style={{ fontSize: 11, fontFamily: "monospace", padding: "2px 6px", borderRadius: 6, background: "#f1f5f9", color: "#334155", flexShrink: 0 }}>
+                    <span style={{ fontSize: 11, fontFamily: "monospace", padding: "2px 6px", borderRadius: 6, background: "var(--ws-bg-muted)", color: "var(--ws-ink-2)", flexShrink: 0 }}>
                       {lessonCount} bài
                     </span>
                   </button>
@@ -277,15 +277,15 @@ export function BookTocCompilerLab({ entries }: BookTocCompilerLabProps) {
               {selectedEntry ? (
                 <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
                   <div style={{ fontWeight: 700, fontSize: 16 }}>{selectedEntry.book?.title ?? selectedEntry.folder}</div>
-                  <div style={{ color: "#475569", display: "flex", gap: 14, flexWrap: "wrap", fontFamily: "monospace", fontSize: 12 }}>
+                  <div style={{ color: "var(--ws-ink-2)", display: "flex", gap: 14, flexWrap: "wrap", fontFamily: "monospace", fontSize: 12 }}>
                     <span>folder: {selectedEntry.folder}</span>
                     <span>chapters: {selectedEntry.book?.chapters.length ?? 0}</span>
                     <span>lessons: {selectedEntry.book?.chapters.reduce((sum, ch) => sum + ch.lessons.length, 0) ?? 0}</span>
                   </div>
                   {selectedEntry.book?.chapters.map((ch) => (
-                    <div key={ch.id} style={{ padding: 10, borderRadius: 8, border: "1px solid #e2e8f0", background: "#f8fafc", fontSize: 12.5 }}>
+                    <div key={ch.id} style={{ padding: 10, borderRadius: 8, border: "1px solid var(--ws-border)", background: "var(--ws-bg-muted)", fontSize: 12.5 }}>
                       <div style={{ fontWeight: 700, marginBottom: 4 }}>Chương {ch.number}: {ch.title}</div>
-                      <ul style={{ margin: 0, paddingLeft: 18, color: "#334155" }}>
+                      <ul style={{ margin: 0, paddingLeft: 18, color: "var(--ws-ink-2)" }}>
                         {ch.lessons.map((l) => (
                           <li key={l.id}>{l.title}</li>
                         ))}

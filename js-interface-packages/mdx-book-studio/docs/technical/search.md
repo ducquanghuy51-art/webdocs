@@ -110,4 +110,4 @@ Ba thứ trong `mdx-books/reader` (dùng được trong Server Component, không
 - **An toàn:** đoạn trích dựng bằng React từ các khoảng `ranges`; **không dùng `dangerouslySetInnerHTML`**, nên chữ trong sách (kể cả chữ giống thẻ HTML) được thoát, không chèn được mã. Từ khóa người dùng nhập cũng được thoát khi nhắc lại.
 - **Hai phương án trình bày** (chọn bằng `variant`): `grouped`: gộp theo bài (tên bài làm đầu mục, các đoạn bên dưới; tạm dùng); `flat`: mỗi đoạn một dòng, tên bài nhỏ phía trên.
 - **Số lượng:** "N kết quả"; khi đủ `limit` thì "Hiển thị tối đa N kết quả". Không bao giờ nhắc tới phần bị ẩn do quyền.
-- Ví dụ trang tìm kiếm tối thiểu: `examples/host-next/app/[book]/search/page.jsx`.
+- Ví dụ trang tìm kiếm tối thiểu: `tests/host-next/app/[book]/search/page.jsx`.

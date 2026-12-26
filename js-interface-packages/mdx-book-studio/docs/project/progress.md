@@ -95,6 +95,12 @@ Trạng thái chỉ dùng một trong bốn giá trị: **Chưa làm**, **Đang 
 
 ## Nhật ký
 
+### 26/12/2026: plan-087 gói E3 (lệnh chết, màu viết cứng, cảnh báo KaTeX)
+
+- **Đã làm:** `perf` đọc `examples/`, `test:host` chép `tests/host-next` và gọi đúng tệp lệnh; ba lab và `preview.css` lấy màu từ theme. Lab "Đọc và in A4" nay đổi đúng theo bốn kiểu đọc. `test:host` chưa chạy trọn (cần mạng để cài Next.js).
+- **Màu viết cứng còn lại, có lý do:** `reference/original-co-dien.css` (bản CSS cũ chép nguyên văn để đối chiếu); `bundle-simulation.ts` (khung mô phỏng cách ly không đọc được biến của trang; đổi màu là đổi kết quả biên dịch sách); `highlight-code.ts` và `figure-palette.ts` (mã giữ chỗ, được thay bằng biến CSS).
+- **Ngoại lệ `npm audit` (GHSA-238p-pmpm-9mq7, mức thấp):** đến từ `katex` 0.16 mà `micromark-extension-math` (qua `remark-math`) kéo theo. Gói này chỉ dùng phần đọc cú pháp của `remark-math`; công thức dựng bằng `katex` 0.19.1 khai trực tiếp, nên đường lỗi không được gọi. Xem lại khi `micromark-extension-math` nâng `katex`, hoặc khi được phép đổi lockfile để ép phiên bản (`overrides`).
+
 ### 25/12/2026: hình sách mẫu hết đè nhãn (Đạt)
 
 - `fastnuclearquantum` vẽ một nhãn bước sóng dọc theo mỗi mũi tên. Hình `bohr-energy` của `fast-compute-showcase` đổi theo, nên ghi lại bản ghi biên dịch của cuốn này (chỉ bài `fast-figures-demo` đổi). Typecheck, build, test 1196/1196 đạt.

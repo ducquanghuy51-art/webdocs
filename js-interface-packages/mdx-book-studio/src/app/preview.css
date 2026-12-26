@@ -10,8 +10,8 @@
   margin: 12px 0;
   padding: 8px 14px;
   border-radius: 8px;
-  border: 1.5px solid #b00020;
-  background: rgba(176, 0, 32, 0.06);
+  border: 1.5px solid var(--theme-tone-danger-border, var(--ws-danger-border, currentColor));
+  background: var(--theme-tone-danger-soft, var(--ws-danger-soft, transparent));
 }
 
 [data-part="toolbar"] {
@@ -24,17 +24,18 @@
 [data-part="toolbar"] button {
   padding: 5px 12px;
   border-radius: 6px;
-  border: 1px solid #d4d4d8;
-  background: #ffffff;
+  border: 1px solid var(--theme-border, var(--ws-border, currentColor));
+  background: var(--theme-surface, var(--ws-bg-surface, transparent));
+  color: inherit;
   font: 13px/1.4 system-ui, sans-serif;
   cursor: pointer;
 }
 
 [data-part="toolbar"] button[aria-pressed="true"] {
   font-weight: 700;
-  background: #18181b;
-  color: #ffffff;
-  border-color: #18181b;
+  background: var(--theme-text-primary, var(--ws-accent, CanvasText));
+  color: var(--theme-background, var(--ws-accent-ink, Canvas));
+  border-color: var(--theme-text-primary, var(--ws-accent, CanvasText));
 }
 
 /* Công tắc giả lập người đọc (khu "Sách đã đăng"). */
@@ -50,7 +51,7 @@
 [data-part="access-switch"] button {
   min-height: 36px;
   padding: 4px 12px;
-  border: 1px solid #8a7a5c;
+  border: 1px solid var(--theme-border-strong, var(--ws-border-strong, currentColor));
   background: transparent;
   color: inherit;
   font: inherit;
@@ -58,9 +59,9 @@
 }
 
 [data-part="access-switch"] button[aria-pressed="true"] {
-  background: #8a2a1f;
-  border-color: #8a2a1f;
-  color: #fff8ec;
+  background: var(--theme-accent, var(--ws-accent, CanvasText));
+  border-color: var(--theme-accent, var(--ws-accent, CanvasText));
+  color: var(--theme-text-on-accent, var(--ws-accent-ink, Canvas));
 }
 
 /* In từ trang đọc sách: chỉ in ruột sách. Khung studio, thanh công cụ và nút bấm không vào bản in; các lớp bọc

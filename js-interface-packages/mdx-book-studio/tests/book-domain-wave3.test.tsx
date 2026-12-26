@@ -21,7 +21,7 @@ it("14 Book* Wave 3 + dispatcher + 5 adapter engine", async () => {
   }
 
   const total = Object.values(DOMAIN_VISUAL_COMPONENTS).reduce((a, b) => a + b.length, 0);
-  assert.equal(total, 40, "DOMAIN_VISUAL_COMPONENTS phải đủ 40");
+  assert.equal(total, 48, "DOMAIN_VISUAL_COMPONENTS phải đủ 48");
 
   const html = renderToStaticMarkup(
     <div>

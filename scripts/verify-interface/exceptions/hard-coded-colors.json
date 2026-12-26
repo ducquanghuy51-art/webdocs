@@ -1,8 +1,4 @@
 {
-  "js-interface-packages/mdx-book-studio/src/app/lab/BookTocCompilerLab.tsx": {"#2563eb":1,"#334155":2,"#475569":1,"#cbd5e1":1,"#e2e8f0":1,"#eff6ff":1,"#f1f5f9":1,"#f8fafc":1,"rgba(15,23,42,0.06)":1,"rgba(15,23,42,0.16)":1},
-  "js-interface-packages/mdx-book-studio/src/app/lab/PageTurnFlowLab.tsx": {"#1e293b":2,"#2563eb":3,"#334155":2,"#475569":1,"#64748b":2,"#cbd5e1":1,"#e2e8f0":2,"#f1f5f9":1,"#fffdf9":2,"rgba(15,23,42,0.06)":1,"rgba(37,99,235,0.08)":1},
-  "js-interface-packages/mdx-book-studio/src/app/lab/ReaderPrintA4Lab.tsx": {"#0f172a":1,"#141820":1,"#1c1917":1,"#334155":2,"#3b2f2f":1,"#57534e":1,"#64748b":2,"#6b5a45":1,"#94a3b8":2,"#cbd5e1":1,"#d6c8a8":1,"#e2e8f0":3,"#e7e5e4":1,"#f4ecd8":1,"#f8fafc":1,"#fffdf9":1,"#ffffff":1,"rgba(15,23,42,0.16)":1},
-  "js-interface-packages/mdx-book-studio/src/app/preview.css": {"#18181b":2,"#8a2a1f":2,"#8a7a5c":1,"#b00020":1,"#d4d4d8":1,"#fff8ec":1,"#ffffff":2,"rgba(176,0,32,0.06)":1},
   "js-interface-packages/mdx-book-studio/src/app/reference/original-co-dien.css": {"#17140f":1,"#1b130c":1,"#211c14":1,"#244a54":1,"#2a231a":1,"#2f5560":1,"#33261a":1,"#3d3527":1,"#5f4a31":1,"#6a5d49":1,"#7a2418":1,"#7a6e58":1,"#7d6540":1,"#8a2a1f":1,"#8a7a5c":1,"#8fbdc4":1,"#a39780":1,"#c9ae80":1,"#d8ccb0":1,"#ddd3c0":1,"#e08b72":1,"#e3d0aa":1,"#ecdcbc":1,"#efe7d4":1,"#f7f2e6":1,"#fbefd6":1,"#fff8ec":1},
   "js-interface-packages/mdx-book-studio/src/lib/book/compiler/assets/bundle-simulation.ts": {"#1a1a1a":3,"#1a4f8b":2,"#555555":2,"#a33b2b":2,"#d4d4d4":2,"#ffffff":3},
   "js-interface-packages/mdx-book-studio/src/lib/book/compiler/assets/highlight-code.ts": {"#000000":1,"#000001":2,"#000002":2,"#000003":2,"#ffffff":1},

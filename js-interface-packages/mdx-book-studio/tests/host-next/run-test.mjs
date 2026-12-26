@@ -74,7 +74,7 @@ try {
   pass(`đã có mdx-books-${version}.tgz`);
 
   step("2. Chép dự án mẫu ra thư mục tạm và cài gói");
-  cpSync(path.join(root, "examples", "host-next"), app, {
+  cpSync(path.join(root, "tests", "host-next"), app, {
     recursive: true,
     filter: (source) => !/node_modules|\.next|run-test\.mjs$/.test(source),
   });
@@ -83,19 +83,19 @@ try {
   pass("đã cài mdx-books, next, react vào thư mục tạm");
 
   step("3. Đăng sách mẫu bằng lệnh đã cài");
-  const cli = path.join(app, "node_modules", "mdx-books", "dist", "compiler", "cli.js");
+  const cli = path.join(app, "node_modules", "mdx-books", "dist", "lib", "book", "compiler", "cli", "cli.js");
   expect(existsSync(cli), "gói đã cài không có lệnh mdx-books");
-  run("mdx-books publish", process.execPath, [cli, "publish", path.join(root, "books", "calculus-intro"), store, "host-test"], { cwd: app });
+  run("mdx-books publish", process.execPath, [cli, "publish", path.join(root, "examples", "books", "calculus-intro"), store, "host-test"], { cwd: app });
   const cover = JSON.parse(readFileSync(path.join(store, "calculus-intro", "versions", "r1", "book.json"), "utf8")).cover?.file;
   expect(typeof cover === "string", "sách mẫu không có ảnh bìa");
   // Sách thứ hai có mô phỏng; không khai `preview` nên mọi bài đều khóa (khách bị từ chối, người mua đọc được).
-  run("mdx-books publish (sách có mô phỏng)", process.execPath, [cli, "publish", path.join(root, "books", "block-samples"), store], { cwd: app });
+  run("mdx-books publish (sách có mô phỏng)", process.execPath, [cli, "publish", path.join(root, "examples", "books", "block-samples"), store], { cwd: app });
   // Sách kiểm thử đầy đủ: chương 1 đọc thử, các chương khác khóa.
-  run("mdx-books publish (sách kiểm thử đầy đủ)", process.execPath, [cli, "publish", path.join(root, "books", "calculus-models"), store], { cwd: app });
+  run("mdx-books publish (sách kiểm thử đầy đủ)", process.execPath, [cli, "publish", path.join(root, "examples", "books", "calculus-models"), store], { cwd: app });
   // Sách dùng giao diện modern (M7 nhóm 2).
-  run("mdx-books publish (sách mẫu modern)", process.execPath, [cli, "publish", path.join(root, "books", "modern-sample"), store], { cwd: app });
+  run("mdx-books publish (sách mẫu modern)", process.execPath, [cli, "publish", path.join(root, "examples", "books", "modern-sample"), store], { cwd: app });
   // Sách dùng giao diện notebook (M8 nhóm 2).
-  run("mdx-books publish (sách mẫu notebook)", process.execPath, [cli, "publish", path.join(root, "books", "notebook-sample"), store], { cwd: app });
+  run("mdx-books publish (sách mẫu notebook)", process.execPath, [cli, "publish", path.join(root, "examples", "books", "notebook-sample"), store], { cwd: app });
   pass("đã đăng r1 vào thư mục tạm (sách mẫu, sách thử khối, sách kiểm thử đầy đủ, sách mẫu modern và notebook)");
 
   step("4. next build");
