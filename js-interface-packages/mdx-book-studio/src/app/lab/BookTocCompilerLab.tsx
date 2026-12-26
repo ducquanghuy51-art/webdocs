@@ -142,9 +142,10 @@ export function BookTocCompilerLab({ entries }: BookTocCompilerLabProps) {
               }}
             >
               <BookLessonIntroSection
+                anchorId="mo-dau-bai-hoc"
                 eyebrow={`${parsed.frontmatter.lessonNumber} · ${parsed.frontmatter.eyebrow}`}
                 title={parsed.frontmatter.title}
-                summary={parsed.frontmatter.subtitle}
+                lead={parsed.frontmatter.subtitle}
                 courseLabel={parsed.frontmatter.courseLabel}
                 instructor={parsed.frontmatter.instructor}
                 durationLabel={parsed.frontmatter.durationLabel}

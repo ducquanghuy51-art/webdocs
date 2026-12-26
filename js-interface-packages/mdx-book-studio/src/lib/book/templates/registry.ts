@@ -12,6 +12,10 @@ import {
   BookLessonIntroSection,
   BookNarrativeHookSection,
   BookSectionDividerSection,
+  bookAgendaRoadmapProfile,
+  bookLessonIntroProfile,
+  bookNarrativeHookProfile,
+  bookSectionDividerProfile,
 } from "./opening/index.ts";
 import {
   BookConceptDefinitionSection,
@@ -51,10 +55,26 @@ const SECTION_COMPONENT_BY_PURPOSE: Record<
   string,
   Pick<BookTemplateRegistryEntry, "componentName" | "component" | "profile">
 > = {
-  "lesson-intro": { componentName: "BookLessonIntroSection", component: BookLessonIntroSection },
-  "agenda-roadmap": { componentName: "BookAgendaRoadmapSection", component: BookAgendaRoadmapSection },
-  "section-divider": { componentName: "BookSectionDividerSection", component: BookSectionDividerSection },
-  "narrative-hook": { componentName: "BookNarrativeHookSection", component: BookNarrativeHookSection },
+  "lesson-intro": {
+    componentName: "BookLessonIntroSection",
+    component: BookLessonIntroSection as FC<BookSectionTemplateBaseProps>,
+    profile: bookLessonIntroProfile,
+  },
+  "agenda-roadmap": {
+    componentName: "BookAgendaRoadmapSection",
+    component: BookAgendaRoadmapSection as FC<BookSectionTemplateBaseProps>,
+    profile: bookAgendaRoadmapProfile,
+  },
+  "section-divider": {
+    componentName: "BookSectionDividerSection",
+    component: BookSectionDividerSection as FC<BookSectionTemplateBaseProps>,
+    profile: bookSectionDividerProfile,
+  },
+  "narrative-hook": {
+    componentName: "BookNarrativeHookSection",
+    component: BookNarrativeHookSection as FC<BookSectionTemplateBaseProps>,
+    profile: bookNarrativeHookProfile,
+  },
   // Component có hồ sơ tự kiểm props lúc chạy, nên đăng ký được dưới kiểu phần chung.
   "concept-definition": {
     componentName: "BookConceptDefinitionSection",
