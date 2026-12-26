@@ -29,7 +29,7 @@ export const bookDataStoryChartProfile: TemplateProfile<"book", "data-story-char
         "Khi vận tốc tăng từ 30 lên 60 km/h, quãng đường phanh tăng từ khoảng 5 m lên 19,8 m, tức gấp khoảng **bốn** lần, vì $s = v^2 / (2a)$ tỉ lệ với bình phương vận tốc.",
       caption: "Giả thiết gia tốc hãm không đổi $a = 7\\ \\mathrm{m/s^2}$; chưa kể quãng đường đi trong thời gian phản ứng.",
       children: createElement(BookBarChart, {
-        width: 340,
+        width: 300,
         height: 250,
         xLabel: "Vận tốc (km/h)",
         yLabel: "Quãng đường (m)",
@@ -65,7 +65,7 @@ export const bookDataStoryChartProfile: TemplateProfile<"book", "data-story-char
       highlights: ["36 kết quả đồng khả năng", "Các tổng không đồng khả năng"],
       footer: "Số liệu là số đếm lí thuyết, không phải kết quả gieo thử.",
       children: createElement(BookBarChart, {
-        width: 340,
+        width: 300,
         height: 250,
         xLabel: "Tổng số chấm",
         yLabel: "Số kết quả",

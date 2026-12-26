@@ -44,7 +44,9 @@ ${ROOT} [data-part="analysis-figure"] > [data-part="figure-art"] { display: flex
 /* Hình vẽ ở cỡ tác giả chọn, được phóng tới 26em cho dễ đọc và thu lại khi cột hẹp. */
 ${ROOT} [data-part="analysis-figure"] svg:not(.katex svg) { width: 100%; max-width: 26em; height: auto; }
 ${ROOT} [data-part="figure-note"] { max-width: 29em; color: var(--theme-text-secondary); font-size: max(0.92em, 13px); line-height: 1.55; text-align: center; text-wrap: balance; }
-${ROOT} [data-part="insight-band"] { padding: var(--theme-space-16); border-radius: var(--theme-radius-md); background: var(--theme-accent-soft); break-inside: avoid; text-wrap: pretty; }
+${ROOT} [data-part="insight-band"] { padding: var(--theme-space-16); border-radius: var(--theme-radius-md); background: var(--theme-accent-soft); line-height: 1.7; break-inside: avoid; text-wrap: pretty; }
+/* Công thức ngắn đi trọn một khối; chỉ ngắt bên trong khi dài hơn cả dòng. */
+${ROOT} [data-part="insight-band"] .katex { display: inline-block; max-width: 100%; }
 
 @container bk-section (max-width: 27em) {
   ${ROOT} [data-part="compare-table"], ${ROOT} [data-part="compare-table"] :is(tbody, thead, tr, th, td) { display: block; width: auto; }
