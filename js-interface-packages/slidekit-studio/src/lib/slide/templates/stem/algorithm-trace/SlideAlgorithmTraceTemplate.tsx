@@ -10,6 +10,7 @@ import { SplitSlideLayout } from '../../../../layouts/split';
 import { SlideCodeBlock } from '../../../../primitives/code/SlideCodeBlock';
 import { SlideRichMathText } from '../../../../primitives/typography/SlideRichMathText';
 import { FitCode } from '../../shared/FitCode';
+import { isSparse, SparseStage } from '../../shared/SparseStage';
 import { defineSlideTemplate } from '../../shared/define-slide-template';
 import { StemFacts, StemFigure } from '../parts';
 import { algorithmTraceProfile } from './profile';
@@ -114,6 +115,20 @@ function AlgorithmTraceBody({
     ...(timeComplexity ? [{ label: 'Thời gian', value: timeComplexity }] : []),
     ...(spaceComplexity ? [{ label: 'Bộ nhớ phụ', value: spaceComplexity }] : []),
   ];
+
+  // Bảng vết một hai hàng: mỗi hàng là một thẻ lớn, hàng cuối là kết quả.
+  if (traceTable && !code && !graph && !frame && facts.length === 0) {
+    const rows = traceTable.steps.map((row) => traceTable.columns.map((column) => `${column} = ${row.values[column] ?? ''}`).join(', '));
+    if (isSparse(rows.length, rows)) {
+      return (
+        <SparseStage
+          label="Các bước chạy"
+          connector="→"
+          items={traceTable.steps.map((row, position) => ({ mark: `Bước ${row.step}`, title: rows[position], accent: position === rows.length - 1 }))}
+        />
+      );
+    }
+  }
 
   const main = (
     <div style={{ display: 'flex', flexDirection: 'column', gap: spacing[16], minWidth: 0 }}>

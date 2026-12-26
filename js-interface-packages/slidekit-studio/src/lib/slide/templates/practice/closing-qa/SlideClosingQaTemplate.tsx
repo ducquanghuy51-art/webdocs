@@ -4,6 +4,7 @@ import type { TemplateProps } from '@webdocs/domain-visuals/contracts';
 import { useSlideTheme } from '../../../../core/tokens';
 import { SplitSlideLayout } from '../../../../layouts/split';
 import { SlideRichMathText } from '../../../../primitives/typography/SlideRichMathText';
+import { isSparse, SparseStage } from '../../shared/SparseStage';
 import { defineSlideTemplate } from '../../shared/define-slide-template';
 import { TemplateStep } from '../../shared/TemplateStep';
 import { BlockLabel, Marker } from '../parts';
@@ -18,6 +19,16 @@ function ClosingQaBody({ questions, lead, instructor, instructorRole, contact, h
   const dense = questions.length > 2;
   const size = dense ? textSizes.label + 4 : textSizes.body;
   const hasAside = Boolean(lead || instructor || instructorRole || contact);
+
+  const asked = questions.map((entry) => (typeof entry === 'string' ? { question: entry, hint: undefined, badge: undefined } : entry));
+  if (!hasAside && isSparse(asked.length, asked.flatMap((item) => [item.question, item.hint]))) {
+    return (
+      <SparseStage
+        label={headings?.questions ?? 'Câu hỏi thảo luận'}
+        items={asked.map((item) => ({ mark: item.badge ?? '?', title: item.question, detail: item.hint }))}
+      />
+    );
+  }
 
   const list = (
     <div>

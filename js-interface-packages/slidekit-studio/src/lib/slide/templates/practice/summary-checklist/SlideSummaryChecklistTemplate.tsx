@@ -5,6 +5,7 @@ import { useSlideTheme } from '../../../../core/tokens';
 import { SplitSlideLayout } from '../../../../layouts/split';
 import { SlideRichMathText } from '../../../../primitives/typography/SlideRichMathText';
 import { contentParts } from '../../opening/content';
+import { isSparse, SparseStage } from '../../shared/SparseStage';
 import { defineSlideTemplate } from '../../shared/define-slide-template';
 import { TemplateStep } from '../../shared/TemplateStep';
 import { panelStyle } from '../../theory/parts';
@@ -19,6 +20,17 @@ function SummaryChecklistBody({ checklist, nextAction, nextLesson, reading, head
   const { colors, spacing, textSizes } = theme;
   const dense = checklist.length > 3;
   const size = dense ? textSizes.label + 4 : textSizes.body;
+
+  const points = checklist.map(contentParts);
+  if (!nextAction && !nextLesson && !reading && isSparse(points.length, points.flatMap((point) => [point.title, point.detail]))) {
+    return (
+      <SparseStage
+        label={headings?.checklist ?? 'Điều cần nắm'}
+        firstStep={0}
+        items={points.map((point) => ({ mark: '✓', title: point.title, detail: point.detail }))}
+      />
+    );
+  }
 
   const list = (
     <ul aria-label={headings?.checklist ?? 'Điều cần nắm'} style={{ margin: 0, padding: 0, listStyle: 'none' }}>
