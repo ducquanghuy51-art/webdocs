@@ -55,7 +55,7 @@ export const processFrameworkEditorialEntryMeta: SlideEntryMeta = {
   styleLabel: 'Academic Editorial',
   componentName: 'ProcessFrameworkEditorial',
   description:
-    'Quy trình 4 bước ngang ProcessChevronFlow kết hợp hai cột nguyên tắc kiểm soát và điều kiện áp dụng.',
+    'Quy trình 4 bước ngang SlideProcessChevronFlow kết hợp hai cột nguyên tắc kiểm soát và điều kiện áp dụng.',
   tone: 'light',
   swatchHex: '#1E40AF',
   sourcePath: 'src/lib/slide/templates/process-framework/academic-editorial/ProcessFrameworkEditorial.tsx',
@@ -75,7 +75,7 @@ export const processFrameworkKineticEntryMeta: SlideEntryMeta = {
   styleLabel: 'Obsidian Kinetic',
   componentName: 'ProcessFrameworkKinetic',
   description:
-    'Vòng lặp phản hồi liên tục CycleRadialDiagram nền tối kèm phân rã 4 pha hành động bên phải.',
+    'Vòng lặp phản hồi liên tục SlideCycleRadialDiagram nền tối kèm phân rã 4 pha hành động bên phải.',
   tone: 'dark',
   swatchHex: '#38BDF8',
   sourcePath: 'src/lib/slide/templates/process-framework/obsidian-kinetic/ProcessFrameworkKinetic.tsx',
@@ -95,7 +95,7 @@ export const processFrameworkBlueprintEntryMeta: SlideEntryMeta = {
   styleLabel: 'Blueprint Studio',
   componentName: 'ProcessFrameworkBlueprint',
   description:
-    'Ma trận quyết định 2×2 MatrixQuadrant2x2 phân vùng đánh đổi hiệu năng – độ chính xác kèm quy tắc chọn.',
+    'Ma trận quyết định 2×2 SlideMatrixQuadrant2x2 phân vùng đánh đổi hiệu năng – độ chính xác kèm quy tắc chọn.',
   tone: 'light',
   swatchHex: '#EA580C',
   sourcePath: 'src/lib/slide/templates/process-framework/blueprint-studio/ProcessFrameworkBlueprint.tsx',

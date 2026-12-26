@@ -78,7 +78,7 @@ export const SIGNATURE_ANIMATION_PRESETS: Record<
     name: 'Precision Terminal Type',
     tagline: 'Gõ sắc nét từng ký tự kèm con trỏ khối CAD tự ẩn gọn khi hoàn tất',
     description:
-      'Tái hiện thiết bị đầu cuối kỹ thuật với con trỏ khối màu nhấn nhấp nháy chuẩn nhịp; dùng trực tiếp với <KineticText /> hoặc bọc khối bằng <MotionBlock />.',
+      'Tái hiện thiết bị đầu cuối kỹ thuật với con trỏ khối màu nhấn nhấp nháy chuẩn nhịp; dùng trực tiếp với <SlideKineticText /> hoặc bọc khối bằng <SlideMotionBlock />.',
     durationLabel: '780ms · Terminal',
     phase: 'signature',
     origin: 'signature',

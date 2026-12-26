@@ -1,16 +1,18 @@
 import type {
   SlideCalloutProps,
-  FootnoteReferenceBarProps,
-  QuotePullBlockProps,
-  StepItemProps,
-  SumiInkAnnotationProps,
+  SlideFootnoteReferenceBarProps,
+  SlideQuoteBlockProps,
+  SlideSectionHeaderProps,
+  SlideStepItemProps,
+  SlideSumiInkAnnotationProps,
 } from './index';
 import { escapeJsxString } from '../shared/escape-jsx';
+import { jsxSnippet } from '../shared/snippet';
 import type { PrimitiveRegistryEntry } from '../shared/types';
 
 export const stepItemEntry: PrimitiveRegistryEntry<any> = {
   id: 'step-item',
-  componentName: 'StepItem',
+  componentName: 'SlideStepItem',
   title: 'Step Choreography Wrapper',
   category: 'core',
   origin: 'both',
@@ -23,15 +25,15 @@ export const stepItemEntry: PrimitiveRegistryEntry<any> = {
     order: 1,
     mode: 'highlight',
     children: 'Bước 01 — Thiết lập bất biến vòng lặp',
-  } satisfies StepItemProps,
-  buildJsxSnippet: (props: StepItemProps) =>
-    `<StepItem order={${props.order}}${
+  } satisfies SlideStepItemProps,
+  buildJsxSnippet: (props: SlideStepItemProps) =>
+    `<SlideStepItem order={${props.order}}${
       props.animation ? ` animation="${props.animation}"` : ` mode="${props.mode ?? 'fade-up'}"`
-    }>\n  {/* Nội dung xuất hiện theo bước */}\n</StepItem>`,
-  buildMdxSnippet: (props: StepItemProps) =>
-    `<StepItem order={${props.order}}${
+    }>\n  {/* Nội dung xuất hiện theo bước */}\n</SlideStepItem>`,
+  buildMdxSnippet: (props: SlideStepItemProps) =>
+    `<SlideStepItem order={${props.order}}${
       props.animation ? ` animation="${props.animation}"` : ` mode="${props.mode ?? 'fade-up'}"`
-    }>\n  Nội dung bước ${props.order}\n</StepItem>`,
+    }>\n  Nội dung bước ${props.order}\n</SlideStepItem>`,
 };
 
 function calloutAttrs({ tone = 'neutral', title }: SlideCalloutProps): string {
@@ -61,37 +63,50 @@ export const calloutBoxEntry: PrimitiveRegistryEntry<any> = {
     `<SlideCallout ${calloutAttrs(props)}>\n  ${escapeJsxString(String(props.children ?? ''))}\n</SlideCallout>`,
 };
 
-export const quotePullBlockEntry: PrimitiveRegistryEntry<any> = {
-  id: 'quote-pull-block',
-  componentName: 'QuotePullBlock',
-  title: 'Typographic Pull Quote',
+export const quoteBlockEntry: PrimitiveRegistryEntry<any> = {
+  id: 'quote-block',
+  componentName: 'SlideQuoteBlock',
+  title: 'Trích dẫn',
   category: 'media',
   origin: 'keynote',
-  supportsStepSync: false,
+  supportsStepSync: true,
   supportsMotionLineDraw: false,
   supportsMagicMove: true,
-  summary: 'Khối trích dẫn tạp chí biên tập với dấu ngoặc kép điêu khắc, nhịp chữ serif/display thoáng đãng và dòng ghi nguồn căn chuẩn.',
-  tags: ['quote', 'typography', 'editorial', 'keynote'],
+  summary: 'Câu trích cỡ lớn kèm người nói và nguồn.',
+  tags: ['quote', 'editorial'],
   defaultProps: {
-    quote:
-      'Sự rõ ràng về mặt thị giác không đến từ việc thêm nhiều chi tiết, mà từ việc giữ lại đúng cấu trúc giúp người nghe hiểu ngay lập tức.',
-    author: 'Edward R. Tufte',
-    source: 'The Visual Display of Quantitative Information',
-    align: 'left',
-  } satisfies QuotePullBlockProps,
-  buildJsxSnippet: (props: QuotePullBlockProps) =>
-    `<QuotePullBlock\n  quote="${escapeJsxString(props.quote)}"\n  author="${escapeJsxString(
-      props.author,
-    )}"\n  source="${escapeJsxString(props.source ?? '')}"\n/>`,
-  buildMdxSnippet: (props: QuotePullBlockProps) =>
-    `<QuotePullBlock quote="${escapeJsxString(props.quote)}" author="${escapeJsxString(
-      props.author,
-    )}" />`,
+    quote: 'Sách của tự nhiên được viết bằng ngôn ngữ toán học.',
+    author: 'Galileo Galilei',
+    source: 'Il Saggiatore, 1623',
+  } satisfies SlideQuoteBlockProps,
+  buildJsxSnippet: (props: SlideQuoteBlockProps) => jsxSnippet('SlideQuoteBlock', props),
+  buildMdxSnippet: (props: SlideQuoteBlockProps) => jsxSnippet('SlideQuoteBlock', props),
+};
+
+export const sectionHeaderEntry: PrimitiveRegistryEntry<any> = {
+  id: 'section-header',
+  componentName: 'SlideSectionHeader',
+  title: 'Tiêu đề mục',
+  category: 'media',
+  origin: 'academic',
+  supportsStepSync: true,
+  supportsMotionLineDraw: false,
+  supportsMagicMove: true,
+  summary: 'Nhãn dẫn, tên mục, mô tả ngắn và số hiệu của một phần bài.',
+  tags: ['section', 'header', 'title'],
+  defaultProps: {
+    eyebrow: 'Chương 2 · Giải tích',
+    badge: '2.1',
+    title: 'Giới hạn của hàm số',
+    subtitle: 'Giá trị hàm số tiến tới đâu khi biến tiến tới một điểm?',
+  } satisfies SlideSectionHeaderProps,
+  buildJsxSnippet: (props: SlideSectionHeaderProps) => jsxSnippet('SlideSectionHeader', props),
+  buildMdxSnippet: (props: SlideSectionHeaderProps) => jsxSnippet('SlideSectionHeader', props),
 };
 
 export const footnoteReferenceBarEntry: PrimitiveRegistryEntry<any> = {
   id: 'footnote-reference-bar',
-  componentName: 'FootnoteReferenceBar',
+  componentName: 'SlideFootnoteReferenceBar',
   title: 'Academic Citation Footer',
   category: 'media',
   origin: 'academic',
@@ -106,32 +121,32 @@ export const footnoteReferenceBarEntry: PrimitiveRegistryEntry<any> = {
       { id: 'f1', text: 'Cormen et al., Introduction to Algorithms, 4th Ed. (MIT Press, 2022).' },
       { id: 'f2', text: 'Reingold & Tilford, Tidier Drawings of Trees, IEEE TSE (1981).' },
     ],
-  } satisfies FootnoteReferenceBarProps,
-  buildJsxSnippet: (props: FootnoteReferenceBarProps) =>
-    `<FootnoteReferenceBar\n  sectionTag="${escapeJsxString(props.sectionTag ?? '')}"\n  references={${JSON.stringify(props.references, null, 2)}}\n/>`,
-  buildMdxSnippet: (props: FootnoteReferenceBarProps) =>
-    `<FootnoteReferenceBar references={${JSON.stringify(props.references)}} />`,
+  } satisfies SlideFootnoteReferenceBarProps,
+  buildJsxSnippet: (props: SlideFootnoteReferenceBarProps) =>
+    `<SlideFootnoteReferenceBar\n  sectionTag="${escapeJsxString(props.sectionTag ?? '')}"\n  references={${JSON.stringify(props.references, null, 2)}}\n/>`,
+  buildMdxSnippet: (props: SlideFootnoteReferenceBarProps) =>
+    `<SlideFootnoteReferenceBar references={${JSON.stringify(props.references)}} />`,
 };
 
 export const sumiInkAnnotationEntry: PrimitiveRegistryEntry<any> = {
   id: 'sumi-ink-annotation',
-  componentName: 'SumiInkAnnotation',
+  componentName: 'SlideSumiInkAnnotation',
   title: 'Sumi-e Ink Emphasis',
   category: 'signature',
   origin: 'signature',
   supportsStepSync: true,
   supportsMotionLineDraw: true,
   supportsMagicMove: false,
-  summary: 'Nét bút mực hữu cơ (gạch chân sóng, khoanh tròn, móc ngoặc, tô nền) tự vẽ bằng SvgPathDraw để nhấn mạnh từ khóa trong dòng chữ.',
+  summary: 'Nét bút mực hữu cơ (gạch chân sóng, khoanh tròn, móc ngoặc, tô nền) tự vẽ bằng SlideSvgPathDraw để nhấn mạnh từ khóa trong dòng chữ.',
   tags: ['sumi-e', 'ink', 'calligraphy', 'emphasis', 'svg', 'signature'],
   defaultProps: {
     variant: 'underline',
     children: 'đại lượng bất biến',
-  } satisfies SumiInkAnnotationProps,
-  buildJsxSnippet: (props: SumiInkAnnotationProps) =>
-    `<SumiInkAnnotation variant="${props.variant ?? 'underline'}">\n  ${escapeJsxString(String(props.children ?? 'từ khóa trọng tâm'))}\n</SumiInkAnnotation>`,
-  buildMdxSnippet: (props: SumiInkAnnotationProps) =>
-    `<SumiInkAnnotation variant="${props.variant ?? 'underline'}">${escapeJsxString(
+  } satisfies SlideSumiInkAnnotationProps,
+  buildJsxSnippet: (props: SlideSumiInkAnnotationProps) =>
+    `<SlideSumiInkAnnotation variant="${props.variant ?? 'underline'}">\n  ${escapeJsxString(String(props.children ?? 'từ khóa trọng tâm'))}\n</SlideSumiInkAnnotation>`,
+  buildMdxSnippet: (props: SlideSumiInkAnnotationProps) =>
+    `<SlideSumiInkAnnotation variant="${props.variant ?? 'underline'}">${escapeJsxString(
       String(props.children ?? 'từ khóa trọng tâm'),
-    )}</SumiInkAnnotation>`,
+    )}</SlideSumiInkAnnotation>`,
 };

@@ -6,7 +6,7 @@ export const systemArchitectureMeta: SlidePurposeMeta = {
   label: 'System Architecture',
   viLabel: 'Kiến trúc Hệ thống & Luồng Dữ liệu',
   description:
-    'Bố cục kỹ thuật cho hệ thống phân tán và trình biên dịch với ArchitectureNodeCanvas định tuyến trực giao Manhattan, bảng thông số SLA và TerminalBlock kiểm chứng.',
+    'Bố cục kỹ thuật cho hệ thống phân tán và trình biên dịch với SlideArchitectureNodeCanvas định tuyến trực giao Manhattan, bảng thông số SLA và TerminalBlock kiểm chứng.',
   subjects: ['cs', 'presentation'],
   flowStage: 'visual',
   styles: [
@@ -76,7 +76,7 @@ export const systemArchitectureKineticEntryMeta: SlideEntryMeta = {
   styleLabel: 'Obsidian Kinetic',
   componentName: 'SystemArchitectureKinetic',
   description:
-    'Kiến trúc Edge Compute 120k RPS nền tối với ArchitectureNodeCanvas xung tín hiệu, SLO và probe terminal.',
+    'Kiến trúc Edge Compute 120k RPS nền tối với SlideArchitectureNodeCanvas xung tín hiệu, SLO và probe terminal.',
   tone: 'dark',
   swatchHex: '#38BDF8',
   sourcePath: 'src/lib/slide/templates/system-architecture/obsidian-kinetic/SystemArchitectureKinetic.tsx',

@@ -6,7 +6,7 @@ import type { CanonicalThemeId } from '@webdocs/scene-renderer';
 import { themeCssVars } from '@webdocs/scene-renderer/theme';
 import { SlideThemeProvider, useSlideTheme } from '../../../../core/tokens';
 import { useSlideStep } from '../../../../core/state/StepContext';
-import { FootnoteReferenceBar, type BarChartSeries, type KpiMetricItem } from '../../../../primitives';
+import { SlideFootnoteReferenceBar, type BarChartSeries, type KpiMetricItem } from '../../../../primitives';
 import { BarChartBlock, KpiMetricTile } from '../../../../domains';
 import { FastSceneView, computeFastStatsSummary } from '../../../../compute';
 import { parseFastStatsCsv } from '../../../../compute/runtime/scene-helpers';
@@ -203,7 +203,7 @@ export function SlideDataStoryChartTemplate(props: SlideDataStoryChartTemplatePr
           </motion.aside>
         </div>
 
-        <FootnoteReferenceBar
+        <SlideFootnoteReferenceBar
           sectionTag={merged.sectionTag}
           references={[{ id: 'ref-1', marker: '[1]', text: merged.sourceCitation }]}
         />

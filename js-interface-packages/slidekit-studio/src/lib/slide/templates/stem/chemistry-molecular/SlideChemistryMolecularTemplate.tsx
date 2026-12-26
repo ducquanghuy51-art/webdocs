@@ -7,7 +7,7 @@ import { themeCssVars } from '@webdocs/scene-renderer/theme';
 import { SlideThemeProvider, useSlideTheme } from '../../../../core/tokens';
 import { useSlideStep } from '../../../../core/state/StepContext';
 import type { ChemAtomNode, ChemBondEdge } from '../../../../core/types';
-import { SlideSpecSheet, FootnoteReferenceBar, type SpecSheetRow } from '../../../../primitives';
+import { SlideSpecSheet, SlideFootnoteReferenceBar, type SpecSheetRow } from '../../../../primitives';
 import { computeMoleculeBondLines } from '../../shared/stem-geometry';
 import { SlideBohrAtom, type SlideBohrAtomProps } from '../../../../domains/chemistry';
 import { buildStandardJsxSnippet, buildStandardMdxSnippet } from '../../shared/snippet-helpers';
@@ -233,7 +233,7 @@ export function SlideChemistryMolecularTemplate(props: SlideChemistryMolecularTe
           </motion.div>
         </div>
 
-        <FootnoteReferenceBar
+        <SlideFootnoteReferenceBar
           sectionTag={merged.sectionTag}
           references={[{ id: 'ref-1', marker: '[1]', text: merged.sourceCitation }]}
         />

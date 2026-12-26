@@ -49,7 +49,7 @@ it("9 primitives mdx-book render SSR", async () => {
   assert.match(htmlDeriv, /data-block="book-equation-derivation"/);
 
   const htmlHeader = renderToStaticMarkup(
-    <BookSectionHeader stepBadge="01" kicker="Chương 1" title="Khái niệm Bất biến" subtitle="Tóm tắt mở đầu" />,
+    <BookSectionHeader badge="01" eyebrow="Chương 1" title="Khái niệm Bất biến" subtitle="Tóm tắt mở đầu" />,
   );
   assert.match(htmlHeader, /data-block="book-section-header"/);
 
@@ -64,7 +64,7 @@ it("9 primitives mdx-book render SSR", async () => {
   assert.match(htmlQuote, /data-block="book-quote-block"/);
 
   const htmlPills = renderToStaticMarkup(
-    <BookTopicPillBar items={[{ label: "Giải tích" }, { label: "Đạo hàm", highlighted: true }]} metaBadge="15 phút" />,
+    <BookTopicPillBar items={[{ label: "Giải tích" }, { label: "Đạo hàm", emphasis: true }]} metaBadge="15 phút" />,
   );
   assert.match(htmlPills, /data-block="book-topic-pill-bar"/);
 

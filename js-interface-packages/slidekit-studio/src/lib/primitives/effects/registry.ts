@@ -1,10 +1,10 @@
-import type { FocusSpotlightLensProps } from './index';
+import type { SlideFocusSpotlightLensProps } from './index';
 import { escapeJsxString } from '../shared/escape-jsx';
 import type { PrimitiveRegistryEntry } from '../shared/types';
 
 export const focusSpotlightLensEntry: PrimitiveRegistryEntry<any> = {
   id: 'focus-spotlight-lens',
-  componentName: 'FocusSpotlightLens',
+  componentName: 'SlideFocusSpotlightLens',
   title: 'Dynamic Focus Spotlight',
   category: 'signature',
   origin: 'signature',
@@ -37,11 +37,11 @@ export const focusSpotlightLensEntry: PrimitiveRegistryEntry<any> = {
       },
     ],
     children: null,
-  } satisfies FocusSpotlightLensProps,
-  buildJsxSnippet: (props: FocusSpotlightLensProps) =>
-    `<FocusSpotlightLens\n  title="${escapeJsxString(props.title ?? '')}"\n  regions={${JSON.stringify(props.regions, null, 2)}}\n>\n  {/* Sơ đồ hoặc giao diện cần soi tiêu điểm */}\n</FocusSpotlightLens>`,
-  buildMdxSnippet: (props: FocusSpotlightLensProps) =>
-    `<FocusSpotlightLens title="${escapeJsxString(props.title ?? '')}" regions={${JSON.stringify(
+  } satisfies SlideFocusSpotlightLensProps,
+  buildJsxSnippet: (props: SlideFocusSpotlightLensProps) =>
+    `<SlideFocusSpotlightLens\n  title="${escapeJsxString(props.title ?? '')}"\n  regions={${JSON.stringify(props.regions, null, 2)}}\n>\n  {/* Sơ đồ hoặc giao diện cần soi tiêu điểm */}\n</SlideFocusSpotlightLens>`,
+  buildMdxSnippet: (props: SlideFocusSpotlightLensProps) =>
+    `<SlideFocusSpotlightLens title="${escapeJsxString(props.title ?? '')}" regions={${JSON.stringify(
       props.regions,
-    )}}>\n  {/* Nội dung */}\n</FocusSpotlightLens>`,
+    )}}>\n  {/* Nội dung */}\n</SlideFocusSpotlightLens>`,
 };

@@ -3,19 +3,20 @@ export {
   type SlideCalloutProps,
 } from './SlideCallout';
 export {
-  QuotePullBlock,
-  type QuotePullBlockProps,
-} from './QuotePullBlock';
+  SlideQuoteBlock,
+  type SlideQuoteBlockProps,
+} from './SlideQuoteBlock';
+export { SlideSectionHeader, type SlideSectionHeaderProps } from './SlideSectionHeader';
 export {
-  FootnoteReferenceBar,
-  type FootnoteReferenceBarProps,
-} from './FootnoteReferenceBar';
+  SlideFootnoteReferenceBar,
+  type SlideFootnoteReferenceBarProps,
+} from './SlideFootnoteReferenceBar';
 export {
-  StepItem,
-  type StepItemMode,
-  type StepItemProps,
-} from './StepItem';
+  SlideStepItem,
+  type SlideStepItemMode,
+  type SlideStepItemProps,
+} from './SlideStepItem';
 export {
-  SumiInkAnnotation,
-  type SumiInkAnnotationProps,
-} from './SumiInkAnnotation';
+  SlideSumiInkAnnotation,
+  type SlideSumiInkAnnotationProps,
+} from './SlideSumiInkAnnotation';

@@ -8,7 +8,7 @@ import { useSlideTheme } from '../../core/tokens';
 import type { BentoLayoutPreset, BentoShowcaseItem } from './types';
 import { resolveBentoCellSpans } from './utils';
 
-export interface BentoShowcaseGridProps {
+export interface SlideBentoShowcaseGridProps {
   /** Structured product/architecture tiles packed into an asymmetric Bento composition. */
   items: BentoShowcaseItem[];
   /** Curated 1280×720 Bento preset (`hero-left` | `top-banner` | `four-quad` | `asymmetric-5`). Defaults to `'hero-left'`. */
@@ -28,7 +28,7 @@ export interface BentoShowcaseGridProps {
  * Apple Product Keynote-grade Bento Showcase Grid normalized for `1280×720`
  * with consistent nested radius math, tabular metrics, and restrained stagger reveal.
  */
-export function BentoShowcaseGrid({
+export function SlideBentoShowcaseGrid({
   items,
   preset = 'hero-left',
   stepSync = false,
@@ -36,7 +36,7 @@ export function BentoShowcaseGrid({
   morphId,
   printMode: printModeProp,
   className = '',
-}: BentoShowcaseGridProps) {
+}: SlideBentoShowcaseGridProps) {
   const { currentStep, registerStep, isWithinDeck, printMode: contextPrintMode } = useSlideStep();
   const prefersReducedMotion = Boolean(useReducedMotion());
   const effectivePrintMode = Boolean(printModeProp ?? contextPrintMode);
@@ -118,14 +118,14 @@ export function BentoShowcaseGrid({
                     color: isAccented ? theme.colors.accent : theme.colors.textSecondary,
                     fontFamily: theme.fonts.mono,
                   }}
-                  className="text-[10px] font-semibold tracking-[0.06em] uppercase truncate"
+                  className="text-[14px] font-semibold tracking-[0.06em] uppercase truncate"
                 >
                   {item.eyebrow}
                 </div>
               )}
               <div
                 style={{ color: theme.colors.textPrimary }}
-                className={`${isHero ? 'text-[16px]' : 'text-[13.5px]'} font-semibold tracking-[-0.015em] leading-snug`}
+                className={`${isHero ? 'text-[16px]' : 'text-[14px]'} font-semibold tracking-[-0.015em] leading-snug`}
               >
                 {item.title}
               </div>
@@ -151,7 +151,7 @@ export function BentoShowcaseGrid({
                 {item.subtitle && (
                   <span
                     style={{ color: theme.colors.textSecondary }}
-                    className="text-[11px] leading-snug truncate"
+                    className="text-[14px] leading-snug truncate"
                   >
                     {item.subtitle}
                   </span>

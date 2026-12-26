@@ -5,17 +5,17 @@ import { motion, useReducedMotion } from 'motion/react';
 import { useSlideStep } from '../../core/state/StepContext';
 import { useAnimationSequence } from '../../core/animation/AnimationSequence';
 import {
-  DEFAULT_ANIMATION_ACCENT,
   clampAnimationDelayMs,
   clampAnimationDurationMs,
   clampAnimationPlaybackRate,
   resolveEffectiveAnimationDelaySec,
   resolveEffectiveAnimationDurationSec,
 } from '../../core/motion/physics';
+import { useSlideTheme } from '../../core/tokens';
 import { isBuildItemActive } from '../../core/timeline/timeline';
 import type { AnimationRuntimeConfig, AnimationTrigger } from '../../core/animation/types';
 
-export interface SvgPathDrawProps {
+export interface SlideSvgPathDrawProps {
   /** SVG path geometry string (e.g. `"M 36 146 Q 140 32 248 96"`). */
   d: string;
   /** Stroke color. Defaults to `config?.accentColor` or `'currentColor'`. */
@@ -57,7 +57,7 @@ export interface SvgPathDrawProps {
  * (invariant across `1280×720` scaling and arbitrary `viewBox` sizes), complete with an
  * optional luminous leading pen-tip highlight.
  */
-export function SvgPathDraw({
+export function SlideSvgPathDraw({
   d,
   stroke,
   strokeWidth = 2.5,
@@ -75,7 +75,8 @@ export function SvgPathDraw({
   replayKey: replayKeyProp,
   printMode: printModeProp,
   className,
-}: SvgPathDrawProps) {
+}: SlideSvgPathDrawProps) {
+  const themeAccent = useSlideTheme().colors.accent;
   const autoId = useId();
   const itemId = sequenceId ?? autoId;
   const [hovered, setHovered] = useState(false);
@@ -161,7 +162,7 @@ export function SvgPathDraw({
       ? 0
       : resolveEffectiveAnimationDelaySec(effectiveDelayMs, effectivePlaybackRate);
 
-  const resolvedStroke = stroke ?? config?.accentColor ?? DEFAULT_ANIMATION_ACCENT;
+  const resolvedStroke = stroke ?? config?.accentColor ?? themeAccent;
   const resolvedTipColor = penTipColor ?? config?.accentColor ?? resolvedStroke;
   const disableDraw = effectivePrintMode || prefersReducedMotion;
 

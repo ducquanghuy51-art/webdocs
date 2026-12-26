@@ -1,69 +1,48 @@
-import type { CSSProperties } from "react";
+import type { CorePrimitiveProps } from "@webdocs/domain-visuals/contracts";
 
-export interface BookTimelineRailItem {
-  id?: string;
-  time: string;
-  title: string;
-  detail?: string;
-  highlighted?: boolean;
-}
+import { BookPrimitiveFrame, SMALL_TEXT } from "../surfaces/book-primitive-frame.tsx";
+import { ItemText, PLAIN_LIST, itemBox } from "./book-diagram-item.tsx";
 
-export interface BookTimelineRailProps {
-  items: readonly BookTimelineRailItem[];
-  className?: string;
-  style?: CSSProperties;
-}
+export type BookTimelineRailProps = CorePrimitiveProps<"book", "TimelineRail">;
 
-export function BookTimelineRail({
-  items,
-  className,
-  style,
-}: BookTimelineRailProps) {
+/** Các mốc theo thời gian: ngang thì tự xuống hàng khi hẹp, dọc thì bám một đường ray. */
+export function BookTimelineRail({ items, orientation = "horizontal", title, caption, className, style }: BookTimelineRailProps) {
+  const vertical = orientation === "vertical";
   return (
-    <div
-      className={className}
-      data-block="book-timeline-rail"
-      style={{
-        display: "grid",
-        gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
-        gap: "var(--theme-space-12)",
-        ...style,
-      }}
-    >
-      {items.map((item, idx) => (
-        <div
-          key={item.id ?? idx}
-          data-part="node"
-          style={{
-            padding: "var(--theme-space-12) var(--theme-space-16)",
-            borderRadius: "0.5rem",
-            background: item.highlighted
-              ? "var(--theme-surface-elevated)"
-              : "var(--theme-surface)",
-            border: `1px solid ${item.highlighted ? "var(--theme-accent)" : "var(--theme-border)"}`,
-          }}
-        >
-          <div
-            data-part="time"
+    <BookPrimitiveFrame block="book-timeline-rail" title={title} caption={caption} className={className} style={style}>
+      <ol
+        data-orientation={orientation}
+        style={{
+          ...PLAIN_LIST,
+          display: "grid",
+          gridTemplateColumns: vertical ? "minmax(0, 1fr)" : "repeat(auto-fit, minmax(min(170px, 100%), 1fr))",
+          gap: vertical ? "var(--theme-space-8)" : "var(--theme-space-12)",
+        }}
+      >
+        {items.map((item, index) => (
+          <li
+            key={item.id ?? index}
+            data-part="node"
+            data-emphasis={item.emphasis || undefined}
             style={{
-              fontSize: "0.85em",
-              fontWeight: 700,
-              fontVariantNumeric: "tabular-nums",
-              color: item.highlighted ? "var(--theme-accent)" : "var(--theme-text-secondary)",
+              display: "flex",
+              flexDirection: "column",
+              gap: "var(--theme-space-4)",
+              minWidth: 0,
+              ...(vertical
+                ? { borderLeft: "var(--theme-stroke-emphasis) solid var(--theme-accent)", paddingLeft: "var(--theme-space-12)" }
+                : { borderTop: "var(--theme-stroke-emphasis) solid var(--theme-accent)", paddingTop: "var(--theme-space-8)" }),
             }}
           >
-            {item.time.normalize("NFC")}
-          </div>
-          <div data-part="title" style={{ fontWeight: 700, marginTop: 4 }}>
-            {item.title.normalize("NFC")}
-          </div>
-          {item.detail ? (
-            <div data-part="detail" style={{ color: "var(--theme-text-secondary)", fontSize: "0.9em", marginTop: 4, textWrap: "pretty" }}>
-              {item.detail.normalize("NFC")}
+            <div data-part="time" style={{ fontSize: SMALL_TEXT, fontWeight: 700, fontVariantNumeric: "tabular-nums", color: "var(--theme-text-primary)" }}>
+              {item.time.normalize("NFC")}
             </div>
-          ) : null}
-        </div>
-      ))}
-    </div>
+            <div style={{ ...itemBox(item.emphasis), flex: 1 }}>
+              <ItemText item={item} />
+            </div>
+          </li>
+        ))}
+      </ol>
+    </BookPrimitiveFrame>
   );
 }

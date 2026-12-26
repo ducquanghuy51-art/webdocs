@@ -15,7 +15,7 @@ export const MOTION_PATH_ANIMATION_PRESETS: Record<
     name: 'Keynote Line Draw',
     tagline: 'Vẽ từng nét đường viền, đồ thị & mũi tên SVG theo pathLength 0 → 1',
     description:
-      'Tái hiện Apple Keynote Line Draw với đầu bút sáng trượt mượt quanh đường nét SVG; dùng trực tiếp qua <SvgPathDraw /> hoặc bọc thẻ bằng <MotionBlock />.',
+      'Tái hiện Apple Keynote Line Draw với đầu bút sáng trượt mượt quanh đường nét SVG; dùng trực tiếp qua <SlideSvgPathDraw /> hoặc bọc thẻ bằng <SlideMotionBlock />.',
     durationLabel: '820ms · Line Draw',
     phase: 'motion-path',
     origin: 'keynote',

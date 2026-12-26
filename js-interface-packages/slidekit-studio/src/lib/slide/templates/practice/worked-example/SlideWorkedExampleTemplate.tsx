@@ -6,7 +6,7 @@ import { motion, useReducedMotion } from 'motion/react';
 import { themeCssVars } from '@webdocs/scene-renderer/theme';
 import { SlideThemeProvider, useSlideTheme } from '../../../../core/tokens';
 import type { WorkedExampleStep } from '../../../../core/types';
-import { SlideMathBlock, StepItem } from '../../../../primitives';
+import { SlideMathBlock, SlideStepItem } from '../../../../primitives';
 import { computeFastCalcPlot } from '../../../../compute';
 import { buildStandardJsxSnippet, buildStandardMdxSnippet } from '../../shared/snippet-helpers';
 
@@ -195,7 +195,7 @@ export function SlideWorkedExampleTemplate(props: SlideWorkedExampleTemplateProp
 
           <div className="col-span-8 flex flex-col justify-between gap-3">
             {visibleSteps.map((step, idx) => (
-              <StepItem key={step.id || idx} order={idx + 1} mode="highlight" inactiveOpacity={0.26}>
+              <SlideStepItem key={step.id || idx} order={idx + 1} mode="highlight" inactiveOpacity={0.26}>
                 <div
                   className="border rounded-lg px-5 py-3 flex items-center justify-between gap-5"
                   style={{ backgroundColor: 'var(--theme-surface)', borderColor: 'var(--theme-border)' }}
@@ -223,7 +223,7 @@ export function SlideWorkedExampleTemplate(props: SlideWorkedExampleTemplateProp
                     <SlideMathBlock latex={step.expression} displayMode={false} />
                   </div>
                 </div>
-              </StepItem>
+              </SlideStepItem>
             ))}
           </div>
         </div>

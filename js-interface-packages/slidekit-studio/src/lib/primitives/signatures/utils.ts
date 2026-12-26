@@ -54,7 +54,7 @@ export function resolveBentoCellSpans(
 
 /**
  * Computes layered left-to-right node boxes and orthogonal Manhattan bus paths
- * for `ArchitectureNodeCanvas`, staggering parallel bus lanes to prevent overlaps.
+ * for `SlideArchitectureNodeCanvas`, staggering parallel bus lanes to prevent overlaps.
  */
 export function layoutArchitectureDag(
   nodes: readonly ArchNodeItem[],
