@@ -11,10 +11,9 @@ import {DOMAIN_CATALOG_METADATA} from '@webdocs/domain-visuals/catalog';
 import type {ShowcaseItem} from '../showcase/registry';
 import {ItemStage} from '../studio/ItemStage';
 import {ShowcaseFilters} from '../studio/ShowcaseFilters';
-import {coreSpec, layoutGroup, primitiveGroup, SLOT_ITEMS} from '../studio/slots';
+import {coreSpec, layoutSpec, primitiveGroup, SLOT_ITEMS} from '../studio/slots';
 import type {StudioApp} from '../studio/useStudioApp';
 
-const LAYOUT_GROUP_LABELS = {core: 'Bố cục lõi', frame: 'Khung hình và HUD'} as const;
 
 function countBy(ids: readonly string[]): Record<string, number> {
   const counts: Record<string, number> = {};
@@ -38,10 +37,6 @@ export function renderComponentLibraryWorkbench(app: StudioApp) {
     setPrimSubgroupFilter,
     primQuery,
     setPrimQuery,
-    layoutGroupFilter,
-    setLayoutGroupFilter,
-    layoutQuery,
-    setLayoutQuery,
     setShowNativeDomains,
     wbViewMode,
     setWbViewMode,
@@ -88,14 +83,8 @@ export function renderComponentLibraryWorkbench(app: StudioApp) {
       };
     }
     if (componentSlot === 'layouts') {
-      const group = layoutGroup(item.name);
-      return {
-        ...base,
-        group,
-        categoryLabel: LAYOUT_GROUP_LABELS[group],
-        syncTier: undefined,
-        syncNote: group === 'core' ? undefined : 'Khung hình đặc thù video của Remotion.',
-      };
+      const {group, labelVi} = layoutSpec(item.name);
+      return {...base, title: labelVi, group, categoryLabel: navEntry('layouts').labelVi, syncTier: undefined, syncNote: undefined};
     }
     if (componentSlot === 'compute') {
       return {
@@ -107,8 +96,6 @@ export function renderComponentLibraryWorkbench(app: StudioApp) {
     }
     return base;
   };
-
-  const layoutCounts = countBy(SLOT_ITEMS.layouts.map((item) => layoutGroup(item.name)));
 
   const filterBar =
     componentSlot === 'primitives' ? (
@@ -123,21 +110,7 @@ export function renderComponentLibraryWorkbench(app: StudioApp) {
         onQueryChange={setPrimQuery}
         queryPlaceholder="Tìm khối"
       />
-    ) : componentSlot === 'layouts' ? (
-      <StudioFilterRibbon
-        chips={[
-          {id: 'all', label: 'Tất cả', count: SLOT_ITEMS.layouts.length},
-          ...(['core', 'frame'] as const).map((id) => ({id, label: LAYOUT_GROUP_LABELS[id], count: layoutCounts[id]})),
-        ]}
-        activeChipId={layoutGroupFilter}
-        onSelectChip={setLayoutGroupFilter}
-        viewMode={viewMode}
-        onViewModeChange={onViewModeChange}
-        query={layoutQuery}
-        onQueryChange={setLayoutQuery}
-        queryPlaceholder="Tìm bố cục"
-      />
-    ) : componentSlot === 'compute' ? undefined : (
+    ) : componentSlot === 'compute' || componentSlot === 'layouts' ? undefined : (
       <div>
         {componentSlot === 'domains' ? (
           <div style={{display: 'flex', justifyContent: 'flex-end', marginBottom: 8}}>

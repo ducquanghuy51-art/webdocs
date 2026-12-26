@@ -26,7 +26,7 @@ import {
 import type {ShowcaseAspectId} from '../showcase/components/FocusStageView';
 import {SHOWCASE_ITEMS, type ShowcaseItem} from '../showcase/registry';
 import {filterTemplates, TEMPLATE_ITEMS} from './templateFilter';
-import {layoutGroup, matchesItem, primitiveGroup, SLOT_ITEMS, slotOf} from './slots';
+import {matchesItem, primitiveGroup, SLOT_ITEMS, slotOf} from './slots';
 
 export type LabId = 'transitions' | 'animations' | 'player-timeline';
 
@@ -54,8 +54,6 @@ export function useStudioApp() {
   const [templateQuery, setTemplateQuery] = useState<string>('');
   const [primSubgroupFilter, setPrimSubgroupFilter] = useState<string>('all');
   const [primQuery, setPrimQuery] = useState<string>('');
-  const [layoutGroupFilter, setLayoutGroupFilter] = useState<string>('all');
-  const [layoutQuery, setLayoutQuery] = useState<string>('');
   const [domainSubjectFilter, setDomainSubjectFilter] = useState<'all' | CoreRendererDomain>('all');
   const [domainComputePkg, setDomainComputePkg] = useState<string>('all');
   const [domainQuery, setDomainQuery] = useState<string>('');
@@ -125,15 +123,11 @@ export function useStudioApp() {
       );
     }
     if (componentSlot === 'layouts') {
-      return SLOT_ITEMS.layouts.filter(
-        (item) =>
-          (layoutGroupFilter === 'all' || layoutGroup(item.name) === layoutGroupFilter) &&
-          matchesItem(layoutQuery, item),
-      );
+      return SLOT_ITEMS.layouts;
     }
     if (componentSlot === 'compute') return SLOT_ITEMS.compute;
     return libraryResults.filter((item) => SLOT_ITEMS[componentSlot].includes(item));
-  }, [componentSlot, primSubgroupFilter, primQuery, layoutGroupFilter, layoutQuery, libraryResults]);
+  }, [componentSlot, primSubgroupFilter, primQuery, libraryResults]);
 
   const filteredItems: readonly ShowcaseItem[] = useMemo(() => {
     if (pillar === 'templates') return templateResults;
@@ -199,8 +193,6 @@ export function useStudioApp() {
     setDomainQuery('');
     setPrimSubgroupFilter('all');
     setPrimQuery('');
-    setLayoutGroupFilter('all');
-    setLayoutQuery('');
     setRoleFilter('all');
     setPackageFilter('all');
     setMathSubgroupFilter('all');
@@ -307,10 +299,6 @@ export function useStudioApp() {
     setPrimSubgroupFilter,
     primQuery,
     setPrimQuery,
-    layoutGroupFilter,
-    setLayoutGroupFilter,
-    layoutQuery,
-    setLayoutQuery,
     domainSubjectFilter,
     setDomainSubjectFilter,
     domainComputePkg,
