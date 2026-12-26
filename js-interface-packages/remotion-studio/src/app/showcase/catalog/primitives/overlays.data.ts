@@ -38,8 +38,6 @@ export const Example = () => (
         subtitle="Trực quan hóa diện tích hình thang cong"
         showAccentRule
         fadeInFrames={18}
-        outFrames={12}
-        totalFrames={90}
       />
     </Sequence>
   </VideoStageLayout>

@@ -152,8 +152,6 @@ export const LowerThirdDemo: React.FC = () => {
         subheading="Section 02 · Fundamental Theorem of Calculus"
         position="bottom-left"
         delayFrames={8}
-        outFrames={12}
-        totalFrames={90}
       />
     </VideoStageLayout>
   );

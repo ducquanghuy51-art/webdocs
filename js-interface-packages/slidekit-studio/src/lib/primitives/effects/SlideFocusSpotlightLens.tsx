@@ -125,6 +125,7 @@ export function SlideFocusSpotlightLens({
             >
               {/* Màn tối phủ cả hình, chừa lỗ đúng vùng đang soi. */}
               <motion.path
+                data-spotlight-scrim
                 initial={false}
                 animate={{
                   d: `M 0 0 H 100 V 100 H 0 Z M ${callout.clamped.x} ${callout.clamped.y} h ${callout.clamped.width} v ${callout.clamped.height} h ${-callout.clamped.width} Z`,
@@ -141,6 +142,7 @@ export function SlideFocusSpotlightLens({
 
               {/* Crisp Illuminated Aperture Frame */}
               <motion.rect
+                data-spotlight-aperture
                 initial={false}
                 animate={{
                   x: callout.clamped.x,
@@ -166,6 +168,7 @@ export function SlideFocusSpotlightLens({
             {/* Smart-Anchored Floating Explanation Card */}
             <motion.div
               key={activeRegion.id}
+              data-spotlight-note
               initial={disableMotion ? false : { opacity: 0, y: 4 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: disableMotion ? 0 : 0.24 }}

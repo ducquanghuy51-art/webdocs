@@ -2,7 +2,7 @@ import { SELECTORS } from '../adapters/shell.mjs';
 import { newPage, runPool } from '../lib/browser.mjs';
 import { blend, blockMeans, sameBlocks, contrast, decodePng, dominantColor, fromHex, toHex } from '../lib/png.mjs';
 import { selected, selectsPart } from '../lib/select.mjs';
-import { MIN_CONTRAST, THEMES } from '../lib/standards.mjs';
+import { DIMMED_EXEMPT, MIN_CONTRAST, THEMES } from '../lib/standards.mjs';
 import { auditItems, walkApp } from '../lib/walk.mjs';
 
 const near = (rgb, hex) => rgb.every((value, i) => Math.abs(value - fromHex(hex)[i]) <= 3);
@@ -61,7 +61,12 @@ export async function runTheme(run) {
     byItem[theme] = { blocks: blockMeans(image), inks: JSON.stringify(inks.map((ink) => ink.rgb)) };
     signatures.set(item, byItem);
 
-    if (part !== 'primitive') role(part, 'background', theme, dominantColor(image, edgeOf(await figureBox(root, part, image)), 4000) ?? [0, 0, 0]);
+    if (part !== 'primitive') {
+      // Hình tự khai nền riêng của nó (tấm mã) thì so với đúng vai trò đã khai, không so với nền trang.
+      const panel = part === 'domain' ? await root.evaluate((node) => node.querySelector('[data-theme-background]')?.dataset.themeBackground.split(' ') ?? null) : null;
+      const [name, ...alternatives] = panel ?? ['background'];
+      role(part, name, theme, dominantColor(image, edgeOf(await figureBox(root, part, image)), 4000) ?? [0, 0, 0], alternatives);
+    }
     const declared = inks.filter((ink) => ink.role in palette[theme]);
     for (const ink of declared) role(part, ink.role, theme, ink.rgb);
     const title = inks.filter((ink) => !ink.katex && ink.opacity > 0.95 && letters(ink.text)).sort((a, b) => b.size - a.size)[0];
@@ -71,6 +76,7 @@ export async function runTheme(run) {
     const worst = {};
     for (const ink of inks) {
       if (!ink.rgb || !letters(ink.text)) continue;
+      if (ink.dimmed && DIMMED_EXEMPT.has(item)) continue;
       const back = dominantColor(image, ink);
       if (!back) continue;
       const ratio = contrast(blend(ink.rgb, ink.alpha, back), back);

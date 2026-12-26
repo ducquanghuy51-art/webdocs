@@ -34,6 +34,8 @@ export const CodeFrame: FC<CodeFrameProps> = ({ kind, theme, width, description,
       aria-label={description}
       className={className}
       data-domain-code={kind}
+      // Hình này là một tấm mã: nền của nó là nền khối mã, thanh tiêu đề là mặt nổi (cổng theme đọc).
+      data-theme-background="codeBackground surfaceElevated"
       style={{
         boxSizing: 'border-box',
         width,
