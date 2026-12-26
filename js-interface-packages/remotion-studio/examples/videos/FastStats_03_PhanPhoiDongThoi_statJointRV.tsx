@@ -1,8 +1,8 @@
 import React, {useMemo} from 'react';
 import {Sequence} from 'remotion';
 import {VideoTitleCard} from '@lib/primitives';
-import {VideoStageLayout} from '@lib/video';
-import {SplitFrame} from '@lib/general';
+import {PhoneStage} from '../shared/PhoneStage';
+import {VideoFrame} from '@lib/general';
 import {
   StatDiscretePMFChart,
   StatEmpiricalConvergencePlot,
@@ -61,38 +61,51 @@ export const FastStatsJointRVVideo: React.FC = () => {
   }, []);
 
   return (
-    <VideoStageLayout>
+    <PhoneStage>
       <Sequence from={0} durationInFrames={70}>
         <VideoTitleCard
           title="Phân phối Đồng thời & Ngoại lai"
-          subtitle="Tích hợp statJointRV · hàng rào Tukey · statEmpiricalProb"
+          subtitle="Phân phối biên, hàng rào Tukey và xác suất thực nghiệm"
           fadeInFrames={16}
           outFrames={12}
           totalFrames={70}
         />
       </Sequence>
 
-      <Sequence from={70} durationInFrames={145}>
-        <SplitFrame
-          ratio={[1.2, 1]}
-          primary={<StatJointRVMatrixView {...jointProps} />}
-          secondary={
+      <Sequence from={70} durationInFrames={75}>
+        <VideoFrame contentAlign="center">
+          <div style={{width: 600, margin: '0 auto', zoom: 1.8}}>
+            <StatJointRVMatrixView {...jointProps} />
+          </div>
+        </VideoFrame>
+      </Sequence>
+      <Sequence from={145} durationInFrames={70}>
+        <VideoFrame contentAlign="center">
+          <div style={{width: 660, margin: '0 auto', zoom: 1.6}}>
             <StatDiscretePMFChart
               title="Phân phối biên của Y"
               outcomes={pmfItems}
               expectedValue={jointProps.meanY}
+              width={660}
+              height={380}
             />
-          }
-        />
+          </div>
+        </VideoFrame>
       </Sequence>
-
-      <Sequence from={215} durationInFrames={145}>
-        <SplitFrame
-          ratio={[1, 1]}
-          primary={<StatOutlierFencePlot {...outlierProps} />}
-          secondary={<StatEmpiricalConvergencePlot {...empProps} />}
-        />
+      <Sequence from={215} durationInFrames={75}>
+        <VideoFrame contentAlign="center">
+          <div style={{width: 560, margin: '0 auto', zoom: 2}}>
+            <StatOutlierFencePlot {...outlierProps} />
+          </div>
+        </VideoFrame>
       </Sequence>
-    </VideoStageLayout>
+      <Sequence from={290} durationInFrames={70}>
+        <VideoFrame contentAlign="center">
+          <div style={{width: 560, margin: '0 auto', zoom: 2}}>
+            <StatEmpiricalConvergencePlot {...empProps} />
+          </div>
+        </VideoFrame>
+      </Sequence>
+    </PhoneStage>
   );
 };

@@ -2,7 +2,7 @@ import React, {useMemo} from 'react';
 import {Sequence} from 'remotion';
 import {Fade, useVideoTheme} from '@lib/core';
 import {Latex, VideoTitleCard} from '@lib/primitives';
-import {VideoStageLayout} from '@lib/video';
+import {PhoneStage} from '../shared/PhoneStage';
 import {SplitFrame} from '@lib/general';
 import {
   CalcAnimatedCurve,
@@ -25,11 +25,11 @@ export const DefiniteIntegral: React.FC = () => {
   }, [integralResult.value]);
 
   return (
-    <VideoStageLayout>
+    <PhoneStage>
       {/* Scene 1 (frames 0-59): Title card fades in and fades out */}
       <Sequence from={0} durationInFrames={60}>
         <VideoTitleCard
-          title="Definite Integral"
+          title="Tích phân xác định"
           fadeInFrames={20}
           outFrames={11}
           totalFrames={60}
@@ -45,9 +45,9 @@ export const DefiniteIntegral: React.FC = () => {
               <CalcCoordinatePlane
                 xDomain={[-0.3, 2.4]}
                 yDomain={[-0.3, 4.5]}
-                width={920}
-                height={680}
-                ariaLabel="Graph of f(x) = x^2 from x = 0 to x = 2"
+                width={700}
+                height={560}
+                ariaLabel="Đồ thị f(x) = x^2 từ x = 0 đến x = 2"
               >
                 <CalcShadedArea
                   fn={(x) => x * x}
@@ -72,13 +72,13 @@ export const DefiniteIntegral: React.FC = () => {
             <AlgFormulaReveal
               caption={
                 <>
-                  <span>Area under</span>
+                  <span>Diện tích dưới</span>
                   <Latex
                     latex="f(x) = x^2"
                     fontSize={32}
                     color={theme.colors.textSecondary}
                   />
-                  <span>on</span>
+                  <span>trên</span>
                   <Latex
                     latex="[0, 2]"
                     fontSize={32}
@@ -89,11 +89,11 @@ export const DefiniteIntegral: React.FC = () => {
               latex={areaLatex}
               captionDelayFrames={40}
               delayFrames={78}
-              fontSize={58}
+              fontSize={40}
             />
           }
         />
       </Sequence>
-    </VideoStageLayout>
+    </PhoneStage>
   );
 };

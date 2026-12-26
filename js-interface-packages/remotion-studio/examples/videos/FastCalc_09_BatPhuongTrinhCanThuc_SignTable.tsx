@@ -9,9 +9,7 @@ import {
   Latex,
   VideoSectionHeader,
 } from '@lib/primitives';
-import {
-  VideoStageLayout,
-} from '@lib/video';
+import {PhoneStage} from '../shared/PhoneStage';
 import {VideoFrame} from '@lib/general';
 import {VideoTitleCard} from '@lib/primitives';
 import {CalcSignTable} from '@lib/math';
@@ -24,7 +22,7 @@ const SignRadicalScene: React.FC = () => {
   const domainInfo = useMemo(() => computeDomain('sqrt(4*x^2 - 25)'), []);
 
   return (
-    <VideoFrame header={<VideoSectionHeader title="Bảng xét dấu Hàm chứa Căn thức" subtitle="computeDomain + miền cấm xác định (forbidden) & biên phân số" />}>
+    <VideoFrame header={<VideoSectionHeader title="Bảng xét dấu Hàm chứa Căn thức" subtitle="Gạch chéo phần không thuộc tập xác định" />}>
       <div style={{display: 'flex', flexDirection: 'column', gap: 24, alignItems: 'center', width: '100%'}}>
         <Fade inFrames={10}>
           <Latex
@@ -36,7 +34,7 @@ const SignRadicalScene: React.FC = () => {
         </Fade>
         <Fade inFrames={14} delayFrames={16}>
           <CalcSignTable
-            width={1160}
+            width={1100}
             xValues={['-\\infty', '-\\frac{5}{2}', '\\frac{5}{2}', '3', '+\\infty']}
             highlightSigns="+"
             rows={[
@@ -66,11 +64,11 @@ const SignRadicalScene: React.FC = () => {
 };
 
 export const SignTableRadicalFastCalc: React.FC = () => (
-  <VideoStageLayout>
+  <PhoneStage>
     <Sequence from={0} durationInFrames={50}>
       <VideoTitleCard
-        title="CalcSignTable · Căn thức & Miền cấm"
-        subtitle="Gạch chéo miền không xác định và phân số đồng bộ"
+        title="Xét dấu biểu thức chứa căn"
+        subtitle="Tìm tập xác định trước, rồi xét dấu"
         fadeInFrames={14}
         outFrames={10}
         totalFrames={50}
@@ -79,5 +77,5 @@ export const SignTableRadicalFastCalc: React.FC = () => (
     <Sequence from={50} durationInFrames={SIGN_RADICAL_DURATION_FRAMES - 50}>
       <SignRadicalScene />
     </Sequence>
-  </VideoStageLayout>
+  </PhoneStage>
 );

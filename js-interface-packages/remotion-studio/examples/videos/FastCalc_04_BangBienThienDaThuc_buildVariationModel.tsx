@@ -9,9 +9,7 @@ import {
   Latex,
   VideoSectionHeader,
 } from '@lib/primitives';
-import {
-  VideoStageLayout,
-} from '@lib/video';
+import {PhoneStage} from '../shared/PhoneStage';
 import {VideoFrame} from '@lib/general';
 import {VideoTitleCard} from '@lib/primitives';
 import {CalcVariationTable} from '@lib/math';
@@ -31,11 +29,12 @@ const VariationPolyScene: React.FC = () => {
   }, []);
 
   return (
-    <VideoFrame header={<VideoSectionHeader title="Bảng biến thiên Hàm Đa thức" subtitle="buildVariationModel → fromFastCalcVariation → <CalcVariationTable />" />}>
+    <VideoFrame header={<VideoSectionHeader title="Bảng biến thiên Hàm Đa thức" subtitle="Dấu đạo hàm, chiều biến thiên và cực trị" />}>
       <div style={{display: 'flex', flexDirection: 'column', gap: 28, alignItems: 'center', width: '100%'}}>
+        <Sequence durationInFrames={95} layout="none">
         <Fade inFrames={12}>
           <div style={{display: 'flex', flexDirection: 'column', gap: 10, alignItems: 'center'}}>
-            <Latex latex="y = x^3 - 3x + 1 \quad (\text{2 cực trị tại } x = \pm 1)" mathStyle="display" fontSize={26} color={theme.colors.textPrimary} />
+            <Latex latex="y = x^3 - 3x + 1 \quad \text{ trên } [-3; 3]" mathStyle="display" fontSize={26} color={theme.colors.textPrimary} />
             <CalcVariationTable
               nodes={data.cubicUi.nodes}
               intervals={data.cubicUi.intervals}
@@ -43,35 +42,38 @@ const VariationPolyScene: React.FC = () => {
               highlightColumn={1}
               revealMode="sequential"
               delayFrames={6}
-              stepFrames={12}
+              stepFrames={9}
             />
           </div>
         </Fade>
-        <Fade inFrames={14} delayFrames={45}>
+        </Sequence>
+        <Sequence from={95} layout="none">
+        <Fade inFrames={14}>
           <div style={{display: 'flex', flexDirection: 'column', gap: 10, alignItems: 'center'}}>
-            <Latex latex="y = x^4 - 2x^2 \quad (\text{3 cực trị tại } x \in \{-1, 0, 1\})" mathStyle="display" fontSize={26} color={theme.colors.textPrimary} />
+            <Latex latex="y = x^4 - 2x^2 \quad \text{ trên } [-2{,}5; 2{,}5]" mathStyle="display" fontSize={26} color={theme.colors.textPrimary} />
             <CalcVariationTable
               nodes={data.quarticUi.nodes}
               intervals={data.quarticUi.intervals}
               width={1120}
               highlightColumn={2}
               revealMode="sequential"
-              delayFrames={50}
-              stepFrames={10}
+              delayFrames={9}
+              stepFrames={7}
             />
           </div>
         </Fade>
+        </Sequence>
       </div>
     </VideoFrame>
   );
 };
 
 export const VariationTablePolyFastCalc: React.FC = () => (
-  <VideoStageLayout>
+  <PhoneStage>
     <Sequence from={0} durationInFrames={50}>
       <VideoTitleCard
-        title="CalcVariationTable · Hàm Đa thức"
-        subtitle="Hàm bậc 3 và bậc 4 trùng phương từ fastcalc"
+        title="Bảng biến thiên hàm đa thức"
+        subtitle="Hàm bậc ba và hàm trùng phương"
         fadeInFrames={14}
         outFrames={10}
         totalFrames={50}
@@ -80,5 +82,5 @@ export const VariationTablePolyFastCalc: React.FC = () => (
     <Sequence from={50} durationInFrames={VARIATION_POLY_DURATION_FRAMES - 50}>
       <VariationPolyScene />
     </Sequence>
-  </VideoStageLayout>
+  </PhoneStage>
 );
