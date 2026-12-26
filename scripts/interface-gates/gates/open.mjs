@@ -11,6 +11,7 @@ const CONTENT_CHECKS = {
   rawLatex: 'raw-latex',
   lostEscape: 'lost-escape',
   katexError: 'katex-error',
+  katexHidden: 'katex-hidden',
   broken: 'error-state',
 };
 

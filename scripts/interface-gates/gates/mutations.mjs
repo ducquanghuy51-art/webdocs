@@ -28,7 +28,7 @@ function findFile(dir, name) {
 }
 
 /**
- * Chín lỗi của rev-118, F-04, và lỗi F-01. Mỗi dòng: tệp bị phá, cách phá, cổng phải báo đỏ và lý do phải nêu.
+ * Chín lỗi của rev-118 F-04, lỗi F-01, và hai lỗi công thức M5, M6 của rev-121. Mỗi dòng: tệp bị phá, cách phá, cổng phải báo đỏ và lý do phải nêu.
  * `expect.check` và `expect.item` là lý do: báo đỏ vì chuyện khác không được tính.
  */
 const MUTATIONS = [
@@ -59,6 +59,24 @@ const MUTATIONS = [
     change: (text) => `${text}\n.katex { color: transparent !important; }\n`,
     gate: ['theme'],
     expect: { check: 'contrast-katex', item: 'template:concept-definition', detail: 'thấp nhất 1.00' },
+  },
+  {
+    id: 'katex-invisible',
+    title: 'Công thức của sách bị ẩn bằng visibility (M5)',
+    studio: 'mdx',
+    file: (dir) => path.join(dir, 'mdx-book-studio/src/index.css'),
+    change: (text) => `${text}\n.katex { visibility: hidden !important; }\n`,
+    gate: ['geometry'],
+    expect: { check: 'katex-hidden', item: 'template:concept-definition' },
+  },
+  {
+    id: 'katex-tiny',
+    title: 'Công thức của SlideKit bị thu còn 6px (M6)',
+    studio: 'slidekit',
+    file: (dir) => path.join(dir, 'slidekit-studio/src/index.css'),
+    change: (text) => `${text}\n.katex { font-size: 6px !important; }\n`,
+    gate: ['geometry'],
+    expect: { check: /^font-/, item: 'template:concept-definition', detail: ': 6.0px' },
   },
   {
     id: 'example-throws',
