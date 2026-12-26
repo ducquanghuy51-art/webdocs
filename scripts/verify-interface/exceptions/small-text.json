@@ -60,7 +60,5 @@
   "js-interface-packages/slidekit-studio/src/lib/slide/templates/stem/chemistry-reaction/SlideChemistryReactionTemplate.tsx": {"11.5px, ít nhất 12px":3,"11px, ít nhất 12px":9},
   "js-interface-packages/slidekit-studio/src/lib/slide/templates/stem/function-analysis/SlideFunctionAnalysisTemplate.tsx": {"11px, ít nhất 12px":5},
   "js-interface-packages/slidekit-studio/src/lib/slide/templates/stem/physics-experiment-lab/SlidePhysicsExperimentLabTemplate.tsx": {"10.5px, ít nhất 12px":2,"11px, ít nhất 12px":1},
-  "js-interface-packages/slidekit-studio/src/lib/slide/templates/stem/physics-force-diagram/SlidePhysicsForceDiagramTemplate.tsx": {"11.5px, ít nhất 12px":1,"11px, ít nhất 12px":6},
-  "js-interface-packages/slidekit-studio/src/lib/slide/templates/theory/intuition-analogy/SlideIntuitionAnalogyTemplate.tsx": {"11.5px, ít nhất 12px":2},
-  "js-interface-packages/slidekit-studio/src/lib/slide/templates/theory/theorem-proof/SlideTheoremProofTemplate.tsx": {"10.5px, ít nhất 12px":1,"11px, ít nhất 12px":2}
+  "js-interface-packages/slidekit-studio/src/lib/slide/templates/stem/physics-force-diagram/SlidePhysicsForceDiagramTemplate.tsx": {"11.5px, ít nhất 12px":1,"11px, ít nhất 12px":6}
 }

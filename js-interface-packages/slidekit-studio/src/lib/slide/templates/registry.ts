@@ -11,7 +11,7 @@ import {
   SlideIntuitionAnalogyTemplate,
   SlideKeyTakeawayQuoteTemplate,
   SlideTheoremProofTemplate,
-  SlideTheoremCorollaryEdgeTemplate,
+  SlideTheoremCorollaryTemplate,
   SlidePropertyAxiomsTemplate,
 } from './theory';
 import {
@@ -124,7 +124,7 @@ export const SLIDE_TEMPLATE_REGISTRY = [
   { id: 'intuition-analogy', group: 'theory', componentName: 'SlideIntuitionAnalogyTemplate', component: SlideIntuitionAnalogyTemplate },
   { id: 'key-takeaway-quote', group: 'theory', componentName: 'SlideKeyTakeawayQuoteTemplate', component: SlideKeyTakeawayQuoteTemplate },
   { id: 'theorem-proof', group: 'theory', componentName: 'SlideTheoremProofTemplate', component: SlideTheoremProofTemplate },
-  { id: 'theorem-corollary-edge', group: 'theory', componentName: 'SlideTheoremCorollaryEdgeTemplate', component: SlideTheoremCorollaryEdgeTemplate },
+  { id: 'theorem-corollary-edge', group: 'theory', componentName: 'SlideTheoremCorollaryTemplate', component: SlideTheoremCorollaryTemplate },
   { id: 'property-axioms', group: 'theory', componentName: 'SlidePropertyAxiomsTemplate', component: SlidePropertyAxiomsTemplate },
   { id: 'split-comparison', group: 'analysis', componentName: 'SlideSplitComparisonTemplate', component: SlideSplitComparisonTemplate },
   { id: 'pillar-grid', group: 'analysis', componentName: 'SlidePillarGridTemplate', component: SlidePillarGridTemplate },

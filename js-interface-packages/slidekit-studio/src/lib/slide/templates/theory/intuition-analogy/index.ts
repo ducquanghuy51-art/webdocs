@@ -1,44 +1,20 @@
 import { createElement } from 'react';
-import {
-  SlideIntuitionAnalogyTemplate,
-  slideIntuitionAnalogySampleProps,
-  buildSlideIntuitionAnalogyMdx,
-  buildSlideIntuitionAnalogyJsx,
-  type SlideIntuitionAnalogyTemplateProps,
-} from './SlideIntuitionAnalogyTemplate';
+import { SlideIntuitionAnalogyTemplate, type SlideIntuitionAnalogyTemplateProps } from './SlideIntuitionAnalogyTemplate';
 
 export { intuitionAnalogyMeta } from './meta';
-export {
-  SlideIntuitionAnalogyTemplate,
-  slideIntuitionAnalogySampleProps,
-  buildSlideIntuitionAnalogyMdx,
-  buildSlideIntuitionAnalogyJsx,
-  type SlideIntuitionAnalogyTemplateProps,
-} from './SlideIntuitionAnalogyTemplate';
+export { intuitionAnalogyProfile, buildSlideIntuitionAnalogyMdx, buildSlideIntuitionAnalogyJsx } from './profile';
+export { intuitionAnalogySamples } from './samples';
+export { SlideIntuitionAnalogyTemplate, type SlideIntuitionAnalogyTemplateProps } from './SlideIntuitionAnalogyTemplate';
 
-export type IntuitionAnalogyEditorialProps = SlideIntuitionAnalogyTemplateProps;
-export type IntuitionAnalogyKineticProps = SlideIntuitionAnalogyTemplateProps;
-export type IntuitionAnalogyBlueprintProps = SlideIntuitionAnalogyTemplateProps;
-
-export const intuitionAnalogyEditorialSampleProps = slideIntuitionAnalogySampleProps;
-export const intuitionAnalogyKineticSampleProps = slideIntuitionAnalogySampleProps;
-export const intuitionAnalogyBlueprintSampleProps = slideIntuitionAnalogySampleProps;
-
-export const buildIntuitionAnalogyEditorialMdx = buildSlideIntuitionAnalogyMdx;
-export const buildIntuitionAnalogyEditorialJsx = buildSlideIntuitionAnalogyJsx;
-export const buildIntuitionAnalogyKineticMdx = buildSlideIntuitionAnalogyMdx;
-export const buildIntuitionAnalogyKineticJsx = buildSlideIntuitionAnalogyJsx;
-export const buildIntuitionAnalogyBlueprintMdx = buildSlideIntuitionAnalogyMdx;
-export const buildIntuitionAnalogyBlueprintJsx = buildSlideIntuitionAnalogyJsx;
-
-export function IntuitionAnalogyEditorial(props: IntuitionAnalogyEditorialProps) {
+/** Ba mục danh mục của cùng một component, mỗi mục mở sẵn một theme. */
+export function IntuitionAnalogyEditorial(props: SlideIntuitionAnalogyTemplateProps) {
   return createElement(SlideIntuitionAnalogyTemplate, { ...props, theme: props.theme ?? 'editorial' });
 }
 
-export function IntuitionAnalogyKinetic(props: IntuitionAnalogyKineticProps) {
+export function IntuitionAnalogyKinetic(props: SlideIntuitionAnalogyTemplateProps) {
   return createElement(SlideIntuitionAnalogyTemplate, { ...props, theme: props.theme ?? 'modern' });
 }
 
-export function IntuitionAnalogyBlueprint(props: IntuitionAnalogyBlueprintProps) {
+export function IntuitionAnalogyBlueprint(props: SlideIntuitionAnalogyTemplateProps) {
   return createElement(SlideIntuitionAnalogyTemplate, { ...props, theme: props.theme ?? 'blueprint' });
 }

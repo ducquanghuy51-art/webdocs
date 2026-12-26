@@ -72,22 +72,31 @@ function ContentListField({
   );
 }
 
-/** Con số gây chú ý: giá trị, đơn vị, tên và điều kiện. Xóa giá trị là bỏ con số. */
-function StatisticField({
+const STATISTIC_FIELDS = [
+  ['value', 'Giá trị'],
+  ['unit', 'Đơn vị'],
+  ['label', 'Tên con số'],
+  ['detail', 'Điều kiện hoặc nguồn'],
+] as const;
+const ITEM_FIELDS = [
+  ['title', 'Tiêu đề'],
+  ['detail', 'Nội dung'],
+] as const;
+
+/** Một đối tượng vài trường chữ. Xóa trường bắt buộc là bỏ cả đối tượng. */
+function ObjectField({
   label,
   value,
   onChange,
+  fields,
+  requiredKey,
 }: {
+  readonly fields: readonly (readonly [string, string])[];
+  readonly requiredKey: string;
   readonly label: string;
   readonly value: Record<string, string> | undefined;
   readonly onChange: (next: Record<string, unknown> | undefined) => void;
 }) {
-  const fields = [
-    ['value', 'Giá trị'],
-    ['unit', 'Đơn vị'],
-    ['label', 'Tên con số'],
-    ['detail', 'Điều kiện hoặc nguồn'],
-  ] as const;
   return (
     <fieldset className="pt-2 border-t border-zinc-200 space-y-2">
       <legend className="text-[12.5px] font-semibold text-zinc-900">{label}</legend>
@@ -99,7 +108,7 @@ function StatisticField({
           value={value?.[key] ?? ''}
           onChange={(e) => {
             const next = compact({ ...value, [key]: e.target.value });
-            onChange(next.value ? next : undefined);
+            onChange(next[requiredKey] ? next : undefined);
           }}
           className={INPUT}
         />
@@ -264,7 +273,12 @@ export function PropsEditor({ entry, values, onChange, onReset }: PropsEditorPro
           }
 
           if (field.type === 'statistic') {
-            return <StatisticField key={field.key} label={field.label} value={values[field.key]} onChange={(next) => updateField(field.key, next)} />;
+            return <ObjectField key={field.key} fields={STATISTIC_FIELDS} requiredKey="value" label={field.label} value={values[field.key]} onChange={(next) => updateField(field.key, next)} />;
+          }
+
+          if (field.type === 'content-item') {
+            const item = typeof values[field.key] === 'string' ? { detail: values[field.key] } : values[field.key];
+            return <ObjectField key={field.key} fields={ITEM_FIELDS} requiredKey="detail" label={field.label} value={item} onChange={(next) => updateField(field.key, next)} />;
           }
 
           /* 2. Math Notations list */
@@ -1096,7 +1110,7 @@ export function PropsEditor({ entry, values, onChange, onReset }: PropsEditorPro
                         {
                           id: `map-${Date.now()}`,
                           intuition: 'Hình ảnh đời thường',
-                          formal: 'Ký hiệu / cấu trúc toán học',
+                          concept: 'Ký hiệu / cấu trúc toán học',
                         },
                       ]);
                     }}
@@ -1143,10 +1157,10 @@ export function PropsEditor({ entry, values, onChange, onReset }: PropsEditorPro
                       <input
                         type="text"
                         aria-label={`Hình thức ánh xạ ${idx + 1}`}
-                        value={mp.formal}
+                        value={mp.concept}
                         onChange={(e) =>
                           updateArrayItem('mappings', analogyMappings, idx, {
-                            formal: e.target.value,
+                            concept: e.target.value,
                           })
                         }
                         placeholder="Tương đương hình thức..."

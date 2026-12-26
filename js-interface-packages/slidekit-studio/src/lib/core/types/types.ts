@@ -171,7 +171,7 @@ export interface AgendaItem {
 export interface AnalogyMappingItem {
   id: string;
   intuition: string;
-  formal: string;
+  concept: string;
 }
 
 export interface ChecklistItem {
@@ -292,6 +292,7 @@ export type SlidePropFieldType =
   | 'milestones'
   | 'agenda-items'
   | 'statistic'
+  | 'content-item'
   | 'analogy-mappings'
   | 'checklist-items'
   | 'select';

@@ -120,6 +120,8 @@ test('SLIDE_TEMPLATE_REGISTRY covers all 26 canonical Slide*Template components 
   const { fileURLToPath } = await import('node:url');
   const { CANONICAL_THEME_IDS, resolveSlideTheme } = await import('../../../../src/lib/core/tokens');
 
+  const { templateComponentName } = await import('@webdocs/domain-visuals/contracts');
+
   const templatesDir = fileURLToPath(new URL('../../../../src/lib/slide/templates', import.meta.url));
   const registrySource = readFileSync(join(templatesDir, 'registry.ts'), 'utf8');
   const slideTemplateMatches = registrySource.match(/Slide[A-Za-z]+Template/g) ?? [];
@@ -131,11 +133,7 @@ test('SLIDE_TEMPLATE_REGISTRY covers all 26 canonical Slide*Template components 
 
   const TEMPLATE_GROUPS = ['opening', 'theory', 'analysis', 'practice', 'stem'] as const;
   for (const purposeMeta of ALL_PURPOSES) {
-    const pascal = purposeMeta.purpose
-      .split('-')
-      .map((part: string) => part.charAt(0).toUpperCase() + part.slice(1))
-      .join('');
-    const wrapperName = `Slide${pascal}Template`;
+    const wrapperName = templateComponentName('slide', purposeMeta.purpose as never);
     const foundWrapper = TEMPLATE_GROUPS.some((group) =>
       existsSync(join(templatesDir, group, purposeMeta.purpose, `${wrapperName}.tsx`))
     );
