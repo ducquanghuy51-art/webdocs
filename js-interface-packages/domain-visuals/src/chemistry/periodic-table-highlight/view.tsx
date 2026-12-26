@@ -1,6 +1,7 @@
 import { MEDIUM_TUNING_LIMITS } from '@webdocs/scene-renderer/theme';
 import { defineDomainVisualView, type DomainVisualDrawProps } from '../../domain-visual-view.js';
 import { SvgFrame } from '../../svg-frame.js';
+import { wrapText } from '../../charts/shared/plot.js';
 import { ELEMENT_SYMBOLS, elementPosition } from '../shared/elements.js';
 import { periodicTableHighlightProfile } from './catalog.js';
 import { positionText } from './describe.js';
@@ -26,9 +27,13 @@ function DrawPeriodicTableHighlight({ highlighted, theme, progress, width, heigh
   const top = (title ? 40 : 10) + smallest * 1.6;
   const w = width ?? 640 * unit;
   const footer = 14 * unit + smallest * 1.4;
-  const h = height ?? top + ROWS * 36 * unit + footer;
+  // Khổ điện thoại: khoảng trống giữa bảng không chứa nổi chú thích, đưa nó xuống dưới.
+  const narrow = w <= 480;
+  const legendCount = highlighted.length === 1 ? (highlighted[0].label ? 3 : 2) : Math.max(1, highlighted.filter((item) => item.label).length);
+  const below = narrow ? legendCount * smallest * 1.5 + 8 : 0;
+  const h = (height ?? top + ROWS * 36 * unit + footer) + below;
   const cellWidth = (w - left - 16 * unit) / 18;
-  const cellHeight = (h - top - footer) / ROWS;
+  const cellHeight = (h - below - top - footer) / ROWS;
   const cellX = (column: number) => left + column * cellWidth;
   const cellY = (row: number) => top + (row + (row > 6 ? 0.35 : 0)) * cellHeight;
 
@@ -41,13 +46,14 @@ function DrawPeriodicTableHighlight({ highlighted, theme, progress, width, heigh
   const legendX = cellX(2) + cellWidth * 0.5;
   const legendTop = cellY(0) + 2;
   const legendHeight = cellHeight * 3 - 8;
-  const legendLines = single
+  const legendTexts = single
     ? [`Số hiệu nguyên tử Z = ${single.atomicNumber}`, positionText(single).replace(/^./, (first) => first.toUpperCase()), ...(single.label ? [single.label] : [])]
     : legend.length > 0
       ? legend.map(({ symbol, label }) => `${symbol}: ${label}`)
       : [`${highlighted.length} nguyên tố được đánh dấu`];
-  const legendSize = Math.max(smallest, Math.min(textSizes.figureLabel, legendHeight / Math.max(3, legendLines.length) / 1.3));
-  const legendStep = Math.min(legendSize * 1.5, legendHeight / legendLines.length);
+  const legendLines = narrow ? legendTexts.flatMap((line) => wrapText(theme, line, w - 32, smallest)) : legendTexts;
+  const legendSize = narrow ? smallest : Math.max(smallest, Math.min(textSizes.figureLabel, legendHeight / Math.max(3, legendLines.length) / 1.3));
+  const legendStep = narrow ? smallest * 1.5 : Math.min(legendSize * 1.5, legendHeight / legendLines.length);
   const tile = cellHeight * 2.1;
 
   return (
@@ -103,7 +109,7 @@ function DrawPeriodicTableHighlight({ highlighted, theme, progress, width, heigh
       })}
 
       <g data-part="legend">
-        {single ? (
+        {single && !narrow ? (
           <g>
             <rect x={legendX} y={legendTop + (legendHeight - tile) / 2} width={tile} height={tile} rx={theme.radius.sm} fill="none" stroke={colors.accent} strokeWidth={stroke.axis} />
             <text x={legendX + tile / 2} y={legendTop + legendHeight / 2} textAnchor="middle" dominantBaseline="central" fill={colors.accent} fontSize={tile * 0.5} fontWeight={600}>
@@ -114,8 +120,8 @@ function DrawPeriodicTableHighlight({ highlighted, theme, progress, width, heigh
         {legendLines.map((line, index) => (
           <text
             key={line}
-            x={legendX + (single ? tile + 14 * unit : 0)}
-            y={legendTop + legendHeight / 2 + (index - (legendLines.length - 1) / 2) * legendStep}
+            x={narrow ? 16 : legendX + (single ? tile + 14 * unit : 0)}
+            y={narrow ? h - below + (index + 0.5) * legendStep : legendTop + legendHeight / 2 + (index - (legendLines.length - 1) / 2) * legendStep}
             dominantBaseline="central"
             fill={index === 0 && single ? colors.textPrimary : single ? colors.textSecondary : colors.textPrimary}
             fontSize={legendSize}
@@ -131,12 +137,12 @@ function DrawPeriodicTableHighlight({ highlighted, theme, progress, width, heigh
             <text x={cellX(2) + cellWidth / 2} y={cellY(5 + index) + cellHeight / 2} textAnchor="middle" dominantBaseline="central" fill={colors.textSecondary} fontSize={symbolSize}>
               {'*'.repeat(index + 1)}
             </text>
-            <text x={cellX(2) - 8 * unit} y={cellY(7 + index) + cellHeight / 2} textAnchor="end" dominantBaseline="central" fill={colors.textSecondary} fontSize={smallest}>
+            <text x={cellX(2) - (narrow ? 2 : 8 * unit)} y={cellY(7 + index) + cellHeight / 2} textAnchor="end" dominantBaseline="central" fill={colors.textSecondary} fontSize={smallest}>
               {`${'*'.repeat(index + 1)} ${range}`}
             </text>
           </g>
         ))}
-        <text x={left} y={h - smallest * 0.6} fill={colors.textSecondary} fontSize={smallest}>
+        <text x={narrow ? 8 : left} y={h - below - smallest * 0.6} fill={colors.textSecondary} fontSize={smallest}>
           Khối f xếp riêng: * họ lanthanide, ** họ actinide
         </text>
       </g>
