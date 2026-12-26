@@ -142,6 +142,7 @@ export const TemplateFrame: React.FC<TemplateFrameProps> = ({
           frame={scene}
           gap={space(32)}
           smallestText={type.label}
+          grow={{shortSide: Math.min(stage.width, stage.height), headline: Math.round(type.body * 1.4)}}
           style={opticalCenterLift && !hasFooter ? {paddingBottom: Math.round(stage.height * 0.05)} : undefined}
         >
           {header}

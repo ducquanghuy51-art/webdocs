@@ -1,5 +1,6 @@
 import React, {useInsertionEffect, useLayoutEffect, useRef} from 'react';
 import {MIN_TEXT_PX, useSafeFrame} from '@lib/core';
+import {centerNarrowColumn, growColumn} from './growFit';
 import type {LayoutFrame} from './useLayoutFrame';
 import {useRemeasureOnFonts} from './useRemeasureOnFonts';
 
@@ -10,6 +11,8 @@ export interface LayoutFitProps {
   smallestText?: number;
   children: React.ReactNode;
   style?: React.CSSProperties;
+  /** Cho phép phóng nội dung và đặt giữa khi cảnh còn nhiều chỗ trống. */
+  grow?: {shortSide: number; headline: number};
 }
 
 /** Thu nhỏ tới mức này thì chữ chú thích hoặc chữ thân bài chạm cỡ nhỏ nhất cho phép. */
@@ -27,7 +30,7 @@ export function smallestFit(
  * Xếp các vùng thành một cột ở giữa khung. Nội dung cao hơn khung thì thu cả cột lại vừa đủ,
  * nhưng không bao giờ để chữ nhỏ hơn cỡ cho phép.
  */
-export const LayoutFit: React.FC<LayoutFitProps> = ({frame, gap, smallestText, children, style}) => {
+export const LayoutFit: React.FC<LayoutFitProps> = ({frame, gap, smallestText, children, style, grow}) => {
   const outer = useRef<HTMLDivElement>(null);
   const inner = useRef<HTMLDivElement>(null);
   const least = smallestFit(frame, smallestText);
@@ -38,6 +41,7 @@ export const LayoutFit: React.FC<LayoutFitProps> = ({frame, gap, smallestText, c
   useRemeasureOnFonts();
   useInsertionEffect(() => {
     inner.current?.style.setProperty('zoom', '1');
+    inner.current?.style.setProperty('padding-inline', '0px');
   });
   useLayoutEffect(() => {
     const box = outer.current;
@@ -47,7 +51,13 @@ export const LayoutFit: React.FC<LayoutFitProps> = ({frame, gap, smallestText, c
       column.style.zoom = String(scale);
       return column.offsetHeight * scale <= box.clientHeight + 1;
     };
-    if (fits(1)) return;
+    if (fits(1)) {
+      if (grow) {
+        growColumn(box, column, grow.shortSide, grow.headline);
+        centerNarrowColumn(column);
+      }
+      return;
+    }
     let low = least;
     let high = 1;
     for (let round = 0; round < 6; round += 1) {
