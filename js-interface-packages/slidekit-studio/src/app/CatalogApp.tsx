@@ -5,6 +5,7 @@ import {
   CANONICAL_THEME_SWATCHES,
   StudioOverview,
   StudioShellLayout,
+  useStudioTheme,
   navEntry,
   templateEntry,
   type CanonicalShellThemeId,
@@ -65,7 +66,7 @@ const TEMPLATE_GROUPS: readonly TemplateTreeGroup[] = SLIDE_PURPOSES.map(({ purp
 export function CatalogApp() {
   const [pillar, setPillar] = useState<StudioPillarId>('examples');
   const [slideId, setSlideId] = useState<string>(SLIDE_INDEX[0].id);
-  const [activeThemeId, setActiveThemeId] = useState<CanonicalShellThemeId>('editorial');
+  const [activeThemeId, setActiveThemeId] = useStudioTheme();
   const [labId, setLabId] = useState<LabId>('transitions');
 
   const [propsBySlideId, setPropsBySlideId] = useState<SlidePropsById>({});

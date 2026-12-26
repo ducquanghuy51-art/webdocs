@@ -12,6 +12,7 @@ import {
   type StudioSearchItem,
   type StudioViewMode,
   type TemplateTreeGroup,
+  useStudioTheme,
 } from '@webdocs/studio-shell';
 import {useEffect, useMemo, useState} from 'react';
 import {filterCanonicalDomains} from '../domains/canonical-domains';
@@ -72,8 +73,7 @@ export function useStudioApp() {
 
   const [shellDark, setShellDark] = useState<boolean>(false);
   const [devMode, setDevMode] = useState<boolean>(false);
-  const [canonicalTheme, setCanonicalTheme] =
-    useState<CanonicalShellThemeId>('editorial');
+  const [canonicalTheme, setCanonicalTheme] = useStudioTheme();
   const [inspectorOpen, setInspectorOpen] = useState<boolean>(false);
   const [inspectorTab, setInspectorTab] = useState<StudioInspectorTab>('usage');
 
