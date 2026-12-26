@@ -1,43 +1,37 @@
-import { useBookTheme } from "../../themes/book-theme.tsx";
-import { BookTemplateFrame } from "../shared/book-template-frame.tsx";
-import type { BookSectionTemplateBaseProps } from "../shared/book-template-helpers.ts";
+import type { TemplateProps } from "@webdocs/domain-visuals/contracts";
 
-export interface BookStepDerivationSectionProps extends BookSectionTemplateBaseProps {
-  steps?: ReadonlyArray<string>;
-  conclusion?: string;
-}
+import { BookText } from "../shared/book-template-text.tsx";
+import { BookPracticeStyles, BookReasoningList } from "./book-practice-parts.tsx";
+import { BookTemplateSection } from "../shared/book-template-section.tsx";
+import { bookStepDerivationProfile } from "./book-step-derivation-profile.ts";
+
+export type BookStepDerivationSectionProps = TemplateProps<"book", "step-derivation">;
+
+// Kết luận là mảng màu nhấn duy nhất: nơi người đọc dừng lại sau chuỗi bước.
+const CSS = `
+[data-block="book-section"] [data-part="practice-conclusion"] { padding: var(--theme-space-12) var(--theme-space-16); background: var(--theme-accent-soft); border-left: 3px solid var(--theme-accent); border-radius: var(--theme-radius-md); font-weight: 700; break-inside: avoid; }
+`;
 
 export function BookStepDerivationSection(props: BookStepDerivationSectionProps) {
-  const theme = useBookTheme();
-  const { title, subtitle, eyebrow, highlights, caption, footer, style, children } = props;
-  const steps = props.steps ?? [
-    "Đặt gia số trung gian Δu = g(x + h) − g(x) ⇒ g(x + h) = u + Δu",
-    "Nhân và chia cho Δu: [f(u + Δu) − f(u)] / Δu · [g(x + h) − g(x)] / h",
-    "Chuyển qua giới hạn khi h → 0 (Δu → 0): f'(g(x)) · g'(x)",
-  ];
   return (
-    <BookTemplateFrame
-      id="step-derivation"
-      anchorId={props.anchorId}
-      eyebrow={eyebrow ?? "Biến đổi Từng bước"}
-      title={title ?? "Đạo hàm của Hàm hợp qua Giới hạn Sai phân"}
-      subtitle={subtitle}
-      highlights={highlights}
-      caption={caption}
-      footer={footer}
-      style={style}
-    >
-      <ol style={{ margin: 0, paddingLeft: 20, display: "flex", flexDirection: "column", gap: 8 }}>
-        {steps.map((s, idx) => (
-          <li key={idx} style={{ padding: "6px 10px", borderRadius: 6, backgroundColor: theme.codeBackground }}>
-            {s}
-          </li>
-        ))}
-      </ol>
-      <div style={{ padding: "8px 12px", borderLeft: `4px solid ${theme.accent}`, fontWeight: 700, color: theme.accent }}>
-        Kết luận ∎ {props.conclusion ?? "(f ∘ g)'(x) = f'(g(x)) · g'(x)"}
-      </div>
-      {children}
-    </BookTemplateFrame>
+    <BookTemplateSection
+      profile={bookStepDerivationProfile}
+      props={props}
+      eyebrow="Biến đổi từng bước"
+      body={() => (
+        <>
+          <BookPracticeStyles />
+          <style href="mdx-books-step-derivation" precedence="mdx-books">
+            {CSS}
+          </style>
+          <BookReasoningList steps={props.steps} />
+          {props.conclusion ? (
+            <div data-part="practice-conclusion">
+              <BookText text={props.conclusion} />
+            </div>
+          ) : null}
+        </>
+      )}
+    />
   );
 }

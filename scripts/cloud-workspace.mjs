@@ -17,7 +17,7 @@ const projects = [
 ];
 const readJson = (file) => JSON.parse(readFileSync(file, 'utf8'));
 const at = (dir, file) => path.join(root, dir, file);
-const command = process.argv[2] ?? 'doctor';
+const [command = 'doctor', ...targets] = process.argv.slice(2);
 
 function doctor() {
   const problems = [];
@@ -51,14 +51,21 @@ function npm(dir, args) {
   return result.status === 0;
 }
 
-function setup() {
+// Thư viện dùng chung, theo thứ tự phụ thuộc, và lệnh xây dựng của từng gói.
+const sharedBuilds = {
+  'js-compute-packages': 'build:all',
+  'js-interface-packages/scene-renderer': 'build',
+  'js-interface-packages/domain-visuals': 'build',
+  'js-interface-packages/studio-shell': 'build',
+};
+
+function setup(targets) {
   // Run in a fresh checkout. npm ci replaces each project's installed dependencies.
   for (const dir of projects) {
+    // Nêu dự án (CI chạy song song) thì chỉ cài thư viện dùng chung và đúng các dự án đó.
+    if (targets.length && !sharedBuilds[dir] && !targets.includes(dir)) continue;
     if (!npm(dir, ['ci'])) return false;
-    if (['js-compute-packages', 'js-interface-packages/scene-renderer',
-      'js-interface-packages/domain-visuals', 'js-interface-packages/studio-shell'].includes(dir)) {
-      if (!npm(dir, ['run', dir === 'js-compute-packages' ? 'build:all' : 'build'])) return false;
-    }
+    if (sharedBuilds[dir] && !npm(dir, ['run', sharedBuilds[dir]])) return false;
   }
   return true;
 }
@@ -84,15 +91,15 @@ function check() {
   return failed.length === 0;
 }
 
-if (!['doctor', 'setup', 'check'].includes(command)) {
-  console.error('Dùng doctor, setup hoặc check.');
+if (!['doctor', 'setup', 'check'].includes(command) || targets.some((dir) => !projects.includes(dir))) {
+  console.error(`Dùng doctor, setup [dự án…] hoặc check. Dự án: ${projects.join(', ')}`);
   process.exitCode = 2;
 } else if (command === 'check') {
   if (!check()) process.exitCode = 1;
 } else if (!doctor()) {
   process.exitCode = 1;
 } else if (command === 'setup') {
-  if (!setup()) process.exitCode = 1;
+  if (!setup(targets)) process.exitCode = 1;
 } else {
   console.log('Kiểm tra cấu trúc và phiên bản đạt.');
 }

@@ -1,37 +1,37 @@
-export {SpotlightMask} from './attention/SpotlightMask';
+export {VideoSpotlightMask} from './attention/VideoSpotlightMask';
 export type {
-  SpotlightMaskProps,
+  VideoSpotlightMaskProps,
   SpotlightTarget,
   SpotlightTargetLabel,
   SpotlightShape,
   SpotlightBlurMode,
-} from './attention/SpotlightMask';
-export {HighlighterSweep} from './attention/HighlighterSweep';
+} from './attention/VideoSpotlightMask';
+export {VideoHighlighterSweep} from './attention/VideoHighlighterSweep';
 export type {
-  HighlighterSweepProps,
+  VideoHighlighterSweepProps,
   HighlightVariant,
-} from './attention/HighlighterSweep';
-export {PulseWave, SvgPulseWave} from './attention/PulseWave';
+} from './attention/VideoHighlighterSweep';
+export {VideoPulseWave, VideoSvgPulseWave} from './attention/VideoPulseWave';
 export type {
-  PulseWaveProps,
-  SvgPulseWaveProps,
-  PulseWaveMode,
-  PulseWaveShape,
-} from './attention/PulseWave';
+  VideoPulseWaveProps,
+  VideoSvgPulseWaveProps,
+  VideoPulseWaveMode,
+  VideoPulseWaveShape,
+} from './attention/VideoPulseWave';
 export {
-  LeaderCallout,
-  SvgLeaderCallout,
-  LeaderCalloutGroup,
-} from './attention/LeaderCallout';
+  VideoLeaderCallout,
+  VideoSvgLeaderCallout,
+  VideoLeaderCalloutGroup,
+} from './attention/VideoLeaderCallout';
 export type {
-  LeaderCalloutProps,
-  SvgLeaderCalloutProps,
-  LeaderCalloutGroupProps,
-  LeaderCalloutGroupItem,
-  LeaderCalloutBaseProps,
+  VideoLeaderCalloutProps,
+  VideoSvgLeaderCalloutProps,
+  VideoLeaderCalloutGroupProps,
+  VideoLeaderCalloutGroupItem,
+  VideoLeaderCalloutBaseProps,
   CalloutAnchorMarker,
   CalloutBadgeVariant,
-} from './attention/LeaderCallout';
+} from './attention/VideoLeaderCallout';
 export {
   computeElbowCalloutPath,
   resolveAutoCalloutLabelPoint,
@@ -56,50 +56,50 @@ export type {
   CameraViewportTransformInput,
   CameraShakeSampleInput,
 } from './opticsMath';
-export {AuroraMeshBackdrop} from './backdrops/AuroraMeshBackdrop';
+export {VideoAuroraMeshBackdrop} from './backdrops/VideoAuroraMeshBackdrop';
 export type {
-  AuroraMeshBackdropProps,
+  VideoAuroraMeshBackdropProps,
   AuroraMeshVariant,
-} from './backdrops/AuroraMeshBackdrop';
-export {DotGridBackdrop} from './backdrops/DotGridBackdrop';
+} from './backdrops/VideoAuroraMeshBackdrop';
+export {VideoDotGridBackdrop} from './backdrops/VideoDotGridBackdrop';
 export type {
-  DotGridBackdropProps,
+  VideoDotGridBackdropProps,
   DotGridVariant,
   DotGridShape,
   DotGridRenderMode,
-} from './backdrops/DotGridBackdrop';
-export {ParticleField} from './backdrops/ParticleField';
+} from './backdrops/VideoDotGridBackdrop';
+export {VideoParticleField} from './backdrops/VideoParticleField';
 export type {
-  ParticleFieldProps,
+  VideoParticleFieldProps,
   ParticlePreset,
   ParticleShape,
-} from './backdrops/ParticleField';
-export {FilmGrainOverlay} from './atmosphere/FilmGrainOverlay';
+} from './backdrops/VideoParticleField';
+export {VideoFilmGrainOverlay} from './atmosphere/VideoFilmGrainOverlay';
 export type {
-  FilmGrainOverlayProps,
+  VideoFilmGrainOverlayProps,
   FilmGrainVariant,
-} from './atmosphere/FilmGrainOverlay';
-export {BlueprintGridBackdrop} from './backdrops/BlueprintGridBackdrop';
+} from './atmosphere/VideoFilmGrainOverlay';
+export {VideoBlueprintGridBackdrop} from './backdrops/VideoBlueprintGridBackdrop';
 export type {
-  BlueprintGridBackdropProps,
+  VideoBlueprintGridBackdropProps,
   BlueprintGridVariant,
-} from './backdrops/BlueprintGridBackdrop';
-export {ContourWaveBackdrop} from './backdrops/ContourWaveBackdrop';
+} from './backdrops/VideoBlueprintGridBackdrop';
+export {VideoContourWaveBackdrop} from './backdrops/VideoContourWaveBackdrop';
 export type {
-  ContourWaveBackdropProps,
+  VideoContourWaveBackdropProps,
   ContourWaveVariant,
-} from './backdrops/ContourWaveBackdrop';
-export {ConstellationBackdrop} from './backdrops/ConstellationBackdrop';
+} from './backdrops/VideoContourWaveBackdrop';
+export {VideoConstellationBackdrop} from './backdrops/VideoConstellationBackdrop';
 export type {
-  ConstellationBackdropProps,
+  VideoConstellationBackdropProps,
   ConstellationVariant,
-} from './backdrops/ConstellationBackdrop';
-export {CompositeBackdrop} from './backdrops/CompositeBackdrop';
+} from './backdrops/VideoConstellationBackdrop';
+export {VideoCompositeBackdrop} from './backdrops/VideoCompositeBackdrop';
 export type {
-  CompositeBackdropProps,
+  VideoCompositeBackdropProps,
   BackdropStagePreset,
   BackdropQuietLevel,
-} from './backdrops/CompositeBackdrop';
+} from './backdrops/VideoCompositeBackdrop';
 export {
   smoothstep01,
   backdropSmoothstep,
@@ -136,27 +136,27 @@ export type {
   CameraContextProviderProps,
 } from '@lib/core';
 export {
-  DepthParallaxStack,
+  VideoDepthParallaxStack,
   ParallaxLayer,
   useDepthParallaxContext,
-} from './camera/DepthParallaxStack';
+} from './camera/VideoDepthParallaxStack';
 export type {
-  DepthParallaxStackProps,
+  VideoDepthParallaxStackProps,
   ParallaxLayerProps,
   DepthParallaxContextValue,
-} from './camera/DepthParallaxStack';
-export {CameraRig} from './camera/CameraRig';
+} from './camera/VideoDepthParallaxStack';
+export {VideoCameraRig} from './camera/VideoCameraRig';
 export type {
-  CameraRigProps,
+  VideoCameraRigProps,
   CameraKeyframe,
   CameraShakeEvent,
-} from './camera/CameraRig';
+} from './camera/VideoCameraRig';
 export {PrismSplitReveal} from '@lib/core';
 export type {PrismSplitRevealProps} from '@lib/core';
-export {AtmosphericVignette} from './atmosphere/AtmosphericVignette';
-export type {AtmosphericVignetteProps} from './atmosphere/AtmosphericVignette';
-export {MotionBlurTrail} from './temporal/MotionBlurTrail';
+export {VideoAtmosphericVignette} from './atmosphere/VideoAtmosphericVignette';
+export type {VideoAtmosphericVignetteProps} from './atmosphere/VideoAtmosphericVignette';
+export {VideoMotionBlurTrail} from './temporal/VideoMotionBlurTrail';
 export type {
-  MotionBlurTrailProps,
+  VideoMotionBlurTrailProps,
   MotionBlurTintMode,
-} from './temporal/MotionBlurTrail';
+} from './temporal/VideoMotionBlurTrail';

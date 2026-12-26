@@ -9,7 +9,7 @@ import {
   VideoStageLayout,
 } from '@lib/video';
 import {SplitFrame} from '@lib/general';
-import {TitleCard} from '@lib/primitives';
+import {VideoTitleCard} from '@lib/primitives';
 import {
   GeoCircle,
   GeoLine,
@@ -129,7 +129,7 @@ const IMO2025GeometryScene: React.FC = () => {
 export const IMO2025Geometry: React.FC = () => (
   <VideoStageLayout>
     <Sequence from={0} durationInFrames={60}>
-      <TitleCard
+      <VideoTitleCard
         title="IMO 2025 · Hình học · Bài 2"
         subtitle="Đường qua trực tâm song song AP tiếp xúc đường tròn ngoại tiếp BEF"
         fadeInFrames={16}

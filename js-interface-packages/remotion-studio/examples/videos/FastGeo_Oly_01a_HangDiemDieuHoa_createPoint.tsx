@@ -9,7 +9,7 @@ import {
   VideoStageLayout,
 } from '@lib/video';
 import {SplitFrame} from '@lib/general';
-import {TitleCard} from '@lib/primitives';
+import {VideoTitleCard} from '@lib/primitives';
 import {
   GeoSegment,
   GeometryCanvas,
@@ -107,7 +107,7 @@ const OlyHarmonicRangeScene: React.FC = () => {
 export const OlyHarmonicRange: React.FC = () => (
   <VideoStageLayout>
     <Sequence from={0} durationInFrames={50}>
-      <TitleCard title="Hàng điểm điều hòa & Chùm điều hòa" subtitle="(A, B; C, D) = −1 & Hệ thức Newton IA² = IC·ID" fadeInFrames={15} outFrames={10} totalFrames={50} />
+      <VideoTitleCard title="Hàng điểm điều hòa & Chùm điều hòa" subtitle="(A, B; C, D) = −1 & Hệ thức Newton IA² = IC·ID" fadeInFrames={15} outFrames={10} totalFrames={50} />
     </Sequence>
     <Sequence from={50} durationInFrames={OLY_HARMONIC_RANGE_DURATION_FRAMES - 50}>
       <OlyHarmonicRangeScene />

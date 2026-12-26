@@ -56,8 +56,8 @@ export function AnimationExportDrawer({
   };
 
   const tabs: Array<{ id: ExportTabId; label: string }> = [
-    { id: 'motion-block', label: 'MotionBlock' },
-    { id: 'step-item', label: 'StepItem' },
+    { id: 'motion-block', label: 'SlideMotionBlock' },
+    { id: 'step-item', label: 'SlideStepItem' },
     { id: 'helper', label: snippets.specializedHelperLabel.replace(/[<> /]/g, '') },
     { id: 'mdx-json', label: 'MDX / JSON' },
   ];
@@ -139,7 +139,7 @@ export function AnimationExportDrawer({
       <div className="p-3 rounded-lg bg-zinc-50 border border-zinc-200/80 text-[11px] text-zinc-600 leading-relaxed">
         <span className="font-semibold text-zinc-900">Đảm bảo In PDF &amp; Truy cập:</span> Khi bật{' '}
         <code className="font-mono text-zinc-800">?print=1</code>, mọi{' '}
-        <code className="font-mono text-zinc-800">&lt;MotionBlock /&gt;</code> hiển thị tức thì ở{' '}
+        <code className="font-mono text-zinc-800">&lt;SlideMotionBlock /&gt;</code> hiển thị tức thì ở{' '}
         <code className="font-mono text-zinc-800">opacity: 1</code>; với{' '}
         <code className="font-mono text-zinc-800">prefers-reduced-motion</code>, hiệu ứng tự hạ cấp
         về <code className="font-mono text-zinc-800">{preset.reducedMotionFallback}</code>.

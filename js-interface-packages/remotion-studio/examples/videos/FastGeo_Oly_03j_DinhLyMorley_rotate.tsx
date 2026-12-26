@@ -9,7 +9,7 @@ import {
   VideoStageLayout,
 } from '@lib/video';
 import {SplitFrame} from '@lib/general';
-import {TitleCard} from '@lib/primitives';
+import {VideoTitleCard} from '@lib/primitives';
 import {
   GeoPolygon,
   GeoSegment,
@@ -125,7 +125,7 @@ const OlyMorleyScene: React.FC = () => {
 export const OlyMorley: React.FC = () => (
   <VideoStageLayout>
     <Sequence from={0} durationInFrames={50}>
-      <TitleCard title="Định lý Morley" subtitle="Giao điểm các tia chia ba góc kề nhau tạo thành tam giác đều" fadeInFrames={15} outFrames={10} totalFrames={50} />
+      <VideoTitleCard title="Định lý Morley" subtitle="Giao điểm các tia chia ba góc kề nhau tạo thành tam giác đều" fadeInFrames={15} outFrames={10} totalFrames={50} />
     </Sequence>
     <Sequence from={50} durationInFrames={OLY_MORLEY_DURATION_FRAMES - 50}>
       <OlyMorleyScene />

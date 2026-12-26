@@ -4,10 +4,10 @@ import type {ShellLayoutProps} from '@webdocs/domain-visuals/contracts';
 import {useSafeVideoConfig} from '@lib/core';
 import {useStageContext} from '../../video/stage/shell/VideoStageLayout';
 import {
-  CompositeBackdrop,
+  VideoCompositeBackdrop,
   type BackdropQuietLevel,
   type BackdropStagePreset,
-} from '../../primitives/effects/backdrops/CompositeBackdrop';
+} from '../../primitives/effects/backdrops/VideoCompositeBackdrop';
 import {clampLayoutValue} from '../math/layoutMath';
 import {LayoutFit} from './LayoutFit';
 import {LayoutHeader} from './LayoutHeader';
@@ -70,7 +70,7 @@ export const VideoFrame: React.FC<VideoFrameProps> = ({
   const body = (
     <>
       {backdropPreset ? (
-        <CompositeBackdrop
+        <VideoCompositeBackdrop
           preset={backdropPreset}
           quietCenter={backdropQuietCenter}
           zIndex={stage.zLayers.backdrop}

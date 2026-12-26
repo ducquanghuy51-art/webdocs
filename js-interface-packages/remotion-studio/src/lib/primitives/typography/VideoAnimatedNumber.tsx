@@ -261,6 +261,7 @@ export const VideoAnimatedNumber: React.FC<VideoAnimatedNumberProps> = ({
               }}
             >
               <span
+                data-ws-offscreen
                 style={{
                   display: 'flex',
                   flexDirection: 'column',

@@ -132,7 +132,7 @@ test('filterAnimationPresets combines target subject, style compatibility, and t
   assert.equal(noMatch.length, 0);
 });
 
-test('buildAnimationExportSnippets generates clean JSX, StepItem, specialized helper, and MDX/JSON', () => {
+test('buildAnimationExportSnippets generates clean JSX, SlideStepItem, specialized helper, and MDX/JSON', () => {
   const wordBlur = getAnimationPreset('kinetic-word-blur');
   const snippets = buildAnimationExportSnippets(
     wordBlur,
@@ -152,9 +152,9 @@ test('buildAnimationExportSnippets generates clean JSX, StepItem, specialized he
   assert.ok(snippets.motionBlockJsx.includes('durationMs: 720'));
   assert.ok(snippets.motionBlockJsx.includes('delayMs: 120'));
   assert.ok(snippets.motionBlockJsx.includes('staggerMs: 65'));
-  assert.ok(snippets.stepItemJsx.includes('<StepItem'));
+  assert.ok(snippets.stepItemJsx.includes('<SlideStepItem'));
   assert.ok(snippets.stepItemJsx.includes('animation="kinetic-word-blur"'));
-  assert.equal(snippets.specializedHelperLabel, '<KineticText />');
+  assert.equal(snippets.specializedHelperLabel, '<SlideKineticText />');
   assert.ok(snippets.specializedHelper.includes('mode="kinetic-word-blur"'));
   assert.ok(snippets.mdxAndJson.includes('"animation": "kinetic-word-blur"'));
   assert.ok(snippets.mdxAndJson.includes('"accentColor": "#EA580C"'));
@@ -162,15 +162,15 @@ test('buildAnimationExportSnippets generates clean JSX, StepItem, specialized he
 
 test('buildAnimationExportSnippets selects specialized helpers for SVG, Motion Paths, Code, and Sequence', () => {
   const lineDraw = buildAnimationExportSnippets(getAnimationPreset('line-draw-stroke'), {}, 'on-mount');
-  assert.equal(lineDraw.specializedHelperLabel, '<SvgPathDraw />');
-  assert.ok(lineDraw.specializedHelper.includes('<SvgPathDraw'));
+  assert.equal(lineDraw.specializedHelperLabel, '<SlideSvgPathDraw />');
+  assert.ok(lineDraw.specializedHelper.includes('<SlideSvgPathDraw'));
 
   const arcGlide = buildAnimationExportSnippets(getAnimationPreset('path-arc-glide'), {}, 'on-mount');
-  assert.equal(arcGlide.specializedHelperLabel, '<MotionPathTrack />');
+  assert.equal(arcGlide.specializedHelperLabel, '<SlideMotionPathTrack />');
   assert.ok(arcGlide.specializedHelper.includes('mode="arc"'));
 
   const orbitLoop = buildAnimationExportSnippets(getAnimationPreset('path-orbit-loop'), {}, 'loop');
-  assert.equal(orbitLoop.specializedHelperLabel, '<MotionPathTrack />');
+  assert.equal(orbitLoop.specializedHelperLabel, '<SlideMotionPathTrack />');
   assert.ok(orbitLoop.specializedHelper.includes('mode="orbit"'));
 
   const codeSpotlight = buildAnimationExportSnippets(getAnimationPreset('code-line-spotlight'), {}, 'on-step');

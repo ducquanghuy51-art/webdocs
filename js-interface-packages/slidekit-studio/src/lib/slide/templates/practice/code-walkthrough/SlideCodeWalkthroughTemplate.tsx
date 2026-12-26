@@ -6,7 +6,7 @@ import type { CanonicalThemeId } from '@webdocs/scene-renderer';
 import { themeCssVars } from '@webdocs/scene-renderer/theme';
 import { SlideThemeProvider, useSlideTheme } from '../../../../core/tokens';
 import type { CodeWalkthroughStep } from '../../../../core/types';
-import { SlideCodeBlock, StepItem } from '../../../../primitives';
+import { SlideCodeBlock, SlideStepItem } from '../../../../primitives';
 import { buildStandardJsxSnippet, buildStandardMdxSnippet } from '../../shared/snippet-helpers';
 
 export interface SlideCodeWalkthroughTemplateProps {
@@ -148,7 +148,7 @@ export function SlideCodeWalkthroughTemplate(props: SlideCodeWalkthroughTemplate
 
           <div className="col-span-5 flex flex-col gap-3.5">
             {visibleSteps.map((step, idx) => (
-              <StepItem key={step.id || idx} order={idx + 1} mode="highlight" inactiveOpacity={0.28}>
+              <SlideStepItem key={step.id || idx} order={idx + 1} mode="highlight" inactiveOpacity={0.28}>
                 <article
                   className="border rounded-lg px-5 py-3.5"
                   style={{ backgroundColor: 'var(--theme-surface)', borderColor: 'var(--theme-border)' }}
@@ -165,7 +165,7 @@ export function SlideCodeWalkthroughTemplate(props: SlideCodeWalkthroughTemplate
                     {step.explanation}
                   </p>
                 </article>
-              </StepItem>
+              </SlideStepItem>
             ))}
           </div>
         </div>

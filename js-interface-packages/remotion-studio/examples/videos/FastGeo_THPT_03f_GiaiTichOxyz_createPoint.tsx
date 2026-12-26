@@ -9,7 +9,7 @@ import {
   VideoStageLayout,
 } from '@lib/video';
 import {SplitFrame} from '@lib/general';
-import {TitleCard} from '@lib/primitives';
+import {VideoTitleCard} from '@lib/primitives';
 import {
   GeoSegment,
   GeoVector,
@@ -135,7 +135,7 @@ const ThptOxyzScene: React.FC = () => {
 export const ThptOxyzGeometry: React.FC = () => (
   <VideoStageLayout>
     <Sequence from={0} durationInFrames={50}>
-      <TitleCard
+      <VideoTitleCard
         title="Hình học giải tích Oxyz"
         subtitle="Tích có hướng [u, v] & Tích hỗn tạp tính thể tích tứ diện"
         fadeInFrames={15}

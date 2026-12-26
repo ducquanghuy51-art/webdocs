@@ -9,7 +9,7 @@ import {
   VideoStageLayout,
 } from '@lib/video';
 import {SplitFrame} from '@lib/general';
-import {TitleCard} from '@lib/primitives';
+import {VideoTitleCard} from '@lib/primitives';
 import {
   GeoCircle,
   GeoPolygon,
@@ -132,7 +132,7 @@ const HsgSawayamaThebaultScene: React.FC = () => {
 export const HsgSawayamaThebault: React.FC = () => (
   <VideoStageLayout>
     <Sequence from={0} durationInFrames={50}>
-      <TitleCard title="Bổ đề Sawayama–Thebault" subtitle="Liên hệ tâm nội tiếp I và đường tròn tiếp xúc AD, BC, (ABC)" fadeInFrames={15} outFrames={10} totalFrames={50} />
+      <VideoTitleCard title="Bổ đề Sawayama–Thebault" subtitle="Liên hệ tâm nội tiếp I và đường tròn tiếp xúc AD, BC, (ABC)" fadeInFrames={15} outFrames={10} totalFrames={50} />
     </Sequence>
     <Sequence from={50} durationInFrames={HSG_SAWAYAMA_THEBAULT_DURATION_FRAMES - 50}>
       <HsgSawayamaThebaultScene />

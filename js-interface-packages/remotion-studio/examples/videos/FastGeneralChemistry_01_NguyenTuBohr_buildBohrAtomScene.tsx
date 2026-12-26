@@ -12,7 +12,7 @@ import {
   VideoStageLayout,
 } from '@lib/video';
 import {SplitFrame} from '@lib/general';
-import {TitleCard} from '@lib/primitives';
+import {VideoTitleCard} from '@lib/primitives';
 import {computeElectronConfiguration, locateInPeriodicTable} from 'fastgeneralchemistry';
 import {FastSceneView, buildFastGeneralBohrScene} from '../../src/lib/compute';
 
@@ -70,7 +70,7 @@ export const ChemistryBohrAtom: React.FC = () => {
   return (
     <VideoStageLayout>
       <Sequence from={0} durationInFrames={60}>
-        <TitleCard
+        <VideoTitleCard
           title="Cấu tạo Nguyên tử Bohr (Mg)"
           subtitle="Tính toán trực tiếp bằng fastgeneralchemistry + FastSceneView"
         />

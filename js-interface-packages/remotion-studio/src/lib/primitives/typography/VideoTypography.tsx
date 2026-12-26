@@ -160,6 +160,7 @@ export const VideoCaption: React.FC<VideoTextProps> = ({
 
   return (
     <p
+      data-text-role="caption"
       style={{
         margin: 0,
         fontSize: type.caption,

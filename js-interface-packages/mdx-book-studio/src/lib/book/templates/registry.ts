@@ -12,6 +12,10 @@ import {
   BookLessonIntroSection,
   BookNarrativeHookSection,
   BookSectionDividerSection,
+  bookAgendaRoadmapProfile,
+  bookLessonIntroProfile,
+  bookNarrativeHookProfile,
+  bookSectionDividerProfile,
 } from "./opening/index.ts";
 import {
   BookConceptDefinitionSection,
@@ -37,6 +41,12 @@ import {
   BookSummaryChecklistSection,
   BookSystemArchitectureSection,
   BookWorkedExampleSection,
+  bookStepDerivationProfile,
+  bookCodeWalkthroughProfile,
+  bookWorkedExampleProfile,
+  bookSummaryChecklistProfile,
+  bookClosingQaProfile,
+  bookSystemArchitectureProfile,
 } from "./practice/index.ts";
 import {
   BookAlgorithmTraceSection,
@@ -57,10 +67,26 @@ const SECTION_COMPONENT_BY_PURPOSE: Record<
   string,
   Pick<BookTemplateRegistryEntry, "componentName" | "component" | "profile">
 > = {
-  "lesson-intro": { componentName: "BookLessonIntroSection", component: BookLessonIntroSection },
-  "agenda-roadmap": { componentName: "BookAgendaRoadmapSection", component: BookAgendaRoadmapSection },
-  "section-divider": { componentName: "BookSectionDividerSection", component: BookSectionDividerSection },
-  "narrative-hook": { componentName: "BookNarrativeHookSection", component: BookNarrativeHookSection },
+  "lesson-intro": {
+    componentName: "BookLessonIntroSection",
+    component: BookLessonIntroSection as FC<BookSectionTemplateBaseProps>,
+    profile: bookLessonIntroProfile,
+  },
+  "agenda-roadmap": {
+    componentName: "BookAgendaRoadmapSection",
+    component: BookAgendaRoadmapSection as FC<BookSectionTemplateBaseProps>,
+    profile: bookAgendaRoadmapProfile,
+  },
+  "section-divider": {
+    componentName: "BookSectionDividerSection",
+    component: BookSectionDividerSection as FC<BookSectionTemplateBaseProps>,
+    profile: bookSectionDividerProfile,
+  },
+  "narrative-hook": {
+    componentName: "BookNarrativeHookSection",
+    component: BookNarrativeHookSection as FC<BookSectionTemplateBaseProps>,
+    profile: bookNarrativeHookProfile,
+  },
   // Component có hồ sơ tự kiểm props lúc chạy, nên đăng ký được dưới kiểu phần chung.
   "concept-definition": {
     componentName: "BookConceptDefinitionSection",
@@ -78,12 +104,36 @@ const SECTION_COMPONENT_BY_PURPOSE: Record<
   "timeline-evolution": { componentName: "BookTimelineEvolutionSection", component: BookTimelineEvolutionSection },
   "data-story-chart": { componentName: "BookDataStoryChartSection", component: BookDataStoryChartSection },
   "process-framework": { componentName: "BookProcessFrameworkSection", component: BookProcessFrameworkSection },
-  "step-derivation": { componentName: "BookStepDerivationSection", component: BookStepDerivationSection },
-  "code-walkthrough": { componentName: "BookCodeWalkthroughSection", component: BookCodeWalkthroughSection },
-  "worked-example": { componentName: "BookWorkedExampleSection", component: BookWorkedExampleSection },
-  "summary-checklist": { componentName: "BookSummaryChecklistSection", component: BookSummaryChecklistSection },
-  "closing-qa": { componentName: "BookClosingQaSection", component: BookClosingQaSection },
-  "system-architecture": { componentName: "BookSystemArchitectureSection", component: BookSystemArchitectureSection },
+  "step-derivation": {
+    componentName: "BookStepDerivationSection",
+    component: BookStepDerivationSection as FC<BookSectionTemplateBaseProps>,
+    profile: bookStepDerivationProfile,
+  },
+  "code-walkthrough": {
+    componentName: "BookCodeWalkthroughSection",
+    component: BookCodeWalkthroughSection as FC<BookSectionTemplateBaseProps>,
+    profile: bookCodeWalkthroughProfile,
+  },
+  "worked-example": {
+    componentName: "BookWorkedExampleSection",
+    component: BookWorkedExampleSection as FC<BookSectionTemplateBaseProps>,
+    profile: bookWorkedExampleProfile,
+  },
+  "summary-checklist": {
+    componentName: "BookSummaryChecklistSection",
+    component: BookSummaryChecklistSection as FC<BookSectionTemplateBaseProps>,
+    profile: bookSummaryChecklistProfile,
+  },
+  "closing-qa": {
+    componentName: "BookClosingQaSection",
+    component: BookClosingQaSection as FC<BookSectionTemplateBaseProps>,
+    profile: bookClosingQaProfile,
+  },
+  "system-architecture": {
+    componentName: "BookSystemArchitectureSection",
+    component: BookSystemArchitectureSection as FC<BookSectionTemplateBaseProps>,
+    profile: bookSystemArchitectureProfile,
+  },
   "function-analysis": {
     componentName: "BookFunctionAnalysisSection",
     component: BookFunctionAnalysisSection as FC<BookSectionTemplateBaseProps>,

@@ -9,20 +9,20 @@ export const PRIMITIVES_BACKDROPS_ITEMS: readonly RawShowcaseItem[] = [
     libraryId: 'primitives',
     libraryLabel: 'Primitives (Nội dung & Hiệu ứng)',
     packageName: '@lib/core',
-    name: 'AuroraMeshBackdrop',
-    filePath: 'src/lib/primitives/effects/backdrops/AuroraMeshBackdrop.tsx',
+    name: 'VideoAuroraMeshBackdrop',
+    filePath: 'src/lib/primitives/effects/backdrops/VideoAuroraMeshBackdrop.tsx',
     summary: 'GPU translate3d-only Lissajous radial-gradient aurora backdrop with orbs, tilted ribbons, studio spotlight-wash variants, and central quietCenter protection.',
     durationInFrames: 180,
     fps: 30,
     width: 1920,
     height: 1080,
-    loadDemo: () => demos().then((m) => m.AuroraMeshBackdropDemo),
-    usageCode: `import {AuroraMeshBackdrop, Latex} from '@lib/primitives';
+    loadDemo: () => demos().then((m) => m.VideoAuroraMeshBackdropDemo),
+    usageCode: `import {VideoAuroraMeshBackdrop, Latex} from '@lib/primitives';
 import {VideoStageLayout} from '@lib/video';
 
 export const Example = () => (
   <VideoStageLayout>
-    <AuroraMeshBackdrop
+    <VideoAuroraMeshBackdrop
       variant="ribbons"
       angleDeg={-22}
       quietCenter={0.6}
@@ -49,20 +49,20 @@ export const Example = () => (
     libraryId: 'primitives',
     libraryLabel: 'Primitives (Nội dung & Hiệu ứng)',
     packageName: '@lib/core',
-    name: 'DotGridBackdrop',
-    filePath: 'src/lib/primitives/effects/backdrops/DotGridBackdrop.tsx',
+    name: 'VideoDotGridBackdrop',
+    filePath: 'src/lib/primitives/effects/backdrops/VideoDotGridBackdrop.tsx',
     summary: 'Technical SVG marker grid supporting GPU <mask> wave engine (ripple/radar/wave-mask in <=12 nodes), 5 marker shapes, edgeFadePct, and quietCenter.',
     durationInFrames: 120,
     fps: 30,
     width: 1920,
     height: 1080,
-    loadDemo: () => demos().then((m) => m.DotGridBackdropDemo),
-    usageCode: `import {DotGridBackdrop} from '@lib/primitives';
+    loadDemo: () => demos().then((m) => m.VideoDotGridBackdropDemo),
+    usageCode: `import {VideoDotGridBackdrop} from '@lib/primitives';
 import {VideoStageLayout} from '@lib/video';
 
 export const Example = () => (
   <VideoStageLayout>
-    <DotGridBackdrop
+    <VideoDotGridBackdrop
       variant="ripple"
       shape="hex"
       spacing={48}
@@ -87,20 +87,20 @@ export const Example = () => (
     libraryId: 'primitives',
     libraryLabel: 'Primitives (Nội dung & Hiệu ứng)',
     packageName: '@lib/core',
-    name: 'ParticleField',
-    filePath: 'src/lib/primitives/effects/backdrops/ParticleField.tsx',
+    name: 'VideoParticleField',
+    filePath: 'src/lib/primitives/effects/backdrops/VideoParticleField.tsx',
     summary: 'Seek-safe closed-form particle generator with 5 presets (including flow curl streams), 5 shapes, depthStrata, edgeFadePx, avoidCenterPct, and exact seamlessLoop.',
     durationInFrames: 150,
     fps: 30,
     width: 1920,
     height: 1080,
-    loadDemo: () => demos().then((m) => m.ParticleFieldDemo),
-    usageCode: `import {ParticleField} from '@lib/primitives';
+    loadDemo: () => demos().then((m) => m.VideoParticleFieldDemo),
+    usageCode: `import {VideoParticleField} from '@lib/primitives';
 import {VideoStageLayout} from '@lib/video';
 
 export const Example = () => (
   <VideoStageLayout>
-    <ParticleField
+    <VideoParticleField
       preset="flow"
       shape="streak"
       count={48}
@@ -126,21 +126,21 @@ export const Example = () => (
     libraryId: 'primitives',
     libraryLabel: 'Primitives (Nội dung & Hiệu ứng)',
     packageName: '@lib/core',
-    name: 'FilmGrainOverlay',
-    filePath: 'src/lib/primitives/effects/atmosphere/FilmGrainOverlay.tsx',
+    name: 'VideoFilmGrainOverlay',
+    filePath: 'src/lib/primitives/effects/atmosphere/VideoFilmGrainOverlay.tsx',
     summary: 'Micro-texture SVG feTurbulence overlay with tiled 256x256 <pattern> cache for fast Chromium rasterization and silver-halide / paper-fibers variants.',
     durationInFrames: 90,
     fps: 30,
     width: 1920,
     height: 1080,
-    loadDemo: () => demos().then((m) => m.FilmGrainOverlayDemo),
-    usageCode: `import {AuroraMeshBackdrop, FilmGrainOverlay} from '@lib/primitives';
+    loadDemo: () => demos().then((m) => m.VideoFilmGrainOverlayDemo),
+    usageCode: `import {VideoAuroraMeshBackdrop, VideoFilmGrainOverlay} from '@lib/primitives';
 import {VideoStageLayout} from '@lib/video';
 
 export const Example = () => (
   <VideoStageLayout>
-    <AuroraMeshBackdrop variant="spotlight-wash" quietCenter={0.45} />
-    <FilmGrainOverlay variant="paper-fibers" tiled tileSizePx={256} opacity={0.08} />
+    <VideoAuroraMeshBackdrop variant="spotlight-wash" quietCenter={0.45} />
+    <VideoFilmGrainOverlay variant="paper-fibers" tiled tileSizePx={256} opacity={0.08} />
   </VideoStageLayout>
 );`,
     props: [
@@ -158,20 +158,20 @@ export const Example = () => (
     libraryId: 'primitives',
     libraryLabel: 'Primitives (Nội dung & Hiệu ứng)',
     packageName: '@lib/core',
-    name: 'BlueprintGridBackdrop',
-    filePath: 'src/lib/primitives/effects/backdrops/BlueprintGridBackdrop.tsx',
+    name: 'VideoBlueprintGridBackdrop',
+    filePath: 'src/lib/primitives/effects/backdrops/VideoBlueprintGridBackdrop.tsx',
     summary: 'StageContext-responsive technical drafting blueprint backdrop supporting graph-paper (nested patterns < 15 SVG nodes), polar radar sweep, and horizon-3d perspective floor.',
     durationInFrames: 180,
     fps: 30,
     width: 1920,
     height: 1080,
-    loadDemo: () => demos().then((m) => m.BlueprintGridBackdropDemo),
-    usageCode: `import {BlueprintGridBackdrop} from '@lib/primitives';
+    loadDemo: () => demos().then((m) => m.VideoBlueprintGridBackdropDemo),
+    usageCode: `import {VideoBlueprintGridBackdrop} from '@lib/primitives';
 import {VideoStageLayout} from '@lib/video';
 
 export const Example = () => (
   <VideoStageLayout>
-    <BlueprintGridBackdrop
+    <VideoBlueprintGridBackdrop
       variant="graph-paper"
       majorStepPx={120}
       subdivisions={5}
@@ -195,20 +195,20 @@ export const Example = () => (
     libraryId: 'primitives',
     libraryLabel: 'Primitives (Nội dung & Hiệu ứng)',
     packageName: '@lib/core',
-    name: 'ContourWaveBackdrop',
-    filePath: 'src/lib/primitives/effects/backdrops/ContourWaveBackdrop.tsx',
+    name: 'VideoContourWaveBackdrop',
+    filePath: 'src/lib/primitives/effects/backdrops/VideoContourWaveBackdrop.tsx',
     summary: 'Periodic 2*pi-seamless vector contour waves supporting Marching Squares topographic isolines with stitched paths and layered harmonic silk ribbons with quietCenter protection.',
     durationInFrames: 180,
     fps: 30,
     width: 1920,
     height: 1080,
-    loadDemo: () => demos().then((m) => m.ContourWaveBackdropDemo),
-    usageCode: `import {ContourWaveBackdrop} from '@lib/primitives';
+    loadDemo: () => demos().then((m) => m.VideoContourWaveBackdropDemo),
+    usageCode: `import {VideoContourWaveBackdrop} from '@lib/primitives';
 import {VideoStageLayout} from '@lib/video';
 
 export const Example = () => (
   <VideoStageLayout>
-    <ContourWaveBackdrop
+    <VideoContourWaveBackdrop
       variant="topographic"
       levels={7}
       quietCenter={0.5}
@@ -231,20 +231,20 @@ export const Example = () => (
     libraryId: 'primitives',
     libraryLabel: 'Primitives (Nội dung & Hiệu ứng)',
     packageName: '@lib/core',
-    name: 'ConstellationBackdrop',
-    filePath: 'src/lib/primitives/effects/backdrops/ConstellationBackdrop.tsx',
+    name: 'VideoConstellationBackdrop',
+    filePath: 'src/lib/primitives/effects/backdrops/VideoConstellationBackdrop.tsx',
     summary: 'Periodic 2*pi knowledge-network graph and divergence-free RK2 curl flow-streams with area-scaled density, quality caps, quietCenter, and traveling pulse highlights.',
     durationInFrames: 210,
     fps: 30,
     width: 1920,
     height: 1080,
-    loadDemo: () => demos().then((m) => m.ConstellationBackdropDemo),
-    usageCode: `import {ConstellationBackdrop} from '@lib/primitives';
+    loadDemo: () => demos().then((m) => m.VideoConstellationBackdropDemo),
+    usageCode: `import {VideoConstellationBackdrop} from '@lib/primitives';
 import {VideoStageLayout} from '@lib/video';
 
 export const Example = () => (
   <VideoStageLayout>
-    <ConstellationBackdrop
+    <VideoConstellationBackdrop
       variant="network"
       count={26}
       connectRadiusPx={210}
@@ -267,30 +267,30 @@ export const Example = () => (
     libraryId: 'primitives',
     libraryLabel: 'Primitives (Nội dung & Hiệu ứng)',
     packageName: '@lib/core',
-    name: 'CompositeBackdrop',
-    filePath: 'src/lib/primitives/effects/backdrops/CompositeBackdrop.tsx',
+    name: 'VideoCompositeBackdrop',
+    filePath: 'src/lib/primitives/effects/backdrops/VideoCompositeBackdrop.tsx',
     summary: 'Single-tag STEM backdrop orchestrator providing 7 curated multi-layer presets with automatic quietCenter scrim, vignette, film grain, and 4-theme contrast balance.',
     durationInFrames: 210,
     fps: 30,
     width: 1920,
     height: 1080,
     loadDemo: () => demos().then((m) => m.BackdropStageDemo),
-    usageCode: `import {CompositeBackdrop, Latex} from '@lib/primitives';
+    usageCode: `import {VideoCompositeBackdrop, Latex} from '@lib/primitives';
 import {VideoStageLayout} from '@lib/video';
 
 export const Example = () => (
   <VideoStageLayout>
-    <CompositeBackdrop preset="topographic-zen" quietCenter="strong">
+    <VideoCompositeBackdrop preset="topographic-zen" quietCenter="strong">
       <div style={{display: 'grid', placeItems: 'center', height: '100%'}}>
         <Latex latex="\\nabla^2 \\phi = 0" fontSize={64} />
       </div>
-    </CompositeBackdrop>
+    </VideoCompositeBackdrop>
   </VideoStageLayout>
 );`,
     props: [
       {name: 'preset', type: "'studio-aurora' | 'engineering-blueprint' | 'academic-notebook' | 'quantum-mesh' | 'topographic-zen' | 'cyber-constellation' | 'horizon-stage'", defaultValue: "'studio-aurora'", description: 'Curated multi-layer STEM backdrop recipe.'},
       {name: 'quietCenter', type: "'none' | 'subtle' | 'strong'", defaultValue: "'subtle'", description: 'Central figure-ground protection scrim & attenuation level.'},
-      {name: 'withVignette', type: 'boolean', defaultValue: 'true', description: 'Overlays AtmosphericVignette edge framing.'},
+      {name: 'withVignette', type: 'boolean', defaultValue: 'true', description: 'Overlays VideoAtmosphericVignette edge framing.'},
       {name: 'withGrain', type: 'boolean', defaultValue: 'true', description: 'Adds theme-appropriate silver-halide or paper-fibers micro-texture.'},
       {name: 'focusCenter', type: '[number, number]', defaultValue: '[50, 50]', description: 'Focal clear coordinates [x%, y%] for SplitFrame layouts.'},
       {name: 'accentColor', type: 'string', defaultValue: 'theme.colors.accent', description: 'Optional accent tint override across composed layers.'},
@@ -302,21 +302,21 @@ export const Example = () => (
     libraryId: 'primitives',
     libraryLabel: 'Primitives (Nội dung & Hiệu ứng)',
     packageName: '@lib/core',
-    name: 'AtmosphericVignette',
-    filePath: 'src/lib/primitives/effects/atmosphere/AtmosphericVignette.tsx',
+    name: 'VideoAtmosphericVignette',
+    filePath: 'src/lib/primitives/effects/atmosphere/VideoAtmosphericVignette.tsx',
     summary: 'Tier-1 GPU radial-gradient framing overlay with asymmetrical focusCenter, optional studio corner glow, and theme-tuned edge tint for Dark, Light, and Academic Paper.',
     durationInFrames: 90,
     fps: 30,
     width: 1920,
     height: 1080,
-    loadDemo: () => demos().then((m) => m.AtmosphericVignetteDemo),
-    usageCode: `import {AtmosphericVignette} from '@lib/primitives';
+    loadDemo: () => demos().then((m) => m.VideoAtmosphericVignetteDemo),
+    usageCode: `import {VideoAtmosphericVignette} from '@lib/primitives';
 import {VideoStageLayout} from '@lib/video';
 
 export const Example = () => (
   <VideoStageLayout>
     <div>Main Slide Content</div>
-    <AtmosphericVignette focusCenter={[35, 50]} innerRadiusPct={40} outerRadiusPct={95} />
+    <VideoAtmosphericVignette focusCenter={[35, 50]} innerRadiusPct={40} outerRadiusPct={95} />
   </VideoStageLayout>
 );`,
     props: [

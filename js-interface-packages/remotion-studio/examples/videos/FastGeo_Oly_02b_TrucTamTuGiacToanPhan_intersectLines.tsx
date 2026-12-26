@@ -9,7 +9,7 @@ import {
   VideoStageLayout,
 } from '@lib/video';
 import {SplitFrame} from '@lib/general';
-import {TitleCard} from '@lib/primitives';
+import {VideoTitleCard} from '@lib/primitives';
 import {
   GeoLine,
   GeoSegment,
@@ -117,7 +117,7 @@ const OlySteinerCompleteQuadScene: React.FC = () => {
 export const OlySteinerCompleteQuad: React.FC = () => (
   <VideoStageLayout>
     <Sequence from={0} durationInFrames={50}>
-      <TitleCard title="Trực tâm tứ giác toàn phần" subtitle="4 trực tâm thẳng hàng trên đường thẳng vuông góc Newton–Gauss" fadeInFrames={15} outFrames={10} totalFrames={50} />
+      <VideoTitleCard title="Trực tâm tứ giác toàn phần" subtitle="4 trực tâm thẳng hàng trên đường thẳng vuông góc Newton–Gauss" fadeInFrames={15} outFrames={10} totalFrames={50} />
     </Sequence>
     <Sequence from={50} durationInFrames={OLY_STEINER_QUAD_DURATION_FRAMES - 50}>
       <OlySteinerCompleteQuadScene />

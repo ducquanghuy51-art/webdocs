@@ -62,7 +62,7 @@ export const RemotionRoot = () => (
   props: [
       {
         name: 'Slide 1 (0–119)',
-  type: 'TitleCard + VideoLowerThird',
+  type: 'VideoTitleCard + VideoLowerThird',
   defaultValue: '4.0s',
   description: 'Opening title slide introducing Probability & Statistics topics.',
   },

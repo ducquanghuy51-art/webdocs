@@ -1,50 +1,47 @@
-import { useBookTheme } from "../../themes/book-theme.tsx";
-import { BookTemplateFrame } from "../shared/book-template-frame.tsx";
-import type { BookSectionTemplateBaseProps } from "../shared/book-template-helpers.ts";
+import type { TemplateProps } from "@webdocs/domain-visuals/contracts";
 
-export interface BookSummaryChecklistSectionProps extends BookSectionTemplateBaseProps {
-  items?: ReadonlyArray<string>;
-}
+import { BookText } from "../shared/book-template-text.tsx";
+import { BookPracticeStyles } from "./book-practice-parts.tsx";
+import { BookTemplateSection } from "../shared/book-template-section.tsx";
+import { bookSummaryChecklistProfile } from "./book-summary-checklist-profile.ts";
+
+export type BookSummaryChecklistSectionProps = TemplateProps<"book", "summary-checklist">;
 
 export function BookSummaryChecklistSection(props: BookSummaryChecklistSectionProps) {
-  const theme = useBookTheme();
-  const { title, subtitle, eyebrow, highlights, caption, footer, style, children } = props;
-  const items = props.items ?? [
-    "Xác định đại lượng bảo toàn trước khi viết mã",
-    "Kiểm chứng đủ ba bước Khởi tạo — Bảo toàn — Kết thúc",
-    "Tách riêng chứng minh dừng bằng đơn biến giảm ngặt",
-    "Ưu tiên quy ước nửa khoảng [left, right) để tránh lỗi biên ±1",
-  ];
   return (
-    <BookTemplateFrame
-      id="summary-checklist"
-      anchorId={props.anchorId}
-      eyebrow={eyebrow ?? "Tổng kết Chương"}
-      title={title ?? "Những Điểm Cốt lõi Cần Ghi nhớ"}
-      subtitle={subtitle}
-      highlights={highlights}
-      caption={caption}
-      footer={footer}
-      style={style}
-    >
-      <ul style={{ margin: 0, paddingLeft: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: 8 }}>
-        {items.map((item, idx) => (
-          <li
-            key={idx}
-            style={{
-              padding: "8px 12px",
-              borderRadius: 6,
-              backgroundColor: theme.codeBackground,
-              display: "flex",
-              gap: 10,
-            }}
-          >
-            <strong style={{ color: theme.accent }}>✓</strong>
-            <span>{item}</span>
-          </li>
-        ))}
-      </ul>
-      {children}
-    </BookTemplateFrame>
+    <BookTemplateSection
+      profile={bookSummaryChecklistProfile}
+      props={props}
+      eyebrow="Tổng kết"
+      body={() => (
+        <>
+          <BookPracticeStyles />
+          <ul data-part="practice-list">
+            {props.checklist.map((entry, index) => {
+              const item = typeof entry === "string" ? { detail: entry } : entry;
+              return (
+                <li key={index} data-part="practice-item" data-emphasis={("emphasis" in item && item.emphasis) || undefined}>
+                  <span data-part="practice-marker" aria-hidden="true">
+                    ✓
+                  </span>
+                  <div data-part="practice-body">
+                    {"title" in item && item.title ? (
+                      <div data-part="item-head">
+                        <BookText text={item.title} />
+                      </div>
+                    ) : null}
+                    {item.detail ? (
+                      <div>
+                        <BookText text={item.detail} />
+                      </div>
+                    ) : null}
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </>
+      )}
+    />
   );
 }

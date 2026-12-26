@@ -138,7 +138,7 @@ export const StaticFrameProvider: React.FC<StaticFrameProviderProps> = ({
     const applyLocal = (raw: number) =>
       computeSubTimelineFrame(raw, {offsetFrames, playbackRate, loopFrames});
 
-    // When an explicit `frame` is pinned on this provider (e.g. MotionBlurTrail ghosts),
+    // When an explicit `frame` is pinned on this provider (e.g. VideoMotionBlurTrail ghosts),
     // start a fresh pinned timeline without re-applying parent sub-timeline transforms.
     if (frame !== undefined) {
       const resolvedFrame = hasLocalTransform ? applyLocal(frame) : frame;

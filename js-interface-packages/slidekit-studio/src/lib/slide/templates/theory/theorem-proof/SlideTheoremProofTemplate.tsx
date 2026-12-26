@@ -6,7 +6,7 @@ import type { CanonicalThemeId } from '@webdocs/scene-renderer';
 import { themeCssVars } from '@webdocs/scene-renderer/theme';
 import { SlideThemeProvider, useSlideTheme } from '../../../../core/tokens';
 import { useSlideStep } from '../../../../core/state/StepContext';
-import { SlideTheoremCard, FootnoteReferenceBar, SlideMathBlock } from '../../../../primitives';
+import { SlideTheoremCard, SlideFootnoteReferenceBar, SlideMathBlock } from '../../../../primitives';
 import { FastSceneView, computeFastGeoFigure } from '../../../../compute';
 import { buildStandardJsxSnippet, buildStandardMdxSnippet } from '../../shared/snippet-helpers';
 
@@ -237,7 +237,7 @@ export function SlideTheoremProofTemplate(props: SlideTheoremProofTemplateProps)
           </motion.aside>
         </div>
 
-        <FootnoteReferenceBar
+        <SlideFootnoteReferenceBar
           sectionTag={merged.sectionTag}
           references={[{ id: 'ref-1', marker: '[1]', text: merged.sourceCitation }]}
         />

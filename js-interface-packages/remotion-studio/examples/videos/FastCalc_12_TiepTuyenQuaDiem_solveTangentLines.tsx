@@ -12,7 +12,7 @@ import {
   VideoStageLayout,
 } from '@lib/video';
 import {SplitFrame} from '@lib/general';
-import {TitleCard} from '@lib/primitives';
+import {VideoTitleCard} from '@lib/primitives';
 import {
   CalcAnimatedCurve,
   CalcCoordinatePlane,
@@ -113,7 +113,7 @@ const TangentThroughScene: React.FC = () => {
 export const TangentThroughPointFastCalc: React.FC = () => (
   <VideoStageLayout>
     <Sequence from={0} durationInFrames={50}>
-      <TitleCard
+      <VideoTitleCard
         title="Tiếp tuyến Đi qua Một điểm"
         subtitle="solveTangentLines(f, {through: [1, -3]})"
         fadeInFrames={14}

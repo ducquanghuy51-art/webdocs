@@ -53,7 +53,7 @@ export const Example = () => {
     width: 1920,
     height: 1080,
     loadDemo: () => demos().then((m) => m.SafeAreaBoxDemo),
-    usageCode: `import {AuroraMeshBackdrop} from '@lib/primitives';
+    usageCode: `import {VideoAuroraMeshBackdrop} from '@lib/primitives';
 import {VideoSafeAreaBox, VideoStageLayout} from '@lib/video';
 import {
   SplitFrame,
@@ -61,7 +61,7 @@ import {
 
 export const Example = () => (
   <VideoStageLayout safeArea="social-vertical" showSafeGuides>
-    <AuroraMeshBackdrop />
+    <VideoAuroraMeshBackdrop />
     <VideoSafeAreaBox>
       <SplitFrame primary={<div>Visual</div>} secondary={<div>Auto portrait stack</div>} />
     </VideoSafeAreaBox>

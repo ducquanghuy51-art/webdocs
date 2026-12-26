@@ -495,7 +495,7 @@ import {
   SplitFrame,
 } from '@lib/general';
 import {
-  TitleCard,
+  VideoTitleCard,
 } from '@lib/primitives';
 import {CalcAnimatedCurve,
   CalcCoordinatePlane,
@@ -505,7 +505,7 @@ import {CalcAnimatedCurve,
 export const DefiniteIntegral = () => (
   <VideoStageLayout>
     <Sequence from={0} durationInFrames={60}>
-      <TitleCard title="Definite Integral" fadeInFrames={20} outFrames={11} totalFrames={60} />
+      <VideoTitleCard title="Definite Integral" fadeInFrames={20} outFrames={11} totalFrames={60} />
     </Sequence>
     <Sequence from={60} durationInFrames={120}>
       <SplitFrame
