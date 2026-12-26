@@ -117,10 +117,9 @@
   "js-interface-packages/slidekit-studio/src/lib/slide/templates/stem/physics-force-diagram/SlidePhysicsForceDiagramTemplate.tsx": {"#0f766e":1,"#1e40af":2,"#334155":1,"#9f1239":1,"#b45309":1},
   "js-interface-packages/slidekit-studio/src/lib/slide/templates/stem/physics-force-diagram/meta.ts": {"#1e40af":2,"#38bdf8":2,"#ea580c":2},
   "js-interface-packages/slidekit-studio/src/lib/slide/templates/theory/concept-definition/meta.ts": {"#07090f":2,"#f4f6f9":2,"#faf8f4":2},
-  "js-interface-packages/slidekit-studio/src/lib/slide/templates/theory/intuition-analogy/meta.ts": {"#07090f":2,"#f4f6f9":2,"#faf8f4":2},
-  "js-interface-packages/slidekit-studio/src/lib/slide/templates/theory/key-takeaway-quote/meta.ts": {"#07090f":2,"#f4f6f9":2,"#faf8f4":2},
-  "js-interface-packages/slidekit-studio/src/lib/slide/templates/theory/property-axioms/meta.ts": {"#1e40af":2,"#38bdf8":2,"#ea580c":2},
-  "js-interface-packages/slidekit-studio/src/lib/slide/templates/theory/theorem-corollary-edge/SlideTheoremCorollaryEdgeTemplate.tsx": {"#d97706":1,"rgba(217,119,6,0.08)":1},
-  "js-interface-packages/slidekit-studio/src/lib/slide/templates/theory/theorem-corollary-edge/meta.ts": {"#1e40af":2,"#38bdf8":2,"#ea580c":2},
-  "js-interface-packages/slidekit-studio/src/lib/slide/templates/theory/theorem-proof/meta.ts": {"#1e40af":2,"#38bdf8":2,"#ea580c":2}
+  "js-interface-packages/slidekit-studio/src/lib/slide/templates/theory/intuition-analogy/meta.ts": {"#07090f":1,"#f4f6f9":1,"#faf8f4":1},
+  "js-interface-packages/slidekit-studio/src/lib/slide/templates/theory/key-takeaway-quote/meta.ts": {"#07090f":1,"#f4f6f9":1,"#faf8f4":1},
+  "js-interface-packages/slidekit-studio/src/lib/slide/templates/theory/property-axioms/meta.ts": {"#1e40af":1,"#38bdf8":1,"#ea580c":1},
+  "js-interface-packages/slidekit-studio/src/lib/slide/templates/theory/theorem-corollary-edge/meta.ts": {"#1e40af":1,"#38bdf8":1,"#ea580c":1},
+  "js-interface-packages/slidekit-studio/src/lib/slide/templates/theory/theorem-proof/meta.ts": {"#1e40af":1,"#38bdf8":1,"#ea580c":1}
 }
