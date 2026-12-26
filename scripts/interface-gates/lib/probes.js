@@ -132,8 +132,9 @@
       if (run.rects.some((rect) => rect.right > box.right + 2 || rect.left < box.left - 2 || clippedBy(run.element, rect, root))) add('clip', clip(run.text, 40));
       if (run.opacity < 0.1) continue;
       const style = getComputedStyle(run.element);
-      // KaTeX phóng chữ gốc 1,21 lần; so theo cỡ chữ của câu chứa nó.
-      const size = (parseFloat(style.fontSize) * scaleOf(run.element)) / stageScale / (run.katex ? 1.21 : 1);
+      // KaTeX mặc định phóng chữ gốc 1,21 lần (hình chuyên ngành đặt về 1); so theo cỡ chữ của câu chứa nó.
+      const zoom = run.katex ? parseFloat(style.fontSize) / parseFloat(getComputedStyle(run.element.parentElement).fontSize) || 1 : 1;
+      const size = (parseFloat(style.fontSize) * scaleOf(run.element)) / stageScale / zoom;
       const declared = run.element.closest('[data-text-role]')?.dataset.textRole;
       const inSvg = run.element.closest('svg');
       const paragraph = run.element.closest('p,li');
