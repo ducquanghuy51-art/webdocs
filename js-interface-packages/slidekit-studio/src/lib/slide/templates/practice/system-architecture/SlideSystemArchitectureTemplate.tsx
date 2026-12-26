@@ -6,6 +6,7 @@ import { SlideArchitectureNodeCanvas } from '../../../../primitives/signatures/S
 import { useSlideStep } from '../../../../core/state/StepContext';
 import { SlideRichMathText } from '../../../../primitives/typography/SlideRichMathText';
 import { contentParts } from '../../opening/content';
+import { isSparse, SparseStage } from '../../shared/SparseStage';
 import { defineSlideTemplate } from '../../shared/define-slide-template';
 import { TemplateStep } from '../../shared/TemplateStep';
 import { BlockLabel, Marker } from '../parts';
@@ -25,6 +26,16 @@ function SystemArchitectureBody({ layers, specs = [], nodes = [], edges = [], te
   }));
   const dense = tiers.length > 3;
   const side = specs.length > 0 || terminalEntries.length > 0;
+
+  if (!side && nodes.length === 0 && isSparse(tiers.length, tiers.flatMap((tier) => [tier.title, tier.detail, tier.metric]))) {
+    return (
+      <SparseStage
+        label={headings?.layers ?? 'Các tầng'}
+        connector="⇄"
+        items={tiers.map((tier, index) => ({ mark: tiers.length > 1 ? index + 1 : undefined, title: tier.title, detail: tier.detail, extra: tier.metric }))}
+      />
+    );
+  }
 
   const captions = tiers.some((tier) => tier.detail || tier.metric);
   const diagram = nodes.length > 0 ? (

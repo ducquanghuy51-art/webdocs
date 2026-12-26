@@ -31,8 +31,8 @@ export const StudioTemplateWorkbench: FC<StudioTemplateWorkbenchProps> = ({
         <div className="ws-stage-title" data-item-id={purpose} data-item-group={entry?.group.id ?? 'unknown'}>
           <h1>{entry?.labelVi ?? title}</h1>
           <p className="ws-stage-sub">
-            <span className="ws-mono">{componentName ?? purpose}</span>
             <span className="ws-item-meta">{[entry?.group.labelVi, themeLabel].filter(Boolean).join(' · ')}</span>
+            <span className="ws-mono">{componentName ?? purpose}</span>
           </p>
         </div>
         <div className="ws-stage-tools">

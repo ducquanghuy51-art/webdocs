@@ -7,6 +7,7 @@ import { computeFastGeoFigure, FastSceneView } from '../../../../compute';
 import { SplitSlideLayout } from '../../../../layouts/split';
 import { SlideMathBlock } from '../../../../primitives/typography/SlideMathBlock';
 import { SlideRichMathText } from '../../../../primitives/typography/SlideRichMathText';
+import { isSparse, SparseStage } from '../../shared/SparseStage';
 import { defineSlideTemplate } from '../../shared/define-slide-template';
 import { FitMath } from '../../shared/FitMath';
 import { TemplateStep } from '../../shared/TemplateStep';
@@ -32,6 +33,32 @@ function TheoremProofBody({
   const aside = marginNotes.length > 0 || Boolean(fastGeoPreset);
   const dense = proofSteps.length > 3 || statement.length > 130;
   const size = dense ? textSizes.label + 1 : textSizes.label + 4;
+
+  const proof = proofSteps.map((entry) => (typeof entry === 'string' ? { detail: entry, title: undefined, latex: undefined } : entry));
+  if (!aside && !formulaLatex && isSparse(proof.length, [statement, ...proof.flatMap((step) => [step.title, step.detail])])) {
+    return (
+      <SparseStage
+        label={headings?.proofSteps ?? 'Chứng minh'}
+        lead={
+          <div style={{ ...panelStyle(theme, true), textAlign: 'center' }}>
+            {theoremLabel ? <div style={{ fontSize: textSizes.label, fontWeight: 600, color: colors.accent }}>{theoremLabel}</div> : null}
+            <SlideRichMathText content={statement} lineHeight={1.4} align="center" style={{ fontFamily: theme.fonts.display, fontSize: textSizes.title }} />
+          </div>
+        }
+        items={proof.map((step, index) => ({
+          title: step.title,
+          detail: step.detail,
+          extra: (
+            <>
+              {step.latex ? <SlideMathBlock latex={step.latex} displayMode={false} /> : null}
+              {index === proof.length - 1 ? <span aria-label="Hết chứng minh" style={{ fontSize: textSizes.title, color: colors.accent }}>□</span> : null}
+            </>
+          ),
+          accent: false,
+        }))}
+      />
+    );
+  }
 
   const main = (
     <div style={{ display: 'flex', flexDirection: 'column', gap: spacing[dense ? 12 : 24] }}>

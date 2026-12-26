@@ -3,6 +3,7 @@
 import type { TemplateProps } from '@webdocs/domain-visuals/contracts';
 import { useSlideTheme } from '../../../../core/tokens';
 import { SlideRichMathText } from '../../../../primitives/typography/SlideRichMathText';
+import { isSparse, SparseStage } from '../../shared/SparseStage';
 import { defineSlideTemplate } from '../../shared/define-slide-template';
 import { FitMath } from '../../shared/FitMath';
 import { TemplateStep } from '../../shared/TemplateStep';
@@ -18,6 +19,25 @@ function StepDerivationBody({ problem, givenLatex, steps, conclusion, fastCalcEx
   const { colors, spacing, textSizes } = theme;
   const dense = steps.length > 2;
   const size = dense ? textSizes.label + 2 : textSizes.body - 2;
+
+  const parts = steps.map((entry) => entryParts(entry));
+  const texts = [problem, conclusion, ...parts.flatMap((step) => [step.title, step.detail])];
+  if (!givenLatex && !fastCalcExpression && isSparse(steps.length + (problem ? 1 : 0) + (conclusion ? 1 : 0), texts)) {
+    const big = (text: string) => <SlideRichMathText content={text} lineHeight={1.4} align="center" style={{ fontSize: textSizes.subtitle }} />;
+    return (
+      <SparseStage
+        label={headings?.steps ?? 'Các bước biến đổi'}
+        items={parts.map((step, index) => ({
+          mark: parts.length > 1 ? index + 1 : undefined,
+          title: step.title,
+          detail: step.detail,
+          extra: step.latex ? <FitMath latex={step.latex} fontSize={textSizes.subtitle} /> : undefined,
+        }))}
+        lead={problem ? big(problem) : undefined}
+        closing={conclusion ? <TemplateStep order={steps.length}>{big(conclusion)}</TemplateStep> : undefined}
+      />
+    );
+  }
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: spacing[dense ? 8 : 12] }}>
