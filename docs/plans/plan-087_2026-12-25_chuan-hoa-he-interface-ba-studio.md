@@ -1,6 +1,6 @@
 # Kế hoạch `plan-087`: Chuẩn hóa hệ Interface ba studio, chạy song song tối đa
 
-- **Trạng thái:** 🔵 Đang làm Giai đoạn 6 và 7 (53 trên 69 gói đã ghép). Chủ dự án cho phép bắt đầu với 8 subagent và đồng ý Q1–Q3 ngày 25/12/2026
+- **Trạng thái:** 🔵 Đang làm Giai đoạn 6 và 7 (55 trên 69 gói đã ghép). Chủ dự án cho phép bắt đầu với 8 subagent và đồng ý Q1–Q3 ngày 25/12/2026
 - **Ngày tạo:** 2026-12-25
 - **Phạm vi:** `remotion-studio` · `slidekit-studio` · `mdx-book-studio` · `studio-shell` · `scene-renderer` · `domain-visuals` · `fastdocs` (chỉ gói `mdx-books` và lockfile) · `scripts/`, `.github/`, `docs/` ở gốc
 - **Tiền nhiệm (Trước đó):** [guide-008 — Mô tả chuẩn hóa](../guide/guide-008_2026-12-25_mo-ta-chuan-hoa-he-interface-ba-studio.md) (đã duyệt) · [rev-118 — Kiểm toán ba studio](../reviews/rev-118_2026-12-25_kiem-toan-toan-dien-ba-studio.md) · [plan-086](plan-086_2026-12-25_xu-ly-rev-118-ba-studio.md) (đã đóng, nhập vào kế hoạch này)
@@ -170,11 +170,11 @@ Phần rộng nhất: 15 gói template và 6 gói ví dụ, không chung tệp.
 
 | Gói | Sở hữu | Việc | Chờ gói | Đóng |
 | --- | --- | --- | --- | --- |
-| R1 | `remotion-studio`: `templates/opening` | Mở đầu 4 template: hồ sơ 9 phần, 3 dữ liệu mẫu, 4 theme, mọi khổ | P1, P2 | TPL-1 đến 5 |
+| ✅ R1 | `remotion-studio`: `templates/opening` | Mở đầu 4 template: hồ sơ 9 phần, 3 dữ liệu mẫu, 4 theme, mọi khổ | P1, P2 | TPL-1 đến 5 |
 | ✅ R2 | `remotion-studio`: `templates/theory` | Lý thuyết 6 template: hồ sơ 9 phần, 3 dữ liệu mẫu, 4 theme, mọi khổ | P1, P2 | TPL-1 đến 5 |
 | ✅ R3 | `remotion-studio`: `templates/analysis` | Phân tích 6 template: hồ sơ 9 phần, 3 dữ liệu mẫu, 4 theme, mọi khổ | P1, P2 | TPL-1 đến 5 |
 | ✅ R4 | `remotion-studio`: `templates/practice` | Luyện tập 6 template: hồ sơ 9 phần, 3 dữ liệu mẫu, 4 theme, mọi khổ | P1, P2 | TPL-1 đến 5 |
-| R5 | `remotion-studio`: `templates/stem` | Chuyên ngành 6 template: hồ sơ 9 phần, 3 dữ liệu mẫu, 4 theme, mọi khổ | P1, P2, K1, K2 | TPL-1 đến 5 |
+| ✅ R5 | `remotion-studio`: `templates/stem` | Chuyên ngành 6 template: hồ sơ 9 phần, 3 dữ liệu mẫu, 4 theme, mọi khổ | P1, P2, K1, K2 | TPL-1 đến 5 |
 | ✅ S1 | `slidekit-studio`: `templates/opening` | Mở đầu 4 template: hồ sơ 9 phần, 3 dữ liệu mẫu, 4 theme, mọi khổ | P3, P4 | TPL-1 đến 5 |
 | ✅ S2 | `slidekit-studio`: `templates/theory` | Lý thuyết 6 template: hồ sơ 9 phần, 3 dữ liệu mẫu, 4 theme, mọi khổ | P3, P4 | TPL-1 đến 5 |
 | ✅ S3 | `slidekit-studio`: `templates/analysis` | Phân tích 6 template: hồ sơ 9 phần, 3 dữ liệu mẫu, 4 theme, mọi khổ | P3, P4 | TPL-1 đến 5 |
@@ -322,7 +322,7 @@ Giai đoạn sau mẫu vàng được bắt đầu.
 
 ## Bàn giao ngày 26/12/2026 (dừng vì hết quota)
 
-**Tiến độ:** 53/69 gói (thêm S1–S4, R2–R4) đã ghép và push lên `claude/trusting-volta-enuo1k`. Chưa mở pull request.
+**Tiến độ:** 55/69 gói (thêm S1–S4, R1–R5) đã ghép và push lên `claude/trusting-volta-enuo1k`. Chưa mở pull request.
 
 **Làm tiếp theo thứ tự:**
 
@@ -336,7 +336,8 @@ Giai đoạn sau mẫu vàng được bắt đầu.
 
 **Còn nợ:**
 
-- R1, R5, S5 đã viết xong trong bản làm việc, chờ chủ dự án cho phép sửa test rồi mới ghép.
+- S5 đã viết xong trong bản làm việc, chờ chủ dự án cho phép sửa phép đo tương phản (`tests/helpers/measure-contrast.ts` của slidekit).
+- Sơ đồ lực: truyền `quantities` mà bỏ `vectors` thì hình vẫn tính với 5 kg và μ = 0,20, có thể lệch số người soạn ghi.
 - Hình đường tròn ngoại tiếp và đường thẳng Euler (fastGeo) vẽ đường tròn không đi qua ba đỉnh (deck `imo-2025-p2`), theo báo cáo S3, chưa kiểm lại (E1).
 - Chữ dưới sàn: mẫu video luyện tập khi nội dung dài (19–24 px); sơ đồ kiến trúc slide 13,8 px; trục `BarChartBlock`, `TerminalBlock`.
 - S2: chưa chạy cổng trình duyệt cho slide; hình `cube-3d` trên slide chỉ hiện ghi chú chưa vẽ được.
