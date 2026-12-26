@@ -4,6 +4,7 @@ on:
   pull_request:
     paths: ['js-interface-packages/**', 'js-compute-packages/**', 'scripts/**', 'package.json', '.github/workflows/interface-gates.yml']
   push:
+    branches: [master]
     paths: ['js-interface-packages/**', 'js-compute-packages/**', 'scripts/**', 'package.json', '.github/workflows/interface-gates.yml']
 
 permissions:
