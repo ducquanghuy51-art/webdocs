@@ -34,7 +34,7 @@ export default function App() {
     showNativeDomains,
     setAspectFilter,
     shellDark,
-    setShellDark,
+    toggleShellDark,
     devMode,
     setDevMode,
     setAudienceView,
@@ -141,7 +141,7 @@ export default function App() {
           setAudienceView(enabled ? 'developer' : 'end-user');
         }}
         shellDark={shellDark}
-        onToggleShellDark={() => setShellDark((v) => !v)}
+        onToggleShellDark={toggleShellDark}
         activeThemeId={canonicalTheme}
         onSelectTheme={handleSelectTheme}
         itemTitle={itemTitle}

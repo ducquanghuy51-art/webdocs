@@ -1,3 +1,4 @@
+import { templateMdx } from './copy-mdx';
 import { lazy } from 'react';
 import { StudioTemplateWorkbench, type CanonicalShellThemeId } from '@webdocs/studio-shell';
 import type { TransitionName } from '../../../lib/core/transitions';
@@ -38,7 +39,7 @@ export function TemplatesScreen({
       title={slide.purposeLabel}
       themeId={activeThemeId}
       componentName={slide.componentName}
-      mdxSnippet={`import { ${slide.componentName} } from '@webdocs/slidekit-studio/slide';\n\n<${slide.componentName} theme="${activeThemeId}" />`}
+      mdxSnippet={templateMdx(slide.componentName, activeThemeId)}
       jsxSnippet={`<${slide.componentName} theme="${activeThemeId}" />`}
     >
       <div

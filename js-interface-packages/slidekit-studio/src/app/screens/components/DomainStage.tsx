@@ -16,7 +16,8 @@ export function DomainStage({ itemId, activeThemeId, data, animateOnStep, step }
   if (!dom) return null;
   return (
     <SlideThemeProvider theme={activeThemeId}>
-      <div className="flex justify-center p-4">
+      {/* Hình có bề rộng cố định: co theo sân khấu để không bị cắt khi hẹp. */}
+      <div className="flex justify-center p-4 [&>*]:min-w-0 [&>*>svg]:h-auto [&>*>svg]:max-w-full">
         <SlideCoreRendererShell
           component={dom.id}
           data={data}

@@ -1,4 +1,5 @@
 import {StudioExampleDetailView} from '@webdocs/studio-shell';
+import {exampleMdx} from '../studio/copyMdx';
 import {ItemStage} from '../studio/ItemStage';
 import type {StudioApp} from '../studio/useStudioApp';
 
@@ -25,7 +26,7 @@ export default function ExampleDetailScreen({app}: {app: StudioApp}) {
             ? `// Các lệnh js-compute tương thích:\n${activeItem.compatibleCommands.map((c) => `import { ${c} } from '...';`).join('\n')}`
             : '// Ví dụ trình diễn thuần UI hoặc dùng @lib/core.',
           interface: activeItem.usageCode || `<${activeItem.name} />`,
-          mdx: `import { ${activeItem.name} } from '@webdocs/remotion-studio/examples';\n\n<${activeItem.name} />`,
+          mdx: exampleMdx(activeItem.name),
           runtime: JSON.stringify(
             {
               id: activeItem.id,

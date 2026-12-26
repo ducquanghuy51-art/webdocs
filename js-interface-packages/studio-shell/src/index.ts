@@ -66,7 +66,7 @@ export {
 export { StudioSearchField, type StudioSearchFieldProps } from './components/StudioSearchField.js';
 export { StudioSwitcher, type StudioSwitcherProps } from './components/StudioSwitcher.js';
 export { StudioThemeSwatches, type StudioThemeSwatchesProps } from './components/StudioThemeSwatches.js';
-export { useStudioTheme } from './components/use-studio-theme.js';
+export { useStudioShellDark, useStudioTheme } from './components/use-studio-theme.js';
 export { StudioSidebar, type StudioSidebarProps } from './components/StudioSidebar.js';
 export { StudioTopBar, type StudioTopBarProps } from './components/StudioTopBar.js';
 export {

@@ -612,13 +612,13 @@
   margin: 0 8px;
 }
 
+/* Tên trang hiện tại không bao giờ bị cắt "…": thiếu chỗ thì xuống dòng. */
 .ws-breadcrumb li:last-child {
   flex-shrink: 1;
   min-width: 0;
-  overflow: hidden;
   color: var(--ws-ink);
   font-weight: var(--ws-weight-strong);
-  text-overflow: ellipsis;
+  white-space: normal;
 }
 
 .ws-topbar-tools {
@@ -1731,7 +1731,7 @@
 /* ── Màn hẹp ──────────────────────────────────────────────────────────── */
 
 /* Tên theme nhường chỗ cho đường dẫn; ô màu vẫn mang tên cho trình đọc màn hình. */
-@media (max-width: 1320px) {
+@media (max-width: 1599px) {
   .ws-themes .ws-seg-btn {
     padding: 0 4px;
   }
@@ -1748,7 +1748,29 @@
   .ws-themes .ws-seg-btn.ws-active {
     box-shadow: 0 0 0 2px var(--ws-brand);
   }
+}
 
+/* Hai hàng khi một hàng không đủ: đường dẫn và nút bật tắt, rồi theme và khổ xem. */
+@media (max-width: 1199px) {
+  .ws-topbar {
+    flex-wrap: wrap;
+    row-gap: 4px;
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+
+  .ws-topbar-tools {
+    order: 1;
+    flex-basis: 100%;
+    justify-content: flex-end;
+  }
+
+  .ws-topbar-tools:empty {
+    display: none;
+  }
+}
+
+@media (max-width: 1320px) {
   .ws-filter-ribbon {
     flex-wrap: wrap;
   }
@@ -1799,9 +1821,7 @@
     --ws-gutter: 16px;
   }
 
-  /* Hai hàng: đường dẫn và nút bật tắt, rồi theme và khổ xem. */
   .ws-topbar {
-    flex-wrap: wrap;
     gap: 0 8px;
     padding: 6px 8px;
   }
@@ -1811,8 +1831,6 @@
   }
 
   .ws-topbar-tools {
-    order: 1;
-    flex-basis: 100%;
     justify-content: space-between;
     padding: 2px 4px 4px;
     overflow-x: auto;
