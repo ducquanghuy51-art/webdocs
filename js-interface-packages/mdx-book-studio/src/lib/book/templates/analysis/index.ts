@@ -1,6 +1,12 @@
 export { BookSplitComparisonSection, type BookSplitComparisonSectionProps } from "./book-split-comparison-section.tsx";
+export { bookSplitComparisonProfile } from "./book-split-comparison-profile.ts";
 export { BookPillarGridSection, type BookPillarGridSectionProps } from "./book-pillar-grid-section.tsx";
+export { bookPillarGridProfile } from "./book-pillar-grid-profile.ts";
 export { BookVisualSpotlightSection, type BookVisualSpotlightSectionProps } from "./book-visual-spotlight-section.tsx";
+export { bookVisualSpotlightProfile } from "./book-visual-spotlight-profile.ts";
 export { BookTimelineEvolutionSection, type BookTimelineEvolutionSectionProps } from "./book-timeline-evolution-section.tsx";
+export { bookTimelineEvolutionProfile } from "./book-timeline-evolution-profile.ts";
 export { BookDataStoryChartSection, type BookDataStoryChartSectionProps } from "./book-data-story-chart-section.tsx";
+export { bookDataStoryChartProfile } from "./book-data-story-chart-profile.ts";
 export { BookProcessFrameworkSection, type BookProcessFrameworkSectionProps } from "./book-process-framework-section.tsx";
+export { bookProcessFrameworkProfile } from "./book-process-framework-profile.ts";

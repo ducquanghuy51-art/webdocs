@@ -6,7 +6,6 @@
   "js-interface-packages/mdx-book-studio/src/app/reference/original-co-dien.css": {"#17140f":1,"#1b130c":1,"#211c14":1,"#244a54":1,"#2a231a":1,"#2f5560":1,"#33261a":1,"#3d3527":1,"#5f4a31":1,"#6a5d49":1,"#7a2418":1,"#7a6e58":1,"#7d6540":1,"#8a2a1f":1,"#8a7a5c":1,"#8fbdc4":1,"#a39780":1,"#c9ae80":1,"#d8ccb0":1,"#ddd3c0":1,"#e08b72":1,"#e3d0aa":1,"#ecdcbc":1,"#efe7d4":1,"#f7f2e6":1,"#fbefd6":1,"#fff8ec":1},
   "js-interface-packages/mdx-book-studio/src/lib/book/compiler/assets/bundle-simulation.ts": {"#1a1a1a":3,"#1a4f8b":2,"#555555":2,"#a33b2b":2,"#d4d4d4":2,"#ffffff":3},
   "js-interface-packages/mdx-book-studio/src/lib/book/compiler/assets/highlight-code.ts": {"#000000":1,"#000001":2,"#000002":2,"#000003":2,"#ffffff":1},
-  "js-interface-packages/mdx-book-studio/src/lib/book/templates/theory/book-theorem-corollary-section.tsx": {"#d97706":1,"rgba(217,119,6,0.08)":1},
   "js-interface-packages/mdx-book-studio/src/lib/compute/theme/figure-palette.ts": {"#0b0c01":1,"#0b0c02":1,"#0b0c03":1,"#0b0c04":1,"#0b0c05":1,"#0b0c06":1},
   "js-interface-packages/remotion-studio/src/App.tsx": {"bg-slate-50":1,"border-slate-200":1,"text-slate-500":2,"text-slate-600":2,"text-slate-700":1},
   "js-interface-packages/remotion-studio/src/app/audit/TemplateGeometryAuditHarness.tsx": {"#111827":1},

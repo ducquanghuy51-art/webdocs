@@ -1,56 +1,30 @@
-import { CANONICAL_TEMPLATE_SAMPLES } from "@webdocs/domain-visuals/templates";
-import { BookAnnotatedEquation, BookRichMathText } from "../../../primitives/typography/index.ts";
-import { useBookTheme } from "../../themes/book-theme.tsx";
-import { BookTemplateFrame } from "../shared/book-template-frame.tsx";
-import type { BookSectionTemplateBaseProps } from "../shared/book-template-helpers.ts";
+import type { TemplateProps } from "@webdocs/domain-visuals/contracts";
 
-export interface BookIntuitionAnalogySectionProps extends BookSectionTemplateBaseProps {
-  analogy?: string;
-  formalModel?: string;
-}
+import { BookTheoryStyles, TheoryEntry, TheoryLabel } from "./book-theory-parts.tsx";
+import { BookTemplateSection } from "../shared/book-template-section.tsx";
+import { bookIntuitionAnalogyProfile } from "./book-intuition-analogy-profile.ts";
 
-const SAMPLE = CANONICAL_TEMPLATE_SAMPLES["intuition-analogy"];
+export type BookIntuitionAnalogySectionProps = TemplateProps<"book", "intuition-analogy">;
 
 export function BookIntuitionAnalogySection(props: BookIntuitionAnalogySectionProps) {
-  const theme = useBookTheme();
-  const { title, subtitle, eyebrow, highlights, caption, footer, style, children } = props;
   return (
-    <BookTemplateFrame
-      id="intuition-analogy"
-      anchorId={props.anchorId}
-      eyebrow={eyebrow ?? SAMPLE.defaultEyebrow}
-      title={title ?? SAMPLE.defaultTitle}
-      subtitle={subtitle}
-      highlights={highlights}
-      caption={caption}
-      footer={footer}
-      style={style}
-    >
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14, alignItems: "stretch" }}>
-        <div
-          style={{
-            padding: 14,
-            borderRadius: 8,
-            backgroundColor: theme.codeBackground,
-            border: `1px solid ${theme.border}`,
-          }}
-        >
-          <strong style={{ color: theme.accent, display: "block", marginBottom: 6 }}>
-            01 · Trực giác
-          </strong>
-          <BookRichMathText content={props.analogy ?? SAMPLE.statement ?? ""} />
-        </div>
-        <BookAnnotatedEquation
-          title="02 · Mô hình Hình thức"
-          latex={props.formalModel ?? SAMPLE.formulaLatex ?? ""}
-          annotations={(SAMPLE.notations ?? []).map(({ symbol, ...rest }) => ({ symbolLatex: symbol, ...rest }))}
-          style={{
-            background: theme.accentSoft,
-            borderColor: theme.border,
-          }}
-        />
-      </div>
-      {children}
-    </BookTemplateFrame>
+    <BookTemplateSection
+      profile={bookIntuitionAnalogyProfile}
+      props={props}
+      eyebrow="Trực giác"
+      body={() => (
+        <>
+          <BookTheoryStyles />
+          <div data-part="theory-aside">
+            <TheoryLabel>Hình dung</TheoryLabel>
+            <TheoryEntry entry={props.analogy} />
+          </div>
+          <div data-part="theory-band">
+            <TheoryLabel>Khái niệm</TheoryLabel>
+            <TheoryEntry entry={props.concept} />
+          </div>
+        </>
+      )}
+    />
   );
 }

@@ -25,6 +25,11 @@ import {
   BookTheoremCorollarySection,
   BookPropertyAxiomsSection,
   bookConceptDefinitionProfile,
+  bookIntuitionAnalogyProfile,
+  bookKeyTakeawayQuoteProfile,
+  bookTheoremProofProfile,
+  bookTheoremCorollaryProfile,
+  bookPropertyAxiomsProfile,
 } from "./theory/index.ts";
 import {
   BookDataStoryChartSection,
@@ -33,6 +38,12 @@ import {
   BookSplitComparisonSection,
   BookTimelineEvolutionSection,
   BookVisualSpotlightSection,
+  bookSplitComparisonProfile,
+  bookPillarGridProfile,
+  bookVisualSpotlightProfile,
+  bookTimelineEvolutionProfile,
+  bookDataStoryChartProfile,
+  bookProcessFrameworkProfile,
 } from "./analysis/index.ts";
 import {
   BookClosingQaSection,
@@ -93,17 +104,61 @@ const SECTION_COMPONENT_BY_PURPOSE: Record<
     component: BookConceptDefinitionSection as FC<BookSectionTemplateBaseProps>,
     profile: bookConceptDefinitionProfile,
   },
-  "intuition-analogy": { componentName: "BookIntuitionAnalogySection", component: BookIntuitionAnalogySection },
-  "key-takeaway-quote": { componentName: "BookKeyTakeawayQuoteSection", component: BookKeyTakeawayQuoteSection },
-  "theorem-proof": { componentName: "BookTheoremProofSection", component: BookTheoremProofSection },
-  "theorem-corollary-edge": { componentName: "BookTheoremCorollarySection", component: BookTheoremCorollarySection },
-  "property-axioms": { componentName: "BookPropertyAxiomsSection", component: BookPropertyAxiomsSection },
-  "split-comparison": { componentName: "BookSplitComparisonSection", component: BookSplitComparisonSection },
-  "pillar-grid": { componentName: "BookPillarGridSection", component: BookPillarGridSection },
-  "visual-spotlight": { componentName: "BookVisualSpotlightSection", component: BookVisualSpotlightSection },
-  "timeline-evolution": { componentName: "BookTimelineEvolutionSection", component: BookTimelineEvolutionSection },
-  "data-story-chart": { componentName: "BookDataStoryChartSection", component: BookDataStoryChartSection },
-  "process-framework": { componentName: "BookProcessFrameworkSection", component: BookProcessFrameworkSection },
+  "intuition-analogy": {
+    componentName: "BookIntuitionAnalogySection",
+    component: BookIntuitionAnalogySection as FC<BookSectionTemplateBaseProps>,
+    profile: bookIntuitionAnalogyProfile,
+  },
+  "key-takeaway-quote": {
+    componentName: "BookKeyTakeawayQuoteSection",
+    component: BookKeyTakeawayQuoteSection as FC<BookSectionTemplateBaseProps>,
+    profile: bookKeyTakeawayQuoteProfile,
+  },
+  "theorem-proof": {
+    componentName: "BookTheoremProofSection",
+    component: BookTheoremProofSection as FC<BookSectionTemplateBaseProps>,
+    profile: bookTheoremProofProfile,
+  },
+  "theorem-corollary-edge": {
+    componentName: "BookTheoremCorollarySection",
+    component: BookTheoremCorollarySection as FC<BookSectionTemplateBaseProps>,
+    profile: bookTheoremCorollaryProfile,
+  },
+  "property-axioms": {
+    componentName: "BookPropertyAxiomsSection",
+    component: BookPropertyAxiomsSection as FC<BookSectionTemplateBaseProps>,
+    profile: bookPropertyAxiomsProfile,
+  },
+  "split-comparison": {
+    componentName: "BookSplitComparisonSection",
+    component: BookSplitComparisonSection as FC<BookSectionTemplateBaseProps>,
+    profile: bookSplitComparisonProfile,
+  },
+  "pillar-grid": {
+    componentName: "BookPillarGridSection",
+    component: BookPillarGridSection as FC<BookSectionTemplateBaseProps>,
+    profile: bookPillarGridProfile,
+  },
+  "visual-spotlight": {
+    componentName: "BookVisualSpotlightSection",
+    component: BookVisualSpotlightSection as FC<BookSectionTemplateBaseProps>,
+    profile: bookVisualSpotlightProfile,
+  },
+  "timeline-evolution": {
+    componentName: "BookTimelineEvolutionSection",
+    component: BookTimelineEvolutionSection as FC<BookSectionTemplateBaseProps>,
+    profile: bookTimelineEvolutionProfile,
+  },
+  "data-story-chart": {
+    componentName: "BookDataStoryChartSection",
+    component: BookDataStoryChartSection as FC<BookSectionTemplateBaseProps>,
+    profile: bookDataStoryChartProfile,
+  },
+  "process-framework": {
+    componentName: "BookProcessFrameworkSection",
+    component: BookProcessFrameworkSection as FC<BookSectionTemplateBaseProps>,
+    profile: bookProcessFrameworkProfile,
+  },
   "step-derivation": {
     componentName: "BookStepDerivationSection",
     component: BookStepDerivationSection as FC<BookSectionTemplateBaseProps>,

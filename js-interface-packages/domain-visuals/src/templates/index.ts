@@ -1,3 +1,4 @@
+import type { NotationItem } from '../contracts/template-content.js';
 import { slidingInclineData } from '../physics/force-vector/model.js';
 
 export type CanonicalTemplateGroupId =
@@ -6,12 +7,6 @@ export type CanonicalTemplateGroupId =
   | 'analysis'
   | 'practice'
   | 'stem';
-
-export interface CanonicalTemplateNotation {
-  readonly symbol: string;
-  readonly meaning: string;
-  readonly unit?: string;
-}
 
 export interface CanonicalTemplateSample {
   readonly purpose: string;
@@ -26,11 +21,11 @@ export interface CanonicalTemplateSample {
   readonly objectives?: readonly string[];
   readonly statement?: string;
   readonly formulaLatex?: string;
-  readonly notations?: readonly CanonicalTemplateNotation[];
+  readonly notations?: readonly NotationItem[];
   readonly conditions?: readonly string[];
   readonly quote?: string;
   readonly author?: string;
-  readonly steps?: readonly { readonly latex: string; readonly reason?: string; readonly highlight?: boolean }[];
+  readonly steps?: readonly { readonly latex: string; readonly detail?: string; readonly emphasis?: boolean }[];
   readonly domainComponentId?: string;
   readonly domainPayload?: Readonly<Record<string, unknown>>;
 }
@@ -105,9 +100,9 @@ export const CANONICAL_TEMPLATE_SAMPLES: Readonly<Record<string, CanonicalTempla
     formulaLatex:
       'P(s_0) \\land \\forall k \\ge 0: \\bigl(P(s_k) \\land B(s_k) \\implies P(f(s_k))\\bigr) \\implies P(s_{\\text{final}})',
     notations: [
-      { symbol: 's_0', meaning: 'Trạng thái khởi tạo ngay trước khi bước vào vòng lặp đầu tiên.' },
-      { symbol: 'B(s_k)', meaning: 'Điều kiện tiếp tục lặp đang nhận giá trị đúng tại bước thứ k.' },
-      { symbol: 'f(s_k)', meaning: 'Hàm chuyển trạng thái sau một thân vòng lặp.' },
+      { symbolLatex: 's_0', meaning: 'Trạng thái khởi tạo ngay trước khi bước vào vòng lặp đầu tiên.' },
+      { symbolLatex: 'B(s_k)', meaning: 'Điều kiện tiếp tục lặp đang nhận giá trị đúng tại bước thứ k.' },
+      { symbolLatex: 'f(s_k)', meaning: 'Hàm chuyển trạng thái sau một thân vòng lặp.' },
     ],
     conditions: [
       'Khởi tạo: $P(s_0)$ phải đúng trước lần lặp đầu tiên.',
@@ -125,8 +120,8 @@ export const CANONICAL_TEMPLATE_SAMPLES: Readonly<Record<string, CanonicalTempla
       'Thay vì đo quãng đường trung bình trên cả chuyến đi, đạo hàm $f\'(t)$ giống như **đồng hồ công-tơ-mét** tại đúng khoảnh khắc $t$.',
     formulaLatex: "f'(t) = \\lim_{\\Delta t \\to 0} \\frac{f(t + \\Delta t) - f(t)}{\\Delta t}",
     notations: [
-      { symbol: '\\Delta t', meaning: 'Khoảng thời gian rất nhỏ tiến dần về 0.' },
-      { symbol: 'f(t+\\Delta t)-f(t)', meaning: 'Độ dịch chuyển tức thời trên khoảng ngắn.' },
+      { symbolLatex: '\\Delta t', meaning: 'Khoảng thời gian rất nhỏ tiến dần về 0.' },
+      { symbolLatex: 'f(t+\\Delta t)-f(t)', meaning: 'Độ dịch chuyển tức thời trên khoảng ngắn.' },
     ],
   },
   'key-takeaway-quote': {
@@ -149,9 +144,9 @@ export const CANONICAL_TEMPLATE_SAMPLES: Readonly<Record<string, CanonicalTempla
     statement: 'Với mọi cặp số thực không âm $a, b \\ge 0$, trung bình cộng luôn không nhỏ hơn trung bình nhân:',
     formulaLatex: '\\frac{a + b}{2} \\ge \\sqrt{ab}',
     steps: [
-      { latex: '(\\sqrt{a} - \\sqrt{b})^2 \\ge 0', reason: 'Bình phương của một số thực luôn không âm' },
-      { latex: 'a - 2\\sqrt{ab} + b \\ge 0', reason: 'Khai triển hằng đẳng thức' },
-      { latex: '\\frac{a + b}{2} \\ge \\sqrt{ab}', reason: 'Chuyển vế và chia hai vế cho 2', highlight: true },
+      { latex: '(\\sqrt{a} - \\sqrt{b})^2 \\ge 0', detail: 'Bình phương của một số thực luôn không âm' },
+      { latex: 'a - 2\\sqrt{ab} + b \\ge 0', detail: 'Khai triển hằng đẳng thức' },
+      { latex: '\\frac{a + b}{2} \\ge \\sqrt{ab}', detail: 'Chuyển vế và chia hai vế cho 2', emphasis: true },
     ],
     conditions: ['Dấu bằng xảy ra khi và chỉ khi $a = b$.'],
   },
@@ -177,9 +172,9 @@ export const CANONICAL_TEMPLATE_SAMPLES: Readonly<Record<string, CanonicalTempla
     statement: 'Trên không gian xác suất $(\\Omega, \\mathcal{F}, P)$, mọi phép gán xác suất đều thỏa mãn:',
     formulaLatex: 'P(A \\cup B) = P(A) + P(B) \\quad (A \\cap B = \\emptyset)',
     notations: [
-      { symbol: 'P(A) \\ge 0', meaning: 'Tính không âm với mọi biến cố $A \\in \\mathcal{F}$.' },
-      { symbol: 'P(\\Omega) = 1', meaning: 'Tính chuẩn hóa của không gian mẫu.' },
-      { symbol: 'P(\\bigsqcup A_i)', meaning: 'Tính cộng tính đếm được cho họ biến cố xung khắc.' },
+      { symbolLatex: 'P(A) \\ge 0', meaning: 'Tính không âm với mọi biến cố $A \\in \\mathcal{F}$.' },
+      { symbolLatex: 'P(\\Omega) = 1', meaning: 'Tính chuẩn hóa của không gian mẫu.' },
+      { symbolLatex: 'P(\\bigsqcup A_i)', meaning: 'Tính cộng tính đếm được cho họ biến cố xung khắc.' },
     ],
   },
   'function-analysis': {
