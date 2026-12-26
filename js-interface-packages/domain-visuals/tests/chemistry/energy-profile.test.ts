@@ -133,3 +133,12 @@ test('K2-07: nhãn không có dấu "=" hoặc chỉ ghi chữ vẫn được đ
   assert.deepEqual(rejected({ unit: 'kJ/mol', deltaHLabel: 'ΔH° (298 K): −40 kJ' }), []);
   assert.deepEqual(rejected({ activationLabel: 'Ea', deltaHLabel: 'ΔH < 0, toả nhiệt' }), []);
 });
+
+test('Khung hẹp: nhãn Ea đứng trên mức đỉnh để không đè đường cong, khung rộng giữ cạnh mũi tên', () => {
+  const y = (width: number, part: string) => {
+    const html = renderToStaticMarkup(h(EnergyProfileView, { theme: 'editorial', latexMode: 'none', width, reactantsEnergy: 0, activationEnergy: 184, productsEnergy: 9 }));
+    return Number(new RegExp(`data-part="${part}"[^>]*? y1?="([\\d.]+)"`).exec(html)?.[1]);
+  };
+  assert.ok(y(300, 'activation-label') < y(300, 'peak-level'), 'khung hẹp: nhãn Ea phải ở trên mức đỉnh');
+  assert.ok(y(520, 'activation-label') > y(520, 'peak-level'), 'khung rộng: nhãn Ea cạnh mũi tên như cũ');
+});

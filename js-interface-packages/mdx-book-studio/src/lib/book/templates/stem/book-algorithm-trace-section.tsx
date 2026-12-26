@@ -1,53 +1,30 @@
-import { CANONICAL_TEMPLATE_SAMPLES } from "@webdocs/domain-visuals/templates";
+import type { TemplateProps } from "@webdocs/domain-visuals/contracts";
+
 import { BookTraceTable } from "../../../domains/index.ts";
-import { BookRichMathText } from "../../../primitives/typography/index.ts";
-import { useBookTheme } from "../../themes/book-theme.tsx";
-import { BookTemplateFrame } from "../shared/book-template-frame.tsx";
-import type { BookSectionTemplateBaseProps } from "../shared/book-template-helpers.ts";
+import { BookTemplateSection } from "../shared/book-template-section.tsx";
+import { BookText } from "../shared/book-template-text.tsx";
+import { bookAlgorithmTraceProfile } from "./book-algorithm-trace-profile.ts";
+import { BookStemFigure, BookStemStyles } from "./book-stem-parts.tsx";
 
-export interface BookAlgorithmTraceSectionProps extends BookSectionTemplateBaseProps {
-  algorithm?: string;
-}
-
-const SAMPLE = CANONICAL_TEMPLATE_SAMPLES["algorithm-trace"];
-const PAYLOAD = SAMPLE.domainPayload as {
-  columns: readonly string[];
-  steps: readonly { step: number | string; values: Readonly<Record<string, string | number>> }[];
-};
+export type BookAlgorithmTraceSectionProps = TemplateProps<"book", "algorithm-trace">;
 
 export function BookAlgorithmTraceSection(props: BookAlgorithmTraceSectionProps) {
-  const theme = useBookTheme();
-  const { title, subtitle, eyebrow, highlights, caption, footer, style, children } = props;
   return (
-    <BookTemplateFrame
-      id="algorithm-trace"
-      anchorId={props.anchorId}
-      eyebrow={eyebrow ?? SAMPLE.defaultEyebrow}
-      title={title ?? SAMPLE.defaultTitle}
-      subtitle={subtitle}
-      highlights={highlights}
-      caption={caption}
-      footer={footer}
-      style={style}
-    >
-      <div
-        style={{
-          padding: "8px 14px",
-          borderRadius: 8,
-          backgroundColor: theme.accentSoft,
-          border: `1px solid ${theme.border}`,
-        }}
-      >
-        <BookRichMathText content={props.algorithm ?? `$$${SAMPLE.formulaLatex ?? ""}$$`} align="center" />
-      </div>
-      <div style={{ overflowX: "auto" }}>
-        <BookTraceTable
-          columns={PAYLOAD.columns}
-          steps={PAYLOAD.steps}
-          width={580}
-        />
-      </div>
-      {children}
-    </BookTemplateFrame>
+    <BookTemplateSection
+      profile={bookAlgorithmTraceProfile}
+      props={props}
+      eyebrow="Bảng vết thuật toán"
+      body={() => (
+        <>
+          <BookStemStyles />
+          {props.lead ? (
+            <p data-part="stem-note">
+              <BookText text={props.lead} />
+            </p>
+          ) : null}
+          <BookStemFigure max={640}>{(width) => <BookTraceTable {...props.traceTable} width={width} />}</BookStemFigure>
+        </>
+      )}
+    />
   );
 }

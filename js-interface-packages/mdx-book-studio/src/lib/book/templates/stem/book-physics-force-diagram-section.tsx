@@ -1,61 +1,49 @@
-import { CANONICAL_TEMPLATE_SAMPLES } from "@webdocs/domain-visuals/templates";
-import { BookForceVector, type BookForceVectorProps } from "../../../domains/index.ts";
-import { BookRichMathText } from "../../../primitives/typography/index.ts";
-import { useBookTheme } from "../../themes/book-theme.tsx";
-import { BookTemplateFrame } from "../shared/book-template-frame.tsx";
-import type { BookSectionTemplateBaseProps } from "../shared/book-template-helpers.ts";
+import type { TemplateProps } from "@webdocs/domain-visuals/contracts";
 
-export interface BookPhysicsForceDiagramSectionProps extends BookSectionTemplateBaseProps {
-  forces?: ReadonlyArray<string>;
-}
+import { BookForceVector } from "../../../domains/index.ts";
+import { SplitBlockLayout } from "../../../layouts/split/index.ts";
+import { BookTemplateSection } from "../shared/book-template-section.tsx";
+import { BookDisplayFormula } from "../shared/book-template-text.tsx";
+import { bookPhysicsForceDiagramProfile } from "./book-physics-force-diagram-profile.ts";
+import { BookStemFacts, BookStemFigure, BookStemStyles } from "./book-stem-parts.tsx";
 
-const SAMPLE = CANONICAL_TEMPLATE_SAMPLES["physics-force-diagram"];
-const PAYLOAD = SAMPLE.domainPayload as unknown as BookForceVectorProps;
+export type BookPhysicsForceDiagramSectionProps = TemplateProps<"book", "physics-force-diagram">;
 
 export function BookPhysicsForceDiagramSection(props: BookPhysicsForceDiagramSectionProps) {
-  const theme = useBookTheme();
-  const { title, subtitle, eyebrow, highlights, caption, footer, style, children } = props;
-  const forces = props.forces ?? [
-    "Trọng lực $\\vec{P}$ hướng thẳng đứng xuống dưới",
-    "Phản lực $\\vec{N}$ vuông góc với bề mặt tiếp xúc",
-    "Ma sát trượt $\\vec{F}_{ms}$ ngược chiều chuyển động",
-  ];
   return (
-    <BookTemplateFrame
-      id="physics-force-diagram"
-      anchorId={props.anchorId}
-      eyebrow={eyebrow ?? SAMPLE.defaultEyebrow}
-      title={title ?? SAMPLE.defaultTitle}
-      subtitle={subtitle}
-      highlights={highlights}
-      caption={caption}
-      footer={footer}
-      style={style}
-    >
-      <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1.2fr) minmax(0, 1fr)", gap: 16, alignItems: "center" }}>
-        <div style={{ display: "flex", justifyContent: "center" }}>
-          <BookForceVector
-            {...PAYLOAD}
-            width={360}
-            height={250}
+    <BookTemplateSection
+      profile={bookPhysicsForceDiagramProfile}
+      props={props}
+      eyebrow="Sơ đồ lực"
+      body={() => (
+        <>
+          <BookStemStyles />
+          <SplitBlockLayout
+            ratio={[3, 2]}
+            align="center"
+            primary={
+              <BookStemFigure max={460}>
+                {(width) => <BookForceVector {...props.forceDiagram} width={width} height={Math.max(260, Math.round(width * 0.72))} />}
+              </BookStemFigure>
+            }
+            secondary={
+              <BookStemFacts
+                items={props.quantities.map((item) =>
+                  typeof item === "string"
+                    ? item
+                    : {
+                        label: `$${item.symbolLatex}$ · ${item.meaning}`,
+                        value: item.value ?? "",
+                        unit: item.unit,
+                        detail: item.detail,
+                      },
+                )}
+              />
+            }
           />
-        </div>
-        <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-          {SAMPLE.formulaLatex ? (
-            <div style={{ padding: "8px 12px", borderRadius: 8, backgroundColor: theme.accentSoft }}>
-              <BookRichMathText content={`$$${SAMPLE.formulaLatex}$$`} align="center" />
-            </div>
-          ) : null}
-          <ul style={{ margin: 0, paddingLeft: 18, display: "flex", flexDirection: "column", gap: 6, fontSize: 14 }}>
-            {forces.map((f, idx) => (
-              <li key={idx}>
-                <BookRichMathText content={f} />
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-      {children}
-    </BookTemplateFrame>
+          {props.formulaLatex ? <BookDisplayFormula latex={props.formulaLatex} /> : null}
+        </>
+      )}
+    />
   );
 }
