@@ -28,7 +28,7 @@ function findFile(dir, name) {
 }
 
 /**
- * Chín lỗi của rev-118, F-04, và lỗi F-01. Mỗi dòng: tệp bị phá, cách phá, cổng phải báo đỏ và lý do phải nêu.
+ * Chín lỗi của rev-118 F-04, lỗi F-01, và hai lỗi công thức M5, M6 của rev-121. Mỗi dòng: tệp bị phá, cách phá, cổng phải báo đỏ và lý do phải nêu.
  * `expect.check` và `expect.item` là lý do: báo đỏ vì chuyện khác không được tính.
  */
 const MUTATIONS = [
@@ -36,10 +36,10 @@ const MUTATIONS = [
     id: 'venn-empty',
     title: 'Sơ đồ Venn của SlideKit trả về rỗng',
     studio: 'slidekit',
-    file: (dir) => findFile(path.join(dir, 'slidekit-studio/src/lib/primitives'), 'VennOverlapDiagram'),
-    change: (text) => insertInBody(text, 'VennOverlapDiagram', 'if (Date.now() > 0) return <div />;'),
+    file: (dir) => findFile(path.join(dir, 'slidekit-studio/src/lib/primitives'), 'SlideVennOverlapDiagram'),
+    change: (text) => insertInBody(text, 'SlideVennOverlapDiagram', 'if (Date.now() > 0) return <div />;'),
     gate: ['open', '--mode', 'dev'],
-    expect: { check: 'blank', item: 'primitive:VennOverlapDiagram' },
+    expect: { check: 'blank', item: 'primitive:*Venn*' },
   },
   {
     id: 'sign-flipped',
@@ -59,6 +59,24 @@ const MUTATIONS = [
     change: (text) => `${text}\n.katex { color: transparent !important; }\n`,
     gate: ['theme'],
     expect: { check: 'contrast-katex', item: 'template:concept-definition', detail: 'thấp nhất 1.00' },
+  },
+  {
+    id: 'katex-invisible',
+    title: 'Công thức của sách bị ẩn bằng visibility (M5)',
+    studio: 'mdx',
+    file: (dir) => path.join(dir, 'mdx-book-studio/src/index.css'),
+    change: (text) => `${text}\n.katex { visibility: hidden !important; }\n`,
+    gate: ['geometry'],
+    expect: { check: 'katex-hidden', item: 'template:concept-definition' },
+  },
+  {
+    id: 'katex-tiny',
+    title: 'Công thức của SlideKit bị thu còn 6px (M6)',
+    studio: 'slidekit',
+    file: (dir) => path.join(dir, 'slidekit-studio/src/index.css'),
+    change: (text) => `${text}\n.katex { font-size: 6px !important; }\n`,
+    gate: ['geometry'],
+    expect: { check: /^font-/, item: 'template:concept-definition', detail: ': 6.0px' },
   },
   {
     id: 'example-throws',
@@ -194,10 +212,13 @@ export async function runMutations({ root, cacheDir, portBase, only }) {
       lanes.map(async (lane) => {
         for (const mutation of lane) {
           const started = Date.now();
-          const file = mutation.file(dir);
-          const original = fs.readFileSync(file, 'utf8');
+          let file;
+          let original;
           let outcome;
           try {
+            file = mutation.file(dir);
+            if (!file) throw new Error('không thấy tệp cần phá, cần cập nhật tên trong phép thử');
+            original = fs.readFileSync(file, 'utf8');
             const healthy = await gateFindings(mutation, 'lanh');
             const broken = mutation.change(original);
             if (broken === original) throw new Error('phép cài lỗi không đổi được mã, cần cập nhật mẫu');
@@ -210,8 +231,10 @@ export async function runMutations({ root, cacheDir, portBase, only }) {
           } catch (error) {
             outcome = error.message;
           } finally {
-            fs.writeFileSync(file, original);
-            await applyRebuild(mutation);
+            if (original !== undefined) {
+              fs.writeFileSync(file, original);
+              await applyRebuild(mutation);
+            }
           }
           if (outcome) {
             results.push({ id: mutation.id, title: mutation.title, gate: mutation.gate[0], missed: outcome });

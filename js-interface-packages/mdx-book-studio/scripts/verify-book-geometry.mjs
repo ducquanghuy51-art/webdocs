@@ -129,6 +129,14 @@ async function runPlaywrightGate(playwright) {
         for (const scope of BOOK_AUDIT_SCOPES) {
           const url = `${baseUrl}/?audit=geometry&scope=${scope}&theme=${theme}&mode=${cfg.mode}`;
           await page.goto(url, { waitUntil: "networkidle" });
+          // Trang đo tải lười: mạng đã yên mà mục chưa hiện. Hết hạn thì để phép đếm 0 mục bên dưới báo hỏng.
+          await page
+            .waitForFunction(
+              () => document.querySelector("[data-audit-item]") && !document.querySelector('[data-studio-state="loading"]'),
+              null,
+              { timeout: 30_000 },
+            )
+            .catch(() => {});
           const results = await page.evaluate(evaluateBookAuditGeometry, {
             minFontPx: BOOK_MIN_FONT_PX,
             maxMeasureCh: BOOK_MAX_MEASURE_CH,

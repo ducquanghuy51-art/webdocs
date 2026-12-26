@@ -71,6 +71,23 @@
   /** Màn hình còn đang nạp nội dung không. */
   const loading = () => Boolean(document.querySelector('[data-studio-state="loading"]')) || textRuns(document.body).some((run) => /^Đang (tải|mở|dựng)/.test(run.text) && !run.element.closest(CODE));
 
+  /**
+   * Công thức bị ẩn riêng: chính nó không hiện trong khi phần tử chứa nó vẫn hiện.
+   * Ẩn cả khối chứa (bước chưa tới) thì không tính.
+   */
+  function hiddenFormulas(root) {
+    const gone = (node) => {
+      const style = getComputedStyle(node);
+      return style.visibility === 'hidden' || style.display === 'none' || Number(style.opacity) === 0;
+    };
+    return [...root.querySelectorAll('.katex')].filter((katex) => {
+      const host = (katex.closest('.katex-display') ?? katex).parentElement;
+      const box = host.getBoundingClientRect();
+      if (!inked(box) || getComputedStyle(host).visibility === 'hidden' || opacityOf(host, root) < 0.02) return false;
+      return [katex.closest('.katex-display'), katex, katex.querySelector('.katex-html')].some((node) => node && gone(node));
+    });
+  }
+
   /** Nội dung có hiện, có sạch không. */
   function content(root) {
     const runs = textRuns(root);
@@ -82,6 +99,7 @@
     const formulas = [...root.querySelectorAll('.katex annotation')].map((node) => node.textContent);
     const katexBroken = [...root.querySelectorAll('.katex-error,[data-latex-error],.katex [style*="cc0000"]')].filter((node) => inked(node.getBoundingClientRect()));
     const alert = root.querySelector('[data-studio-state="error"],[data-studio-state="not-found"],[role="alert"]');
+    const hidden = hiddenFormulas(root);
     const first = (list) => (list === undefined ? null : clip(list));
     return {
       characters: runs.reduce((total, run) => total + run.text.length, 0),
@@ -89,6 +107,7 @@
       garbage: first(plain.find((run) => GARBAGE.test(run.text))?.text),
       rawLatex: first(plain.find((run) => RAW_LATEX.test(run.text))?.text),
       lostEscape: first(formulas.find((source) => DOUBLE_ESCAPE.test(source))),
+      katexHidden: hidden.length ? clip(hidden[0].querySelector('annotation')?.textContent ?? hidden[0].textContent) : null,
       katexError: katexBroken.length ? clip(katexBroken[0].getAttribute('title') || katexBroken[0].textContent, 120) : null,
       broken: alert && inked(alert.getBoundingClientRect()) ? clip(alert.textContent, 120) : first(plain.find((run) => BROKEN.test(run.text))?.text),
     };
@@ -133,7 +152,9 @@
       if (run.opacity < 0.1) continue;
       const style = getComputedStyle(run.element);
       // KaTeX mặc định phóng chữ gốc 1,21 lần (hình chuyên ngành đặt về 1); so theo cỡ chữ của câu chứa nó.
-      const zoom = run.katex ? parseFloat(style.fontSize) / parseFloat(getComputedStyle(run.element.parentElement).fontSize) || 1 : 1;
+      // Chỉ trừ phần phóng to đó: công thức bị thu nhỏ riêng phải tính đúng cỡ đang hiện.
+      const ratio = run.katex ? parseFloat(style.fontSize) / parseFloat(getComputedStyle(run.element.parentElement).fontSize) || 1 : 1;
+      const zoom = Math.min(1.21, Math.max(1, ratio));
       const size = (parseFloat(style.fontSize) * scaleOf(run.element)) / stageScale / zoom;
       const declared = run.element.closest('[data-text-role]')?.dataset.textRole;
       const inSvg = run.element.closest('svg');
