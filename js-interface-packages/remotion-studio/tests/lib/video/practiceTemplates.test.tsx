@@ -4,6 +4,7 @@ import {describe, expect, it} from 'vitest';
 import {validateTemplateProfile, MIN_HOLD_FRAMES} from '@webdocs/domain-visuals/contracts';
 import {RenderCapabilitiesProvider, StaticFrameProvider, VideoThemeProvider} from '@lib/core';
 import * as practice from '../../../src/lib/video/templates/practice';
+import {TEMPLATES_PRACTICE_ITEMS} from '../../../src/app/showcase/catalog/templates/practice.data';
 
 const CASES = [
   [practice.stepDerivationProfile, practice.VideoStepDerivationScene],
@@ -40,6 +41,15 @@ describe.each(CASES)('template luyện tập %#', (profile, Component) => {
     for (const sample of [typical, shortest, longest]) {
       expect(render(C, sample)).not.toContain('role="alert"');
     }
+  });
+
+  it('trang demo chép đúng ví dụ, mô tả và thời lượng của hồ sơ', () => {
+    const item = TEMPLATES_PRACTICE_ITEMS.find((entry) => entry.id.endsWith(profile.id))!;
+    expect(item.usageCode).toBe(profile.docs.jsx);
+    expect(item.summary).toBe(profile.purposeVi);
+    expect(item.durationInFrames).toBe(profile.rules.enterFrames + profile.rules.holdFrames);
+    const described = Object.fromEntries(item.props.map((prop) => [prop.name, prop.description]));
+    expect(described).toMatchObject(profile.fields);
   });
 
   it('thiếu dữ liệu thì báo lỗi, không tự lấp mẫu', () => {
