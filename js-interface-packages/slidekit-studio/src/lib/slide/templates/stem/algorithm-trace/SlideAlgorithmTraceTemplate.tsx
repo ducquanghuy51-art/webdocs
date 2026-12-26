@@ -9,6 +9,7 @@ import { SlideTraceTable } from '../../../../domains/code';
 import { SplitSlideLayout } from '../../../../layouts/split';
 import { SlideCodeBlock } from '../../../../primitives/code/SlideCodeBlock';
 import { SlideRichMathText } from '../../../../primitives/typography/SlideRichMathText';
+import { FitCode } from '../../shared/FitCode';
 import { defineSlideTemplate } from '../../shared/define-slide-template';
 import { StemFacts, StemFigure } from '../parts';
 import { algorithmTraceProfile } from './profile';
@@ -131,14 +132,19 @@ function AlgorithmTraceBody({
     );
   }
 
+  // Mã có dòng dài thì cột mã được phần rộng hơn.
+  const longLines = code.split('\n').some((line) => line.length > 40);
+
   return (
     <SplitSlideLayout
-      ratio={[1, 1]}
+      ratio={longLines ? [5, 4] : [1, 1]}
       align="start"
       style={{ height: 'auto' }}
       primary={
         <div style={{ display: 'flex', flexDirection: 'column', gap: spacing[12], minWidth: 0 }}>
-          <SlideCodeBlock code={code} title={filename} language={language} highlightLines={frame?.lines} printMode={printMode} />
+          <FitCode>
+            <SlideCodeBlock code={code} title={filename} language={language} highlightLines={frame?.lines} printMode={printMode} />
+          </FitCode>
           {facts.length > 0 ? <StemFacts items={facts} dense /> : null}
         </div>
       }

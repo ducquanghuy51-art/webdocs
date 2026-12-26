@@ -28,10 +28,16 @@ function PhysicsExperimentLabBody({ conclusion, apparatus, scatterPlot, dataTabl
     scatterPlot ? (
       /* Đồ thị và bảng số liệu dùng chữ nhỏ; phóng lên để đọc được khi chiếu. */
       <div key="plot" style={{ zoom: 1.4, minWidth: 0, width: '100%', maxWidth: 400, marginInline: 'auto' }}>
-        <ScatterPlotMatrix
-          {...scatterPlot}
-          points={scatterPlot.points.map(({ emphasis, ...point }, index) => ({ ...point, id: `p${index}`, highlight: emphasis }))}
-        />
+        <StemFigure max={400}>
+          {(width) => (
+            <ScatterPlotMatrix
+              {...scatterPlot}
+              // Bớt phần đệm của thẻ; một đơn vị hình bằng một px nên chữ trục giữ nguyên cỡ.
+              viewSize={{ width: width - 34, height: Math.round((width - 34) * 0.55) }}
+              points={scatterPlot.points.map(({ emphasis, ...point }, index) => ({ ...point, id: `p${index}`, highlight: emphasis }))}
+            />
+          )}
+        </StemFigure>
       </div>
     ) : null,
     dataTable ? (

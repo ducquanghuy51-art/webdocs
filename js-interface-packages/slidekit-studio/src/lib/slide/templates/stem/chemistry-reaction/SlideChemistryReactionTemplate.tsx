@@ -23,7 +23,7 @@ function ChemistryReactionBody({ formulaLatex, energyProfile, conditions = [], m
 
   const figure = (
     <StemFigure max={hasNotes ? 620 : 760}>
-      {(width) => <SlideEnergyProfile {...energyProfile} width={width} height={Math.min(350, Math.round(width * 0.58))} />}
+      {(width) => <SlideEnergyProfile {...energyProfile} width={width} height={Math.min(320, Math.round(width * 0.58))} />}
     </StemFigure>
   );
 
@@ -59,7 +59,10 @@ function ChemistryReactionBody({ formulaLatex, energyProfile, conditions = [], m
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: spacing[16] }}>
-      <FitMath latex={formulaLatex} fontSize={textSizes.title} />
+      {/* Bỏ lề của KaTeX: lề đó đẩy slide quá cao, cả phần thân bị thu và chữ giản đồ xuống dưới sàn. */}
+      <div className="[&_.katex-display]:my-2!">
+        <FitMath latex={formulaLatex} fontSize={textSizes.title} />
+      </div>
       {hasNotes ? (
         <SplitSlideLayout ratio={[3, 2]} align="center" primary={figure} secondary={notes} style={{ height: 'auto' }} />
       ) : (

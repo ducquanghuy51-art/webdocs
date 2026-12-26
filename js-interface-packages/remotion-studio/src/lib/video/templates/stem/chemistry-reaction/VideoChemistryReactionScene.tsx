@@ -31,7 +31,8 @@ const Body: React.FC<TemplateBodyProps<'chemistry-reaction'>> = ({data, scene, s
         scene={scene}
         figure={
           profile ? (
-            <StemFigure scene={scene} magnify={1.25} minSize={[420, 260]} height={scene.stage.height * (isWide(scene) ? 0.52 : 0.36)}>
+            // Khung vuông đầy chữ bị thu khoảng 0,72: phóng hình thêm và hạ khung để chỉ số còn đủ 16 px.
+            <StemFigure scene={scene} magnify={1.25} minSize={[420, isSquarish(scene) ? 240 : 260]} minZoom={isSquarish(scene) ? 1.4 : 1.3} height={scene.stage.height * (isWide(scene) ? 0.52 : 0.36)}>
               {(width, height) => (
                 <VideoEnergyProfile {...profile} width={width} height={height} progress={scene.progress(FIGURE_START, FIGURE_FRAMES)} />
               )}
