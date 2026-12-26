@@ -8,6 +8,7 @@ import type {
 } from '@lib/charts';
 import {
   statMean,
+  statOutliers,
   statSummary,
   statRegression,
   type BivariateDataset,
@@ -53,20 +54,16 @@ export function fromFastStatsBoxGroup(id: string, label: string, ds: RawDataset)
   };
 }
 
-/**
- * Chỉ số mô tả của một mẫu số liệu cho `<StatSummaryPanel />`: `statSummary` của `faststats`, riêng khoảng
- * tứ phân vị tính lại theo trung vị của hai nửa như sách giáo khoa.
- */
+/** Chỉ số mô tả của một mẫu số liệu cho `<StatSummaryPanel />`, theo `statSummary` của `faststats`. */
 export function fromFastStatsSummary(dataset: RawDataset): StatSummaryMetricItem[] {
   const summary = statSummary(dataset);
-  const { q1, q3 } = adaptDatasetToBoxGroup(dataset.id, dataset);
   const items: StatSummaryMetricItem[] = [
     {label: 'Trung bình', symbolLatex: '\\bar{x}', value: summary.mean.toFixed(2), tone: 'accent'},
     {label: 'Trung vị', symbolLatex: 'M_e', value: summary.median.toFixed(2), tone: 'success'},
     {label: 'Độ lệch chuẩn', symbolLatex: 's', value: summary.stdDev.toFixed(2), tone: 'warning'},
     {label: 'Phương sai', symbolLatex: 's^2', value: summary.variance.toFixed(2)},
   ];
-  items.push({label: 'IQR', symbolLatex: '\\text{IQR}', value: (q3 - q1).toFixed(2)});
+  items.push({label: 'IQR', symbolLatex: '\\text{IQR}', value: summary.iqr.toFixed(2)});
   items.push({label: 'Cỡ mẫu', symbolLatex: 'n', value: String(summary.n)});
   if (summary.skewness !== null) {
     items.push({label: 'Độ lệch', symbolLatex: '\\gamma_1', value: summary.skewness.toFixed(2)});
@@ -163,10 +160,7 @@ export function fromFastStatsSymbolicSteps(res: SymbolicStepsResult): {
   };
 }
 
-/**
- * Số liệu gốc thành props của `<StatOutlierFencePlot />`: tứ phân vị theo sách giáo khoa, hàng rào 1,5 IQR.
- * Không dùng `statOutliers` vì nó dựng hàng rào trên phân vị nội suy.
- */
+/** Số liệu gốc thành props của `<StatOutlierFencePlot />`: tứ phân vị và hàng rào 1,5 IQR của `faststats`. */
 export function fromFastStatsOutliers(ds: RawDataset): {
   values: number[];
   q1: number;
@@ -177,17 +171,17 @@ export function fromFastStatsOutliers(ds: RawDataset): {
   outliers: number[];
   inliers: number[];
 } {
-  const { q1, median, q3, outliers = [] } = adaptDatasetToBoxGroup(ds.id, ds);
-  const reach = 1.5 * (q3 - q1);
+  const {q1, median, q3} = statSummary(ds);
+  const {lowerFence, upperFence, outliers, inliers} = statOutliers(ds);
   return {
     values: [...ds.values],
     q1,
     median,
     q3,
-    lowerFence: q1 - reach,
-    upperFence: q3 + reach,
+    lowerFence,
+    upperFence,
     outliers: [...outliers],
-    inliers: ds.values.filter((value) => !outliers.includes(value)),
+    inliers: [...inliers],
   };
 }
 
