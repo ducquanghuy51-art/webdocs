@@ -205,7 +205,7 @@ export const VideoStageLayout: React.FC<VideoStageLayoutProps> = ({
               border: `1px solid ${toRgba(theme.colors.accent, 0.5)}`,
               color: theme.colors.accent,
               fontFamily: theme.fonts.mono,
-              fontSize: Math.max(12, Math.round(theme.textSizes.caption * 0.85)),
+              fontSize: theme.textSizes.caption,
               fontWeight: 600,
             }}
           >

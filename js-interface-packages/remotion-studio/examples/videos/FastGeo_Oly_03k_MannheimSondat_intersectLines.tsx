@@ -64,7 +64,7 @@ const OlyMannheimSondatScene: React.FC = () => {
     const perpOA = isPerpendicular(createLine('OA', O, A), createLine('HbHc_p', Hb, Hc));
     const perpSondat = isPerpendicular(lineOH, delta);
 
-    const bounds: GeoBoundableInput[] = [triABC, O, H, X, Z];
+    const bounds: GeoBoundableInput[] = [triABC, O, H, X, Y, Z];
     return {
       A,
       B,

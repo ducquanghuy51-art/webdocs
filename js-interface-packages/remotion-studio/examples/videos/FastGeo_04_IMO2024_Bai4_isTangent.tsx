@@ -118,7 +118,7 @@ const IMO2024GeometryScene: React.FC = () => {
             <GeoSegment from={geometry.points.A} to={geometry.points.B} color={theme.colors.textPrimary} strokeWidth={2.5} delayFrames={4} durationFrames={24} />
             <GeoSegment from={geometry.points.A} to={geometry.points.C} color={theme.colors.textPrimary} strokeWidth={2.5} delayFrames={8} durationFrames={24} />
             <GeoSegment from={geometry.points.B} to={geometry.points.C} color={theme.colors.textPrimary} strokeWidth={2.5} delayFrames={12} durationFrames={24} />
-            <GeoLine line={geometry.lines.AI} color={theme.colors.tones.warning.ink} strokeWidth={2} delayFrames={28} durationFrames={24} label="AI" />
+            <GeoLine line={geometry.lines.AI} color={theme.colors.tones.warning.ink} strokeWidth={2} delayFrames={28} durationFrames={24} label="AI" labelAt={0.66} />
             <GeoLine line={geometry.lines.tangentAC} color={palette[0]} strokeWidth={2.4} delayFrames={48} durationFrames={24} label="∥ AC" />
             <GeoLine line={geometry.lines.tangentAB} color={palette[2]} strokeWidth={2.4} delayFrames={54} durationFrames={24} label="∥ AB" />
             <GeoSegment from={geometry.rightAngles[0][0]} to={geometry.rightAngles[0][1]} dashed color={theme.colors.textSecondary} strokeWidth={1.5} delayFrames={76} durationFrames={18} />

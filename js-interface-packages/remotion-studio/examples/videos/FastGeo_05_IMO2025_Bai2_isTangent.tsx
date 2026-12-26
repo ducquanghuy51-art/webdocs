@@ -98,10 +98,10 @@ const IMO2025GeometryScene: React.FC = () => {
             <GeoCircle circle={scene.circleBEF} stroke={palette[2]} strokeWidth={2.1} dashed delayFrames={78} durationFrames={38} label="(BEF)" />
             <GeoSegment from={scene.points.C} to={scene.points.D} color={theme.colors.textSecondary} strokeWidth={2} delayFrames={0} durationFrames={20} />
             <GeoLine line={scene.lines.secant} color={theme.colors.tones.warning.ink} strokeWidth={2.3} delayFrames={34} durationFrames={28} label="AP" />
-            <GeoLine line={scene.lines.tangent} color={theme.colors.tones.success.ink} strokeWidth={3.2} delayFrames={78} durationFrames={30} label="ℓ" />
+            <GeoLine line={scene.lines.tangent} color={theme.colors.tones.success.ink} strokeWidth={3.2} delayFrames={78} durationFrames={30} label="ℓ" labelAt={0.12} />
             <GeoSegment from={scene.points.K} to={scene.points.T} dashed color={theme.colors.textSecondary} strokeWidth={1.8} delayFrames={94} durationFrames={20} />
             {Object.entries(scene.points).map(([label, at]) => (
-              <GeoPoint key={label} at={at} label={label} color={label === 'T' ? theme.colors.tones.success.ink : label === 'H' ? theme.colors.tones.warning.ink : label === 'A' || label === 'B' ? palette[3] : theme.colors.textPrimary} radius={label === 'T' || label === 'H' ? 7 : 5} delayFrames={label === 'T' ? 110 : 52} />
+              <GeoPoint key={label} at={at} label={label} labelAngleDeg={label === 'F' ? 0 : label === 'P' ? 225 : 45} color={label === 'T' ? theme.colors.tones.success.ink : label === 'H' ? theme.colors.tones.warning.ink : label === 'A' || label === 'B' ? palette[3] : theme.colors.textPrimary} radius={label === 'T' || label === 'H' ? 7 : 5} delayFrames={label === 'T' ? 110 : 52} />
             ))}
           </GeometryCanvas>
         </Fade>

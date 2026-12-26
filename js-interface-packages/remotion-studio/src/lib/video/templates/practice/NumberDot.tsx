@@ -26,7 +26,7 @@ export const NumberDot: React.FC<NumberDotProps> = ({
         background: active ? colors.accentSoft : undefined,
         color: active ? colors.accent : colors.textSecondary,
         fontFamily: fonts.mono,
-        fontSize: Math.round(size * 0.46),
+        fontSize: Math.round(size * 0.5),
         fontWeight: 600,
         fontVariantNumeric: 'tabular-nums',
         lineHeight: 1,

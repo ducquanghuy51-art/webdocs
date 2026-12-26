@@ -2,7 +2,6 @@ import {
   StudioCatalogFilter,
   StudioComponentWorkbench,
   StudioFilterRibbon,
-  FILTER_CATALOGS,
   navEntry,
   type StudioSyncTier,
   type StudioWorkbenchItem,
@@ -71,7 +70,8 @@ export function renderComponentLibraryWorkbench(app: StudioApp) {
         ...base,
         title: core?.labelVi ?? item.name,
         group: primitiveGroup(item.name),
-        categoryLabel: FILTER_CATALOGS.primitives.find((entry) => entry.id === primitiveGroup(item.name))!.labelVi,
+        // Dòng phụ của thẻ chỉ ghi gói và kích thước cho vừa một hàng; nhóm đã có ở bộ lọc.
+        categoryLabel: '',
         // Nhóm "Đặc thù" của bộ lọc đã tách khối ngoài lõi; không thêm dải "Phạm vi" và nhãn phụ.
         syncTier: undefined,
         syncNote:

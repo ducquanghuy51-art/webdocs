@@ -87,7 +87,7 @@ export const VideoFrameDemo: React.FC = () => {
           mathStyle="display"
           fontSize={isWide ? type.display : Math.round(type.title * 0.76)}
         />
-        <p style={{margin: 0, textAlign: 'center', textWrap: 'balance'}}>
+        <p style={{margin: `${type.body}px 0 0`, textAlign: 'center', textWrap: 'balance'}}>
           {'F là một nguyên hàm của hàm số f liên tục trên đoạn\u00a0[a;\u00a0b].'}
         </p>
       </VideoFrame>

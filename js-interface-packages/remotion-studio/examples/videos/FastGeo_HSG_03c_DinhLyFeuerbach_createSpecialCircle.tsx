@@ -75,8 +75,8 @@ const HsgFeuerbachScene: React.FC = () => {
             <GeoCircle circle={model.incircle} stroke={palette[0]} strokeWidth={2.4} delayFrames={24} durationFrames={22} />
             <GeoCircle circle={model.exA} stroke={palette[2]} dashed strokeWidth={2.2} delayFrames={48} durationFrames={24} label="(Iₐ)" />
 
-            <GeoPoint at={model.ninePt.center} label="N₉" color={palette[1]} radius={5} delayFrames={16} />
-            <GeoPoint at={model.incircle.center} label="I" color={palette[0]} radius={5} delayFrames={26} />
+            <GeoPoint at={model.ninePt.center} label="N₉" labelAngleDeg={135} color={palette[1]} radius={5} delayFrames={16} />
+            <GeoPoint at={model.incircle.center} label="I" labelAngleDeg={-45} color={palette[0]} radius={5} delayFrames={26} />
             <GeoPoint at={model.exA.center} label="Iₐ" color={palette[2]} radius={5} delayFrames={50} />
           </GeometryCanvas>
         </Fade>

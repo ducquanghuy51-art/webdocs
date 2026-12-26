@@ -109,10 +109,10 @@ const HsgNinePointCircleScene: React.FC = () => {
 
             <GeoPoint at={model.N9} label="N₉" color={palette[1]} radius={6} delayFrames={26} />
             {[model.Ma, model.Mb, model.Mc].map((p, i) => (
-              <GeoPoint key={p.id} at={p} label={`${p.id[0]}_${p.id[1]}`} labelAngleDeg={(Math.atan2(p.y - model.N9.y, p.x - model.N9.x) * 180) / Math.PI} color={palette[0]} radius={5} delayFrames={30 + i * 4} />
+              <GeoPoint key={p.id} at={p} label={`${p.id[0]}_${p.id[1]}`} labelAngleDeg={(Math.atan2(p.y - model.N9.y, p.x - model.N9.x) * 180) / Math.PI + (p.id === 'Mc' ? 35 : 0)} color={palette[0]} radius={5} delayFrames={30 + i * 4} />
             ))}
             {[model.Ha, model.Hb, model.Hc].map((p, i) => (
-              <GeoPoint key={p.id} at={p} label={`${p.id[0]}_${p.id[1]}`} labelAngleDeg={(Math.atan2(p.y - model.N9.y, p.x - model.N9.x) * 180) / Math.PI} color={palette[2]} radius={5} delayFrames={42 + i * 4} />
+              <GeoPoint key={p.id} at={p} label={`${p.id[0]}_${p.id[1]}`} labelAngleDeg={(Math.atan2(p.y - model.N9.y, p.x - model.N9.x) * 180) / Math.PI - (p.id === 'Hc' ? 25 : 0)} color={palette[2]} radius={5} delayFrames={42 + i * 4} />
             ))}
             {[model.Ea, model.Eb, model.Ec].map((p, i) => (
               <GeoPoint key={p.id} at={p} label={`${p.id[0]}_${p.id[1]}`} labelAngleDeg={(Math.atan2(p.y - model.N9.y, p.x - model.N9.x) * 180) / Math.PI} color={theme.colors.tones.warning.ink} radius={5} delayFrames={54 + i * 4} />

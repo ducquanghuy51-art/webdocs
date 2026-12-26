@@ -198,25 +198,32 @@ export const VideoEquationSweep: React.FC<VideoEquationSweepProps> = ({
         ...style,
       }}
     >
-      <span style={{display: 'inline-block'}}>
-        {latex ? (
-          <Latex latex={latex} displayMode={displayMode} fontSize={fontSize} color={theme.colors.textSecondary} />
-        ) : (
-          children
-        )}
-      </span>
-      <span
-        aria-hidden="true"
-        style={{
-          position: 'absolute',
-          inset: 0,
-          clipPath: activeClip,
-          display: 'inline-block',
-          pointerEvents: 'none',
-        }}
-      >
-        {activeEquationNode}
-      </span>
+      {/* Quét xong chỉ còn một bản công thức, không để hai bản chồng lên nhau. */}
+      {clampedProgress >= 1 ? (
+        <span style={{display: 'inline-block'}}>{activeEquationNode}</span>
+      ) : (
+        <>
+          <span style={{display: 'inline-block'}}>
+            {latex ? (
+              <Latex latex={latex} displayMode={displayMode} fontSize={fontSize} color={theme.colors.textSecondary} />
+            ) : (
+              children
+            )}
+          </span>
+          <span
+            aria-hidden="true"
+            style={{
+              position: 'absolute',
+              inset: 0,
+              clipPath: activeClip,
+              display: 'inline-block',
+              pointerEvents: 'none',
+            }}
+          >
+            {activeEquationNode}
+          </span>
+        </>
+      )}
       {bandOpacity > 0.01 && (
         <span
           aria-hidden="true"

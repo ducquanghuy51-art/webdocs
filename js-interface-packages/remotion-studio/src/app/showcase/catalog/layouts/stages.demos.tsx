@@ -59,8 +59,9 @@ export const StageLayoutDemo: React.FC = () => {
 
 export const SafeAreaBoxDemo: React.FC = () => {
   const theme = useVideoTheme();
-  const landscapeScale = 0.56;
-  const portraitScale = 0.45;
+  // Hai khung dựng ở kích thước nhỏ thật, không thu nhỏ khung 1920, để chữ giữ nguyên cỡ đọc được.
+  const landscape = {width: 1120, height: 630};
+  const portrait = {width: 640, height: 984};
   return (
     <VideoStageLayout padding={48}>
       <div
@@ -76,23 +77,15 @@ export const SafeAreaBoxDemo: React.FC = () => {
         <div
           style={{
             position: 'relative',
-  width: Math.round(1920 * landscapeScale),
-  height: Math.round(1080 * landscapeScale),
+  width: landscape.width,
+  height: landscape.height,
   borderRadius: theme.radius.lg,
   overflow: 'hidden',
   border: `1px solid ${theme.colors.border}`,
   flexShrink: 0,
   }}
         >
-          <div
-            style={{
-              width: 1920,
-  height: 1080,
-  transform: `scale(${landscapeScale})`,
-  transformOrigin: 'top left',
-  }}
-          >
-            <StaticFrameProvider frame={120} width={1920} height={1080} fps={30}>
+            <StaticFrameProvider frame={120} width={landscape.width} height={landscape.height} fps={30}>
               <VideoStageLayout safeArea="broadcast-title" showSafeGuides>
                 <VideoAuroraMeshBackdrop intensity={0.7} />
                 <VideoSafeAreaBox>
@@ -102,53 +95,40 @@ export const SafeAreaBoxDemo: React.FC = () => {
                 </VideoSafeAreaBox>
               </VideoStageLayout>
             </StaticFrameProvider>
-          </div>
         </div>
 
         <div
           style={{
             position: 'relative',
-  width: Math.round(1080 * portraitScale),
-  height: Math.round(1920 * portraitScale),
+  width: portrait.width,
+  height: portrait.height,
   borderRadius: theme.radius.lg + 4,
   overflow: 'hidden',
   border: `1px solid ${theme.colors.border}`,
   flexShrink: 0,
   }}
         >
-          <div
-            style={{
-              width: 1080,
-  height: 1920,
-  transform: `scale(${portraitScale})`,
-  transformOrigin: 'top left',
-  }}
-          >
-            <StaticFrameProvider frame={120} width={1080} height={1920} fps={30}>
+            <StaticFrameProvider frame={120} width={portrait.width} height={portrait.height} fps={30}>
               <VideoStageLayout safeArea="social-vertical" showSafeGuides>
                 <VideoDotGridBackdrop variant="pattern" />
                 <VideoSafeAreaBox justify="center">
                   <SplitFrame
-                    padding={24}
+                    padding={0}
                     gap={24}
                     primary={
-                      <VideoStepBadge
-                        step="9:16"
-                        label="Auto Portrait Stack"
-                        description="Avoids Shorts/Reels HUD"
+                      <VideoStepBadge step="9:16" label="Auto Stack"
                       />
                     }
                     secondary={
                       <VideoCallout title="Vertical Safe">
                         <Latex latex="\int_a^b f(x)\,
-  dx = F(b) - F(a)" fontSize={36} />
+  dx = F(b) - F(a)" fontSize={30} />
                       </VideoCallout>
                     }
                   />
                 </VideoSafeAreaBox>
               </VideoStageLayout>
             </StaticFrameProvider>
-          </div>
         </div>
       </div>
     </VideoStageLayout>
