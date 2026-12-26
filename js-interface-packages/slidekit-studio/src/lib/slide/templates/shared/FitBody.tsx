@@ -12,12 +12,19 @@ const SPARSE_FILL = 0.45;
 /** Phóng to thì chừa lại phần thoáng trên và dưới, không lấp kín vùng. */
 const GROW_FILL = 0.9;
 const STEP = 0.02;
+/** Hình tự dàn theo bề ngang (nhãn giữ cỡ) mà hẹp hơn mức này thì nét vẽ co lại, nhãn chồng nhau. */
+const MIN_FIGURE_WIDTH = 420;
 
 /** Số khối có ruột rộng hơn chính nó: công thức, mã, dòng một hàng không còn đủ bề ngang. */
 function squeezed(root: HTMLElement): number {
   return Array.from(root.querySelectorAll<HTMLElement>('*')).filter(
     (node) => node.clientWidth > 0 && node.scrollWidth > node.clientWidth + 1 && !node.closest('.katex'),
   ).length;
+}
+
+/** Bề ngang dàn trang của từng hình tự đo (`StemFigure`). */
+function figureWidths(root: HTMLElement): number[] {
+  return Array.from(root.querySelectorAll<HTMLElement>('[data-part="stem-figure"]'), (node) => node.clientWidth);
 }
 
 /**
@@ -47,9 +54,13 @@ export function FitBody({ children }: { readonly children: ReactNode }) {
       }
       if (tallerThan(GROW_FILL)) return;
       const allowed = squeezed(element);
+      const narrowest = figureWidths(element).map((width) => Math.min(width, MIN_FIGURE_WIDTH));
       /* Tìm nhị phân mức lớn nhất trong (`from`, `to`] còn cao không quá `share` của vùng. */
       const grow = (from: number, to: number, share: number) => {
-        const fits = () => !tallerThan(share) && squeezed(element) <= allowed;
+        const fits = () =>
+          !tallerThan(share) &&
+          squeezed(element) <= allowed &&
+          figureWidths(element).every((width, index) => width >= narrowest[index] - 1);
         let low = from;
         let high = to;
         zoomTo(high);
