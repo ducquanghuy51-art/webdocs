@@ -1,74 +1,53 @@
-import { CANONICAL_TEMPLATE_SAMPLES } from "@webdocs/domain-visuals/templates";
-import { useBookTheme } from "../../themes/book-theme.tsx";
-import { BookTemplateFrame } from "../shared/book-template-frame.tsx";
-import type { BookSectionTemplateBaseProps } from "../shared/book-template-helpers.ts";
+import type { TemplateProps } from "@webdocs/domain-visuals/contracts";
 
-export interface BookLessonIntroSectionProps extends BookSectionTemplateBaseProps {
-  courseLabel?: string;
-  summary?: string;
-  instructor?: string;
-  durationLabel?: string;
-  objectives?: ReadonlyArray<string>;
-}
+import { BookTemplateSection } from "../shared/book-template-section.tsx";
+import { BookText } from "../shared/book-template-text.tsx";
+import { bookLessonIntroProfile } from "./book-lesson-intro-profile.ts";
+import { BookEntry, BookOpeningStyles } from "./book-opening-parts.tsx";
 
-const SAMPLE = CANONICAL_TEMPLATE_SAMPLES["lesson-intro"];
+export type BookLessonIntroSectionProps = TemplateProps<"book", "lesson-intro">;
 
 export function BookLessonIntroSection(props: BookLessonIntroSectionProps) {
-  const theme = useBookTheme();
-  const { title, subtitle, eyebrow, highlights, caption, footer, style, children } = props;
-  const objectives = props.objectives ?? SAMPLE.objectives ?? [];
   return (
-    <BookTemplateFrame
-      id="lesson-intro"
-      anchorId={props.anchorId}
-      eyebrow={eyebrow ?? SAMPLE.defaultEyebrow}
-      title={title ?? SAMPLE.defaultTitle}
-      subtitle={subtitle}
-      highlights={highlights}
-      caption={caption}
-      footer={footer}
-      style={style}
-    >
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "minmax(0, 1.35fr) minmax(0, 1fr)",
-          gap: 18,
-          alignItems: "start",
-        }}
-      >
-        <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-          <div style={{ fontWeight: 700, color: theme.accent }}>
-            {props.courseLabel ?? SAMPLE.courseLabel}
-          </div>
-          <p style={{ margin: 0, lineHeight: 1.6, color: theme.textSecondary }}>
-            {props.summary ?? SAMPLE.subtitle}
-          </p>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 10, fontSize: 13, color: theme.textSecondary }}>
-            <span>{props.instructor ?? SAMPLE.instructor}</span>
-            <span>·</span>
-            <span>{props.durationLabel ?? SAMPLE.durationLabel}</span>
-          </div>
-        </div>
-        <div
-          style={{
-            padding: "12px 14px",
-            borderRadius: 10,
-            border: `1px solid ${theme.border}`,
-            backgroundColor: theme.codeBackground,
-          }}
-        >
-          <div style={{ fontSize: 12, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.04em", color: theme.accent, marginBottom: 8 }}>
-            Mục tiêu bài học
-          </div>
-          <ol style={{ margin: 0, paddingLeft: 18, display: "flex", flexDirection: "column", gap: 6, fontSize: 14 }}>
-            {objectives.map((item, idx) => (
-              <li key={idx}>{item}</li>
-            ))}
-          </ol>
-        </div>
-      </div>
-      {children}
-    </BookTemplateFrame>
+    <BookTemplateSection
+      profile={bookLessonIntroProfile}
+      props={props}
+      eyebrow="Mở đầu bài học"
+      body={() => {
+        const meta = [props.courseLabel, props.instructor, props.durationLabel].filter((item): item is string => Boolean(item));
+        return (
+          <>
+            <BookOpeningStyles />
+            {meta.length > 0 ? (
+              <div data-part="opening-meta">
+                {meta.map((item, index) => (
+                  <span key={index}>
+                    <BookText text={item} />
+                  </span>
+                ))}
+              </div>
+            ) : null}
+            {props.lead ? (
+              <p>
+                <BookText text={props.lead} />
+              </p>
+            ) : null}
+            <div data-part="opening-focus">
+              <div data-part="opening-kicker">Mục tiêu bài học</div>
+              <ol data-part="opening-list">
+                {props.objectives.map((objective, index) => (
+                  <li key={index}>
+                    <span data-part="opening-mark">{(typeof objective !== "string" && objective.badge) || index + 1}</span>
+                    <div data-part="opening-entry">
+                      <BookEntry entry={objective} />
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </>
+        );
+      }}
+    />
   );
 }

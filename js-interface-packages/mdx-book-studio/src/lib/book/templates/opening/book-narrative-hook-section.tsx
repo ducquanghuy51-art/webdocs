@@ -1,49 +1,53 @@
-import { useBookTheme } from "../../themes/book-theme.tsx";
-import { BookTemplateFrame } from "../shared/book-template-frame.tsx";
-import type { BookSectionTemplateBaseProps } from "../shared/book-template-helpers.ts";
+import type { TemplateProps } from "@webdocs/domain-visuals/contracts";
 
-export interface BookNarrativeHookSectionProps extends BookSectionTemplateBaseProps {
-  hookQuestion?: string;
-  statValue?: string;
-  statNote?: string;
-}
+import { BookTemplateSection } from "../shared/book-template-section.tsx";
+import { BookText } from "../shared/book-template-text.tsx";
+import { bookNarrativeHookProfile } from "./book-narrative-hook-profile.ts";
+import { BookOpeningStyles } from "./book-opening-parts.tsx";
+
+export type BookNarrativeHookSectionProps = TemplateProps<"book", "narrative-hook">;
 
 export function BookNarrativeHookSection(props: BookNarrativeHookSectionProps) {
-  const theme = useBookTheme();
-  const { title, subtitle, eyebrow, highlights, caption, footer, style, children } = props;
   return (
-    <BookTemplateFrame
-      id="narrative-hook"
-      anchorId={props.anchorId}
-      eyebrow={eyebrow ?? "Nghịch lý Mở đầu"}
-      title={title ?? "Câu hỏi Dẫn dắt Phản trực giác"}
-      subtitle={subtitle}
-      highlights={highlights}
-      caption={caption}
-      footer={footer}
-      style={style}
-    >
-      <div style={{ display: "grid", gridTemplateColumns: "1.6fr 1fr", gap: 16, alignItems: "center" }}>
-        <p style={{ margin: 0, fontWeight: 600, fontSize: 17 }}>
-          {props.hookQuestion ?? "Vì sao tăng thêm đường cao tốc lại có thể khiến giao thông tắc nghẽn nặng hơn ở trạng thái cân bằng?"}
-        </p>
-        <div
-          style={{
-            padding: 14,
-            borderRadius: 8,
-            backgroundColor: theme.codeBackground,
-            border: `1px solid ${theme.border}`,
-          }}
-        >
-          <div style={{ fontSize: 26, fontWeight: 800, color: theme.accent }}>
-            {props.statValue ?? "+33%"}
-          </div>
-          <div style={{ fontSize: 13, color: theme.textSecondary }}>
-            {props.statNote ?? "Độ trễ cân bằng Nash trong Nghịch lý Braess"}
-          </div>
-        </div>
-      </div>
-      {children}
-    </BookTemplateFrame>
+    <BookTemplateSection
+      profile={bookNarrativeHookProfile}
+      props={props}
+      eyebrow="Tình huống dẫn nhập"
+      body={() => {
+        const { statistic } = props;
+        return (
+          <>
+            <BookOpeningStyles />
+            <div data-part="opening-focus">
+              <p data-part="hook-question">
+                <BookText text={props.question} />
+              </p>
+            </div>
+            {statistic ? (
+              <div data-part="hook-statistic">
+                <div data-part="hook-value">
+                  <BookText text={statistic.value} />
+                  {statistic.unit ? <span data-part="hook-unit"> {statistic.unit}</span> : null}
+                </div>
+                {statistic.label || statistic.detail ? (
+                  <div data-part="hook-note">
+                    {statistic.label ? (
+                      <strong>
+                        <BookText text={statistic.label} />
+                      </strong>
+                    ) : null}
+                    {statistic.detail ? (
+                      <span data-part="opening-detail">
+                        <BookText text={statistic.detail} />
+                      </span>
+                    ) : null}
+                  </div>
+                ) : null}
+              </div>
+            ) : null}
+          </>
+        );
+      }}
+    />
   );
 }
