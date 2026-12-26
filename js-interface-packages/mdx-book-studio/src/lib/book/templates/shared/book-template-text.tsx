@@ -8,17 +8,36 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 const toHtml = (latex: string, displayMode: boolean) =>
   katex.renderToString(latex, { displayMode, throwOnError: false, strict: false, trust: false });
 
+type Token = ReturnType<typeof parseRichMathTokens>[number];
+
+/** Dấu câu viết liền sau công thức ngắn; công thức dài vẫn được ngắt bên trong nên không giữ liền. */
+const gluedPunctuation = (math: Token | undefined, next: Token | undefined) =>
+  math?.kind === "inline-math" && math.content.length <= 24 && next?.kind === "text" ? (/^[.,;:!?)\]”’…]+/.exec(next.content)?.[0] ?? "") : "";
+
 /** Chữ trong dòng, dùng được trong tiêu đề, đoạn văn và danh sách. */
 export function BookText({ text }: { text: string }) {
-  return parseRichMathTokens(text).map((token, index) => {
+  const tokens = parseRichMathTokens(text);
+  return tokens.map((token, index) => {
     switch (token.kind) {
       case "text":
-        return token.content;
+        // Dấu câu đã đi cùng công thức ngắn đứng trước.
+        return token.content.slice(gluedPunctuation(tokens[index - 1], token).length);
       case "bold":
       case "highlight":
         return <strong key={index}>{token.content}</strong>;
-      default:
-        return <span key={index} dangerouslySetInnerHTML={{ __html: toHtml(token.content, token.kind === "display-math") }} />;
+      default: {
+        const math = <span key={index} dangerouslySetInnerHTML={{ __html: toHtml(token.content, token.kind === "display-math") }} />;
+        const punctuation = gluedPunctuation(token, tokens[index + 1]);
+        // Không cho dấu câu rớt xuống đầu dòng sau.
+        return punctuation ? (
+          <span key={index} style={{ whiteSpace: "nowrap" }}>
+            {math}
+            {punctuation}
+          </span>
+        ) : (
+          math
+        );
+      }
     }
   });
 }
