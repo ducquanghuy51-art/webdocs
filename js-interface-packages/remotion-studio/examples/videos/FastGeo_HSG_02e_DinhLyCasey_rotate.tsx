@@ -8,17 +8,16 @@ import {
 import {
   VideoStageLayout,
 } from '@lib/video';
-import {SplitFrame} from '@lib/general';
 import {VideoTitleCard} from '@lib/primitives';
 import {
   GeoCircle,
   GeometryCanvas,
   GeoPoint,
-  AlgStepDerivation,
   type DerivationStep,
   type GeoBoundableInput,
 } from '@lib/math';
 import {computeDistance, createCircle, createPoint, rotate} from 'fastgeo';
+import {ProofScene} from './shared/ProofScene';
 
 export const HSG_CASEY_DURATION_FRAMES = 230;
 
@@ -82,18 +81,18 @@ const HsgCaseyScene: React.FC = () => {
       left: `${model.lhs.toFixed(3)}`,
       relation: '=',
       right: `${model.rhs.toFixed(3)}`,
-      note: 'Kiểm chứng tích độ dài các đoạn tiếp tuyến chung ngoài bằng fastgeo.',
+      note: 'Kiểm tra số với độ dài các tiếp tuyến chung ngoài.',
       accent: 'result',
       delayFrames: 64,
     },
   ];
 
   return (
-    <SplitFrame
-      ratio={[1.2, 1]}
-      primary={
+    <ProofScene
+      title={'Hình học HSG · Định lý Casey'}
+      figure={
         <Fade inFrames={12}>
-          <GeometryCanvas entities={model.bounds} width={920} height={720} ariaLabel="Minh họa định lý Casey bằng fastgeo">
+          <GeometryCanvas entities={model.bounds} width={760} height={640} ariaLabel="Minh họa định lý Casey">
             <GeoCircle circle={model.bigCircle} stroke={theme.colors.textPrimary} strokeWidth={2.5} delayFrames={4} durationFrames={24} label="(O)" />
             {model.smallCircles.map((c, idx) => (
               <GeoCircle
@@ -110,16 +109,11 @@ const HsgCaseyScene: React.FC = () => {
           </GeometryCanvas>
         </Fade>
       }
-      secondary={
-        <div style={{display: 'flex', flexDirection: 'column', gap: 20, paddingRight: 24}}>
-          <AlgStepDerivation steps={steps} fontSize={23} alignRelations={false} focusMode="active-bright" />
-          <Fade delayFrames={76} inFrames={18}>
-            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textSecondary, fontFamily: theme.fonts.body, fontSize: 16, lineHeight: 1.65}}>
-              <div>Hình học HSG · 3.2 Định lý Casey (100% fastgeo)</div>
-              <strong style={{color: theme.colors.tones.success.ink}}>t₁₂t₃₄ + t₂₃t₄₁ = {model.lhs.toFixed(4)} = t₁₃t₂₄ ({model.rhs.toFixed(4)})</strong>
-            </div>
-          </Fade>
-        </div>
+      steps={steps}
+      verdict={
+        <>
+          <div>t₁₂t₃₄ + t₂₃t₄₁ = {model.lhs.toFixed(4)} = t₁₃t₂₄ ({model.rhs.toFixed(4)})</div>
+        </>
       }
     />
   );

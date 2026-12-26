@@ -8,7 +8,6 @@ import {
 import {
   VideoStageLayout,
 } from '@lib/video';
-import {SplitFrame} from '@lib/general';
 import {VideoTitleCard} from '@lib/primitives';
 import {
   GeoLine,
@@ -16,7 +15,6 @@ import {
   GeoSegment,
   GeometryCanvas,
   GeoPoint,
-  AlgStepDerivation,
   type DerivationStep,
   type GeoBoundableInput,
 } from '@lib/math';
@@ -28,6 +26,7 @@ import {
   createTriangle,
   projectPointOnLine,
 } from 'fastgeo';
+import {ProofScene} from './shared/ProofScene';
 
 export const OLY_ORTHOPOLE_DURATION_FRAMES = 230;
 
@@ -69,18 +68,18 @@ const OlyOrthopoleScene: React.FC = () => {
       left: "d_A \\perp BC,\\; d_B \\perp CA,\\; d_C \\perp AB",
       relation: '\\Rightarrow',
       right: '\\text{đồng quy tại } K',
-      note: `Điểm Orthopole K(${model.K.x.toFixed(2)}, ${model.K.y.toFixed(2)}) dựng bằng createOrthopole.`,
+      note: `Điểm Orthopole K(${model.K.x.toFixed(2)}, ${model.K.y.toFixed(2)}).`,
       accent: 'result',
       delayFrames: 64,
     },
   ];
 
   return (
-    <SplitFrame
-      ratio={[1.2, 1]}
-      primary={
+    <ProofScene
+      title={'Hình học Olympiad · Định lý Orthopole'}
+      figure={
         <Fade inFrames={12}>
-          <GeometryCanvas entities={model.bounds} width={920} height={720} ariaLabel="Minh họa định lý Orthopole bằng fastgeo">
+          <GeometryCanvas entities={model.bounds} width={760} height={640} ariaLabel="Minh họa định lý Orthopole">
             <GeoPolygon triangle={model.triangle} stroke={theme.colors.textPrimary} strokeWidth={2.5} delayFrames={4} durationFrames={22} />
             <GeoLine line={model.d} color={palette[0]} strokeWidth={2.4} delayFrames={10} durationFrames={20} label="d" />
             <GeoSegment from={model.A} to={model.A1} color={theme.colors.textSecondary} dashed strokeWidth={1.5} delayFrames={16} durationFrames={18} />
@@ -97,16 +96,11 @@ const OlyOrthopoleScene: React.FC = () => {
           </GeometryCanvas>
         </Fade>
       }
-      secondary={
-        <div style={{display: 'flex', flexDirection: 'column', gap: 20, paddingRight: 24}}>
-          <AlgStepDerivation steps={steps} fontSize={21} alignRelations={false} focusMode="active-bright" />
-          <Fade delayFrames={76} inFrames={18}>
-            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textSecondary, fontFamily: theme.fonts.body, fontSize: 16, lineHeight: 1.65}}>
-              <div>Hình học Olympiad · 4.2 Định lý Orthopole (100% fastgeo)</div>
-              <strong style={{color: theme.colors.tones.success.ink}}>Trực cực K({model.K.x.toFixed(2)}, {model.K.y.toFixed(2)})</strong>
-            </div>
-          </Fade>
-        </div>
+      steps={steps}
+      verdict={
+        <>
+          <div>Trực cực K({model.K.x.toFixed(2)}, {model.K.y.toFixed(2)})</div>
+        </>
       }
     />
   );

@@ -8,7 +8,6 @@ import {
 import {
   VideoStageLayout,
 } from '@lib/video';
-import {SplitFrame} from '@lib/general';
 import {VideoTitleCard} from '@lib/primitives';
 import {
   GeoCircle,
@@ -16,7 +15,6 @@ import {
   GeometryCanvas,
   GeoPoint,
   GeoSegment,
-  AlgStepDerivation,
   type DerivationStep,
 } from '@lib/math';
 import {
@@ -34,6 +32,7 @@ import {
   projectPointOnLine,
   type CircleEntity,
 } from 'fastgeo';
+import {ProofScene, yesNo} from './shared/ProofScene';
 
 export const IMO2025_GEOMETRY_DURATION_FRAMES = 300;
 
@@ -82,18 +81,18 @@ const IMO2025GeometryScene: React.FC = () => {
 
   const steps: DerivationStep[] = [
     {id: 'setup', left: '\\Omega(M,2),\\;\\Gamma(N,3)', relation: '', right: 'MN=3', note: 'Dựng cấu hình hai đường tròn giao nhau, bán kính Ω nhỏ hơn Γ; C,M,N,D thẳng hàng theo thứ tự.', delayFrames: 8},
-    {id: 'chord', left: 'P=O_{ACD}', relation: ',\\quad E,F\\in AP', right: 'A,E\\in\\Omega;\\;A,F\\in\\Gamma', note: 'FastGeo tính giao điểm A,B; tâm ngoại tiếp P; rồi lấy giao điểm thứ hai E,F của AP với hai đường tròn.', delayFrames: 38},
-    {id: 'orthocenter', left: 'H=H_{\\triangle PMN}', relation: ',\\quad HT\\parallel AP', right: '', note: 'Dựng trực tâm H và đường thẳng qua H song song AP bằng createParallelLine.', accent: 'highlight', delayFrames: 72},
+    {id: 'chord', left: 'P=O_{ACD}', relation: ',\\quad E,F\\in AP', right: 'A,E\\in\\Omega;\\;A,F\\in\\Gamma', note: 'Tính giao điểm A,B; tâm ngoại tiếp P; rồi lấy giao điểm thứ hai E,F của AP với hai đường tròn.', delayFrames: 38},
+    {id: 'orthocenter', left: 'H=H_{\\triangle PMN}', relation: ',\\quad HT\\parallel AP', right: '', note: 'Dựng trực tâm H và đường thẳng qua H song song AP.', accent: 'highlight', delayFrames: 72},
     {id: 'claim', left: 'K=O_{BEF}', relation: '\\Longrightarrow', right: 'KT\\perp HT,\\quad KT=R_{BEF}', note: 'T là hình chiếu của K lên đường qua H. Điều cần chứng minh: HT tiếp xúc đường tròn ngoại tiếp △BEF tại T.', accent: 'result', delayFrames: 108},
   ];
   const palette = theme.colors.series;
 
   return (
-    <SplitFrame
-      ratio={[1.2, 1]}
-      primary={
+    <ProofScene
+      title={'IMO 2025 · Bài 2'}
+      figure={
         <Fade inFrames={12}>
-          <GeometryCanvas entities={scene.bounds} width={920} height={720} ariaLabel="Mô hình bài hình học IMO 2025 Problem 2: đường thẳng qua trực tâm tiếp xúc đường tròn BEF">
+          <GeometryCanvas entities={scene.bounds} width={760} height={640} ariaLabel="Mô hình bài hình học IMO 2025 Problem 2: đường thẳng qua trực tâm tiếp xúc đường tròn BEF">
             <GeoCircle circle={scene.omega} stroke={palette[0]} strokeWidth={2.3} delayFrames={8} durationFrames={34} label="Ω" />
             <GeoCircle circle={scene.gamma} stroke={palette[1]} strokeWidth={2.3} delayFrames={14} durationFrames={34} label="Γ" />
             <GeoCircle circle={scene.circleBEF} stroke={palette[2]} strokeWidth={2.1} dashed delayFrames={78} durationFrames={38} label="(BEF)" />
@@ -107,20 +106,15 @@ const IMO2025GeometryScene: React.FC = () => {
           </GeometryCanvas>
         </Fade>
       }
-      secondary={
-        <div style={{display: 'flex', flexDirection: 'column', gap: 24, paddingRight: 24}}>
-          <AlgStepDerivation steps={steps} fontSize={24} alignRelations={false} focusMode="active-bright" />
-          <Fade delayFrames={112} inFrames={18}>
-            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textSecondary, fontFamily: theme.fonts.body, fontSize: 17, lineHeight: 1.7}}>
-              <div>IMO 2025 · Bài 2 · mô hình số với fastgeo-ver-2</div>
-              <strong style={{color: scene.tangentVerified ? theme.colors.tones.success.ink : theme.colors.tones.danger.ink}}>
-                isTangent(ℓ, (BEF)) = {String(scene.tangentVerified)}
-              </strong>
+      steps={steps}
+      verdict={
+        <>
+          <div>
+                ℓ tiếp xúc đường tròn (BEF): {yesNo(scene.tangentVerified)}
+              </div>
               <div>Độ lệch |KT − R| = {scene.radiusResidual.toExponential(2)}</div>
               <div>Tham số kiểm chứng: r={scene.radii.small}, R={scene.radii.large}, MN=3</div>
-            </div>
-          </Fade>
-        </div>
+        </>
       }
     />
   );

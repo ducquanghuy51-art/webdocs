@@ -8,7 +8,6 @@ import {
 import {
   VideoStageLayout,
 } from '@lib/video';
-import {SplitFrame} from '@lib/general';
 import {VideoTitleCard} from '@lib/primitives';
 import {
   GeoLine,
@@ -16,7 +15,6 @@ import {
   GeoSegment,
   GeometryCanvas,
   GeoPoint,
-  AlgStepDerivation,
   type DerivationStep,
   type GeoBoundableInput,
 } from '@lib/math';
@@ -29,6 +27,7 @@ import {
   intersectLines,
   isCollinear,
 } from 'fastgeo';
+import {ProofScene, yesNo} from './shared/ProofScene';
 
 export const HSG_MENELAUS_DURATION_FRAMES = 230;
 
@@ -78,18 +77,18 @@ const HsgMenelausScene: React.FC = () => {
       left: 'D, E, F',
       relation: '\\in',
       right: '\\text{một đường thẳng}',
-      note: `Kiểm chứng bằng fastgeo: isCollinear(D, E, F) = ${String(model.collinear)}.`,
+      note: `Kiểm tra số: D, E, F thẳng hàng là ${yesNo(model.collinear)}.`,
       accent: 'result',
       delayFrames: 64,
     },
   ];
 
   return (
-    <SplitFrame
-      ratio={[1.2, 1]}
-      primary={
+    <ProofScene
+      title={'Hình học HSG · Định lý Menelaus'}
+      figure={
         <Fade inFrames={12}>
-          <GeometryCanvas entities={model.bounds} width={920} height={720} ariaLabel="Minh họa định lý Menelaus bằng fastgeo">
+          <GeometryCanvas entities={model.bounds} width={760} height={640} ariaLabel="Minh họa định lý Menelaus">
             <GeoPolygon triangle={model.triangle} stroke={theme.colors.textPrimary} strokeWidth={2.6} delayFrames={4} durationFrames={22} />
             <GeoSegment from={model.C} to={model.D} color={theme.colors.textSecondary} dashed strokeWidth={1.6} delayFrames={16} durationFrames={20} />
             <GeoLine line={model.lineEF} color={palette[1]} strokeWidth={2.4} delayFrames={24} durationFrames={24} label="d" />
@@ -102,18 +101,13 @@ const HsgMenelausScene: React.FC = () => {
           </GeometryCanvas>
         </Fade>
       }
-      secondary={
-        <div style={{display: 'flex', flexDirection: 'column', gap: 20, paddingRight: 24}}>
-          <AlgStepDerivation steps={steps} fontSize={24} alignRelations={false} focusMode="active-bright" />
-          <Fade delayFrames={76} inFrames={18}>
-            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textSecondary, fontFamily: theme.fonts.body, fontSize: 16, lineHeight: 1.65}}>
-              <div>Hình học HSG · 3.1 Định lý Menelaus (100% fastgeo)</div>
-              <strong style={{color: theme.colors.tones.success.ink}}>
-                (DB/DC)·(EC/EA)·(FA/FB) = {model.product.toFixed(6)} · isCollinear = {String(model.collinear)}
-              </strong>
-            </div>
-          </Fade>
-        </div>
+      steps={steps}
+      verdict={
+        <>
+          <div>
+                (DB/DC)·(EC/EA)·(FA/FB) = {model.product.toFixed(6)} · D, E, F thẳng hàng: {yesNo(model.collinear)}
+              </div>
+        </>
       }
     />
   );
