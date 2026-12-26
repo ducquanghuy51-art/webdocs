@@ -1,4 +1,4 @@
-import React, {useMemo} from 'react';
+﻿import React, {useMemo} from 'react';
 import {
   Sequence} from 'remotion';
 import {
@@ -8,9 +8,7 @@ import {
 import {
   Latex,
 } from '@lib/primitives';
-import {
-  VideoStageLayout,
-} from '@lib/video';
+import {PhoneStage} from '../shared/PhoneStage';
 import {SplitFrame} from '@lib/general';
 import {VideoTitleCard} from '@lib/primitives';
 import {
@@ -39,9 +37,9 @@ const TangentSlopeScene: React.FC = () => {
         <Fade inFrames={10}>
           <CalcCoordinatePlane
             targets={[{fn: data.f, fromX: -2.8, toX: 2.8}]}
-            domainOptions={{xDomain: [-2.8, 2.8], paddingRatio: 0.14}}
-            width={920}
-            height={700}
+            domainOptions={{xDomain: [-5.5, 5.5], paddingRatio: 0.14}}
+            width={700}
+            height={560}
             ariaLabel="Hai tiếp tuyến song song với đường thẳng y = 9x - 1"
           >
             <CalcAnimatedCurve fn={data.f} fromX={-2.8} toX={2.8} delayFrames={6} durationFrames={30} />
@@ -70,6 +68,8 @@ const TangentSlopeScene: React.FC = () => {
                   at={t.contactPoint}
                   label={`M_${idx + 1}(${Number(t.contactPoint[0].toFixed(2))}, ${Number(t.contactPoint[1].toFixed(2))})`}
                   color={idx === 0 ? theme.colors.tones.warning.ink : theme.colors.tones.success.ink}
+                  labelPosition={idx === 0 ? 'bottom-left' : 'top-left'}
+                  labelOffset={idx === 0 ? 36 : undefined}
                   delayFrames={32 + idx * 14}
                 />
               </React.Fragment>
@@ -109,11 +109,11 @@ const TangentSlopeScene: React.FC = () => {
 };
 
 export const TangentSlopeFastCalc: React.FC = () => (
-  <VideoStageLayout>
+  <PhoneStage>
     <Sequence from={0} durationInFrames={50}>
       <VideoTitleCard
         title="Tiếp tuyến Song song / Hệ số góc"
-        subtitle="solveTangentLines(f, {parallelTo: 'y = 9*x - 1'})"
+        subtitle="Tiếp tuyến song song với đường thẳng y = 9x − 1"
         fadeInFrames={14}
         outFrames={10}
         totalFrames={50}
@@ -122,5 +122,5 @@ export const TangentSlopeFastCalc: React.FC = () => (
     <Sequence from={50} durationInFrames={TANGENT_SLOPE_DURATION_FRAMES - 50}>
       <TangentSlopeScene />
     </Sequence>
-  </VideoStageLayout>
+  </PhoneStage>
 );

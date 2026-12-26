@@ -1,4 +1,4 @@
-import React, {useMemo} from 'react';
+﻿import React, {useMemo} from 'react';
 import {
   Sequence} from 'remotion';
 import {
@@ -9,9 +9,7 @@ import {
   Latex,
   VideoSectionHeader,
 } from '@lib/primitives';
-import {
-  VideoStageLayout,
-} from '@lib/video';
+import {PhoneStage} from '../shared/PhoneStage';
 import {VideoFrame} from '@lib/general';
 import {VideoTitleCard} from '@lib/primitives';
 import {CalcSignTable} from '@lib/math';
@@ -27,19 +25,20 @@ const SignRationalScene: React.FC = () => {
   }, []);
 
   return (
-    <VideoFrame header={<VideoSectionHeader title="Bảng xét dấu Tích – Thương Phân thức" subtitle="Phân biệt nghiệm tử (0) và nghiệm mẫu (||) với phân số đồng bộ" />}>
-      <div style={{display: 'flex', flexDirection: 'column', gap: 24, alignItems: 'center', width: '100%'}}>
+    <VideoFrame header={<VideoSectionHeader title="Bảng xét dấu Tích – Thương Phân thức" />}>
+      <div style={{display: 'flex', flexDirection: 'column', gap: 10, alignItems: 'center', width: '100%'}}>
         <Fade inFrames={10}>
           <Latex
             latex="f(x) = \frac{(x^2 - 4)(2x - 5)}{(x - 1)(x + 3)} > 0"
             mathStyle="display"
-            fontSize={34}
+            fontSize={24}
             color={theme.colors.accent}
           />
         </Fade>
         <Fade inFrames={14} delayFrames={16}>
           <CalcSignTable
-            width={1220}
+            width={1100}
+            rowHeight={38}
             xValues={['-\\infty', '-3', '-2', '1', '2', fracRoot, '+\\infty']}
             highlightSigns="+"
             rows={[
@@ -50,7 +49,7 @@ const SignRationalScene: React.FC = () => {
               {
                 label: 'f(x) = \\frac{(x^2-4)(2x-5)}{(x-1)(x+3)}',
                 marks: ['double-bar', '0', 'double-bar', '0', '0'],
-                signs: ['+', '-', '+', '-', '+', '-'],
+                signs: ['-', '+', '-', '+', '-', '+'],
               },
             ]}
             delayFrames={18}
@@ -59,9 +58,9 @@ const SignRationalScene: React.FC = () => {
         </Fade>
         <Fade inFrames={12} delayFrames={90}>
           <Latex
-            latex={`S = (-\\infty, -3) \\cup (-2, 1) \\cup \\left(2, ${fracRoot}\\right)`}
+            latex={`S = (-3, -2) \\cup (1, 2) \\cup \\left(${fracRoot}, +\\infty\\right)`}
             mathStyle="display"
-            fontSize={28}
+            fontSize={22}
             color={theme.colors.tones.success.ink}
           />
         </Fade>
@@ -71,11 +70,11 @@ const SignRationalScene: React.FC = () => {
 };
 
 export const SignTableRationalFastCalc: React.FC = () => (
-  <VideoStageLayout>
+  <PhoneStage>
     <Sequence from={0} durationInFrames={50}>
       <VideoTitleCard
-        title="CalcSignTable · Tích – Thương"
-        subtitle="Xét dấu đa nhân tử và nghiệm phân số trong fastcalc"
+        title="Xét dấu Tích – Thương"
+        subtitle="Giải bất phương trình bằng bảng xét dấu"
         fadeInFrames={14}
         outFrames={10}
         totalFrames={50}
@@ -84,5 +83,5 @@ export const SignTableRationalFastCalc: React.FC = () => (
     <Sequence from={50} durationInFrames={SIGN_RATIONAL_DURATION_FRAMES - 50}>
       <SignRationalScene />
     </Sequence>
-  </VideoStageLayout>
+  </PhoneStage>
 );

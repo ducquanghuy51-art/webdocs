@@ -8,9 +8,7 @@ import {
 import {
   Latex,
 } from '@lib/primitives';
-import {
-  VideoStageLayout,
-} from '@lib/video';
+import {PhoneStage} from '../shared/PhoneStage';
 import {SplitFrame} from '@lib/general';
 import {VideoTitleCard} from '@lib/primitives';
 import {
@@ -46,8 +44,8 @@ const CalculusFastCalcScene: React.FC = () => {
           <CalcCoordinatePlane
             targets={[{fn: result.f, fromX: -0.35, toX: 2.45}]}
             domainOptions={{xDomain: [-0.35, 2.45], paddingRatio: 0.1, includeOrigin: true}}
-            width={920}
-            height={700}
+            width={700}
+            height={560}
             ariaLabel="Đồ thị y bằng x bình phương, tiếp tuyến tại x bằng 1 và diện tích tích phân từ 0 đến 2"
           >
             <CalcShadedArea fn={result.f} fromX={0} toX={2} delayFrames={30} durationFrames={48} />
@@ -80,7 +78,7 @@ const CalculusFastCalcScene: React.FC = () => {
           </div>
           <div style={{padding: '16px 20px', borderRadius: 14, border: `1px solid ${theme.colors.border}`, background: theme.colors.surface}}>
             <div style={{color: theme.colors.textSecondary, fontSize: 19, marginBottom: 8}}>Đạo hàm tại x = 1 · fastcalc</div>
-            <Latex latex={`f'(x)=${result.derivative.expr ?? '2x'}`} fontSize={34} color={theme.colors.tones.warning.ink} />
+            <Latex latex={`f'(x)=${(result.derivative.expr ?? '2x').replace(/\s*\*\s*/g, '')}`} fontSize={34} color={theme.colors.tones.warning.ink} />
             <div style={{color: theme.colors.textPrimary, fontSize: 22, marginTop: 8}}>
               <Latex latex={`f'(1) = ${result.derivative.value?.toFixed(2) ?? '2.00'}`} fontSize={24} color={theme.colors.textPrimary} />
             </div>
@@ -102,12 +100,12 @@ const CalculusFastCalcScene: React.FC = () => {
 };
 
 export const CalculusFastCalc: React.FC = () => (
-  <VideoStageLayout>
+  <PhoneStage>
     <Sequence from={0} durationInFrames={60}>
-      <VideoTitleCard title="Đạo hàm & Tích phân" subtitle="Truyền trực tiếp thực thể fastcalc vào @lib/math" fadeInFrames={16} outFrames={10} totalFrames={60} />
+      <VideoTitleCard title="Đạo hàm & Tích phân" subtitle="Tiếp tuyến tại x = 1 và diện tích từ 0 đến 2" fadeInFrames={16} outFrames={10} totalFrames={60} />
     </Sequence>
     <Sequence from={60} durationInFrames={CALCULUS_FASTCALC_DURATION_FRAMES - 60}>
       <CalculusFastCalcScene />
     </Sequence>
-  </VideoStageLayout>
+  </PhoneStage>
 );

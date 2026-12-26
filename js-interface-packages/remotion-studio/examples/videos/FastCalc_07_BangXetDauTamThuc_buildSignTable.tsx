@@ -9,9 +9,7 @@ import {
   Latex,
   VideoSectionHeader,
 } from '@lib/primitives';
-import {
-  VideoStageLayout,
-} from '@lib/video';
+import {PhoneStage} from '../shared/PhoneStage';
 import {VideoFrame} from '@lib/general';
 import {VideoTitleCard} from '@lib/primitives';
 import {CalcSignTable} from '@lib/math';
@@ -33,8 +31,9 @@ const SignQuadraticScene: React.FC = () => {
   }, []);
 
   return (
-    <VideoFrame header={<VideoSectionHeader title="Bảng xét dấu Tam thức bậc hai" subtitle="solveEquation + buildSignTable → <CalcSignTable />" />}>
+    <VideoFrame header={<VideoSectionHeader title="Bảng xét dấu Tam thức bậc hai" subtitle="Trong trái, ngoài cùng" />}>
       <div style={{display: 'flex', flexDirection: 'column', gap: 28, alignItems: 'center', width: '100%'}}>
+        <Sequence durationInFrames={85} layout="none">
         <Fade inFrames={12}>
           <div style={{display: 'flex', flexDirection: 'column', gap: 10, alignItems: 'center'}}>
             <Latex
@@ -55,10 +54,12 @@ const SignQuadraticScene: React.FC = () => {
             />
           </div>
         </Fade>
-        <Fade inFrames={14} delayFrames={42}>
+        </Sequence>
+        <Sequence from={85} layout="none">
+        <Fade inFrames={14}>
           <div style={{display: 'flex', flexDirection: 'column', gap: 10, alignItems: 'center'}}>
             <Latex
-              latex="g(x) = x^2 - 4x + 3 \le 0 \quad (\text{từ buildSignTable})"
+              latex="g(x) = x^2 - 4x + 3 \le 0 \iff x \in [1; 3]"
               mathStyle="display"
               fontSize={26}
               color={theme.colors.textPrimary}
@@ -68,21 +69,22 @@ const SignQuadraticScene: React.FC = () => {
               xValues={data.autoTable.xValues}
               rows={data.autoTable.rows}
               highlightSigns="-"
-              delayFrames={46}
+              delayFrames={8}
               staggerFrames={12}
             />
           </div>
         </Fade>
+        </Sequence>
       </div>
     </VideoFrame>
   );
 };
 
 export const SignTableQuadraticFastCalc: React.FC = () => (
-  <VideoStageLayout>
+  <PhoneStage>
     <Sequence from={0} durationInFrames={50}>
       <VideoTitleCard
-        title="CalcSignTable · Tam thức bậc hai"
+        title="Xét dấu tam thức bậc hai"
         subtitle="Nghiệm vô tỷ và tập nghiệm bất phương trình bậc hai"
         fadeInFrames={14}
         outFrames={10}
@@ -92,5 +94,5 @@ export const SignTableQuadraticFastCalc: React.FC = () => (
     <Sequence from={50} durationInFrames={SIGN_QUADRATIC_DURATION_FRAMES - 50}>
       <SignQuadraticScene />
     </Sequence>
-  </VideoStageLayout>
+  </PhoneStage>
 );

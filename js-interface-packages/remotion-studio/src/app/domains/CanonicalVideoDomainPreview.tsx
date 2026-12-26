@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Player } from '@remotion/player';
 import { MonitorPlay, Square } from 'lucide-react';
 import type { DomainCatalogItem } from '@webdocs/domain-visuals/catalog';
@@ -22,6 +22,27 @@ const STAGE_SCALE_BY_ASPECT: Record<ShowcaseAspectId, number> = {
   '9:16': 1.55,
   '4:5': 1.65,
   '1:1': 1.65,
+};
+
+/** Phóng hình theo `scale` mong muốn, nhưng không quá mức làm hình tràn khỏi khung video (lề 20px). */
+const FitScale: React.FC<{ scale: number; width: number; height: number; children: React.ReactNode }> = ({ scale, width, height, children }) => {
+  const ref = useRef<HTMLDivElement>(null);
+  const [fitted, setFitted] = useState(scale);
+  useLayoutEffect(() => {
+    const node = ref.current;
+    if (!node) return;
+    // offsetWidth, offsetHeight không tính transform nên đo được cỡ gốc của hình.
+    const fit = () => setFitted(Math.min(scale, (width - 40) / node.offsetWidth, (height - 40) / node.offsetHeight));
+    fit();
+    const observer = new ResizeObserver(fit);
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [scale, width, height]);
+  return (
+    <div ref={ref} style={{ flexShrink: 0, transform: `scale(${fitted})`, transformOrigin: 'center center' }}>
+      {children}
+    </div>
+  );
 };
 
 export const CanonicalVideoDomainPreview: React.FC<{
@@ -71,21 +92,7 @@ export const CanonicalVideoDomainPreview: React.FC<{
             overflow: 'hidden',
           }}
         >
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              maxWidth: '100%',
-              maxHeight: '100%',
-              ...(scale !== 1
-                ? {
-                    transform: `scale(${scale})`,
-                    transformOrigin: 'center center',
-                  }
-                : {}),
-            }}
-          >
+          <FitScale scale={scale} width={dim.w} height={dim.h}>
             <VideoCoreRendererShell
               component={item.id}
               data={data}
@@ -94,7 +101,7 @@ export const CanonicalVideoDomainPreview: React.FC<{
               startFrame={0}
               durationFrames={DOMAIN_VIDEO_REVEAL_FRAMES}
             />
-          </div>
+          </FitScale>
         </div>
       </VideoThemeProvider>
     );
