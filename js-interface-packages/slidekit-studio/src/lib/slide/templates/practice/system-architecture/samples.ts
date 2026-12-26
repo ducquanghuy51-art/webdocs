@@ -66,7 +66,7 @@ export const systemArchitectureSamples: TemplateSamples<Props> = {
       { label: 'MTU Ethernet', value: '1500', unit: 'byte' },
     ],
     terminalEntries: [
-      { kind: 'command', text: 'curl -sI https://vidu.edu.vn/' },
+      { kind: 'command', text: 'curl -sI https://vidu.edu.vn/api/trang-thai' },
       { kind: 'success', text: 'HTTP/2 200' },
     ],
     source: 'Kurose & Ross, Computer Networking: A Top-Down Approach',

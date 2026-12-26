@@ -1,21 +1,22 @@
+import { resolveTheme } from '@webdocs/scene-renderer/theme';
 import type { SlidePropField, SlidePurposeMeta } from '../../../core/types';
 import type { SlideEntryMeta } from '../shared/entry-meta';
 
 const STYLES = [
-  ['academic-editorial', 'Academic Editorial', 'Editorial', 'light', '#FAF8F4'],
-  ['obsidian-kinetic', 'Obsidian Kinetic', 'Kinetic', 'dark', '#07090F'],
-  ['blueprint-studio', 'Blueprint Studio', 'Blueprint', 'light', '#F4F6F9'],
+  ['academic-editorial', 'Academic Editorial', 'Editorial', 'light', 'editorial'],
+  ['obsidian-kinetic', 'Obsidian Kinetic', 'Kinetic', 'dark', 'modern'],
+  ['blueprint-studio', 'Blueprint Studio', 'Blueprint', 'light', 'blueprint'],
 ] as const;
 
 /** Ba phong cách của một template luyện tập. */
 export function practiceStyles(purpose: string, componentStem: string): SlidePurposeMeta['styles'] {
-  return STYLES.map(([style, styleLabel, suffix, tone, swatchHex]) => ({
+  return STYLES.map(([style, styleLabel, suffix, tone, theme]) => ({
     id: `${purpose}/${style}`,
     style,
     styleLabel,
     componentName: `${componentStem}${suffix}`,
     tone,
-    swatchHex,
+    swatchHex: resolveTheme(theme, 'screen', 'slide').colors.background,
   }));
 }
 

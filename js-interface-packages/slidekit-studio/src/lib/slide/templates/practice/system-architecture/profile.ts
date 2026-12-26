@@ -34,7 +34,7 @@ export const systemArchitectureProfile: TemplateProfile<'slide', 'system-archite
     nodes: { items: { min: 0, ideal: 5, max: 7 }, characters: { min: 0, ideal: 12, max: 13 } },
     edges: { items: { min: 0, ideal: 4, max: 6 }, characters: { min: 0, ideal: 4, max: 5 } },
     specs: { items: { min: 0, ideal: 2, max: 3 }, characters: { min: 0, ideal: 12, max: 23 } },
-    terminalEntries: { items: { min: 1, ideal: 2, max: 2 }, characters: { min: 0, ideal: 25, max: 41 } },
+    terminalEntries: { items: { min: 1, ideal: 2, max: 2 }, characters: { min: 0, ideal: 38, max: 43 } },
   },
   overflow: { strategy: 'condense', noteVi: 'Sơ đồ nhiều khối thì tách theo nhóm; tên khối ngắn để đọc được.' },
   focalPoint: { field: 'layers', reasonVi: 'Cột hoặc dải tầng là khung đọc của cả slide.' },
