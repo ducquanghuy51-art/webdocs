@@ -22,8 +22,8 @@ export function LayoutStage({ itemId, activeThemeId }: LayoutStageProps) {
           : 'border-zinc-300 bg-zinc-50 text-zinc-700'
       }`}
     >
-      <div className="font-mono text-xs font-bold">{label}</div>
-      <div className="text-xs opacity-75 mt-1">{sub}</div>
+      <div className="font-mono text-sm font-bold">{label}</div>
+      <div className="text-sm opacity-75 mt-1">{sub}</div>
     </div>
   );
   return (
@@ -64,7 +64,7 @@ export function LayoutStage({ itemId, activeThemeId }: LayoutStageProps) {
             gap={16}
             className="rounded-xl border-2 border-dashed border-zinc-300 bg-zinc-50/60"
             header={<span className="text-lg font-bold text-zinc-900">header · Phần đầu slide</span>}
-            footer={<div className="border-t border-dashed border-zinc-300 pt-2 text-[11px] font-mono text-zinc-500">footer · Nguồn / Số trang</div>}
+            footer={<div className="border-t border-dashed border-zinc-300 pt-2 text-sm font-mono text-zinc-500">footer · Nguồn / Số trang</div>}
           >
             {slotBox('children', 'Nội dung chính của slide', true)}
           </SlideLayoutShell>

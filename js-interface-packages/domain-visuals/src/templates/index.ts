@@ -79,7 +79,7 @@ export const CANONICAL_TEMPLATE_SAMPLES: Readonly<Record<string, CanonicalTempla
     groupTag: 'OPENING · 01',
     defaultEyebrow: 'Mở đầu Bài học',
     defaultTitle: 'Nguyên lý Bất biến & Ứng dụng Giải thuật',
-    subtitle: 'Xây dựng lập luận chặt chẽ về tính đúng đắn, điều kiện dừng và giới hạn trạng thái của hệ rời rạc.',
+    subtitle: 'Chứng minh tính đúng, điều kiện dừng và giới hạn của hệ rời rạc.',
     courseLabel: 'CS204 · Toán Rời Rạc & Giải Thuật',
     instructor: 'TS. Nguyễn Minh Quân',
     durationLabel: '90 phút · 2 tiết',

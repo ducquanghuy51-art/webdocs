@@ -122,7 +122,7 @@ export function KpiMetricTile({
             <div className="flex items-start justify-between gap-2">
               <span
                 style={{ color: theme.colors.textSecondary }}
-                className="text-[12px] font-medium leading-snug truncate"
+                className="text-[14px] font-medium leading-snug truncate"
               >
                 {item.label}
               </span>
@@ -152,9 +152,9 @@ export function KpiMetricTile({
               {item.delta && (
                 <span
                   style={{ color: trendColor, fontFamily: theme.fonts.mono }}
-                  className="inline-flex items-center gap-1 text-[11.5px] font-semibold tabular-nums whitespace-nowrap"
+                  className="inline-flex items-center gap-1 text-[14px] font-semibold tabular-nums whitespace-nowrap"
                 >
-                  <span aria-hidden="true" className="text-[9px]">
+                  <span aria-hidden="true" className="text-[14px]">
                     {trendGlyph}
                   </span>
                   {item.delta}
@@ -163,7 +163,7 @@ export function KpiMetricTile({
             </div>
 
             {item.caption && (
-              <div style={{ color: theme.colors.textSecondary }} className="text-[11.5px] truncate">
+              <div style={{ color: theme.colors.textSecondary }} className="text-[14px] truncate">
                 {item.caption}
               </div>
             )}

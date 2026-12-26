@@ -82,13 +82,13 @@ export function DataTableBlock({
             {title && (
               <span
                 style={{ color: theme.colors.textPrimary }}
-                className="text-[13.5px] font-semibold tracking-[-0.01em] truncate"
+                className="text-[14px] font-semibold tracking-[-0.01em] truncate"
               >
                 {title}
               </span>
             )}
             {subtitle && (
-              <span style={{ color: theme.colors.textSecondary }} className="text-[11.5px] truncate">
+              <span style={{ color: theme.colors.textSecondary }} className="text-[14px] truncate">
                 {subtitle}
               </span>
             )}
@@ -96,7 +96,7 @@ export function DataTableBlock({
           {stepSync && (
             <span
               style={{ color: theme.colors.textSecondary, fontFamily: theme.fonts.mono }}
-              className="text-[11px] tabular-nums shrink-0"
+              className="text-[14px] tabular-nums shrink-0"
             >
               {effectivePrintMode ? `${rows.length} dòng` : `Dòng ${effectiveStep}/${rows.length}`}
             </span>
@@ -122,7 +122,7 @@ export function DataTableBlock({
                     }}
                     className={`${
                       compact ? 'px-3.5 py-2' : 'px-4 py-2.5'
-                    } text-[11.5px] font-semibold tracking-[0.01em] whitespace-nowrap`}
+                    } text-[14px] font-semibold tracking-[0.01em] whitespace-nowrap`}
                   >
                     {col.label}
                   </th>
@@ -181,7 +181,7 @@ export function DataTableBlock({
                           fontWeight: isHighlighted || isEmphasis || colIdx === 0 ? 600 : 400,
                         }}
                         className={`relative ${
-                          compact ? 'px-3.5 py-2 text-[12px]' : 'px-4 py-4 text-[13.5px]'
+                          compact ? 'px-3.5 py-2 text-[14px]' : 'px-4 py-4 text-[14px]'
                         } tabular-nums whitespace-nowrap`}
                       >
                         {barRatio !== null ? (

@@ -22,6 +22,7 @@ function AgendaRoadmapBody({ agenda, durationLabel }: SlideAgendaRoadmapTemplate
     const strong = isEmphasized(item);
     const number = (
       <span
+        data-theme-role={strong ? 'accent' : 'textSecondary'}
         style={{
           fontFamily: theme.fonts.display,
           fontSize: columns ? textSizes.display : textSizes.title,

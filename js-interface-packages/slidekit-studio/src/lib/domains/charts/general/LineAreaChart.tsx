@@ -113,15 +113,15 @@ export function LineAreaChart({
       };
     });
 
-    // Resolve end-of-line label vertical collisions (>= 26px for two-line label + value stack)
-    const minGap = 26;
+    // Resolve end-of-line label vertical collisions (>= 34px for two-line label + value stack)
+    const minGap = 34;
     const sorted = [...items].sort((a, b) => a.labelY - b.labelY);
     for (let i = 1; i < sorted.length; i += 1) {
       if (sorted[i].labelY - sorted[i - 1].labelY < minGap) {
         sorted[i].labelY = sorted[i - 1].labelY + minGap;
       }
     }
-    const maxBottom = pad.top + plotH - 6;
+    const maxBottom = pad.top + plotH - 18;
     if (sorted.length > 0 && sorted[sorted.length - 1].labelY > maxBottom) {
       const overflow = sorted[sorted.length - 1].labelY - maxBottom;
       for (const item of sorted) {
@@ -151,13 +151,13 @@ export function LineAreaChart({
             {title && (
               <div
                 style={{ color: theme.colors.textPrimary }}
-                className="text-[13.5px] font-semibold tracking-[-0.01em] truncate"
+                className="text-[14px] font-semibold tracking-[-0.01em] truncate"
               >
                 {title}
               </div>
             )}
             {subtitle && (
-              <div style={{ color: theme.colors.textSecondary }} className="text-[11.5px] truncate">
+              <div style={{ color: theme.colors.textSecondary }} className="text-[14px] truncate">
                 {subtitle}
               </div>
             )}
@@ -165,7 +165,7 @@ export function LineAreaChart({
           {unit && (
             <span
               style={{ color: theme.colors.textSecondary, fontFamily: theme.fonts.mono }}
-              className="text-[11px] shrink-0"
+              className="text-[14px] shrink-0"
             >
               Đơn vị: {unit}
             </span>
@@ -213,7 +213,7 @@ export function LineAreaChart({
                 y={y + 3.5}
                 textAnchor="end"
                 fill={theme.colors.textSecondary}
-                fontSize="10.5"
+                fontSize="14"
                 fontFamily={theme.fonts.mono}
               >
                 {formatMetricValue(tick, '')}
@@ -235,7 +235,7 @@ export function LineAreaChart({
               y={pad.top + plotH + 18}
               textAnchor="middle"
               fill={theme.colors.textSecondary}
-              fontSize="10.5"
+              fontSize="14"
               fontFamily={theme.fonts.mono}
             >
               {label}
@@ -261,7 +261,7 @@ export function LineAreaChart({
                 x={pad.left + 4}
                 y={y - 5}
                 fill={theme.colors.tones.warning.ink}
-                fontSize="10"
+                fontSize="14"
                 fontWeight="600"
                 fontFamily={theme.fonts.mono}
               >
@@ -327,18 +327,18 @@ export function LineAreaChart({
               <g>
                 <text
                   x={geo.lastPoint.x + 8}
-                  y={geo.labelY + 3.5}
+                  y={geo.labelY}
                   fill={theme.colors.textPrimary}
-                  fontSize="10.5"
+                  fontSize="14"
                   fontWeight="600"
                 >
                   {geo.series.label}
                 </text>
                 <text
                   x={geo.lastPoint.x + 8}
-                  y={geo.labelY + 14.5}
+                  y={geo.labelY + 17}
                   fill={theme.colors.textSecondary}
-                  fontSize="9.5"
+                  fontSize="14"
                   fontFamily={theme.fonts.mono}
                 >
                   {formatMetricValue(geo.lastValue, unit)}

@@ -122,13 +122,13 @@ export function DonutGaugeRing({
           {title && (
             <div
               style={{ color: theme.colors.textPrimary }}
-              className="text-[13.5px] font-semibold tracking-[-0.01em] truncate"
+              className="text-[14px] font-semibold tracking-[-0.01em] truncate"
             >
               {title}
             </div>
           )}
           {subtitle && (
-            <div style={{ color: theme.colors.textSecondary }} className="text-[11.5px] truncate">
+            <div style={{ color: theme.colors.textSecondary }} className="text-[14px] truncate">
               {subtitle}
             </div>
           )}
@@ -214,7 +214,7 @@ export function DonutGaugeRing({
             {centerLabel && (
               <span
                 style={{ color: theme.colors.textSecondary }}
-                className="text-[10.5px] leading-tight mt-1.5 max-w-[96px] truncate"
+                className="text-[14px] leading-tight mt-1.5 max-w-[96px] truncate"
               >
                 {centerLabel}
               </span>
@@ -244,12 +244,12 @@ export function DonutGaugeRing({
                   <div className="min-w-0">
                     <div
                       style={{ color: theme.colors.textPrimary }}
-                      className="text-[12.5px] font-medium truncate"
+                      className="text-[14px] font-medium truncate"
                     >
                       {arc.segment.label}
                     </div>
                     {arc.segment.detail && (
-                      <div style={{ color: theme.colors.textSecondary }} className="text-[11px] truncate">
+                      <div style={{ color: theme.colors.textSecondary }} className="text-[14px] truncate">
                         {arc.segment.detail}
                       </div>
                     )}
@@ -260,10 +260,10 @@ export function DonutGaugeRing({
                   style={{ fontFamily: theme.fonts.mono }}
                   className="text-right tabular-nums shrink-0"
                 >
-                  <div style={{ color: theme.colors.textPrimary }} className="text-[12px] font-semibold">
+                  <div style={{ color: theme.colors.textPrimary }} className="text-[14px] font-semibold">
                     {formatMetricValue(arc.segment.value, unit)}
                   </div>
-                  <div style={{ color: theme.colors.textSecondary }} className="text-[10.5px]">
+                  <div style={{ color: theme.colors.textSecondary }} className="text-[14px]">
                     {arc.sharePct.toFixed(1)}%
                   </div>
                 </div>

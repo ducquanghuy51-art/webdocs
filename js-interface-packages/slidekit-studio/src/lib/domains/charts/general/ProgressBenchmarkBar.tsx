@@ -80,13 +80,13 @@ export function ProgressBenchmarkBar({
             {title && (
               <div
                 style={{ color: theme.colors.textPrimary }}
-                className="text-[13.5px] font-semibold tracking-[-0.01em] truncate"
+                className="text-[14px] font-semibold tracking-[-0.01em] truncate"
               >
                 {title}
               </div>
             )}
             {subtitle && (
-              <div style={{ color: theme.colors.textSecondary }} className="text-[11.5px] truncate">
+              <div style={{ color: theme.colors.textSecondary }} className="text-[14px] truncate">
                 {subtitle}
               </div>
             )}
@@ -94,7 +94,7 @@ export function ProgressBenchmarkBar({
           {baseline && (
             <span
               style={{ color: theme.colors.tones.warning.ink, fontFamily: theme.fonts.mono }}
-              className="text-[11px] font-semibold tabular-nums shrink-0"
+              className="text-[14px] font-semibold tabular-nums shrink-0"
             >
               {baseline.label}: {formatMetricValue(baseline.value, unit)}
             </span>
@@ -121,7 +121,7 @@ export function ProgressBenchmarkBar({
               }}
               className="space-y-1.5"
             >
-              <div className="flex items-baseline justify-between gap-3 text-[13px]">
+              <div className="flex items-baseline justify-between gap-3 text-[14px]">
                 <div className="flex items-baseline gap-2 min-w-0">
                   <span
                     style={{ color: isLead ? theme.colors.textPrimary : theme.colors.textSecondary }}
@@ -132,7 +132,7 @@ export function ProgressBenchmarkBar({
                   {item.meta && (
                     <span
                       style={{ color: theme.colors.textSecondary, fontFamily: theme.fonts.mono }}
-                      className="text-[11px] shrink-0"
+                      className="text-[14px] shrink-0"
                     >
                       {item.meta}
                     </span>
@@ -144,7 +144,7 @@ export function ProgressBenchmarkBar({
                     color: isLead ? theme.colors.accent : theme.colors.textPrimary,
                     fontFamily: theme.fonts.mono,
                   }}
-                  className="text-[13px] font-semibold tabular-nums shrink-0"
+                  className="text-[14px] font-semibold tabular-nums shrink-0"
                 >
                   {valueLabel}
                 </span>

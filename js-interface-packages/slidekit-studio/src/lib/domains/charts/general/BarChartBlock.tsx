@@ -121,13 +121,13 @@ export function BarChartBlock({
             {title && (
               <div
                 style={{ color: theme.colors.textPrimary }}
-                className="text-[13.5px] font-semibold tracking-[-0.01em] truncate"
+                className="text-[14px] font-semibold tracking-[-0.01em] truncate"
               >
                 {title}
               </div>
             )}
             {subtitle && (
-              <div style={{ color: theme.colors.textSecondary }} className="text-[11.5px] truncate">
+              <div style={{ color: theme.colors.textSecondary }} className="text-[14px] truncate">
                 {subtitle}
               </div>
             )}
@@ -183,7 +183,7 @@ export function BarChartBlock({
                   y={pad.top + plotH + 16}
                   textAnchor="middle"
                   fill={theme.colors.textSecondary}
-                  fontSize="13"
+                  fontSize="14"
                   fontFamily={theme.fonts.mono}
                 >
                   {formatMetricValue(tick, unit)}
@@ -208,7 +208,7 @@ export function BarChartBlock({
                 y={y + 3.5}
                 textAnchor="end"
                 fill={theme.colors.textSecondary}
-                fontSize="13"
+                fontSize="14"
                 fontFamily={theme.fonts.mono}
               >
                 {formatMetricValue(tick, '')}
@@ -241,7 +241,7 @@ export function BarChartBlock({
                     stroke={theme.colors.surface}
                     strokeWidth="3.5"
                     paintOrder="stroke"
-                    fontSize="12.5"
+                    fontSize="14"
                     fontWeight="600"
                     fontFamily={theme.fonts.mono}
                   >
@@ -272,7 +272,7 @@ export function BarChartBlock({
                   stroke={theme.colors.surface}
                   strokeWidth="3.5"
                   paintOrder="stroke"
-                  fontSize="12.5"
+                  fontSize="14"
                   fontWeight="600"
                   fontFamily={theme.fonts.mono}
                 >
@@ -337,7 +337,7 @@ export function BarChartBlock({
                       y={pad.top + plotH - ((totalVal - scale.min) / span) * plotH - 6}
                       textAnchor="middle"
                       fill={theme.colors.textSecondary}
-                      fontSize="13"
+                      fontSize="14"
                       fontWeight="600"
                       fontFamily={theme.fonts.mono}
                     >
@@ -350,7 +350,7 @@ export function BarChartBlock({
                     y={pad.top + plotH + 18}
                     textAnchor="middle"
                     fill={theme.colors.textSecondary}
-                    fontSize="13"
+                    fontSize="14"
                   >
                     {catLabel}
                   </text>
@@ -403,7 +403,7 @@ export function BarChartBlock({
                           textAnchor="middle"
                           fill={focused ? theme.colors.textPrimary : theme.colors.textSecondary}
                           opacity={hasFocusFilter && !focused ? 0.35 : 1}
-                          fontSize={isMultiSeries ? '9.5' : '10.5'}
+                          fontSize="14"
                           fontWeight="600"
                           fontFamily={theme.fonts.mono}
                         >
@@ -418,7 +418,7 @@ export function BarChartBlock({
                   y={pad.top + plotH + 18}
                   textAnchor="middle"
                   fill={theme.colors.textSecondary}
-                  fontSize="13"
+                  fontSize="14"
                 >
                   {catLabel}
                 </text>
@@ -444,7 +444,7 @@ export function BarChartBlock({
                 y={centerY + 4}
                 textAnchor="end"
                 fill={theme.colors.textSecondary}
-                fontSize="13"
+                fontSize="14"
               >
                 {catLabel}
               </text>
@@ -479,7 +479,7 @@ export function BarChartBlock({
                         y={y + barH / 2 + 3.5}
                         fill={focused ? theme.colors.textPrimary : theme.colors.textSecondary}
                         opacity={hasFocusFilter && !focused ? 0.35 : 1}
-                        fontSize="12.5"
+                        fontSize="14"
                         fontWeight="600"
                         fontFamily={theme.fonts.mono}
                       >

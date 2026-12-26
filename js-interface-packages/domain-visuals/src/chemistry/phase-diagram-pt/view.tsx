@@ -155,7 +155,7 @@ function DrawPhaseDiagramPT({
       <rect data-part="plot-area" {...bounds} fill="none" />
       {(['solid', 'liquid', 'gas'] as const).map((phase, i) =>
         reveal(i === 0 ? 0.5 : 0.8) > 0 ? (
-          <path key={phase} data-part={i === 0 ? 'region-solid' : 'region'} d={regions[phase]} fill={{ solid: colors.accent, liquid: colors.highlight, gas: colors.secondary }[phase]} fillOpacity="0.09" opacity={reveal(i === 0 ? 0.5 : 0.8)} />
+          <path key={phase} data-part={i === 0 ? 'region-solid' : 'region'} d={regions[phase]} fill={{ solid: colors.accent, liquid: colors.highlight, gas: colors.secondary }[phase]} fillOpacity="0.05" opacity={reveal(i === 0 ? 0.5 : 0.8)} />
         ) : null,
       )}
       {reveal(1.5) > 0 ? (

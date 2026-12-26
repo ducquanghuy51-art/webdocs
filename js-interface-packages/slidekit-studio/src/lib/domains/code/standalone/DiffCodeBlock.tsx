@@ -163,7 +163,7 @@ export function DiffCodeBlock({
             borderColor: theme.colors.border,
             color: theme.colors.textSecondary,
           }}
-          className="px-4 py-2 border-b flex items-center justify-between gap-4 text-[12px]"
+          className="px-4 py-2 border-b flex items-center justify-between gap-4 text-[14px]"
         >
           <div className="flex items-center gap-2.5 min-w-0">
             {filename && (
@@ -172,14 +172,14 @@ export function DiffCodeBlock({
               </span>
             )}
             {language && (
-              <span style={{ color: theme.colors.textSecondary }} className="text-[11px] shrink-0">
+              <span style={{ color: theme.colors.textSecondary }} className="text-[14px] shrink-0">
                 {language}
               </span>
             )}
           </div>
 
           {showStats && (
-            <div className="flex items-center gap-3 text-[11.5px] tabular-nums shrink-0">
+            <div className="flex items-center gap-3 text-[14px] tabular-nums shrink-0">
               <span style={{ color: theme.colors.tones.success.ink }} className="font-semibold">
                 +{diffSummary.addedCount}
               </span>
@@ -192,7 +192,7 @@ export function DiffCodeBlock({
       )}
 
       {mode === 'unified' ? (
-        <pre className="py-3 overflow-x-auto text-[13px] leading-[1.64]">
+        <pre className="py-3 overflow-x-auto text-[14px] leading-[1.64]">
           <code className="block">
             {diffSummary.lines.map((row, idx) => {
               const bg =
@@ -255,7 +255,7 @@ export function DiffCodeBlock({
           </code>
         </pre>
       ) : (
-        <div className="grid grid-cols-2 divide-x text-[12.5px] leading-[1.62]" style={{ borderColor: theme.colors.border }}>
+        <div className="grid grid-cols-2 divide-x text-[14px] leading-[1.62]" style={{ borderColor: theme.colors.border }}>
           {/* Before column */}
           <div className="min-w-0">
             <div
@@ -264,7 +264,7 @@ export function DiffCodeBlock({
                 borderColor: theme.colors.border,
                 color: theme.colors.textSecondary,
               }}
-              className="px-3.5 py-1.5 border-b text-[11px] font-medium"
+              className="px-3.5 py-1.5 border-b text-[14px] font-medium"
             >
               {beforeLabel}
             </div>
@@ -315,7 +315,7 @@ export function DiffCodeBlock({
                 borderColor: theme.colors.border,
                 color: theme.colors.textSecondary,
               }}
-              className="px-3.5 py-1.5 border-b text-[11px] font-medium"
+              className="px-3.5 py-1.5 border-b text-[14px] font-medium"
             >
               {afterLabel}
             </div>
