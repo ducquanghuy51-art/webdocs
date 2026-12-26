@@ -2,20 +2,17 @@ import React, {useMemo} from 'react';
 import {
   Sequence} from 'remotion';
 import {
-  Fade,
   useVideoTheme,
 } from '@lib/core';
 import {
   VideoStageLayout,
 } from '@lib/video';
-import {SplitFrame} from '@lib/general';
 import {VideoTitleCard} from '@lib/primitives';
+import {THPT_FIGURE, ThptLessonFrame, type ThptStep} from './ThptLessonFrame';
 import {
   GeoSegment,
   GeometryCanvas,
   GeoPoint,
-  AlgStepDerivation,
-  type DerivationStep,
   type GeoBoundableInput,
 } from '@lib/math';
 import {createPoint, createVector, computeCrossProduct, type PointEntity} from 'fastgeo';
@@ -61,35 +58,28 @@ const ThptParallelIntersectionScene: React.FC = () => {
     return {pA, pB, pC, pD, pS, pX, bounds, crossNorm};
   }, []);
 
-  const steps: DerivationStep[] = [
+  const steps: ThptStep[] = [
     {
-      id: 'planes',
-      left: 'AB \\subset (SAB),\\; CD \\subset (SCD)',
-      relation: '',
-      right: 'AB \\parallel CD',
-      note: 'Hai mặt phẳng (SAB) và (SCD) lần lượt chứa hai đường thẳng song song AB và CD.',
+      latex: 'AB \\subset (SAB),\\; CD \\subset (SCD),\\; AB \\parallel CD',
+      note: 'Hai mặt phẳng (SAB) và (SCD) có điểm chung S.',
       delayFrames: 8,
     },
     {
-      id: 'line-sx',
-      left: '(SAB) \\cap (SCD) = Sx',
-      relation: '\\Rightarrow',
-      right: 'Sx \\parallel AB \\parallel CD',
-      note: `Kiểm chứng 3D: |[v_AB, v_Sx]| = ${model.crossNorm.toExponential(1)} → cùng phương.`,
-      accent: 'result',
+      latex: '\\begin{gathered} (SAB) \\cap (SCD) = Sx, \\\\ Sx \\parallel AB \\parallel CD \\end{gathered}',
+      note: 'Giao tuyến đi qua S và song song với AB, CD.',
       delayFrames: 64,
     },
   ];
 
   return (
-    <SplitFrame
-      ratio={[1.2, 1]}
-      primary={
-        <Fade inFrames={12}>
+    <ThptLessonFrame
+      category="Quan hệ song song trong không gian"
+      title="Giao tuyến song song"
+      steps={steps}
+      figure={
           <GeometryCanvas
             entities={model.bounds}
-            width={920}
-            height={720}
+            {...THPT_FIGURE}
             ariaLabel="Minh họa định lý giao tuyến song song trong không gian 3D"
           >
             <GeoSegment from={model.pA} to={model.pB} color={palette[0]} strokeWidth={2.6} dashed delayFrames={6} durationFrames={20} />
@@ -103,25 +93,13 @@ const ThptParallelIntersectionScene: React.FC = () => {
             <GeoSegment from={model.pS} to={model.pD} color={theme.colors.textPrimary} strokeWidth={2.4} delayFrames={24} durationFrames={20} />
             <GeoSegment from={model.pS} to={model.pX} color={palette[1]} strokeWidth={3.0} delayFrames={58} durationFrames={22} />
 
-            <GeoPoint at={model.pS} label="S" color={palette[1]} radius={6} delayFrames={16} />
-            <GeoPoint at={model.pX} label="x" color={palette[1]} radius={4} delayFrames={62} />
-            <GeoPoint at={model.pA} label="A" color={theme.colors.textSecondary} radius={5} delayFrames={8} />
-            <GeoPoint at={model.pB} label="B" color={theme.colors.textPrimary} radius={5} delayFrames={10} />
-            <GeoPoint at={model.pC} label="C" color={theme.colors.textPrimary} radius={5} delayFrames={12} />
-            <GeoPoint at={model.pD} label="D" color={theme.colors.textPrimary} radius={5} delayFrames={14} />
+            <GeoPoint at={model.pS} label="S" labelAngleDeg={100} color={palette[1]} radius={6} delayFrames={16} />
+            <GeoPoint at={model.pX} label="x" labelAngleDeg={20} color={palette[1]} radius={4} delayFrames={62} />
+            <GeoPoint at={model.pA} label="A" labelAngleDeg={150} color={theme.colors.textSecondary} radius={5} delayFrames={8} />
+            <GeoPoint at={model.pB} label="B" labelAngleDeg={30} color={theme.colors.textPrimary} radius={5} delayFrames={10} />
+            <GeoPoint at={model.pC} label="C" labelAngleDeg={-35} color={theme.colors.textPrimary} radius={5} delayFrames={12} />
+            <GeoPoint at={model.pD} label="D" labelAngleDeg={215} color={theme.colors.textPrimary} radius={5} delayFrames={14} />
           </GeometryCanvas>
-        </Fade>
-      }
-      secondary={
-        <div style={{display: 'flex', flexDirection: 'column', gap: 20, paddingRight: 24}}>
-          <AlgStepDerivation steps={steps} fontSize={23} alignRelations={false} focusMode="active-bright" />
-          <Fade delayFrames={76} inFrames={18}>
-            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textSecondary, fontFamily: theme.fonts.body, fontSize: 16, lineHeight: 1.65}}>
-              <div>Hình học THPT · 2.3 Định lý giao tuyến song song (3D fastgeo)</div>
-              <strong style={{color: theme.colors.tones.success.ink}}>Sx ∥ AB ∥ CD (|[AB, Sx]| = {model.crossNorm.toExponential(1)})</strong>
-            </div>
-          </Fade>
-        </div>
       }
     />
   );
