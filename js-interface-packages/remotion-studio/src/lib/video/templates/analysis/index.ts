@@ -1,24 +1,12 @@
-export {
-  VideoSplitComparisonScene,
-  type VideoSplitComparisonSceneProps,
-} from './VideoSplitComparisonScene';
-export {
-  VideoPillarGridScene,
-  type VideoPillarGridSceneProps,
-} from './VideoPillarGridScene';
-export {
-  VideoVisualSpotlightScene,
-  type VideoVisualSpotlightSceneProps,
-} from './VideoVisualSpotlightScene';
-export {
-  VideoTimelineEvolutionScene,
-  type VideoTimelineEvolutionSceneProps,
-} from './VideoTimelineEvolutionScene';
-export {
-  VideoDataStoryChartScene,
-  type VideoDataStoryChartSceneProps,
-} from './VideoDataStoryChartScene';
-export {
-  VideoProcessFrameworkScene,
-  type VideoProcessFrameworkSceneProps,
-} from './VideoProcessFrameworkScene';
+export {VideoSplitComparisonScene, type VideoSplitComparisonSceneProps} from './split-comparison/VideoSplitComparisonScene';
+export {splitComparisonProfile} from './split-comparison/profile';
+export {VideoPillarGridScene, type VideoPillarGridSceneProps} from './pillar-grid/VideoPillarGridScene';
+export {pillarGridProfile} from './pillar-grid/profile';
+export {VideoVisualSpotlightScene, type VideoVisualSpotlightSceneProps} from './visual-spotlight/VideoVisualSpotlightScene';
+export {visualSpotlightProfile} from './visual-spotlight/profile';
+export {VideoTimelineEvolutionScene, type VideoTimelineEvolutionSceneProps} from './timeline-evolution/VideoTimelineEvolutionScene';
+export {timelineEvolutionProfile} from './timeline-evolution/profile';
+export {VideoDataStoryChartScene, type VideoDataStoryChartSceneProps} from './data-story-chart/VideoDataStoryChartScene';
+export {dataStoryChartProfile} from './data-story-chart/profile';
+export {VideoProcessFrameworkScene, type VideoProcessFrameworkSceneProps} from './process-framework/VideoProcessFrameworkScene';
+export {processFrameworkProfile} from './process-framework/profile';
