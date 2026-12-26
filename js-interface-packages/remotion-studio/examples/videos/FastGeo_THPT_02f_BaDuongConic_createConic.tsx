@@ -11,7 +11,7 @@ import {
   VideoStageLayout,
 } from '@lib/video';
 import {SplitFrame} from '@lib/general';
-import {TitleCard} from '@lib/primitives';
+import {VideoTitleCard} from '@lib/primitives';
 import {
   GeoSegment,
   GeometryCanvas,
@@ -141,7 +141,7 @@ const ThptConicSectionsScene: React.FC = () => {
 export const ThptConicSections: React.FC = () => (
   <VideoStageLayout>
     <Sequence from={0} durationInFrames={50}>
-      <TitleCard
+      <VideoTitleCard
         title="Ba đường Conic"
         subtitle="Elip (MF₁ + MF₂ = 2a), Hypebol & Parabol"
         fadeInFrames={15}

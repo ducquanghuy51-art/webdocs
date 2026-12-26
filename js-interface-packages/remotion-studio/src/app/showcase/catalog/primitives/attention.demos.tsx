@@ -2,16 +2,16 @@ import React from 'react';
 import {useVideoTheme} from '@lib/core';
 import {
   Latex,
-  SpotlightMask,
-  HighlighterSweep,
-  PulseWave,
-  SvgPulseWave,
-  SvgLeaderCallout,
-  LeaderCalloutGroup,
+  VideoSpotlightMask,
+  VideoHighlighterSweep,
+  VideoPulseWave,
+  VideoSvgPulseWave,
+  VideoSvgLeaderCallout,
+  VideoLeaderCalloutGroup,
 } from '@lib/primitives';
 import {VideoStageLayout} from '@lib/video';
 
-export const SpotlightMaskDemo: React.FC = () => {
+export const VideoSpotlightMaskDemo: React.FC = () => {
   const theme = useVideoTheme();
   return (
     <VideoStageLayout padding={80}>
@@ -56,7 +56,7 @@ export const SpotlightMaskDemo: React.FC = () => {
         ))}
       </div>
 
-      <SpotlightMask
+      <VideoSpotlightMask
         unit="px"
         transitionFrames={22}
         featherPx={14}
@@ -111,7 +111,7 @@ export const SpotlightMaskDemo: React.FC = () => {
   );
 };
 
-export const HighlighterSweepDemo: React.FC = () => {
+export const VideoHighlighterSweepDemo: React.FC = () => {
   const theme = useVideoTheme();
   return (
     <VideoStageLayout padding={90}>
@@ -130,75 +130,75 @@ export const HighlighterSweepDemo: React.FC = () => {
   alignItems: 'center',
   gap: 18}}>
           <span>Marker:</span>
-          <HighlighterSweep variant="marker" delayFrames={4} durationFrames={20}>
+          <VideoHighlighterSweep variant="marker" delayFrames={4} durationFrames={20}>
             <span>Xác suất Bayes</span>
-          </HighlighterSweep>
+          </VideoHighlighterSweep>
         </div>
 
         <div style={{display: 'flex',
   alignItems: 'center',
   gap: 18}}>
           <span>Box:</span>
-          <HighlighterSweep variant="box" delayFrames={12} durationFrames={22} padding={10} color={theme.colors.accent}>
+          <VideoHighlighterSweep variant="box" delayFrames={12} durationFrames={22} padding={10} color={theme.colors.accent}>
             <Latex latex="F'(x) = f(x)" fontSize={36} />
-          </HighlighterSweep>
+          </VideoHighlighterSweep>
         </div>
 
         <div style={{display: 'flex',
   alignItems: 'center',
   gap: 18}}>
           <span>Underline:</span>
-          <HighlighterSweep variant="underline" delayFrames={20} durationFrames={22} color={theme.colors.accent}>
+          <VideoHighlighterSweep variant="underline" delayFrames={20} durationFrames={22} color={theme.colors.accent}>
             <Latex latex="\int_a^b f(x)\,
   dx" fontSize={36} />
-          </HighlighterSweep>
+          </VideoHighlighterSweep>
         </div>
 
         <div style={{display: 'flex',
   alignItems: 'center',
   gap: 18}}>
           <span>Double Underline:</span>
-          <HighlighterSweep variant="double-underline" delayFrames={30} durationFrames={22} color={theme.colors.tones.success.ink}>
+          <VideoHighlighterSweep variant="double-underline" delayFrames={30} durationFrames={22} color={theme.colors.tones.success.ink}>
             <Latex latex="E = mc^2" fontSize={38} color={theme.colors.tones.success.ink} />
-          </HighlighterSweep>
+          </VideoHighlighterSweep>
         </div>
 
         <div style={{display: 'flex',
   alignItems: 'center',
   gap: 18}}>
           <span>Cross (Triệt tiêu):</span>
-          <HighlighterSweep variant="cross" delayFrames={42} durationFrames={22} padding={8}>
+          <VideoHighlighterSweep variant="cross" delayFrames={42} durationFrames={22} padding={8}>
             <Latex latex="2x" fontSize={38} />
-          </HighlighterSweep>
-          <HighlighterSweep variant="strikethrough" delayFrames={52} durationFrames={18} padding={6}>
+          </VideoHighlighterSweep>
+          <VideoHighlighterSweep variant="strikethrough" delayFrames={52} durationFrames={18} padding={6}>
             <Latex latex="+ 0" fontSize={38} />
-          </HighlighterSweep>
+          </VideoHighlighterSweep>
         </div>
 
         <div style={{display: 'flex',
   alignItems: 'center',
   gap: 20}}>
           <span>Circle &amp; Wave:</span>
-          <HighlighterSweep variant="circle" delayFrames={60} durationFrames={22} padding={10} color={theme.colors.tones.warning.ink}>
+          <VideoHighlighterSweep variant="circle" delayFrames={60} durationFrames={22} padding={10} color={theme.colors.tones.warning.ink}>
             <Latex latex="\Delta > 0" fontSize={36} />
-          </HighlighterSweep>
-          <HighlighterSweep variant="underline-wave" delayFrames={70} durationFrames={20} padding={8} color={theme.colors.tones.danger.ink}>
+          </VideoHighlighterSweep>
+          <VideoHighlighterSweep variant="underline-wave" delayFrames={70} durationFrames={20} padding={8} color={theme.colors.tones.danger.ink}>
             <span>Lưu ý dấu</span>
-          </HighlighterSweep>
+          </VideoHighlighterSweep>
         </div>
       </div>
     </VideoStageLayout>
   );
 };
 
-export const PulseWaveDemo: React.FC = () => {
+export const VideoPulseWaveDemo: React.FC = () => {
   const theme = useVideoTheme();
   return (
     <VideoStageLayout padding={80}>
       <div style={{display: 'flex',
   alignItems: 'center',
   gap: 76}}>
-        <PulseWave maxRadius={92} minRadius={18} rings={3} color={theme.colors.accent}>
+        <VideoPulseWave maxRadius={92} minRadius={18} rings={3} color={theme.colors.accent}>
           <div
             style={{
               padding: '20px 34px',
@@ -212,9 +212,9 @@ export const PulseWaveDemo: React.FC = () => {
           >
             Circle Beacon
           </div>
-        </PulseWave>
+        </VideoPulseWave>
 
-        <PulseWave
+        <VideoPulseWave
           shape="rect"
           boxWidth={230}
           boxHeight={86}
@@ -241,7 +241,7 @@ export const PulseWaveDemo: React.FC = () => {
           >
             Rect Border Ripple
           </div>
-        </PulseWave>
+        </VideoPulseWave>
 
         <svg
           width={420}
@@ -261,7 +261,7 @@ export const PulseWaveDemo: React.FC = () => {
             stroke={theme.colors.tones.success.ink}
             strokeWidth={4}
           />
-          <SvgPulseWave
+          <VideoSvgPulseWave
             cx={210}
             cy={135}
             shape="crosshair"
@@ -281,7 +281,7 @@ export const PulseWaveDemo: React.FC = () => {
             fontWeight={600}
             fontFamily={theme.fonts.body}
           >
-            SvgPulseWave (Crosshair)
+            VideoSvgPulseWave (Crosshair)
           </text>
         </svg>
       </div>
@@ -289,7 +289,7 @@ export const PulseWaveDemo: React.FC = () => {
   );
 };
 
-export const LeaderCalloutDemo: React.FC = () => {
+export const VideoLeaderCalloutDemo: React.FC = () => {
   const theme = useVideoTheme();
   return (
     <VideoStageLayout padding={64}>
@@ -318,7 +318,7 @@ export const LeaderCalloutDemo: React.FC = () => {
             stroke={theme.colors.accent}
             strokeWidth={5}
           />
-          <SvgLeaderCallout
+          <VideoSvgLeaderCallout
             anchorX={720}
             anchorY={160}
             placement="top-left"
@@ -334,7 +334,7 @@ export const LeaderCalloutDemo: React.FC = () => {
           />
         </svg>
 
-        <LeaderCalloutGroup
+        <VideoLeaderCalloutGroup
           width={1520}
           height={680}
           minGapPx={96}
@@ -363,7 +363,7 @@ export const LeaderCalloutDemo: React.FC = () => {
   routing: 'orthogonal',
   marker: 'arrow',
   title: 'Chống đè nhãn tự động',
-  subtitle: 'LeaderCalloutGroup tách dọc',
+  subtitle: 'VideoLeaderCalloutGroup tách dọc',
   color: theme.colors.accent,
   badgeVariant: 'solid',
   },

@@ -6,11 +6,11 @@ import { SlideStage } from '../../stage/view/SlideStage';
 import { Step } from '../../../core/state/StepContext';
 import { AnimationSequence } from '../../../core/animation';
 import {
-  KineticText,
-  MotionBlock,
-  SvgPathDraw,
+  SlideKineticText,
+  SlideMotionBlock,
+  SlideSvgPathDraw,
 } from '../../../primitives/animation';
-import { ArchitectureNodeCanvas, SlideRichMathText, SlideScientificNumber, SlideAnnotatedEquation, SlideBeforeAfterCompare, BentoShowcaseGrid, SlideSpecSheet, SlideCallout, SlideCodeBlock, ConnectorAnnotation, CycleRadialDiagram, SlideDeviceMockupFrame, SlideDiagramFrame, SlideTheoremCard, SlideEquationDerivation, FocusSpotlightLens, FootnoteReferenceBar, HierarchyTreeGraph, SlideSurfaceCard, LiveFormulaInspector, MarginaliaLayout, SlideMathBlock, MatrixQuadrant2x2, SlideMediaFrame, ProcessChevronFlow, QuotePullBlock, StepItem, SumiInkAnnotation, TimelineRail, VennOverlapDiagram } from '../../../primitives';
+import { SlideArchitectureNodeCanvas, SlideRichMathText, SlideScientificNumber, SlideAnnotatedEquation, SlideBeforeAfterCompare, SlideBentoShowcaseGrid, SlideSpecSheet, SlideCallout, SlideCodeBlock, SlideConnectorAnnotation, SlideCycleRadialDiagram, SlideDeviceMockupFrame, SlideDiagramFrame, SlideTheoremCard, SlideEquationDerivation, SlideFocusSpotlightLens, SlideFootnoteReferenceBar, SlideHierarchyTreeGraph, SlideSurfaceCard, SlideLiveFormulaInspector, SlideMarginaliaLayout, SlideMathBlock, SlideMatrixQuadrant2x2, SlideMediaFrame, SlideProcessChevronFlow, SlideQuoteBlock, SlideSectionHeader, SlideStepItem, SlideSumiInkAnnotation, SlideTimelineRail, SlideVennOverlapDiagram } from '../../../primitives';
 import { BarChartBlock, DataTableBlock, DiffCodeBlock, DonutGaugeRing, KpiMetricTile, LineAreaChart, ProgressBenchmarkBar, ScatterPlotMatrix, TerminalBlock } from '../../../domains';
 import {
   LessonIntroBlueprint,
@@ -198,9 +198,9 @@ export const slideMdxComponents: MdxComponentMap = {
   SlideDeck,
   Step,
   AnimationSequence,
-  MotionBlock,
-  KineticText,
-  SvgPathDraw,
+  SlideMotionBlock,
+  SlideKineticText,
+  SlideSvgPathDraw,
 
   // Domain-specific visuals (@webdocs/domain-visuals wrappers)
   SlideVariationTable,
@@ -253,7 +253,7 @@ export const slideMdxComponents: MdxComponentMap = {
   SlideCodeBlock,
   DiffCodeBlock,
   TerminalBlock,
-  StepItem,
+  SlideStepItem,
   SlideDiagramFrame,
   BarChartBlock,
   LineAreaChart,
@@ -262,28 +262,29 @@ export const slideMdxComponents: MdxComponentMap = {
   DataTableBlock,
   KpiMetricTile,
   ProgressBenchmarkBar,
-  ProcessChevronFlow,
-  HierarchyTreeGraph,
-  CycleRadialDiagram,
-  MatrixQuadrant2x2,
-  VennOverlapDiagram,
-  TimelineRail,
-  ConnectorAnnotation,
+  SlideProcessChevronFlow,
+  SlideHierarchyTreeGraph,
+  SlideCycleRadialDiagram,
+  SlideMatrixQuadrant2x2,
+  SlideVennOverlapDiagram,
+  SlideTimelineRail,
+  SlideConnectorAnnotation,
   SlideMediaFrame,
   SlideDeviceMockupFrame,
   SlideBeforeAfterCompare,
   SlideCallout,
-  QuotePullBlock,
-  FootnoteReferenceBar,
+  SlideQuoteBlock,
+  SlideSectionHeader,
+  SlideFootnoteReferenceBar,
   SlideTheoremCard,
-  MarginaliaLayout,
-  SumiInkAnnotation,
+  SlideMarginaliaLayout,
+  SlideSumiInkAnnotation,
   SlideSurfaceCard,
-  BentoShowcaseGrid,
-  FocusSpotlightLens,
+  SlideBentoShowcaseGrid,
+  SlideFocusSpotlightLens,
   SlideSpecSheet,
-  ArchitectureNodeCanvas,
-  LiveFormulaInspector,
+  SlideArchitectureNodeCanvas,
+  SlideLiveFormulaInspector,
 
   // Registered Slide Components (Full Library: 26 Purposes × 3 Styles = 78 Components)
   LessonIntroEditorial,

@@ -31,7 +31,7 @@ import {
   SplitFrame,
 } from '@lib/general';
 import {
-  TitleCard,
+  VideoTitleCard,
 } from '@lib/primitives';
 import {GeometryCanvas,
   GeoCircle,
@@ -97,7 +97,7 @@ import {
   VideoStageLayout,
 } from '@lib/video';
 import {SplitFrame} from '@lib/general';
-import {TitleCard} from '@lib/primitives';
+import {VideoTitleCard} from '@lib/primitives';
 import {GeometryCanvas, GeoCircle, GeoPolygon, GeoSegment, GeoLine, GeoPoint, AlgStepDerivation} from '@lib/math';
 import {createPoint, createTriangle, createSpecialCircle, createTriangleCenter, createTheoremLine, computeDistance, isCollinear} from 'fastgeo';
 

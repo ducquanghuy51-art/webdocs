@@ -9,7 +9,7 @@ import {
   VideoStageLayout,
 } from '@lib/video';
 import {SplitFrame} from '@lib/general';
-import {TitleCard} from '@lib/primitives';
+import {VideoTitleCard} from '@lib/primitives';
 import {
   GeoSegment,
   GeometryCanvas,
@@ -121,7 +121,7 @@ const ThptThreePlanesScene: React.FC = () => {
 export const ThptThreePlanesIntersection: React.FC = () => (
   <VideoStageLayout>
     <Sequence from={0} durationInFrames={50}>
-      <TitleCard
+      <VideoTitleCard
         title="Ba mặt phẳng đôi một cắt nhau"
         subtitle="Ba giao tuyến hoặc đồng quy, hoặc đôi một song song"
         fadeInFrames={15}

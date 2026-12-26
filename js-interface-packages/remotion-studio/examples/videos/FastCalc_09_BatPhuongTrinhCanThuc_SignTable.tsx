@@ -7,13 +7,13 @@ import {
 } from '@lib/core';
 import {
   Latex,
-  SectionHeader,
+  VideoSectionHeader,
 } from '@lib/primitives';
 import {
   VideoStageLayout,
 } from '@lib/video';
 import {VideoFrame} from '@lib/general';
-import {TitleCard} from '@lib/primitives';
+import {VideoTitleCard} from '@lib/primitives';
 import {CalcSignTable} from '@lib/math';
 import {computeDomain} from 'fastcalc';
 
@@ -24,7 +24,7 @@ const SignRadicalScene: React.FC = () => {
   const domainInfo = useMemo(() => computeDomain('sqrt(4*x^2 - 25)'), []);
 
   return (
-    <VideoFrame header={<SectionHeader title="Bảng xét dấu Hàm chứa Căn thức" subtitle="computeDomain + miền cấm xác định (forbidden) & biên phân số" />}>
+    <VideoFrame header={<VideoSectionHeader title="Bảng xét dấu Hàm chứa Căn thức" subtitle="computeDomain + miền cấm xác định (forbidden) & biên phân số" />}>
       <div style={{display: 'flex', flexDirection: 'column', gap: 24, alignItems: 'center', width: '100%'}}>
         <Fade inFrames={10}>
           <Latex
@@ -68,7 +68,7 @@ const SignRadicalScene: React.FC = () => {
 export const SignTableRadicalFastCalc: React.FC = () => (
   <VideoStageLayout>
     <Sequence from={0} durationInFrames={50}>
-      <TitleCard
+      <VideoTitleCard
         title="CalcSignTable · Căn thức & Miền cấm"
         subtitle="Gạch chéo miền không xác định và phân số đồng bộ"
         fadeInFrames={14}

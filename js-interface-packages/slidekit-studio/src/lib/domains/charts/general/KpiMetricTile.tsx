@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo } from 'react';
-import { MotionBlock } from '../../../primitives/animation/MotionBlock';
+import { SlideMotionBlock } from '../../../primitives/animation/SlideMotionBlock';
 import { SlideMorphElement } from '../../../core/motion/SlideMorphElement';
 import { useSlideStep } from '../../../core/state/StepContext';
 import { useSlideTheme } from '../../../core/tokens';
@@ -148,14 +148,14 @@ export function KpiMetricTile({
                 }}
                 className="text-[28px] font-bold tracking-[-0.03em] leading-none tabular-nums"
               >
-                <MotionBlock
+                <SlideMotionBlock
                   animation="number-counter-roll"
                   trigger="on-mount"
                   printMode={effectivePrintMode}
                   config={{ durationMs: 650, delayMs: idx * 70 }}
                 >
                   {displayValue}
-                </MotionBlock>
+                </SlideMotionBlock>
               </div>
 
               {item.delta && (

@@ -6,7 +6,7 @@ export const functionAnalysisMeta: SlidePurposeMeta = {
   label: 'Function & Graph Analysis',
   viLabel: 'Khảo sát Hàm số & Đồ thị Trực quan',
   description:
-    'Hệ trục tọa độ thuần SVG tính toán đường cong giải tích, điểm cực trị, miền tích phân xác định ghép đồng bộ với LiveFormulaInspector giải phẫu tham số.',
+    'Hệ trục tọa độ thuần SVG tính toán đường cong giải tích, điểm cực trị, miền tích phân xác định ghép đồng bộ với SlideLiveFormulaInspector giải phẫu tham số.',
   subjects: ['math', 'physics'],
   flowStage: 'visual',
   styles: [
@@ -64,7 +64,7 @@ export const functionAnalysisEditorialEntryMeta: SlideEntryMeta = {
   styleLabel: 'Academic Editorial',
   componentName: 'FunctionAnalysisEditorial',
   description:
-    'Hệ trục tọa độ giải tích thuần SVG tô miền tích phân xác định ghép LiveFormulaInspector giải phẫu hệ số.',
+    'Hệ trục tọa độ giải tích thuần SVG tô miền tích phân xác định ghép SlideLiveFormulaInspector giải phẫu hệ số.',
   tone: 'light',
   swatchHex: '#1E40AF',
   sourcePath: 'src/lib/slide/templates/function-analysis/academic-editorial/FunctionAnalysisEditorial.tsx',

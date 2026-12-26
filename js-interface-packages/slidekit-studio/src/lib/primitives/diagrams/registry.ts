@@ -1,269 +1,203 @@
 import type {
-  ConnectorAnnotationProps,
-  CycleRadialDiagramProps,
-  HierarchyTreeGraphProps,
-  MatrixQuadrant2x2Props,
-  ProcessChevronFlowProps,
-  TimelineRailProps,
-  VennOverlapDiagramProps,
+  SlideConnectorAnnotationProps,
+  SlideCycleRadialDiagramProps,
+  SlideHierarchyTreeGraphProps,
+  SlideMatrixQuadrant2x2Props,
+  SlideProcessChevronFlowProps,
+  SlideTimelineRailProps,
+  SlideVennOverlapDiagramProps,
 } from './index';
-import { escapeJsxString } from '../shared/escape-jsx';
+import { jsxSnippet as jsx } from '../shared/snippet';
 import type { PrimitiveRegistryEntry } from '../shared/types';
 
 export const processChevronFlowEntry: PrimitiveRegistryEntry<any> = {
   id: 'process-chevron-flow',
-  componentName: 'ProcessChevronFlow',
-  title: 'SmartArt Process Flow',
+  componentName: 'SlideProcessChevronFlow',
+  title: 'Quy trình nối tiếp',
   category: 'diagrams',
   origin: 'powerpoint',
   supportsStepSync: true,
   supportsMotionLineDraw: false,
   supportsMagicMove: true,
-  summary: 'Chuỗi 3–6 bước quy trình ngang/dọc với mũi tên hình học mảnh và chuyển trạng thái completed → active → upcoming theo StepContext.',
-  tags: ['smartart', 'process', 'workflow', 'steps', 'step-sync'],
+  summary: 'Các bước nối nhau bằng mũi tên, ngang hoặc dọc, hiện lần lượt theo bước bấm.',
+  tags: ['process', 'workflow', 'steps'],
   defaultProps: {
-    title: 'Quy trình Biên dịch & Tối ưu Slide MDX',
-    subtitle: '4 giai đoạn xử lý tuyến tính',
+    title: 'Quy trình biên dịch slide MDX',
+    caption: 'Bốn giai đoạn xử lý nối tiếp',
     orientation: 'horizontal',
     stepSync: true,
     steps: [
-      { id: 's1', label: 'Phân tách MDX', description: 'Tách frontmatter & ranh giới ---', meta: '1.2 ms' },
-      { id: 's2', label: 'Biên dịch AST', description: 'Chuyển đổi KaTeX & code blocks', meta: '8.4 ms' },
-      { id: 's3', label: 'Ánh xạ Stage', description: 'Khóa tỷ lệ 1280×720 & Tokens', meta: '0.6 ms' },
-      { id: 's4', label: 'Trình chiếu / PDF', description: 'Đồng bộ StepContext & Print', meta: '60 fps' },
+      { id: 's1', title: 'Phân tách MDX', detail: 'Tách frontmatter và ranh giới ---' },
+      { id: 's2', title: 'Biên dịch', detail: 'Chuyển KaTeX và khối mã' },
+      { id: 's3', title: 'Dựng sân khấu', detail: 'Khóa tỷ lệ 1280×720' },
+      { id: 's4', title: 'Trình chiếu', detail: 'Đồng bộ bước và bản in' },
     ],
-  } satisfies ProcessChevronFlowProps,
-  buildJsxSnippet: (props: ProcessChevronFlowProps) =>
-    `<ProcessChevronFlow\n  title="${escapeJsxString(props.title ?? 'Quy trình')}"\n  orientation="${
-      props.orientation ?? 'horizontal'
-    }"\n  steps={${JSON.stringify(props.steps, null, 2)}}\n/>`,
-  buildMdxSnippet: (props: ProcessChevronFlowProps) =>
-    `<ProcessChevronFlow title="${escapeJsxString(props.title ?? 'Quy trình')}" steps={${JSON.stringify(
-      props.steps,
-    )}} />`,
+  } satisfies SlideProcessChevronFlowProps,
+  buildJsxSnippet: (props: SlideProcessChevronFlowProps) => jsx('SlideProcessChevronFlow', props),
+  buildMdxSnippet: (props: SlideProcessChevronFlowProps) => jsx('SlideProcessChevronFlow', props),
 };
 
 export const hierarchyTreeGraphEntry: PrimitiveRegistryEntry<any> = {
   id: 'hierarchy-tree-graph',
-  componentName: 'HierarchyTreeGraph',
-  title: 'SmartArt Hierarchy Tree',
+  componentName: 'SlideHierarchyTreeGraph',
+  title: 'Cây phân cấp',
   category: 'diagrams',
   origin: 'powerpoint',
   supportsStepSync: true,
-  supportsMotionLineDraw: true,
+  supportsMotionLineDraw: false,
   supportsMagicMove: true,
-  summary: 'Sơ đồ cây phân cấp tự động tính tọa độ Reingold–Tilford thuần TS với dây nối Bezier/Vuông góc vẽ bằng SvgPathDraw.',
-  tags: ['smartart', 'tree', 'hierarchy', 'ast', 'svg', 'line-draw'],
+  summary: 'Cây nhiều tầng với đường nối cong hoặc vuông góc; mỗi bước mở một tầng.',
+  tags: ['tree', 'hierarchy'],
   defaultProps: {
-    title: 'Kiến trúc Cây Thành phần SlideKit',
-    subtitle: 'Reingold–Tilford Layout · SvgPathDraw',
+    title: 'Phân loại số',
+    caption: 'Mỗi tầng là một lần phân chia',
     edgeStyle: 'bezier',
     root: {
-      id: 'root',
-      label: 'SlideStage',
-      subtitle: '1280×720',
-      accent: true,
+      id: 'r',
+      title: 'Số thực',
+      emphasis: true,
       children: [
         {
-          id: 'eng',
-          label: 'Engine',
-          subtitle: 'Step & Motion',
+          id: 'q',
+          title: 'Số hữu tỉ',
           children: [
-            { id: 'tr', label: 'Transitions', subtitle: '32 presets' },
-            { id: 'an', label: 'Animations', subtitle: '42 presets' },
+            { id: 'z', title: 'Số nguyên' },
+            { id: 'f', title: 'Phân số' },
           ],
         },
-        {
-          id: 'prim',
-          label: 'Primitives',
-          subtitle: 'Surface Tokens',
-          children: [
-            { id: 'dat', label: 'Data Charts', subtitle: 'Pure SVG' },
-            { id: 'dia', label: 'Diagrams', subtitle: 'SmartArt' },
-          ],
-        },
+        { id: 'i', title: 'Số vô tỉ', detail: '√2, π' },
       ],
     },
-  } satisfies HierarchyTreeGraphProps,
-  buildJsxSnippet: (props: HierarchyTreeGraphProps) =>
-    `<HierarchyTreeGraph\n  title="${escapeJsxString(props.title ?? 'Sơ đồ cây')}"\n  edgeStyle="${
-      props.edgeStyle ?? 'bezier'
-    }"\n  root={${JSON.stringify(props.root, null, 2)}}\n/>`,
-  buildMdxSnippet: (props: HierarchyTreeGraphProps) =>
-    `<HierarchyTreeGraph title="${escapeJsxString(props.title ?? 'Sơ đồ cây')}" root={${JSON.stringify(
-      props.root,
-    )}} />`,
+  } satisfies SlideHierarchyTreeGraphProps,
+  buildJsxSnippet: (props: SlideHierarchyTreeGraphProps) => jsx('SlideHierarchyTreeGraph', props),
+  buildMdxSnippet: (props: SlideHierarchyTreeGraphProps) => jsx('SlideHierarchyTreeGraph', props),
 };
 
 export const cycleRadialDiagramEntry: PrimitiveRegistryEntry<any> = {
   id: 'cycle-radial-diagram',
-  componentName: 'CycleRadialDiagram',
-  title: 'SmartArt Cycle Loop',
+  componentName: 'SlideCycleRadialDiagram',
+  title: 'Chu trình',
   category: 'diagrams',
   origin: 'powerpoint',
   supportsStepSync: true,
-  supportsMotionLineDraw: true,
+  supportsMotionLineDraw: false,
   supportsMagicMove: true,
-  summary: 'Sơ đồ chu trình 3–6 pha bố trí tròn chính xác theo lượng giác, mũi tên cung tròn nối tiếp và danh sách pha đồng bộ bước.',
-  tags: ['smartart', 'cycle', 'loop', 'radial', 'svg'],
+  summary: 'Vòng tuần hoàn theo chiều kim đồng hồ kèm danh sách các pha.',
+  tags: ['cycle', 'loop'],
   defaultProps: {
-    title: 'Vòng lặp Kiểm định Chất lượng Trình chiếu',
-    subtitle: 'Cải tiến liên tục theo chu kỳ khép kín',
-    centerLabel: 'Ultra Loop',
-    centerSubtitle: '4 Pha',
-    stages: [
-      { id: 'c1', label: 'Thiết kế Token', detail: 'Khóa tỷ lệ & tương phản WCAG' },
-      { id: 'c2', label: 'Xây dựng SVG', detail: 'Thuần React + Motion, 0 thư viện nặng' },
-      { id: 'c3', label: 'Kiểm thử Thực tế', detail: 'Đo tràn khung trên Chromium 1440×900' },
-      { id: 'c4', label: 'Tinh chỉnh Chi tiết', detail: 'Loại bỏ va chạm nhãn & lệch trục' },
+    title: 'Vòng tuần hoàn nước',
+    centerLabel: 'Nước',
+    centerDetail: '4 pha',
+    nodes: [
+      { id: 'c1', title: 'Bốc hơi', detail: 'Nước mặt nhận nhiệt' },
+      { id: 'c2', title: 'Ngưng tụ', detail: 'Hơi nước tạo mây' },
+      { id: 'c3', title: 'Giáng thủy', detail: 'Mưa, tuyết rơi xuống' },
+      { id: 'c4', title: 'Dòng chảy', detail: 'Nước về sông, biển' },
     ],
-  } satisfies CycleRadialDiagramProps,
-  buildJsxSnippet: (props: CycleRadialDiagramProps) =>
-    `<CycleRadialDiagram\n  title="${escapeJsxString(props.title ?? 'Chu trình')}"\n  centerLabel="${escapeJsxString(
-      props.centerLabel ?? 'Chu trình',
-    )}"\n  stages={${JSON.stringify(props.stages, null, 2)}}\n/>`,
-  buildMdxSnippet: (props: CycleRadialDiagramProps) =>
-    `<CycleRadialDiagram title="${escapeJsxString(props.title ?? 'Chu trình')}" stages={${JSON.stringify(
-      props.stages,
-    )}} />`,
+  } satisfies SlideCycleRadialDiagramProps,
+  buildJsxSnippet: (props: SlideCycleRadialDiagramProps) => jsx('SlideCycleRadialDiagram', props),
+  buildMdxSnippet: (props: SlideCycleRadialDiagramProps) => jsx('SlideCycleRadialDiagram', props),
 };
 
 export const matrixQuadrant2x2Entry: PrimitiveRegistryEntry<any> = {
   id: 'matrix-quadrant-2x2',
-  componentName: 'MatrixQuadrant2x2',
-  title: 'Strategic 2×2 Quadrant',
+  componentName: 'SlideMatrixQuadrant2x2',
+  title: 'Ma trận 2×2',
   category: 'diagrams',
   origin: 'powerpoint',
   supportsStepSync: true,
   supportsMotionLineDraw: false,
   supportsMagicMove: true,
-  summary: 'Ma trận chiến lược 4 góc phần tư với hai trục định hướng, nhãn vùng tinh tế và các điểm neo tọa độ (x, y) chuẩn hóa.',
-  tags: ['matrix', 'quadrant', '2x2', 'strategy', 'svg'],
+  summary: 'Bốn ô theo hai trục, có thể đặt thêm điểm theo tọa độ và hiện lần lượt.',
+  tags: ['matrix', 'quadrant', '2x2'],
   defaultProps: {
-    title: 'Ma trận Đánh đổi Hiệu năng & Chi phí Triển khai',
-    subtitle: 'Định vị kiến trúc mô hình suy luận',
-    xAxis: 'Hiệu quả Chi phí',
-    yAxis: 'Độ chính xác Suy luận',
-    quadrants: ['Chính xác cao · Đắt', 'Vùng Tối ưu ★', 'Cần nâng cấp', 'Nhanh · Cơ bản'],
-    items: [
-      { id: 'q1', label: 'SlideNet-7B FP8', x: 78, y: 86, highlight: true },
-      { id: 'q2', label: 'Frontier-70B', x: 24, y: 90 },
-      { id: 'q3', label: 'Distill-3B', x: 84, y: 42 },
-      { id: 'q4', label: 'Legacy-13B', x: 34, y: 36 },
+    title: 'Sắp xếp việc học',
+    xAxisLabel: 'Mức khẩn cấp',
+    yAxisLabel: 'Mức quan trọng',
+    quadrants: [
+      { id: 'tl', title: 'Lên lịch' },
+      { id: 'tr', title: 'Làm ngay', emphasis: true },
+      { id: 'bl', title: 'Bỏ bớt' },
+      { id: 'br', title: 'Nhờ giúp' },
     ],
-  } satisfies MatrixQuadrant2x2Props,
-  buildJsxSnippet: (props: MatrixQuadrant2x2Props) =>
-    `<MatrixQuadrant2x2\n  title="${escapeJsxString(props.title ?? 'Ma trận 2×2')}"\n  xAxis="${escapeJsxString(
-      props.xAxis,
-    )}"\n  yAxis="${escapeJsxString(props.yAxis)}"\n  quadrants={${JSON.stringify(
-      props.quadrants,
-    )}}\n  items={${JSON.stringify(props.items, null, 2)}}\n/>`,
-  buildMdxSnippet: (props: MatrixQuadrant2x2Props) =>
-    `<MatrixQuadrant2x2 xAxis="${escapeJsxString(props.xAxis)}" yAxis="${escapeJsxString(
-      props.yAxis,
-    )}" quadrants={${JSON.stringify(props.quadrants)}} items={${JSON.stringify(props.items)}} />`,
+    points: [
+      { id: 'q1', title: 'Ôn thi', x: 82, y: 74, emphasis: true },
+      { id: 'q2', title: 'Đọc thêm', x: 24, y: 72 },
+      { id: 'q3', title: 'Trả lời tin nhắn', x: 72, y: 28 },
+    ],
+  } satisfies SlideMatrixQuadrant2x2Props,
+  buildJsxSnippet: (props: SlideMatrixQuadrant2x2Props) => jsx('SlideMatrixQuadrant2x2', props),
+  buildMdxSnippet: (props: SlideMatrixQuadrant2x2Props) => jsx('SlideMatrixQuadrant2x2', props),
 };
 
 export const vennOverlapDiagramEntry: PrimitiveRegistryEntry<any> = {
   id: 'venn-overlap-diagram',
-  componentName: 'VennOverlapDiagram',
-  title: 'Analytical Venn Diagram',
+  componentName: 'SlideVennOverlapDiagram',
+  title: 'Biểu đồ Venn',
   category: 'diagrams',
   origin: 'powerpoint',
   supportsStepSync: true,
   supportsMotionLineDraw: false,
   supportsMagicMove: true,
-  summary: 'Sơ đồ Venn 2 tập hoặc 3 tập thuần SVG với độ trong suốt quang học sạch trên cả nền sáng & tối, vùng giao điểm nhấn rõ.',
-  tags: ['venn', 'sets', 'relationship', 'overlap', 'svg'],
+  summary: 'Hai hoặc ba tập giao nhau; mỗi bước làm nổi một tập rồi tới phần giao.',
+  tags: ['venn', 'sets'],
   defaultProps: {
-    title: 'Điểm giao thoa của SlideKit Primitives v2',
-    subtitle: 'Kết hợp Sư phạm, Kỹ thuật & Thẩm mỹ',
-    intersectionLabel: 'SlideKit v2',
-    intersectionDetail: '1280×720',
+    title: 'Ước chung của 12 và 18',
+    intersectionLabel: '1, 2, 3, 6',
+    intersectionDetail: 'ƯCLN = 6',
     sets: [
-      { id: 'v1', label: 'Sư phạm Học thuật', items: ['KaTeX chính xác', 'StepContext'] },
-      { id: 'v2', label: 'Đồ họa Keynote', items: ['Thuần SVG sắc nét', 'Magic Move'] },
-      { id: 'v3', label: 'Kỹ thuật React', items: ['TypeScript strict', 'MDX sẵn sàng'] },
+      { id: 'v1', title: 'Ước của 12', items: ['4', '12'] },
+      { id: 'v2', title: 'Ước của 18', items: ['9', '18'] },
     ],
-  } satisfies VennOverlapDiagramProps,
-  buildJsxSnippet: (props: VennOverlapDiagramProps) =>
-    `<VennOverlapDiagram\n  title="${escapeJsxString(props.title ?? 'Sơ đồ Venn')}"\n  intersectionLabel="${escapeJsxString(
-      props.intersectionLabel,
-    )}"\n  sets={${JSON.stringify(props.sets, null, 2)}}\n/>`,
-  buildMdxSnippet: (props: VennOverlapDiagramProps) =>
-    `<VennOverlapDiagram intersectionLabel="${escapeJsxString(
-      props.intersectionLabel,
-    )}" sets={${JSON.stringify(props.sets)}} />`,
+  } satisfies SlideVennOverlapDiagramProps,
+  buildJsxSnippet: (props: SlideVennOverlapDiagramProps) => jsx('SlideVennOverlapDiagram', props),
+  buildMdxSnippet: (props: SlideVennOverlapDiagramProps) => jsx('SlideVennOverlapDiagram', props),
 };
 
 export const timelineRailEntry: PrimitiveRegistryEntry<any> = {
   id: 'timeline-rail',
-  componentName: 'TimelineRail',
-  title: 'Milestone Timeline Rail',
+  componentName: 'SlideTimelineRail',
+  title: 'Dòng thời gian',
   category: 'diagrams',
   origin: 'keynote',
   supportsStepSync: true,
-  supportsMotionLineDraw: true,
+  supportsMotionLineDraw: false,
   supportsMagicMove: true,
-  summary: 'Trục thời gian ngang so le trên/dưới hoặc dọc theo mốc tabular-nums, thanh tiến trình động đồng bộ StepContext.',
-  tags: ['timeline', 'roadmap', 'milestones', 'keynote', 'step-sync'],
+  summary: 'Các mốc trên trục ngang hoặc dọc, hiện lần lượt theo bước bấm.',
+  tags: ['timeline', 'milestones'],
   defaultProps: {
-    title: 'Lộ trình Phát triển Kiến trúc Primitives',
-    subtitle: 'Từ nền tảng lõi đến hệ sinh thái 36 thành phần',
+    title: 'Vài mốc của phép tính vi phân',
     orientation: 'horizontal',
     stepSync: true,
-    milestones: [
-      { id: 'm1', date: 'P1', title: 'Core & Tokens', detail: 'KaTeX, Tokenizer & 3 bề mặt', phase: 'Done' },
-      { id: 'm2', date: 'P2', title: 'Data Charts', detail: '7 biểu đồ & bảng thuần SVG', phase: 'Done' },
-      { id: 'm3', date: 'P3', title: 'SmartArt & Media', detail: '13 khối sơ đồ & khung trình diễn', phase: 'Active', highlight: true },
-      { id: 'm4', date: 'P4', title: '9 Signatures', detail: 'Knuth, Liquid Glass & CAD DAG', phase: 'Next' },
+    items: [
+      { id: 'm1', time: '1665', title: 'Newton', detail: 'Phương pháp thông lượng' },
+      { id: 'm2', time: '1684', title: 'Leibniz', detail: 'Công bố phép vi phân' },
+      { id: 'm3', time: '1821', title: 'Cauchy', detail: 'Định nghĩa giới hạn', emphasis: true },
+      { id: 'm4', time: '1861', title: 'Weierstrass', detail: 'Ngôn ngữ ε, δ' },
     ],
-  } satisfies TimelineRailProps,
-  buildJsxSnippet: (props: TimelineRailProps) =>
-    `<TimelineRail\n  title="${escapeJsxString(props.title ?? 'Lộ trình')}"\n  orientation="${
-      props.orientation ?? 'horizontal'
-    }"\n  milestones={${JSON.stringify(props.milestones, null, 2)}}\n/>`,
-  buildMdxSnippet: (props: TimelineRailProps) =>
-    `<TimelineRail title="${escapeJsxString(props.title ?? 'Lộ trình')}" milestones={${JSON.stringify(
-      props.milestones,
-    )}} />`,
+  } satisfies SlideTimelineRailProps,
+  buildJsxSnippet: (props: SlideTimelineRailProps) => jsx('SlideTimelineRail', props),
+  buildMdxSnippet: (props: SlideTimelineRailProps) => jsx('SlideTimelineRail', props),
 };
 
 export const connectorAnnotationEntry: PrimitiveRegistryEntry<any> = {
   id: 'connector-annotation',
-  componentName: 'ConnectorAnnotation',
-  title: 'Vector Callout & Brace',
+  componentName: 'SlideConnectorAnnotation',
+  title: 'Mũi tên chú thích',
   category: 'diagrams',
   origin: 'both',
   supportsStepSync: true,
   supportsMotionLineDraw: true,
-  supportsMagicMove: false,
-  summary: 'Lớp phủ mũi tên thẳng/cong/gấp khúc và ngoặc nhọn {} vẽ bằng SvgPathDraw giúp chú thích trực tiếp lên sơ đồ hoặc mã nguồn.',
-  tags: ['connector', 'arrow', 'brace', 'annotation', 'callout', 'svg'],
+  supportsMagicMove: true,
+  summary: 'Một đường nối có nhãn: thẳng, cong, gấp khúc hoặc ngoặc nhọn, phủ lên hình bên dưới được.',
+  tags: ['connector', 'arrow', 'brace'],
   defaultProps: {
-    width: 520,
+    width: 540,
     height: 180,
-    annotations: [
-      {
-        id: 'a1',
-        kind: 'curved',
-        from: { x: 96, y: 120 },
-        to: { x: 240, y: 54 },
-        label: 'O(log n) giảm dần',
-        step: 1,
-      },
-      {
-        id: 'a2',
-        kind: 'brace',
-        from: { x: 300, y: 128 },
-        to: { x: 472, y: 128 },
-        label: 'Vùng hội tụ ổn định',
-        step: 2,
-      },
-    ],
-  } satisfies ConnectorAnnotationProps,
-  buildJsxSnippet: (props: ConnectorAnnotationProps) =>
-    `<ConnectorAnnotation\n  width={${props.width ?? 520}}\n  height={${props.height ?? 180}}\n  annotations={${JSON.stringify(props.annotations, null, 2)}}\n/>`,
-  buildMdxSnippet: (props: ConnectorAnnotationProps) =>
-    `<ConnectorAnnotation annotations={${JSON.stringify(props.annotations)}} />`,
+    from: { x: 122, y: 90 },
+    to: { x: 434, y: 90 },
+    title: 'Biến đổi',
+  } satisfies SlideConnectorAnnotationProps,
+  buildJsxSnippet: (props: SlideConnectorAnnotationProps) => jsx('SlideConnectorAnnotation', props),
+  buildMdxSnippet: (props: SlideConnectorAnnotationProps) => jsx('SlideConnectorAnnotation', props),
 };

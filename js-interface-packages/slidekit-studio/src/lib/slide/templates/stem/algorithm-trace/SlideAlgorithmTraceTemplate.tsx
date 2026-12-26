@@ -7,7 +7,7 @@ import { themeCssVars } from '@webdocs/scene-renderer/theme';
 import { SlideThemeProvider, useSlideTheme } from '../../../../core/tokens';
 import { useSlideStep } from '../../../../core/state/StepContext';
 import type { AlgorithmTraceFrame } from '../../../../core/types';
-import { SlideCodeBlock, FootnoteReferenceBar } from '../../../../primitives';
+import { SlideCodeBlock, SlideFootnoteReferenceBar } from '../../../../primitives';
 import { FastSceneView, computeFastGraphTrace } from '../../../../compute';
 import { SlideTraceTable, type SlideTraceTableProps } from '../../../../domains/code';
 import { resolveAlgorithmTraceFrame } from '../../shared/stem-geometry';
@@ -339,7 +339,7 @@ export function SlideAlgorithmTraceTemplate(props: SlideAlgorithmTraceTemplatePr
           </div>
         </div>
 
-        <FootnoteReferenceBar
+        <SlideFootnoteReferenceBar
           sectionTag={merged.sectionTag}
           references={[{ id: 'ref-1', marker: '[1]', text: merged.sourceCitation }]}
         />

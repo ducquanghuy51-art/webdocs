@@ -7,13 +7,13 @@ import {
 } from '@lib/core';
 import {
   Latex,
-  SectionHeader,
+  VideoSectionHeader,
 } from '@lib/primitives';
 import {
   VideoStageLayout,
 } from '@lib/video';
 import {VideoFrame} from '@lib/general';
-import {TitleCard} from '@lib/primitives';
+import {VideoTitleCard} from '@lib/primitives';
 import {CalcVariationTable} from '@lib/math';
 import {buildVariationModel, createFunction} from 'fastcalc';
 import {fromFastCalcVariation} from '../../src/lib/compute';
@@ -31,7 +31,7 @@ const VariationPolyScene: React.FC = () => {
   }, []);
 
   return (
-    <VideoFrame header={<SectionHeader title="Bảng biến thiên Hàm Đa thức" subtitle="buildVariationModel → fromFastCalcVariation → <CalcVariationTable />" />}>
+    <VideoFrame header={<VideoSectionHeader title="Bảng biến thiên Hàm Đa thức" subtitle="buildVariationModel → fromFastCalcVariation → <CalcVariationTable />" />}>
       <div style={{display: 'flex', flexDirection: 'column', gap: 28, alignItems: 'center', width: '100%'}}>
         <Fade inFrames={12}>
           <div style={{display: 'flex', flexDirection: 'column', gap: 10, alignItems: 'center'}}>
@@ -69,7 +69,7 @@ const VariationPolyScene: React.FC = () => {
 export const VariationTablePolyFastCalc: React.FC = () => (
   <VideoStageLayout>
     <Sequence from={0} durationInFrames={50}>
-      <TitleCard
+      <VideoTitleCard
         title="CalcVariationTable · Hàm Đa thức"
         subtitle="Hàm bậc 3 và bậc 4 trùng phương từ fastcalc"
         fadeInFrames={14}

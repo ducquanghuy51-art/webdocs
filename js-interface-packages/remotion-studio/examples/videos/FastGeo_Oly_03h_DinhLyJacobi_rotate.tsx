@@ -9,7 +9,7 @@ import {
   VideoStageLayout,
 } from '@lib/video';
 import {SplitFrame} from '@lib/general';
-import {TitleCard} from '@lib/primitives';
+import {VideoTitleCard} from '@lib/primitives';
 import {
   GeoPolygon,
   GeoSegment,
@@ -119,7 +119,7 @@ const OlyJacobiScene: React.FC = () => {
 export const OlyJacobi: React.FC = () => (
   <VideoStageLayout>
     <Sequence from={0} durationInFrames={50}>
-      <TitleCard title="Định lý Jacobi" subtitle="AA₁, BB₁, CC₁ đồng quy khi các cặp góc dựng ngoài bằng nhau" fadeInFrames={15} outFrames={10} totalFrames={50} />
+      <VideoTitleCard title="Định lý Jacobi" subtitle="AA₁, BB₁, CC₁ đồng quy khi các cặp góc dựng ngoài bằng nhau" fadeInFrames={15} outFrames={10} totalFrames={50} />
     </Sequence>
     <Sequence from={50} durationInFrames={OLY_JACOBI_DURATION_FRAMES - 50}>
       <OlyJacobiScene />

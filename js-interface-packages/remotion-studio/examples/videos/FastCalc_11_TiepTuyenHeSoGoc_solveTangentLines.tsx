@@ -12,7 +12,7 @@ import {
   VideoStageLayout,
 } from '@lib/video';
 import {SplitFrame} from '@lib/general';
-import {TitleCard} from '@lib/primitives';
+import {VideoTitleCard} from '@lib/primitives';
 import {
   CalcAnimatedCurve,
   CalcCoordinatePlane,
@@ -111,7 +111,7 @@ const TangentSlopeScene: React.FC = () => {
 export const TangentSlopeFastCalc: React.FC = () => (
   <VideoStageLayout>
     <Sequence from={0} durationInFrames={50}>
-      <TitleCard
+      <VideoTitleCard
         title="Tiếp tuyến Song song / Hệ số góc"
         subtitle="solveTangentLines(f, {parallelTo: 'y = 9*x - 1'})"
         fadeInFrames={14}

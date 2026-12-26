@@ -6,7 +6,7 @@ import type { CanonicalThemeId } from '@webdocs/scene-renderer';
 import { themeCssVars } from '@webdocs/scene-renderer/theme';
 import { SlideThemeProvider, useSlideTheme } from '../../../../core/tokens';
 import { useSlideStep } from '../../../../core/state/StepContext';
-import { FootnoteReferenceBar, type DataTableColumn, type DataTableRow, type ScatterPoint } from '../../../../primitives';
+import { SlideFootnoteReferenceBar, type DataTableColumn, type DataTableRow, type ScatterPoint } from '../../../../primitives';
 import { DataTableBlock, ScatterPlotMatrix } from '../../../../domains';
 import { SlideElectricCircuit, type SlideElectricCircuitProps } from '../../../../domains/physics';
 import { buildStandardJsxSnippet, buildStandardMdxSnippet } from '../../shared/snippet-helpers';
@@ -203,7 +203,7 @@ export function SlidePhysicsExperimentLabTemplate(props: SlidePhysicsExperimentL
           </motion.div>
         </div>
 
-        <FootnoteReferenceBar
+        <SlideFootnoteReferenceBar
           sectionTag={merged.sectionTag}
           references={[{ id: 'ref-1', marker: '[1]', text: merged.sourceCitation }]}
         />

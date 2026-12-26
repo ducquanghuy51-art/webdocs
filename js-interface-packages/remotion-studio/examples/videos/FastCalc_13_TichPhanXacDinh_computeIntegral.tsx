@@ -1,7 +1,7 @@
 import React, {useMemo} from 'react';
 import {Sequence} from 'remotion';
 import {Fade, useVideoTheme} from '@lib/core';
-import {Latex, TitleCard} from '@lib/primitives';
+import {Latex, VideoTitleCard} from '@lib/primitives';
 import {VideoStageLayout} from '@lib/video';
 import {SplitFrame} from '@lib/general';
 import {
@@ -28,7 +28,7 @@ export const DefiniteIntegral: React.FC = () => {
     <VideoStageLayout>
       {/* Scene 1 (frames 0-59): Title card fades in and fades out */}
       <Sequence from={0} durationInFrames={60}>
-        <TitleCard
+        <VideoTitleCard
           title="Definite Integral"
           fadeInFrames={20}
           outFrames={11}

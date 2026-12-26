@@ -9,7 +9,7 @@ import {
   VideoStageLayout,
 } from '@lib/video';
 import {SplitFrame} from '@lib/general';
-import {TitleCard} from '@lib/primitives';
+import {VideoTitleCard} from '@lib/primitives';
 import {
   GeoAngle,
   GeoLine,
@@ -176,7 +176,7 @@ const OlyMannheimSondatScene: React.FC = () => {
 export const OlyMannheimSondat: React.FC = () => (
   <VideoStageLayout>
     <Sequence from={0} durationInFrames={50}>
-      <TitleCard
+      <VideoTitleCard
         title="Định lý Mannheim & Sondat"
         subtitle="Hai tam giác trực giao & thấu xạ: đường nối hai tâm trực giao vuông góc trục thấu xạ"
         fadeInFrames={15}
