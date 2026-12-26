@@ -38,11 +38,13 @@ import {
 } from '../../templates/theory/concept-definition';
 import {
   IntuitionAnalogyBlueprint,
+  SlideIntuitionAnalogyTemplate,
   IntuitionAnalogyEditorial,
   IntuitionAnalogyKinetic,
 } from '../../templates/theory/intuition-analogy';
 import {
   KeyTakeawayQuoteBlueprint,
+  SlideKeyTakeawayQuoteTemplate,
   KeyTakeawayQuoteEditorial,
   KeyTakeawayQuoteKinetic,
 } from '../../templates/theory/key-takeaway-quote';
@@ -109,9 +111,22 @@ import {
 } from '../../templates/practice/closing-qa';
 import {
   TheoremProofBlueprint,
+  SlideTheoremProofTemplate,
   TheoremProofEditorial,
   TheoremProofKinetic,
 } from '../../templates/theory/theorem-proof';
+import {
+  SlidePropertyAxiomsTemplate,
+  PropertyAxiomsEditorial,
+  PropertyAxiomsKinetic,
+  PropertyAxiomsBlueprint,
+} from '../../templates/theory/property-axioms';
+import {
+  SlideTheoremCorollaryTemplate,
+  TheoremCorollaryEditorial,
+  TheoremCorollaryKinetic,
+  TheoremCorollaryBlueprint,
+} from '../../templates/theory/theorem-corollary-edge';
 import {
   FunctionAnalysisBlueprint,
   FunctionAnalysisEditorial,
@@ -311,10 +326,12 @@ export const slideMdxComponents: MdxComponentMap = {
   ConceptDefinitionBlueprint,
   SlideConceptDefinitionTemplate,
 
+  SlideIntuitionAnalogyTemplate,
   IntuitionAnalogyEditorial,
   IntuitionAnalogyKinetic,
   IntuitionAnalogyBlueprint,
 
+  SlideKeyTakeawayQuoteTemplate,
   KeyTakeawayQuoteEditorial,
   KeyTakeawayQuoteKinetic,
   KeyTakeawayQuoteBlueprint,
@@ -368,9 +385,18 @@ export const slideMdxComponents: MdxComponentMap = {
   ClosingQaKinetic,
   ClosingQaBlueprint,
 
+  SlideTheoremProofTemplate,
   TheoremProofEditorial,
   TheoremProofKinetic,
   TheoremProofBlueprint,
+  SlidePropertyAxiomsTemplate,
+  PropertyAxiomsEditorial,
+  PropertyAxiomsKinetic,
+  PropertyAxiomsBlueprint,
+  SlideTheoremCorollaryTemplate,
+  TheoremCorollaryEditorial,
+  TheoremCorollaryKinetic,
+  TheoremCorollaryBlueprint,
 
   FunctionAnalysisEditorial,
   FunctionAnalysisKinetic,

@@ -1,44 +1,20 @@
 import { createElement } from 'react';
-import {
-  SlideTheoremCorollaryEdgeTemplate,
-  slideTheoremCorollarySampleProps,
-  buildSlideTheoremCorollaryMdx,
-  buildSlideTheoremCorollaryJsx,
-  type SlideTheoremCorollaryEdgeTemplateProps,
-} from './SlideTheoremCorollaryEdgeTemplate';
+import { SlideTheoremCorollaryTemplate, type SlideTheoremCorollaryTemplateProps } from './SlideTheoremCorollaryTemplate';
 
 export { theoremCorollaryMeta } from './meta';
-export {
-  SlideTheoremCorollaryEdgeTemplate,
-  slideTheoremCorollarySampleProps,
-  buildSlideTheoremCorollaryMdx,
-  buildSlideTheoremCorollaryJsx,
-  type SlideTheoremCorollaryEdgeTemplateProps,
-} from './SlideTheoremCorollaryEdgeTemplate';
+export { theoremCorollaryProfile, buildSlideTheoremCorollaryMdx, buildSlideTheoremCorollaryJsx } from './profile';
+export { theoremCorollarySamples } from './samples';
+export { SlideTheoremCorollaryTemplate, type SlideTheoremCorollaryTemplateProps } from './SlideTheoremCorollaryTemplate';
 
-export type TheoremCorollaryEditorialProps = SlideTheoremCorollaryEdgeTemplateProps;
-export type TheoremCorollaryKineticProps = SlideTheoremCorollaryEdgeTemplateProps;
-export type TheoremCorollaryBlueprintProps = SlideTheoremCorollaryEdgeTemplateProps;
-
-export const theoremCorollaryEditorialSampleProps = slideTheoremCorollarySampleProps;
-export const theoremCorollaryKineticSampleProps = slideTheoremCorollarySampleProps;
-export const theoremCorollaryBlueprintSampleProps = slideTheoremCorollarySampleProps;
-
-export const buildTheoremCorollaryEditorialMdx = buildSlideTheoremCorollaryMdx;
-export const buildTheoremCorollaryEditorialJsx = buildSlideTheoremCorollaryJsx;
-export const buildTheoremCorollaryKineticMdx = buildSlideTheoremCorollaryMdx;
-export const buildTheoremCorollaryKineticJsx = buildSlideTheoremCorollaryJsx;
-export const buildTheoremCorollaryBlueprintMdx = buildSlideTheoremCorollaryMdx;
-export const buildTheoremCorollaryBlueprintJsx = buildSlideTheoremCorollaryJsx;
-
-export function TheoremCorollaryEditorial(props: TheoremCorollaryEditorialProps) {
-  return createElement(SlideTheoremCorollaryEdgeTemplate, { ...props, theme: props.theme ?? 'editorial' });
+/** Ba mục danh mục của cùng một component, mỗi mục mở sẵn một theme. */
+export function TheoremCorollaryEditorial(props: SlideTheoremCorollaryTemplateProps) {
+  return createElement(SlideTheoremCorollaryTemplate, { ...props, theme: props.theme ?? 'editorial' });
 }
 
-export function TheoremCorollaryKinetic(props: TheoremCorollaryKineticProps) {
-  return createElement(SlideTheoremCorollaryEdgeTemplate, { ...props, theme: props.theme ?? 'modern' });
+export function TheoremCorollaryKinetic(props: SlideTheoremCorollaryTemplateProps) {
+  return createElement(SlideTheoremCorollaryTemplate, { ...props, theme: props.theme ?? 'modern' });
 }
 
-export function TheoremCorollaryBlueprint(props: TheoremCorollaryBlueprintProps) {
-  return createElement(SlideTheoremCorollaryEdgeTemplate, { ...props, theme: props.theme ?? 'blueprint' });
+export function TheoremCorollaryBlueprint(props: SlideTheoremCorollaryTemplateProps) {
+  return createElement(SlideTheoremCorollaryTemplate, { ...props, theme: props.theme ?? 'blueprint' });
 }
