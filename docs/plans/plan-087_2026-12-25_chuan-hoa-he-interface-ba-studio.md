@@ -364,3 +364,5 @@ Giai đoạn sau mẫu vàng được bắt đầu.
 **Đợt sửa 1 (26/12/2026):** đã ghép F1 (vá cổng: `mutations`, dữ liệu đo 8 hình, công thức ẩn hoặc quá nhỏ, `verify:geometry` của sách). Sổ `known-issues.json` có thêm 16 lỗi chưa sửa nên `verify-lists-shrink --base b94112c` đỏ; cần sửa hết trước khi qua CI. F2 (bỏ lấp dữ liệu mẫu ở registry video) đã ghép.
 
 **Làm tiếp:** (1) sửa 16 lỗi trong sổ và các lỗi hiển thị của rev-121 (tràn hoặc đè chữ ở mẫu dài nhất, chữ dưới sàn, nhãn hình sách trên điện thoại, tương phản); (2) khung app ba studio lệch nhau, thứ tự và số đếm danh mục, nhớ theme; (3) prune sổ, mã màu còn lại; (4) nghiệm thu lại.
+
+**Đợt sửa 2 (26/12/2026):** G1 đã sửa năm lỗi mẫu nặng của rev-121 (đo ở theme Editorial). G2 đã sửa nhãn hình sách trên điện thoại (45 hình còn 0). Còn: khung trống khi ít nội dung; khung app ba studio; tương phản thấp; 5 dòng `font-caption` của layout và các mục còn lại trong sổ; bảng tuần hoàn khó đọc trên điện thoại; chạy lại cổng theme, a11y, shell; nghiệm thu lại.
