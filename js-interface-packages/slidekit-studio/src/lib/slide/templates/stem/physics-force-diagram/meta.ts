@@ -38,13 +38,12 @@ export const physicsForceDiagramMeta: SlidePurposeMeta = {
 };
 
 export const physicsForceSchema: SlidePropField[] = [
-  { key: 'eyebrow', label: 'Chuyên đề Vật lý', type: 'text', group: 'header' },
-  { key: 'sectionCode', label: 'Mã sơ đồ lực', type: 'text', group: 'header' },
-  { key: 'title', label: 'Tiêu đề bài toán', type: 'text', group: 'header' },
-  { key: 'diagramLabel', label: 'Chú thích hệ quy chiếu', type: 'textarea', group: 'content' },
-  { key: 'bodyLabel', label: 'Nhãn vật khảo sát', type: 'text', group: 'content' },
-  { key: 'equationTitle', label: 'Tiêu đề hệ phương trình', type: 'text', group: 'content' },
-  { key: 'sourceCitation', label: 'Nguồn tham khảo', type: 'text', group: 'footer' },
+  { key: 'eyebrow', label: 'Dòng trên tiêu đề', type: 'text', group: 'header' },
+  { key: 'sectionCode', label: 'Mã mục', type: 'text', group: 'header' },
+  { key: 'title', label: 'Tiêu đề', type: 'text', group: 'header' },
+  { key: 'subtitle', label: 'Phụ đề', type: 'text', group: 'header' },
+  { key: 'figureCaption', label: 'Chú thích hình', type: 'text', group: 'content' },
+  { key: 'source', label: 'Nguồn', type: 'text', group: 'footer' },
 ];
 
 export const physicsForceDiagramEditorialEntryMeta: SlideEntryMeta = {

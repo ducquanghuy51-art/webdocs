@@ -38,21 +38,13 @@ export const functionAnalysisMeta: SlidePurposeMeta = {
 };
 
 export const functionAnalysisSchema: SlidePropField[] = [
-  { key: 'eyebrow', label: 'Chuyên đề Giải tích', type: 'text', group: 'header' },
-  { key: 'sectionCode', label: 'Mã đồ thị', type: 'text', group: 'header' },
-  { key: 'title', label: 'Tiêu đề khảo sát', type: 'text', group: 'header' },
-  { key: 'subtitle', label: 'Chú thích đồ thị', type: 'textarea', group: 'content' },
-  { key: 'formulaTitle', label: 'Tiêu đề giải phẫu công thức', type: 'text', group: 'content' },
-  { key: 'equationTag', label: 'Số phương trình', type: 'text', group: 'content' },
-  {
-    key: 'fastCalcExpression',
-    label: 'Biểu thức fastcalc (tùy chọn)',
-    type: 'text',
-    placeholder: 'VD: x^3/3 - x^2/2 - 2*x + 1',
-    helperText: 'Nhập biểu thức để vẽ đồ thị trực tiếp bằng fastcalc; để trống để dùng đồ thị mẫu.',
-    group: 'content',
-  },
-  { key: 'sourceCitation', label: 'Nguồn tham khảo', type: 'text', group: 'footer' },
+  { key: 'eyebrow', label: 'Dòng trên tiêu đề', type: 'text', group: 'header' },
+  { key: 'sectionCode', label: 'Mã mục', type: 'text', group: 'header' },
+  { key: 'title', label: 'Tiêu đề', type: 'text', group: 'header' },
+  { key: 'subtitle', label: 'Phụ đề', type: 'text', group: 'header' },
+  { key: 'equationNumber', label: 'Số hiệu công thức', type: 'text', group: 'content' },
+  { key: 'fastCalcExpression', label: 'Biểu thức vẽ đồ thị', type: 'text', placeholder: 'x^3 - 3*x + 2', group: 'content' },
+  { key: 'source', label: 'Nguồn', type: 'text', group: 'footer' },
 ];
 
 export const functionAnalysisEditorialEntryMeta: SlideEntryMeta = {
