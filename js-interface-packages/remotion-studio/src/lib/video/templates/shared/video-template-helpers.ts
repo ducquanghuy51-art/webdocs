@@ -1,3 +1,4 @@
+import type { TemplateId, TemplateProfile } from '@webdocs/domain-visuals/contracts';
 import type React from 'react';
 import type { VideoTheme, VideoThemeDensityMode } from '@lib/core';
 import type { TemplatePurposeGroup } from '@webdocs/domain-visuals/schemas';
@@ -40,8 +41,10 @@ export interface VideoTemplateRegistryEntry {
   viLabel: string;
   archetype: VideoSceneArchetype;
   componentName: string;
-  /** Cảnh xem thử, chạy được khi không truyền dữ liệu. */
+  /** Chính export `Video*Scene`: thiếu trường bắt buộc thì báo lỗi, không lấp dữ liệu mẫu. */
   component: React.FC<VideoSceneTemplateBaseProps>;
+  /** Hồ sơ 9 phần; muốn xem mẫu thì tự truyền `profile.samples`. */
+  profile: { [Id in TemplateId]: TemplateProfile<'video', Id> }[TemplateId];
 }
 
 export function resolveSceneEntranceOpacity(

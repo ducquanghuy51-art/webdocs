@@ -25,7 +25,6 @@ export {
   type VideoTemplateDefinition,
 } from './defineVideoTemplate';
 export {HEADER_FRAMES, TemplateFrame, type TemplateFrameProps} from './TemplateFrame';
-export {withSample} from './withSample';
 export {FitFormula, type FitFormulaProps} from './FitFormula';
 export {TemplateErrorPanel, type TemplateErrorPanelProps} from './TemplateErrorPanel';
 export {TemplateText, type TemplateTextProps} from './TemplateText';
