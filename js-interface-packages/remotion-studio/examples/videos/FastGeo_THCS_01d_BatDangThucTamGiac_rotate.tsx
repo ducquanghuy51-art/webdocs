@@ -3,21 +3,18 @@ import {
   interpolate,
   Sequence} from 'remotion';
 import {
-  Fade,
   useSafeFrame,
   useVideoTheme,
 } from '@lib/core';
 import {
   VideoStageLayout,
 } from '@lib/video';
-import {SplitFrame} from '@lib/general';
 import {VideoTitleCard} from '@lib/primitives';
 import {
   GeoCircle,
   GeoPolygon,
   GeometryCanvas,
   GeoPoint,
-  AlgStepDerivation,
   type DerivationStep,
   type GeoBoundableInput,
 } from '@lib/math';
@@ -28,6 +25,7 @@ import {
   createTriangle,
   rotate,
 } from 'fastgeo';
+import {ThcsLessonScene} from './ThcsLesson';
 
 export const THCS_INEQUALITY_DURATION_FRAMES = 220;
 
@@ -105,37 +103,28 @@ const ThcsInequalityScene: React.FC = () => {
   ];
 
   return (
-    <SplitFrame
-      ratio={[1.2, 1]}
-      primary={
-        <Fade inFrames={12}>
-          <GeometryCanvas
-            entities={unionBounds}
-            width={920}
-            height={720}
-            ariaLabel="Minh họa bất đẳng thức tam giác bằng fastgeo"
-          >
-            <GeoCircle circle={model.circleB} stroke={theme.colors.textSecondary} dashed strokeWidth={1.6} delayFrames={8} durationFrames={24} label="(B; c)" />
-            <GeoPolygon triangle={model.triangle} stroke={theme.colors.textPrimary} strokeWidth={2.8} delayFrames={4} durationFrames={24} />
+    <ThcsLessonScene
+      title="Bất đẳng thức tam giác"
+      steps={steps}
+      figure={
+        <GeometryCanvas
+          entities={unionBounds}
+          ariaLabel="Minh họa bất đẳng thức tam giác bằng fastgeo"
+        >
+          <GeoCircle circle={model.circleB} stroke={theme.colors.textSecondary} dashed strokeWidth={1.6} delayFrames={8} durationFrames={24} label="(B; c)" />
+          <GeoPolygon triangle={model.triangle} stroke={theme.colors.textPrimary} strokeWidth={2.8} delayFrames={4} durationFrames={24} />
 
-            <GeoPoint at={model.A} label={`A (b=${model.b.toFixed(2)})`} color={palette[1]} radius={6} delayFrames={12} />
-            <GeoPoint at={model.B} label="B" color={theme.colors.textPrimary} radius={6} delayFrames={8} />
-            <GeoPoint at={model.C} label="C" color={theme.colors.textPrimary} radius={6} delayFrames={10} />
-          </GeometryCanvas>
-        </Fade>
+          <GeoPoint at={model.A} label={`A (b=${model.b.toFixed(2)})`} color={palette[1]} radius={6} delayFrames={12} />
+          <GeoPoint at={model.B} label="B" color={theme.colors.textPrimary} radius={6} delayFrames={8} />
+          <GeoPoint at={model.C} label="C" color={theme.colors.textPrimary} radius={6} delayFrames={10} />
+        </GeometryCanvas>
       }
-      secondary={
-        <div style={{display: 'flex', flexDirection: 'column', gap: 20, paddingRight: 24}}>
-          <AlgStepDerivation steps={steps} fontSize={25} alignRelations={false} focusMode="active-bright" />
-          <Fade delayFrames={90} inFrames={18}>
-            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textSecondary, fontFamily: theme.fonts.body, fontSize: 16, lineHeight: 1.65}}>
-              <div>Hình học THCS · 1.1 Bất đẳng thức tam giác (100% fastgeo)</div>
-              <strong style={{color: theme.colors.tones.success.ink}}>
-                |b − c| = {model.diff.toFixed(2)} &lt; a = {model.a.toFixed(2)} &lt; b + c = {model.sum.toFixed(2)}
-              </strong>
-            </div>
-          </Fade>
-        </div>
+      summary={
+        <>
+          <div>
+          |b − c| = {model.diff.toFixed(2)} &lt; a = {model.a.toFixed(2)} &lt; b + c = {model.sum.toFixed(2)}
+          </div>
+        </>
       }
     />
   );

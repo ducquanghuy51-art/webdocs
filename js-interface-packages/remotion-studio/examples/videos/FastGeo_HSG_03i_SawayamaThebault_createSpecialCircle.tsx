@@ -8,7 +8,6 @@ import {
 import {
   VideoStageLayout,
 } from '@lib/video';
-import {SplitFrame} from '@lib/general';
 import {VideoTitleCard} from '@lib/primitives';
 import {
   GeoCircle,
@@ -16,7 +15,6 @@ import {
   GeoSegment,
   GeometryCanvas,
   GeoPoint,
-  AlgStepDerivation,
   type DerivationStep,
   type GeoBoundableInput,
 } from '@lib/math';
@@ -32,6 +30,7 @@ import {
   isCollinear,
   isTangent,
 } from 'fastgeo';
+import {ProofScene, yesNo} from './shared/ProofScene';
 
 export const HSG_SAWAYAMA_THEBAULT_DURATION_FRAMES = 230;
 
@@ -86,18 +85,18 @@ const HsgSawayamaThebaultScene: React.FC = () => {
       left: 'P, I, Q',
       relation: '\\text{thẳng hàng}',
       right: '',
-      note: `Tâm các đường tròn tiếp xúc AD, BC và tiếp xúc trong (ABC) thẳng hàng với I (I₁, M, I₂ thẳng hàng: ${String(model.collinearI)}).`,
+      note: `Tâm các đường tròn tiếp xúc AD, BC và tiếp xúc trong (ABC) thẳng hàng với I (I₁, M, I₂ thẳng hàng: ${yesNo(model.collinearI)}).`,
       accent: 'result',
       delayFrames: 64,
     },
   ];
 
   return (
-    <SplitFrame
-      ratio={[1.2, 1]}
-      primary={
+    <ProofScene
+      title={'Hình học HSG · Bổ đề Sawayama–Thebault'}
+      figure={
         <Fade inFrames={12}>
-          <GeometryCanvas entities={model.bounds} width={920} height={720} ariaLabel="Minh họa bổ đề Sawayama-Thebault bằng fastgeo">
+          <GeometryCanvas entities={model.bounds} width={760} height={640} ariaLabel="Minh họa bổ đề Sawayama-Thebault">
             <GeoCircle circle={model.circum} stroke={theme.colors.textSecondary} dashed strokeWidth={1.6} delayFrames={4} durationFrames={22} label="(O)" />
             <GeoCircle circle={model.incircle} stroke={palette[1]} strokeWidth={2.2} delayFrames={16} durationFrames={22} label="(I)" />
             <GeoPolygon triangle={model.triABC} stroke={theme.colors.textPrimary} strokeWidth={2.5} delayFrames={8} durationFrames={22} />
@@ -114,16 +113,11 @@ const HsgSawayamaThebaultScene: React.FC = () => {
           </GeometryCanvas>
         </Fade>
       }
-      secondary={
-        <div style={{display: 'flex', flexDirection: 'column', gap: 20, paddingRight: 24}}>
-          <AlgStepDerivation steps={steps} fontSize={22} alignRelations={false} focusMode="active-bright" />
-          <Fade delayFrames={76} inFrames={18}>
-            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textSecondary, fontFamily: theme.fonts.body, fontSize: 16, lineHeight: 1.65}}>
-              <div>Hình học HSG · 3.3 Bổ đề Sawayama–Thebault (100% fastgeo)</div>
-              <strong style={{color: theme.colors.tones.success.ink}}>I₁, M, I₂ thẳng hàng: {String(model.collinearI)}</strong>
-            </div>
-          </Fade>
-        </div>
+      steps={steps}
+      verdict={
+        <>
+          <div>I₁, M, I₂ thẳng hàng: {yesNo(model.collinearI)}</div>
+        </>
       }
     />
   );

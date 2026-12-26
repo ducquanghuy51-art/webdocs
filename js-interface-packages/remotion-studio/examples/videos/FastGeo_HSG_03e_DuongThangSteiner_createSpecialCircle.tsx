@@ -8,7 +8,6 @@ import {
 import {
   VideoStageLayout,
 } from '@lib/video';
-import {SplitFrame} from '@lib/general';
 import {VideoTitleCard} from '@lib/primitives';
 import {
   GeoCircle,
@@ -17,7 +16,6 @@ import {
   GeoSegment,
   GeometryCanvas,
   GeoPoint,
-  AlgStepDerivation,
   type DerivationStep,
   type GeoBoundableInput,
 } from '@lib/math';
@@ -31,6 +29,7 @@ import {
   reflect,
   rotate,
 } from 'fastgeo';
+import {ProofScene, yesNo} from './shared/ProofScene';
 
 export const HSG_STEINER_LINE_DURATION_FRAMES = 230;
 
@@ -73,24 +72,24 @@ const HsgSteinerLineScene: React.FC = () => {
       left: 'P_a, P_b, P_c, H',
       relation: '\\in',
       right: '\\text{đường thẳng Steiner}',
-      note: `Kiểm chứng bằng fastgeo: isCollinear(Pa, Pb, Pc, H) = ${String(model.collinearCheck)}.`,
+      note: `Kiểm tra số: Pa, Pb, Pc, H thẳng hàng là ${yesNo(model.collinearCheck)}.`,
       accent: 'result',
       delayFrames: 64,
     },
   ];
 
   return (
-    <SplitFrame
-      ratio={[1.2, 1]}
-      primary={
+    <ProofScene
+      title={'Hình học HSG · Đường thẳng Steiner'}
+      figure={
         <Fade inFrames={12}>
-          <GeometryCanvas entities={model.bounds} width={920} height={720} ariaLabel="Minh họa đường thẳng Steiner bằng fastgeo">
+          <GeometryCanvas entities={model.bounds} width={760} height={640} ariaLabel="Minh họa đường thẳng Steiner">
             <GeoCircle circle={model.circum} stroke={theme.colors.textSecondary} dashed strokeWidth={1.7} delayFrames={4} durationFrames={22} label="(O)" />
             <GeoPolygon triangle={model.triangle} stroke={theme.colors.textPrimary} strokeWidth={2.5} delayFrames={8} durationFrames={22} />
             <GeoSegment from={model.P} to={model.Pa} color={theme.colors.textSecondary} dashed strokeWidth={1.5} delayFrames={24} durationFrames={18} />
             <GeoSegment from={model.P} to={model.Pb} color={theme.colors.textSecondary} dashed strokeWidth={1.5} delayFrames={26} durationFrames={18} />
             <GeoSegment from={model.P} to={model.Pc} color={theme.colors.textSecondary} dashed strokeWidth={1.5} delayFrames={28} durationFrames={18} />
-            <GeoLine line={model.steinerLine} color={palette[1]} strokeWidth={2.6} delayFrames={52} durationFrames={24} label="Steiner" />
+            <GeoLine line={model.steinerLine} color={palette[1]} strokeWidth={2.6} delayFrames={52} durationFrames={24} />
 
             <GeoPoint at={model.P} label="P" color={palette[0]} radius={6} delayFrames={16} />
             <GeoPoint at={model.H} label="H" color={theme.colors.tones.warning.ink} radius={7} delayFrames={46} />
@@ -100,16 +99,11 @@ const HsgSteinerLineScene: React.FC = () => {
           </GeometryCanvas>
         </Fade>
       }
-      secondary={
-        <div style={{display: 'flex', flexDirection: 'column', gap: 20, paddingRight: 24}}>
-          <AlgStepDerivation steps={steps} fontSize={23} alignRelations={false} focusMode="active-bright" />
-          <Fade delayFrames={76} inFrames={18}>
-            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textSecondary, fontFamily: theme.fonts.body, fontSize: 16, lineHeight: 1.65}}>
-              <div>Hình học HSG · 3.3 Đường thẳng Steiner (100% fastgeo)</div>
-              <strong style={{color: theme.colors.tones.success.ink}}>Pₐ, P_b, P_c, H thẳng hàng: {String(model.collinearCheck)}</strong>
-            </div>
-          </Fade>
-        </div>
+      steps={steps}
+      verdict={
+        <>
+          <div>Pa, Pb, Pc, H thẳng hàng: {yesNo(model.collinearCheck)}</div>
+        </>
       }
     />
   );
