@@ -21,6 +21,8 @@ export interface GeoLineProps extends MotionTimingProps {
   color?: string;
   strokeWidth?: number;
   label?: string;
+  /** Vị trí nhãn dọc theo đường đã cắt: 0 là đầu vẽ trước, 1 là đầu còn lại. */
+  labelAt?: number;
 }
 
 export const GeoLine: React.FC<GeoLineProps> = ({
@@ -32,6 +34,7 @@ export const GeoLine: React.FC<GeoLineProps> = ({
   color,
   strokeWidth = 2.5,
   label,
+  labelAt = 0.85,
   delayFrames = 0,
   durationFrames = 24,
 }) => {
@@ -85,8 +88,8 @@ export const GeoLine: React.FC<GeoLineProps> = ({
       {label && (
         <SvgLatex
           latex={label}
-          x={start.x + (end.x - start.x) * 0.85}
-          y={start.y + (end.y - start.y) * 0.85 - 18}
+          x={start.x + (end.x - start.x) * labelAt}
+          y={start.y + (end.y - start.y) * labelAt - 18}
           fontSize={22}
           color={resolvedColor}
           opacity={progress}

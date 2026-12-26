@@ -79,7 +79,7 @@ const OlyNewtonGaussScene: React.FC = () => {
             <GeoSegment from={model.A} to={model.C} color={palette[0]} dashed strokeWidth={1.7} delayFrames={16} durationFrames={18} />
             <GeoSegment from={model.B} to={model.D} color={palette[0]} dashed strokeWidth={1.7} delayFrames={18} durationFrames={18} />
             <GeoSegment from={model.E} to={model.F} color={palette[0]} dashed strokeWidth={1.7} delayFrames={20} durationFrames={18} />
-            <GeoLine line={model.ngLine} color={palette[1]} strokeWidth={2.6} delayFrames={48} durationFrames={22} label="Newton–Gauss" />
+            <GeoLine line={model.ngLine} color={palette[1]} strokeWidth={2.6} delayFrames={48} durationFrames={22} label="Newton–Gauss" labelAt={0.1} />
 
             <GeoPoint at={model.M1} label="M₁" color={palette[1]} radius={6} delayFrames={36} />
             <GeoPoint at={model.M2} label="M₂" color={palette[1]} radius={6} delayFrames={38} />

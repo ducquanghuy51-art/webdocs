@@ -78,7 +78,7 @@ const CevaScene: React.FC = () => {
             <GeoSegment from={model.C} to={model.A} color={theme.colors.textPrimary} strokeWidth={2.5} delayFrames={16} />
             <GeoLine line={model.AD} color={palette[0]} strokeWidth={2.6} delayFrames={34} durationFrames={28} label="AD" />
             <GeoLine line={model.BE} color={palette[1]} strokeWidth={2.6} delayFrames={42} durationFrames={28} label="BE" />
-            <GeoLine line={model.CF} color={palette[2]} strokeWidth={2.6} delayFrames={50} durationFrames={28} label="CF" />
+            <GeoLine line={model.CF} color={palette[2]} strokeWidth={2.6} delayFrames={50} durationFrames={28} label="CF" labelAt={0.3} />
             {Object.entries({A: model.A, B: model.B, C: model.C, D: model.D, E: model.E, F: model.F, P: model.P}).map(([label, at]) => (
               <GeoPoint key={label} at={at} label={label} color={label === 'P' ? theme.colors.tones.success.ink : theme.colors.textPrimary} radius={label === 'P' ? 7 : 5} delayFrames={label === 'P' ? 78 : 54} />
             ))}

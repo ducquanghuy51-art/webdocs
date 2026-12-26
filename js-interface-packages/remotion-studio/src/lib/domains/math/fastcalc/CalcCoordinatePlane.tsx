@@ -231,6 +231,9 @@ export const CalcCoordinatePlane: React.FC<CalcCoordinatePlaneProps> = ({
   const hasOrigin =
     xDomain[0] <= 0 && xDomain[1] >= 0 && yDomain[0] <= 0 && yDomain[1] >= 0;
 
+  // Số vạch trên trục tung rơi vào chỗ ghi gốc tọa độ thì chỉ giữ vạch, bỏ chữ.
+  const coversOrigin = (tickY: number) => hasOrigin && originLabel !== false && Math.abs(tickY - (originSvgY + 24)) < 24;
+
   const plotW = Math.max(0, plotBounds.right - plotBounds.left);
   const plotH = Math.max(0, plotBounds.bottom - plotBounds.top);
   const arrowLen = 12;
@@ -384,17 +387,19 @@ export const CalcCoordinatePlane: React.FC<CalcCoordinatePlaneProps> = ({
               stroke={resolvedAxisColor}
               strokeWidth={2}
             />
-            <SvgLatex
-              latex={ty.latex}
-              x={originSvgX - 16}
-              y={toSvgY(ty.value)}
-              fontSize={21}
-              color={resolvedAxisColor}
-              anchor="end"
-              boxWidth={72}
-              boxHeight={36}
-              halo={showGrid}
-            />
+            {!coversOrigin(toSvgY(ty.value)) && (
+              <SvgLatex
+                latex={ty.latex}
+                x={originSvgX - 16}
+                y={toSvgY(ty.value)}
+                fontSize={21}
+                color={resolvedAxisColor}
+                anchor="end"
+                boxWidth={72}
+                boxHeight={36}
+                halo={showGrid}
+              />
+            )}
           </g>
         ))}
 

@@ -49,6 +49,9 @@ export const JsComputeShowcase: React.FC = () => {
       title: `Đường đi ngắn nhất từ A đến D: ${sp.distance}`,
       width: 1100,
       height: 420,
+      // Đồ thị trọng số không có hệ trục: tắt lưới và trục tọa độ.
+      grid: false,
+      showAxes: false,
       bounds: {x: [-0.6, 7.1], y: [-0.8, 2.6]},
     });
     for (const [from, to, weight] of [['A', 'B', 2], ['B', 'C', 3], ['A', 'C', 6], ['C', 'D', 1]] as const) {
