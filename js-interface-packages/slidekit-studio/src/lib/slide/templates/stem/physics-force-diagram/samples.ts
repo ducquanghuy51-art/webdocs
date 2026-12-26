@@ -17,9 +17,9 @@ export const physicsForceDiagramSamples: TemplateSamples<Props> = {
       bodyLabel: 'm = 5,0 kg',
       inclineAngleDeg: 30,
       vectors: [
-        { label: 'Phản lực', symbolLatex: 'N', angleDeg: 120, magnitude: 42.44, valueLabel: '42,4', unit: 'N', tone: 'info' },
+        { label: 'Phản lực', symbolLatex: 'N', angleDeg: 120, magnitude: 42.4, valueLabel: '42,4', unit: 'N', tone: 'info' },
         { label: 'Trọng lực', symbolLatex: 'P', angleDeg: 270, magnitude: 49, valueLabel: '49,0', unit: 'N', tone: 'danger' },
-        { label: 'Lực ma sát trượt', symbolLatex: 'F_{\\text{ms}}', angleDeg: 30, magnitude: 8.49, valueLabel: '8,5', unit: 'N', tone: 'warning' },
+        { label: 'Lực ma sát trượt', symbolLatex: 'F_{\\text{ms}}', angleDeg: 30, magnitude: 8.5, valueLabel: '8,5', unit: 'N', tone: 'warning' },
         { label: 'Gia tốc', symbolLatex: 'a', angleDeg: 210, magnitude: 3.2, valueLabel: '3,20', unit: 'm/s²', tone: 'success' },
       ],
     },

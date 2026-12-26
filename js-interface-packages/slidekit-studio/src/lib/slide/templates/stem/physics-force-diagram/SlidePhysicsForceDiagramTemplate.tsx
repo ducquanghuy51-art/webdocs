@@ -1,6 +1,7 @@
 'use client';
 
 import type { TemplateProps } from '@webdocs/domain-visuals/contracts';
+import { completeSlidingIncline } from '@webdocs/domain-visuals/physics';
 import { useSlideTheme } from '../../../../core/tokens';
 import { SlideForceVector } from '../../../../domains/physics';
 import { SplitSlideLayout } from '../../../../layouts/split';
@@ -10,10 +11,13 @@ import { TemplateStep } from '../../shared/TemplateStep';
 import { StemFacts, StemFigure } from '../parts';
 import { physicsForceDiagramProfile } from './profile';
 
-export type SlidePhysicsForceDiagramTemplateProps = TemplateProps<'slide', 'physics-force-diagram'>;
+type ContractProps = TemplateProps<'slide', 'physics-force-diagram'>;
+
+/** `quantities` bỏ được khi sơ đồ chỉ có góc nghiêng: danh sách tính cùng hình. */
+export type SlidePhysicsForceDiagramTemplateProps = Omit<ContractProps, 'quantities'> & Partial<Pick<ContractProps, 'quantities'>>;
 
 /** Sơ đồ lực (điểm nhấn) → đại lượng → các bước giải. */
-function PhysicsForceDiagramBody({ quantities, forceDiagram, figureCaption, steps = [] }: SlidePhysicsForceDiagramTemplateProps) {
+function PhysicsForceDiagramBody({ quantities, forceDiagram, figureCaption, steps = [] }: ContractProps) {
   const theme = useSlideTheme();
   const { colors, spacing, textSizes } = theme;
   const dense = quantities.length + steps.length > 5;
@@ -75,4 +79,16 @@ function PhysicsForceDiagramBody({ quantities, forceDiagram, figureCaption, step
   );
 }
 
-export const SlidePhysicsForceDiagramTemplate = defineSlideTemplate(physicsForceDiagramProfile, PhysicsForceDiagramBody);
+const Template = defineSlideTemplate(physicsForceDiagramProfile, PhysicsForceDiagramBody);
+
+export function SlidePhysicsForceDiagramTemplate(props: SlidePhysicsForceDiagramTemplateProps) {
+  const computed = completeSlidingIncline(props.forceDiagram);
+  return (
+    <Template
+      {...props}
+      forceDiagram={computed?.forceDiagram ?? props.forceDiagram}
+      // Thiếu cả hai thì phép kiểm hợp đồng của khung báo lỗi.
+      quantities={(props.quantities ?? computed?.quantities)!}
+    />
+  );
+}

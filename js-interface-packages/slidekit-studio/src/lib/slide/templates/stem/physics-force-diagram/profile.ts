@@ -22,7 +22,7 @@ export const physicsForceDiagramProfile: TemplateProfile<'slide', 'physics-force
   },
   fields: {
     quantities: 'Đại lượng đã cho và cần tìm.',
-    forceDiagram: 'Tên vật, góc mặt nghiêng và các vectơ lực.',
+    forceDiagram: 'Tên vật, góc mặt nghiêng và các vectơ lực. Bỏ vectors thì tính lực, gia tốc theo góc (μ = 0,20; g = 9,8 m/s²).',
     figureCaption: 'Chú thích dưới hình.',
     steps: 'Các bước giải.',
   },
