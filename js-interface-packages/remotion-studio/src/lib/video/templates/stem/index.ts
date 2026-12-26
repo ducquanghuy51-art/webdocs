@@ -1,24 +1,12 @@
-export {
-  VideoFunctionAnalysisScene,
-  type VideoFunctionAnalysisSceneProps,
-} from './VideoFunctionAnalysisScene';
-export {
-  VideoPhysicsForceDiagramScene,
-  type VideoPhysicsForceDiagramSceneProps,
-} from './VideoPhysicsForceDiagramScene';
-export {
-  VideoPhysicsExperimentLabScene,
-  type VideoPhysicsExperimentLabSceneProps,
-} from './VideoPhysicsExperimentLabScene';
-export {
-  VideoChemistryReactionScene,
-  type VideoChemistryReactionSceneProps,
-} from './VideoChemistryReactionScene';
-export {
-  VideoChemistryMolecularScene,
-  type VideoChemistryMolecularSceneProps,
-} from './VideoChemistryMolecularScene';
-export {
-  VideoAlgorithmTraceScene,
-  type VideoAlgorithmTraceSceneProps,
-} from './VideoAlgorithmTraceScene';
+export {VideoFunctionAnalysisScene, type VideoFunctionAnalysisSceneProps} from './function-analysis/VideoFunctionAnalysisScene';
+export {functionAnalysisProfile} from './function-analysis/profile';
+export {VideoPhysicsForceDiagramScene, type VideoPhysicsForceDiagramSceneProps} from './physics-force-diagram/VideoPhysicsForceDiagramScene';
+export {physicsForceDiagramProfile} from './physics-force-diagram/profile';
+export {VideoPhysicsExperimentLabScene, type VideoPhysicsExperimentLabSceneProps} from './physics-experiment-lab/VideoPhysicsExperimentLabScene';
+export {physicsExperimentLabProfile} from './physics-experiment-lab/profile';
+export {VideoChemistryReactionScene, type VideoChemistryReactionSceneProps} from './chemistry-reaction/VideoChemistryReactionScene';
+export {chemistryReactionProfile} from './chemistry-reaction/profile';
+export {VideoChemistryMolecularScene, type VideoChemistryMolecularSceneProps} from './chemistry-molecular/VideoChemistryMolecularScene';
+export {chemistryMolecularProfile} from './chemistry-molecular/profile';
+export {VideoAlgorithmTraceScene, type VideoAlgorithmTraceSceneProps} from './algorithm-trace/VideoAlgorithmTraceScene';
+export {algorithmTraceProfile} from './algorithm-trace/profile';

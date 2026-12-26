@@ -78,6 +78,46 @@ export function slidingInclineData(angleDeg: number, massKg = 5, mu = 0.2, g = 9
   };
 }
 
+/** Khối lượng ghi trong nhãn vật ("m = 5,0 kg"). Không ghi nhãn thì lấy 5 kg. */
+function massOf(bodyLabel?: string): number | undefined {
+  if (bodyLabel === undefined) return 5;
+  const mass = /m\s*=\s*(\d+(?:[.,]\d+)?)\s*kg/.exec(bodyLabel)?.[1];
+  return mass ? Number(mass.replace(',', '.')) : undefined;
+}
+
+/**
+ * Sơ đồ chỉ có góc nghiêng (người soạn không truyền vectơ): tính lực, gia tốc và dòng liệt kê
+ * cho vật trượt có ma sát, μ = 0,20, g = 9,8 m/s². Trả `undefined` khi không tính được.
+ */
+export function completeSlidingIncline(
+  diagram: ForceVectorData | undefined,
+): { readonly forceDiagram: ForceVectorData; readonly quantities: readonly string[] } | undefined {
+  const angle = diagram?.inclineAngleDeg;
+  const mass = massOf(diagram?.bodyLabel);
+  if (diagram?.vectors || mass === undefined || angle === undefined) return undefined;
+  if (!(angle >= INCLINE_RANGE.min && angle <= INCLINE_RANGE.max)) return undefined;
+  const mu = 0.2;
+  const computed = slidingInclineData(angle, mass, mu);
+  const vectors = computed.vectors ?? [];
+  const names: Partial<Record<VectorRole, string>> = {
+    normal: 'Phản lực N',
+    weight: 'Trọng lực P',
+    friction: 'Ma sát $F_{\\text{ms}}$',
+    acceleration: 'Gia tốc a',
+  };
+  const lines = vectors.map((vector) => `${names[roleOf(vector)]} = ${vector.valueLabel} ${vector.unit}`);
+  const resting = vectors.every((vector) => roleOf(vector) !== 'acceleration');
+  return {
+    forceDiagram: { ...computed, ...diagram, vectors },
+    quantities: [
+      `α = ${formatNumberVi(angle)}°`,
+      `μ = ${mu.toFixed(2).replace('.', ',')}`,
+      ...lines,
+      ...(resting ? ['Gia tốc a = 0 m/s²'] : []),
+    ],
+  };
+}
+
 export function vectorsOf({ vectors, inclineAngleDeg }: ForceVectorData): readonly ForceVectorItem[] {
   return vectors ?? (inclineAngleDeg === undefined ? [] : standardInclineForces(inclineAngleDeg));
 }
