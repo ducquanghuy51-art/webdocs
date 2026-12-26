@@ -25,6 +25,11 @@ import {
   BookTheoremCorollarySection,
   BookPropertyAxiomsSection,
   bookConceptDefinitionProfile,
+  bookIntuitionAnalogyProfile,
+  bookKeyTakeawayQuoteProfile,
+  bookTheoremProofProfile,
+  bookTheoremCorollaryProfile,
+  bookPropertyAxiomsProfile,
 } from "./theory/index.ts";
 import {
   BookDataStoryChartSection,
@@ -93,11 +98,31 @@ const SECTION_COMPONENT_BY_PURPOSE: Record<
     component: BookConceptDefinitionSection as FC<BookSectionTemplateBaseProps>,
     profile: bookConceptDefinitionProfile,
   },
-  "intuition-analogy": { componentName: "BookIntuitionAnalogySection", component: BookIntuitionAnalogySection },
-  "key-takeaway-quote": { componentName: "BookKeyTakeawayQuoteSection", component: BookKeyTakeawayQuoteSection },
-  "theorem-proof": { componentName: "BookTheoremProofSection", component: BookTheoremProofSection },
-  "theorem-corollary-edge": { componentName: "BookTheoremCorollarySection", component: BookTheoremCorollarySection },
-  "property-axioms": { componentName: "BookPropertyAxiomsSection", component: BookPropertyAxiomsSection },
+  "intuition-analogy": {
+    componentName: "BookIntuitionAnalogySection",
+    component: BookIntuitionAnalogySection as FC<BookSectionTemplateBaseProps>,
+    profile: bookIntuitionAnalogyProfile,
+  },
+  "key-takeaway-quote": {
+    componentName: "BookKeyTakeawayQuoteSection",
+    component: BookKeyTakeawayQuoteSection as FC<BookSectionTemplateBaseProps>,
+    profile: bookKeyTakeawayQuoteProfile,
+  },
+  "theorem-proof": {
+    componentName: "BookTheoremProofSection",
+    component: BookTheoremProofSection as FC<BookSectionTemplateBaseProps>,
+    profile: bookTheoremProofProfile,
+  },
+  "theorem-corollary-edge": {
+    componentName: "BookTheoremCorollarySection",
+    component: BookTheoremCorollarySection as FC<BookSectionTemplateBaseProps>,
+    profile: bookTheoremCorollaryProfile,
+  },
+  "property-axioms": {
+    componentName: "BookPropertyAxiomsSection",
+    component: BookPropertyAxiomsSection as FC<BookSectionTemplateBaseProps>,
+    profile: bookPropertyAxiomsProfile,
+  },
   "split-comparison": {
     componentName: "BookSplitComparisonSection",
     component: BookSplitComparisonSection as FC<BookSectionTemplateBaseProps>,
