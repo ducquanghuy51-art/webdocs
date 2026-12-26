@@ -34,7 +34,7 @@ theme: "editorial"
 lessonNumber: "08"
 eyebrow: "Mở đầu Bài học"
 subtitle: "Chứng minh tính đúng, điều kiện dừng và giới hạn của hệ rời rạc."
-course: "CS204 · Toán Rời Rạc & Giải Thuật"
+course: "CS204 · Toán rời rạc"
 author: "TS. Nguyễn Minh Quân"
 duration: "90 phút · 2 tiết"
 transition: "directional-slide"
@@ -64,7 +64,7 @@ const DEFAULT_FRONTMATTER: CanonicalCompilerFrontmatter = {
   lessonNumber: '08',
   eyebrow: 'Mở đầu Bài học',
   subtitle: 'Chứng minh tính đúng, điều kiện dừng và giới hạn của hệ rời rạc.',
-  courseLabel: 'CS204 · Toán Rời Rạc & Giải Thuật',
+  courseLabel: 'CS204 · Toán rời rạc',
   instructor: 'TS. Nguyễn Minh Quân',
   durationLabel: '90 phút · 2 tiết',
   transition: 'directional-slide',
