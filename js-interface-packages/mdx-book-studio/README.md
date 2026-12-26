@@ -17,7 +17,7 @@ Thư viện cá nhân hiển thị sách giáo dục, khoa học kỹ thuật th
 | Xem thư mục sách đã đăng gồm những file gì, lệnh publish | [Định dạng sách đã đăng](docs/technical/publish-format.md) |
 | Biết cổng đọc kiểm quyền thế nào, web dùng thư viện phải làm gì | [Cổng đọc](docs/technical/reader-gate.md) |
 | Biết tìm kiếm hoạt động và giữ kín bài khóa thế nào | [Tìm kiếm](docs/technical/search.md) |
-| Tích hợp mdx-books vào một web bất kỳ | [Hướng dẫn tích hợp](docs/technical/host-guide.md), ví dụ chạy được ở [`examples/host-next`](examples/host-next/README.md) |
+| Tích hợp mdx-books vào một web bất kỳ | [Hướng dẫn tích hợp](docs/technical/host-guide.md), ví dụ chạy được ở [`tests/host-next`](tests/host-next/README.md) |
 | Biết khi nào nâng phiên bản gói và cái gì đã đổi | [Quy ước phiên bản](docs/technical/versioning.md), [Ghi thay đổi](docs/technical/changelog.md) |
 | Xem quy tắc giao diện `editorial`, `modern`, `blueprint`, `chalkboard`: màu, phông, công thức | [Theme](docs/technical/theme.md) |
 | Biết các dự án nằm cạnh mdx-book trong thư mục Web Docs nối nhau thế nào, và lệnh chạy chung | [Thư mục Web Docs](docs/guides/web-docs-layout.md) |

@@ -211,7 +211,7 @@ Web dùng thư viện (ví dụ web bán sách) mỗi khi có yêu cầu:
 4. Web hiển thị bằng trình đọc của thư viện (`LessonView`, `BookToc`, `BookPage`, `LockedLesson`) với theme mà cuốn khai (`editorial`, `modern`, `blueprint` hoặc `chalkboard`): người đọc đổi chủ đề giấy/nâu vàng/đêm, cỡ chữ, đánh dấu "đã học", bấm dẫn chiếu để xem nhanh, tìm kiếm (có dấu và không dấu).
 5. Khách chưa mua tìm kiếm chỉ khớp tên bài và tên chương của bài khóa, không lộ nội dung.
 
-Cơ chế chi tiết (ba tầng store, gate, thành phần React, và ranh giới thư viện với web): mục 0 của [host-guide.md](../technical/host-guide.md). Thêm: [reader-gate.md](../technical/reader-gate.md), ví dụ chạy được ở `examples/host-next`.
+Cơ chế chi tiết (ba tầng store, gate, thành phần React, và ranh giới thư viện với web): mục 0 của [host-guide.md](../technical/host-guide.md). Thêm: [reader-gate.md](../technical/reader-gate.md), ví dụ chạy được ở `tests/host-next`.
 
 ## 9. Giai đoạn G: sửa, cập nhật, quay lại
 
@@ -250,7 +250,7 @@ Khôi phục: lấy nguồn đúng mã commit ghi trong `provenance.json`, dùng
 
 ## 12. Chưa có (để tránh hiểu nhầm)
 
-- **Web bán sách** (tài khoản, thanh toán, cấp quyền): M6, đang tạm dừng. Hiện chỉ có web xem trước và ví dụ `examples/host-next`.
+- **Web bán sách** (tài khoản, thanh toán, cấp quyền): M6, đang tạm dừng. Hiện chỉ có web xem trước và ví dụ `tests/host-next`.
 - Bước "tải lên rồi mới phát hành", tự động đồng bộ danh mục của web sau khi đăng, đường dẫn ký có thời hạn cho ảnh, tải lên song song hay tiếp tục từ chỗ dừng.
 - Video tự lưu (hiện chỉ nhúng YouTube/Vimeo); công thức cấu tạo 2D.
 - Video của nhà cung cấp **không** được cổng đọc bảo vệ: ai biết mã video đều xem được trên YouTube/Vimeo (khách chưa mua không thấy mã). Nên chọn video "không công khai" nếu cần.

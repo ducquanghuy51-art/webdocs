@@ -131,7 +131,7 @@ mdx-book/
       publish-format.md [M3]  hợp đồng thư mục sách đã đăng, manifest, lệnh publish/versions/rollback
       reader-gate.md    [M3]  hợp đồng cổng đọc cho web dùng thư viện: canRead, bốn việc của cổng, điều web phải làm
       search.md         [M4]  tìm kiếm: quyền, chỉ mục, chuẩn hóa tiếng Việt, xếp hạng, hợp đồng gate.search
-      host-guide.md     [M3b] hướng dẫn tích hợp cho một web bất kỳ (dựa vào examples/host-next)
+      host-guide.md     [M3b] hướng dẫn tích hợp cho một web bất kỳ (dựa vào tests/host-next)
       versioning.md     [M3b] quy ước phiên bản gói và hai số hợp đồng dữ liệu
       changelog.md      [M3b] ghi thay đổi từng bản của gói
     reviews/                  đánh giá và kế hoạch sửa, mỗi chủ đề một file
@@ -171,7 +171,7 @@ Chỉ có một `package.json` ở gốc, dùng npm, không dùng workspaces (l�
 | `npm run dev` | Chạy web xem trước ở `http://localhost:3000` |
 | `npm test` | Chạy test |
 | `npm run check` | Kiểm kiểu, test (gồm cả dựng thư viện và kiểm nội dung gói), build web xem trước |
-| `npm run test:host` | Dựng dự án mẫu `examples/host-next` bằng gói đã đóng, ở thư mục tạm, rồi dò (cần mạng, vài phút; không nằm trong `npm run check`) |
+| `npm run test:host` | Dựng dự án mẫu `tests/host-next` bằng gói đã đóng, ở thư mục tạm, rồi dò (cần mạng, vài phút; không nằm trong `npm run check`) |
 | `npm run perf [-- --url <địa chỉ web xem trước>] [-- --write-baseline]` | Chỉ đo, không sửa: thời gian biên dịch từng cuốn trong `books/` (lần nguội và lần ấm), kích thước bài; có `--url` thì đo thêm thời gian mở bài ở web xem trước đang chạy. `--no-cache` tắt bộ nhớ hình và mô phỏng trên đĩa (`.mdx-books/_cache/`, xem changelog) để đo thời gian chạy thật. `--write-baseline` ghi lại dấu vân tay kết quả biên dịch cho test chặn lùi (chỉ khi nội dung sách đổi có chủ ý) |
 | `npm run build:lib` | Dựng thư viện từ `src/` ra `dist/` |
 | `npm run pack:lib` | Dựng rồi đóng gói vào `.pack/` |

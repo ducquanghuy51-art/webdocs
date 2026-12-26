@@ -1,6 +1,6 @@
 # Hướng dẫn tích hợp mdx-books vào một web
 
-Dành cho người làm một web **bất kỳ** muốn hiển thị sách soạn bằng mdx-books. Ví dụ chạy được nằm ở [`examples/host-next/`](../../examples/host-next/README.md); mọi đoạn mã dưới đây lấy từ đó. Lệnh `npm run test:host` ở gốc dự án mdx-books dựng và dò chính dự án mẫu này bằng gói đã đóng.
+Dành cho người làm một web **bất kỳ** muốn hiển thị sách soạn bằng mdx-books. Ví dụ chạy được nằm ở [`tests/host-next/`](../../tests/host-next/README.md); mọi đoạn mã dưới đây lấy từ đó. Lệnh `npm run test:host` ở gốc dự án mdx-books dựng và dò chính dự án mẫu này bằng gói đã đóng.
 
 **Phạm vi đã thử:** Next.js 16 (App Router), Node `>= 22.18`, React 19, chỉ ESM. Framework khác chưa thử.
 
@@ -173,11 +173,11 @@ return (
 
 ### Mô phỏng
 
-Thêm đường trả mô phỏng (`examples/host-next/app/api/simulation/route.js`): gọi `gate.simulation`, **đặt nguyên văn `result.headers`**, rồi đưa `simulationUrl` vào `LessonView`. Chi tiết và lý do: [reader-gate.md](reader-gate.md) mục "Mô phỏng".
+Thêm đường trả mô phỏng (`tests/host-next/app/api/simulation/route.js`): gọi `gate.simulation`, **đặt nguyên văn `result.headers`**, rồi đưa `simulationUrl` vào `LessonView`. Chi tiết và lý do: [reader-gate.md](reader-gate.md) mục "Mô phỏng".
 
 ### Âm thanh và video
 
-Thêm đường trả âm thanh (`examples/host-next/app/api/media/route.js`): gọi `gate.media`, đặt `result.headers`, trả từng đoạn bằng `serveRange` (206/416); đưa `mediaUrl` vào `LessonView`. Video không cần đường riêng (khung nhúng từ nhà cung cấp); nếu có Content-Security-Policy, cho phép `frame-src` tới YouTube và Vimeo. Chi tiết: [reader-gate.md](reader-gate.md) mục "Âm thanh và video".
+Thêm đường trả âm thanh (`tests/host-next/app/api/media/route.js`): gọi `gate.media`, đặt `result.headers`, trả từng đoạn bằng `serveRange` (206/416); đưa `mediaUrl` vào `LessonView`. Video không cần đường riêng (khung nhúng từ nhà cung cấp); nếu có Content-Security-Policy, cho phép `frame-src` tới YouTube và Vimeo. Chi tiết: [reader-gate.md](reader-gate.md) mục "Âm thanh và video".
 
 ## 5. Kiểm phiên bản dữ liệu
 
@@ -194,7 +194,7 @@ Việc của người soạn, không phải của web: `mdx-books publish <thư 
 
 ## 7. Thử nhanh một dự án tách biệt
 
-Ở gốc dự án mdx-books: `npm run test:host`. Lệnh đóng gói thư viện, chép `examples/host-next` ra thư mục tạm, cài gói, đăng sách mẫu, `next build`, chạy, rồi dò: khách không lấy được nội dung bài khóa (trang và dữ liệu trang), người đã mua đọc đủ, ảnh bìa xem được. Không ghi gì ngoài thư mục tạm.
+Ở gốc dự án mdx-books: `npm run test:host`. Lệnh đóng gói thư viện, chép `tests/host-next` ra thư mục tạm, cài gói, đăng sách mẫu, `next build`, chạy, rồi dò: khách không lấy được nội dung bài khóa (trang và dữ liệu trang), người đã mua đọc đủ, ảnh bìa xem được. Không ghi gì ngoài thư mục tạm.
 ## 8. Tốc độ
 
 Số đo ngày 02/12/2026 trên máy của chủ dự án, sách `calculus-models` (20 bài), bản `next build` chạy `next start`; chi tiết ở [bản đánh giá tốc độ](../reviews/2026-12-02-reading-speed.md). Phần lớn thời gian người đọc thấy nằm ở web, không ở thư viện: các điều dưới đây là việc của web.

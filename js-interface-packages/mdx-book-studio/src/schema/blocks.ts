@@ -394,7 +394,7 @@ export const DOMAIN_VISUAL_DOMAINS = [
 
 export type DomainVisualDomain = (typeof DOMAIN_VISUAL_DOMAINS)[number];
 
-export const DOMAIN_VISUAL_COMPONENTS: Record<DomainVisualDomain, readonly string[]> = {
+export const DOMAIN_VISUAL_COMPONENTS = {
   math: [
     "VariationTableView",
     "SignTableView",
@@ -406,6 +406,8 @@ export const DOMAIN_VISUAL_COMPONENTS: Record<DomainVisualDomain, readonly strin
     "RiemannSumView",
     "StepDerivationBoardView",
     "VectorField2DView",
+    "ProbabilityTreeView",
+    "VennProbabilityView",
   ],
   physics: [
     "ForceVectorView",
@@ -416,6 +418,8 @@ export const DOMAIN_VISUAL_COMPONENTS: Record<DomainVisualDomain, readonly strin
     "WaveInterferenceView",
     "SpringOscillatorView",
     "CollisionTrackView",
+    "PhasorDiagramView",
+    "NuclearDecayCurveView",
   ],
   chemistry: [
     "BohrAtomView",
@@ -427,6 +431,7 @@ export const DOMAIN_VISUAL_COMPONENTS: Record<DomainVisualDomain, readonly strin
     "ElectrochemicalCellView",
     "PhaseDiagramPTView",
     "ReactionKineticsPlotView",
+    "HessCycleDiagramView",
   ],
   charts: [
     "BoxPlotView",
@@ -439,51 +444,14 @@ export const DOMAIN_VISUAL_COMPONENTS: Record<DomainVisualDomain, readonly strin
     "DiscretePMFChartView",
     "SummaryStatsPanelView",
     "ContingencyTableView",
+    "HeatmapMatrixView",
+    "RadarChartView",
+    "PieDonutChartView",
   ],
   code: ["CodeWindowView", "CodeDiffView", "TraceTableView"],
-};
+} as const satisfies Record<DomainVisualDomain, readonly string[]>;
 
-export type DomainVisualComponentName =
-  | "VariationTableView"
-  | "SignTableView"
-  | "NumberLineView"
-  | "CoordinatePlaneView"
-  | "GeometryCanvasView"
-  | "GraphCanvasView"
-  | "ForceVectorView"
-  | "ElectricCircuitView"
-  | "EnergyLevelView"
-  | "RayOpticsBenchView"
-  | "ThermoCycleDiagramView"
-  | "BohrAtomView"
-  | "OrbitalBoxView"
-  | "EnergyProfileView"
-  | "PeriodicTableHighlightView"
-  | "MoleculeDiagramView"
-  | "TitrationBenchView"
-  | "ElectrochemicalCellView"
-  | "BoxPlotView"
-  | "HistogramView"
-  | "ScatterRegressionView"
-  | "BarChartView"
-  | "LineChartView"
-  | "CodeWindowView"
-  | "CodeDiffView"
-  | "ConfidenceIntervalPlotView"
-  | "HypothesisTestStageView"
-  | "DiscretePMFChartView"
-  | "SummaryStatsPanelView"
-  | "ContingencyTableView"
-  | "UnitCircleView"
-  | "RiemannSumView"
-  | "StepDerivationBoardView"
-  | "VectorField2DView"
-  | "WaveInterferenceView"
-  | "SpringOscillatorView"
-  | "CollisionTrackView"
-  | "PhaseDiagramPTView"
-  | "ReactionKineticsPlotView"
-  | "TraceTableView";
+export type DomainVisualComponentName = (typeof DOMAIN_VISUAL_COMPONENTS)[DomainVisualDomain][number];
 
 export function isDomainVisualDomain(value: string): value is DomainVisualDomain {
   return (DOMAIN_VISUAL_DOMAINS as readonly string[]).includes(value);
@@ -493,7 +461,7 @@ export function isDomainVisualComponent(
   domain: DomainVisualDomain,
   component: string,
 ): component is DomainVisualComponentName {
-  return DOMAIN_VISUAL_COMPONENTS[domain].includes(component);
+  return (DOMAIN_VISUAL_COMPONENTS[domain] as readonly string[]).includes(component);
 }
 
 /** Khối hình vẽ miền chuyên môn từ @webdocs/domain-visuals (plan-016 GĐ 4). */

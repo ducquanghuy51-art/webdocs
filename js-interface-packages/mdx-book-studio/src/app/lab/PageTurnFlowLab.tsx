@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { StudioLabWorkbench } from "@webdocs/studio-shell";
 import katex from "katex";
+import { BookThemeProvider } from "../../lib/book/themes/book-theme";
 
 interface SampleBookPage {
   id: string;
@@ -73,59 +74,61 @@ export function PageTurnFlowLab() {
       stageSlot={
         <div style={{ display: "flex", flexDirection: "column", gap: 14, width: "100%", maxWidth: 740, margin: "0 auto" }}>
           <div>
-            <div style={{ display: "flex", justifyContent: "space-between", fontSize: 11.5, color: "#475569", marginBottom: 6 }}>
+            <div style={{ display: "flex", justifyContent: "space-between", fontSize: 11.5, color: "var(--ws-ink-2)", marginBottom: 6 }}>
               <span>Tiến độ đọc bài</span>
               <span className="ws-mono">Trang {pageIdx + 1}/{SAMPLE_PAGES.length} ({progressPct}%)</span>
             </div>
-            <div style={{ height: 6, borderRadius: 999, background: "#cbd5e1", overflow: "hidden" }}>
-              <div style={{ height: "100%", width: `${progressPct}%`, background: "#2563eb", transition: transitionCss }} />
+            <div style={{ height: 6, borderRadius: 999, background: "var(--ws-bg-muted)", overflow: "hidden" }}>
+              <div style={{ height: "100%", width: `${progressPct}%`, background: "var(--ws-brand)", transition: transitionCss }} />
             </div>
           </div>
 
-          {mode === "paged" ? (
-            <div
-              key={page.id}
-              style={{
-                padding: 28,
-                borderRadius: 12,
-                border: "1px solid #e2e8f0",
-                background: "#fffdf9",
-                color: "#1e293b",
-                boxShadow: "0 4px 16px rgba(15,23,42,0.06)",
-                transition: transitionCss,
-              }}
-            >
-              <div style={{ fontSize: 11, fontFamily: "monospace", color: "#64748b", marginBottom: 8 }}>{page.chapter}</div>
-              <h3 style={{ margin: "0 0 10px", fontSize: 22, fontFamily: 'var(--font-serif, "EB Garamond", "Times New Roman", serif)' }}>{page.title}</h3>
-              <p style={{ margin: "0 0 10px", fontSize: 15, lineHeight: 1.65, fontWeight: 500 }}>{page.lead}</p>
-              <p style={{ margin: "0 0 16px", fontSize: 14.5, lineHeight: 1.7, color: "#334155" }}>{page.body}</p>
+          <BookThemeProvider>
+            {mode === "paged" ? (
               <div
-                style={{ padding: "12px 16px", borderRadius: 8, background: "#f1f5f9", textAlign: "center", overflowX: "auto" }}
-                dangerouslySetInnerHTML={{ __html: equationHtml }}
-              />
-            </div>
-          ) : (
-            <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-              {SAMPLE_PAGES.map((p, idx) => (
+                key={page.id}
+                style={{
+                  padding: 28,
+                  borderRadius: 12,
+                  border: "1px solid var(--theme-border)",
+                  background: "var(--theme-surface)",
+                  color: "var(--theme-text-primary)",
+                  boxShadow: "0 4px 16px color-mix(in srgb, var(--ws-scrim) 6%, transparent)",
+                  transition: transitionCss,
+                }}
+              >
+                <div style={{ fontSize: 11, fontFamily: "monospace", color: "var(--theme-text-secondary)", marginBottom: 8 }}>{page.chapter}</div>
+                <h3 style={{ margin: "0 0 10px", fontSize: 22, fontFamily: 'var(--font-serif, "EB Garamond", "Times New Roman", serif)' }}>{page.title}</h3>
+                <p style={{ margin: "0 0 10px", fontSize: 15, lineHeight: 1.65, fontWeight: 500 }}>{page.lead}</p>
+                <p style={{ margin: "0 0 16px", fontSize: 14.5, lineHeight: 1.7, color: "var(--theme-text-secondary)" }}>{page.body}</p>
                 <div
-                  key={p.id}
-                  onClick={() => setPageIdx(idx)}
-                  style={{
-                    padding: 18,
-                    borderRadius: 10,
-                    border: idx === pageIdx ? "2px solid #2563eb" : "1px solid #e2e8f0",
-                    background: "#fffdf9",
-                    color: "#1e293b",
-                    cursor: "pointer",
-                  }}
-                >
-                  <div style={{ fontSize: 11, fontFamily: "monospace", color: "#64748b", marginBottom: 4 }}>{p.chapter}</div>
-                  <h3 style={{ margin: "0 0 6px", fontSize: 17, fontFamily: 'var(--font-serif, "EB Garamond", "Times New Roman", serif)' }}>{p.title}</h3>
-                  <p style={{ margin: 0, fontSize: 13.5, lineHeight: 1.6, color: "#334155" }}>{p.lead}</p>
-                </div>
-              ))}
-            </div>
-          )}
+                  style={{ padding: "12px 16px", borderRadius: 8, background: "var(--theme-background)", textAlign: "center", overflowX: "auto" }}
+                  dangerouslySetInnerHTML={{ __html: equationHtml }}
+                />
+              </div>
+            ) : (
+              <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+                {SAMPLE_PAGES.map((p, idx) => (
+                  <div
+                    key={p.id}
+                    onClick={() => setPageIdx(idx)}
+                    style={{
+                      padding: 18,
+                      borderRadius: 10,
+                      border: idx === pageIdx ? "2px solid var(--ws-brand)" : "1px solid var(--theme-border)",
+                      background: "var(--theme-surface)",
+                      color: "var(--theme-text-primary)",
+                      cursor: "pointer",
+                    }}
+                  >
+                    <div style={{ fontSize: 11, fontFamily: "monospace", color: "var(--theme-text-secondary)", marginBottom: 4 }}>{p.chapter}</div>
+                    <h3 style={{ margin: "0 0 6px", fontSize: 17, fontFamily: 'var(--font-serif, "EB Garamond", "Times New Roman", serif)' }}>{p.title}</h3>
+                    <p style={{ margin: 0, fontSize: 13.5, lineHeight: 1.6, color: "var(--theme-text-secondary)" }}>{p.lead}</p>
+                  </div>
+                ))}
+              </div>
+            )}
+          </BookThemeProvider>
         </div>
       }
       transportBar={
@@ -217,8 +220,8 @@ export function PageTurnFlowLab() {
                     textAlign: "left",
                     padding: "8px 10px",
                     borderRadius: 8,
-                    border: idx === pageIdx ? "1.5px solid #2563eb" : "1px solid var(--ws-border)",
-                    background: idx === pageIdx ? "rgba(37,99,235,0.08)" : "var(--ws-bg-surface)",
+                    border: idx === pageIdx ? "1.5px solid var(--ws-brand)" : "1px solid var(--ws-border)",
+                    background: idx === pageIdx ? "var(--ws-brand-soft)" : "var(--ws-bg-surface)",
                     cursor: "pointer",
                   }}
                 >
