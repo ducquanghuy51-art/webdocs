@@ -14,6 +14,9 @@ export type StemRowsProps = StemPartsProps & {
   hidden?: number;
 };
 
+/** Dòng dài hơn mức này không vừa nửa khung: công thức không ngắt dòng được sẽ tràn hoặc đè cột bên. */
+const HALF_WIDTH_CHARS = 24;
+
 export const StemRows: React.FC<StemRowsProps> = ({scene, rows, stagger, hidden = 0}) => {
   const {theme, space, progress} = scene;
   if (rows.length === 0) return null;
@@ -35,6 +38,8 @@ export const StemRows: React.FC<StemRowsProps> = ({scene, rows, stagger, hidden 
         <li
           key={index}
           style={{
+            // Công thức đứng riêng và giá trị dài chiếm trọn hàng.
+            gridColumn: !row.label || row.value.length > HALF_WIDTH_CHARS ? '1 / -1' : undefined,
             display: 'flex',
             flexWrap: 'wrap',
             alignItems: 'baseline',
