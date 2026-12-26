@@ -1,4 +1,4 @@
-import { isCanonicalSceneIR } from '../internal/scene-viewport.js';
+import { circleRadiusPx, isCanonicalSceneIR } from '../internal/scene-viewport.js';
 export type { PackageId, SceneIR, SceneViewport, SceneLayer, SceneLayerBase, SceneMetadataValue } from '../types/index.js';
 import { FastGeoError, FASTGEO_ERROR_CODES } from '../errors/index.js';
 import { resolveTheme } from '../themes/index.js';
@@ -160,14 +160,17 @@ export function fitViewport(
     );
   }
 
+  // Hình học cần một đơn vị x bằng một đơn vị y: nới khoảng hẹp hơn, nếu không đường tròn và góc bị méo.
+  const bounds = equalizeAspectBounds({ x: [xMin, xMax], y: [yMin, yMax] }, width, height, padding);
+
   return deepFreeze({
     width,
     height,
     padding,
-    bounds: { x: [xMin, xMax], y: [yMin, yMax] },
+    bounds,
     grid: options.grid ?? true,
-    xTicks: niceTicks([xMin, xMax]),
-    yTicks: niceTicks([yMin, yMax]),
+    xTicks: niceTicks(bounds.x),
+    yTicks: niceTicks(bounds.y),
   });
 }
 
@@ -557,8 +560,6 @@ function entitiesToLayer(
   const labelPrims: ScenePrimitive[] = [];
   const bounds = viewport.bounds;
   const span = Math.max(bounds.x[1] - bounds.x[0], bounds.y[1] - bounds.y[0]);
-  const innerW = Math.max(1, viewport.width - 2 * viewport.padding);
-  const scaleX = innerW / Math.max(1e-9, bounds.x[1] - bounds.x[0]);
 
   for (let idx = 0; idx < entities.length; idx += 1) {
     const raw = entities[idx];
@@ -590,7 +591,7 @@ function entitiesToLayer(
             kind: 'circle',
             id: c.id,
             center: [c.center.x, c.center.y],
-            radiusPx: c.radius * scaleX,
+            radius: c.radius,
             stroke: color,
             fill: 'none',
             width: 1.8,
@@ -1020,7 +1021,7 @@ export function buildScene(input: BuildSceneInput = [], options: SceneOptions = 
   const resolvedBounds =
     options.bounds ??
     (entityList
-      ? equalizeAspectBounds(computeEntityBounds(entityList), vpWidth, vpHeight, 36)
+      ? computeEntityBounds(entityList)
       : { x: [-5, 5], y: [-5, 5] });
 
   const viewport = fitViewport(resolvedBounds, {
@@ -1162,7 +1163,7 @@ function primitiveDistancePx(scene: SceneIR, prim: ScenePrimitive, pxPt: Point2D
     case 'circle': {
       const c = toViewportPoint(vp, prim.center);
       const d = Math.hypot(pxPt[0] - c[0], pxPt[1] - c[1]);
-      return Math.max(0, d - prim.radiusPx);
+      return Math.max(0, d - circleRadiusPx(vp, prim));
     }
     case 'line': {
       return distPointToSegment(pxPt, toViewportPoint(vp, prim.from), toViewportPoint(vp, prim.to));
@@ -1357,7 +1358,7 @@ export function shapeLayer(
           kind: 'circle',
           id: e.id,
           center: [e.center.x, e.center.y],
-          radiusPx: e.radius * 24,
+          radius: e.radius,
           stroke: color,
           width: 1.8,
         });

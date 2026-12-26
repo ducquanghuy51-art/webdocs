@@ -249,7 +249,10 @@ export interface CirclePrimitive {
   readonly kind: 'circle';
   readonly id?: Identifier | undefined;
   readonly center: Point2D;
-  readonly radiusPx: number;
+  /** Cỡ cố định tính bằng pixel (điểm đánh dấu). */
+  readonly radiusPx?: number | undefined;
+  /** Bán kính theo đơn vị toán, co giãn cùng khung nhìn. */
+  readonly radius?: number | undefined;
   readonly stroke?: string | undefined;
   readonly fill?: string | undefined;
   readonly width?: number | undefined;

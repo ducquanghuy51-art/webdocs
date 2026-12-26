@@ -1,6 +1,7 @@
 export type { SvgRenderOptions, RenderOptions } from '../../types/index.js';
 import { FastGeoError as RenderError } from '../../errors/index.js';
 import { assertSceneIR, assertRenderOptions } from '../../internal/scene-viewport.js';
+import { circleRadiusPx } from '../../internal/scene-viewport.js';
 import { toViewportPoint } from '../../ir/index.js';
 import { toInternalViewport } from '../../internal/scene-viewport.js';
 import { resolveTheme } from '../../themes/index.js';
@@ -36,7 +37,7 @@ function renderPrimitiveSvg(prim: ScenePrimitive, vp: Viewport, defaultInk: stri
     }
     case 'circle': {
       const [cx, cy] = toViewportPoint(vp, prim.center);
-      return `<circle cx="${cx}" cy="${cy}" r="${prim.radiusPx}" fill="${escapeXml(prim.fill ?? 'none')}" stroke="${escapeXml(prim.stroke ?? defaultInk)}" stroke-width="${prim.width ?? 1.5}"/>`;
+      return `<circle cx="${cx}" cy="${cy}" r="${circleRadiusPx(vp, prim)}" fill="${escapeXml(prim.fill ?? 'none')}" stroke="${escapeXml(prim.stroke ?? defaultInk)}" stroke-width="${prim.width ?? 1.5}"/>`;
     }
     case 'rect': {
       const rx = prim.isPixelSpace ? prim.x : toViewportPoint(vp, [prim.x, prim.y])[0];

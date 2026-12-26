@@ -354,3 +354,5 @@ Giai đoạn sau mẫu vàng được bắt đầu.
 - `fastdocs` `MdxReaderShell.tsx` (khoảng dòng 42, 287): hỏi trước khi sửa.
 - Sách: “Gợi ý”, “Lời giải” đang đóng không được in; theme chalkboard và hộp thoại in thật chưa kiểm; PDF 28 mẫu chưa xuất lại sau khi đổi sang giấy trắng.
 - `mdx-book-studio/docs/project/progress.md` chưa ghi các gói B.
+
+**Cập nhật V5 (26/12/2026):** đã ghép. 5 bộ slide ví dụ theo mẫu mới; `fastgeo` vẽ đường tròn theo đơn vị toán và `fitViewport` giữ tỉ lệ 1:1 (mục đường tròn ngoại tiếp/đường thẳng Euler ở trên đã hết: so ảnh trước/sau hình slide và sách đều đúng hơn). Video hình học dùng `GeometryCanvas` riêng nên không đổi. Bản ghi biên dịch của `fast-compute-showcase` cập nhật theo hình mới. Chưa dựng lại ảnh video `FastComputeShowcase`; chưa in PDF sách.

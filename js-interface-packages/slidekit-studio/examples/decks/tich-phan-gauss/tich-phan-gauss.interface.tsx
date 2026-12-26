@@ -14,8 +14,8 @@ export function createIntegralGaussSlides(): ReactNode[] {
       key: 'int-gauss-01',
       eyebrow: 'Toán · Giải tích Tích phân (fastcalc + faststats)',
       sectionCode: 'CALC · GAUSSIAN',
-      title: 'Tích phân Xác định trên Đường cong Chuẩn Gauss',
-      subtitle: `Diện tích ≈ ${data.integralValue.toFixed(3)} trên [-1, 1], chiều cao trung bình ≈ ${data.meanHeight.toFixed(3)}`,
+      title: 'Tích phân Xác định trên Đường cong dạng Gauss',
+      subtitle: `Diện tích ≈ ${data.integralValue.toFixed(3)} trên [-1, 1], trung bình đúng I/2 ≈ ${(data.integralValue / 2).toFixed(3)}`,
       fastCalcExpression: GAUSS_EXPRESSION,
       plot: {
         preset: 'gaussian-bell',
@@ -36,7 +36,6 @@ export function createIntegralGaussSlides(): ReactNode[] {
           },
         ],
       },
-      equationNumber: '(3.4)',
       formulaParts: [
         { latex: '\\int_{-1}^{1} 3.2 e^{-0.5 x^2}\\,dx \\approx ' },
         { latex: data.integralValue.toFixed(3), termId: 'integral-area' },
@@ -52,8 +51,8 @@ export function createIntegralGaussSlides(): ReactNode[] {
         {
           id: 'mean-height',
           symbolLatex: '\\mu',
-          title: 'Chiều cao trung bình',
-          detail: `Trung bình ${data.samplePointsCount} điểm: ${data.meanHeight.toFixed(3)}`,
+          title: 'Trung bình mẫu',
+          detail: `${data.samplePointsCount} điểm cách đều, ước lượng I/2: ${data.meanHeight.toFixed(3)}`,
           seriesIndex: 2,
         },
       ],

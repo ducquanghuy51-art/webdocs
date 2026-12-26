@@ -3660,7 +3660,13 @@ export const items: Record<string, JsApiItem[]> = {
           },
           {
             "name": "radiusPx",
-            "type": "number"
+            "type": "number | undefined",
+            "optional": true
+          },
+          {
+            "name": "radius",
+            "type": "number | undefined",
+            "optional": true
           },
           {
             "name": "stroke",

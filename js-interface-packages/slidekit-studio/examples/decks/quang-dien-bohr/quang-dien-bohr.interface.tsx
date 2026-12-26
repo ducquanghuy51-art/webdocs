@@ -18,8 +18,7 @@ export function createQuangDienBohrSlides(): ReactNode[] {
       eyebrow: 'Vật lý · Lượng tử & Nguyên tử (fastnuclearquantum)',
       title: 'Mức Năng lượng Bohr & Hiệu ứng Quang điện',
       figureNumber: 'Hình VL.1',
-      figureCaption: `Nguyên tử Hydro (n ≤ ${BOHR_MAX_LEVEL}, E₂ = ${data.bohrEnergyEv} eV, Hα ≈ ${data.hAlphaWavelengthNm} nm) và hiệu ứng quang điện trên Cs ở λ = ${INCIDENT_WAVELENGTH_NM} nm (K_max ≈ ${data.maxKineticEnergyEv} eV).`,
-      diagramPreset: 'vector-projection',
+      figureCaption: `Các mức năng lượng Bohr của nguyên tử hydro, n từ 1 đến ${BOHR_MAX_LEVEL}.`,
       visual: createElement(FastSceneView, {
         scene: data.scene as never,
         theme: 'editorial',
@@ -28,14 +27,14 @@ export function createQuangDienBohrSlides(): ReactNode[] {
         {
           id: 'bohr-e2',
           badge: 'B1',
-          title: `Quỹ đạo dừng n = 2 (E₂ = ${data.bohrEnergyEv} eV)`,
-          detail: `Chuyển dời 3 → 2 phát xạ vạch Hα có bước sóng ${data.hAlphaWavelengthNm} nm trong dãy Balmer.`,
+          title: `E₂ = ${data.bohrEnergyEv} eV`,
+          detail: `Chuyển 3 → 2 phát vạch Hα, λ ≈ ${data.hAlphaWavelengthNm} nm.`,
         },
         {
           id: 'pe-cs',
           badge: 'B2',
-          title: `Quang điện trên Cs (A = ${data.workFunctionEv} eV)`,
-          detail: `Photon λ = ${INCIDENT_WAVELENGTH_NM} nm gây bức xạ quang điện (${data.photoelectricOccurs ? 'xảy ra' : 'không xảy ra'}) với U_h = ${data.stoppingVoltageV} V.`,
+          title: `Cs: công thoát ${data.workFunctionEv} eV`,
+          detail: `λ = ${INCIDENT_WAVELENGTH_NM} nm: K_max ≈ ${data.maxKineticEnergyEv.toFixed(2)} eV, U_h ≈ ${data.stoppingVoltageV.toFixed(2)} V.`,
         },
       ],
     }),

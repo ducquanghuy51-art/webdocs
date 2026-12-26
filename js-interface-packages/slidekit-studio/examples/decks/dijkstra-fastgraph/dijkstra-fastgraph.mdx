@@ -11,14 +11,14 @@ transition: "directional-slide"
   title="Tìm Đường đi Ngắn nhất từ A đến E (Tổng = 10)"
   filename="dijkstra.ts"
   language="typescript"
-  code={`function dijkstra(graph: Graph, source: NodeId, target: NodeId) {
+  code={`function dijkstra(graph, source, target) {
   const dist = initDistances(graph, source, 0);
   const pq = new MinPriorityQueue([[source, 0]]);
   while (!pq.isEmpty()) {
     const [u, d] = pq.popMin();
-    if (u === target) return { distance: d, path: reconstructPath(u) };
-    for (const [v, weight] of graph.neighbors(u)) {
-      if (d + weight < dist[v]) pq.push([v, d + weight]);
+    if (u === target) return pathTo(u, d);
+    for (const [v, w] of graph.neighbors(u)) {
+      if (d + w < dist[v]) pq.push([v, dist[v] = d + w]);
     }
   }
 }`}
@@ -29,6 +29,4 @@ transition: "directional-slide"
   fastGraphSource="A"
   fastGraphTarget="E"
   frames={[]}
-  source="Truy vết & dựng đồ thị thời gian thực bởi fastgraph"
-  sectionTag="Đồ thị · Dijkstra (1 Slide)"
 />
