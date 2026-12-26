@@ -2,7 +2,9 @@ import React from 'react';
 import type {TemplateProps} from '@webdocs/domain-visuals/contracts';
 import {VideoCallout} from '../../../../primitives/overlays/VideoCallout';
 import {defineVideoTemplate, TemplateText, type TemplateBodyProps} from '../../shared';
-import {enter, isSquarish, isTight, ItemText, SectionLabel, toItem} from '../parts';
+import {ItemText} from '../ItemText';
+import {SectionLabel} from '../SectionLabel';
+import {enter, isSquarish, isTight, toItem} from '../parts';
 import {theoremCorollaryProfile} from './profile';
 
 export type VideoTheoremCorollarySceneProps = TemplateProps<'video', 'theorem-corollary-edge'>;

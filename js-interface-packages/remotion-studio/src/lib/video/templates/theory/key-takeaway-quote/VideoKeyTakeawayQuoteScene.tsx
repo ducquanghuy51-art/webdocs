@@ -1,7 +1,8 @@
 import React from 'react';
 import type {TemplateProps} from '@webdocs/domain-visuals/contracts';
 import {defineVideoTemplate, TemplateText, type TemplateBodyProps} from '../../shared';
-import {enter, hairline, isTight, NumberDot} from '../parts';
+import {NumberDot} from '../NumberDot';
+import {enter, hairline, isTight} from '../parts';
 import {keyTakeawayQuoteProfile} from './profile';
 
 export type VideoKeyTakeawayQuoteSceneProps = TemplateProps<'video', 'key-takeaway-quote'>;

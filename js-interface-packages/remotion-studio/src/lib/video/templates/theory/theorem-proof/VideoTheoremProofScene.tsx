@@ -3,7 +3,9 @@ import type {ReasoningEntry, TemplateProps} from '@webdocs/domain-visuals/contra
 import {Latex} from '../../../../primitives/typography/Latex';
 import {VideoCallout} from '../../../../primitives/overlays/VideoCallout';
 import {defineVideoTemplate, TemplateText, type TemplateBodyProps} from '../../shared';
-import {enter, hairline, isSquarish, isTight, NumberDot, SectionLabel, toItem} from '../parts';
+import {NumberDot} from '../NumberDot';
+import {SectionLabel} from '../SectionLabel';
+import {enter, hairline, isSquarish, isTight, toItem} from '../parts';
 import {theoremProofProfile} from './profile';
 
 export type VideoTheoremProofSceneProps = TemplateProps<'video', 'theorem-proof'>;

@@ -1,7 +1,8 @@
 import React from 'react';
 import type {TemplateProps} from '@webdocs/domain-visuals/contracts';
 import {defineVideoTemplate, FitFormula, TemplateText, type TemplateBodyProps} from '../../shared';
-import {enter, hairline, isSquarish, isTight, NumberDot} from '../parts';
+import {NumberDot} from '../NumberDot';
+import {enter, hairline, isSquarish, isTight} from '../parts';
 import {propertyAxiomsProfile} from './profile';
 
 export type VideoPropertyAxiomsSceneProps = TemplateProps<'video', 'property-axioms'>;

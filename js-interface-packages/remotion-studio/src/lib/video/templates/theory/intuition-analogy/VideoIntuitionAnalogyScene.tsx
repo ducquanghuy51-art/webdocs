@@ -1,7 +1,9 @@
 import React from 'react';
 import type {TemplateProps} from '@webdocs/domain-visuals/contracts';
 import {defineVideoTemplate, TemplateText, type TemplateBodyProps} from '../../shared';
-import {enter, hairline, isSquarish, isTight, ItemText, SectionLabel, toItem} from '../parts';
+import {ItemText} from '../ItemText';
+import {SectionLabel} from '../SectionLabel';
+import {enter, hairline, isSquarish, isTight, toItem} from '../parts';
 import {intuitionAnalogyProfile} from './profile';
 
 export type VideoIntuitionAnalogySceneProps = TemplateProps<'video', 'intuition-analogy'>;
