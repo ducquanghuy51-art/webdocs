@@ -1,44 +1,20 @@
 import { createElement } from 'react';
-import {
-  SlideTimelineEvolutionTemplate,
-  slideTimelineEvolutionSampleProps,
-  buildSlideTimelineEvolutionMdx,
-  buildSlideTimelineEvolutionJsx,
-  type SlideTimelineEvolutionTemplateProps,
-} from './SlideTimelineEvolutionTemplate';
+import { SlideTimelineEvolutionTemplate, type SlideTimelineEvolutionTemplateProps } from './SlideTimelineEvolutionTemplate';
 
 export { timelineEvolutionMeta } from './meta';
-export {
-  SlideTimelineEvolutionTemplate,
-  slideTimelineEvolutionSampleProps,
-  buildSlideTimelineEvolutionMdx,
-  buildSlideTimelineEvolutionJsx,
-  type SlideTimelineEvolutionTemplateProps,
-} from './SlideTimelineEvolutionTemplate';
+export { timelineEvolutionProfile, buildSlideTimelineEvolutionMdx, buildSlideTimelineEvolutionJsx } from './profile';
+export { timelineEvolutionSamples } from './samples';
+export { SlideTimelineEvolutionTemplate, type SlideTimelineEvolutionTemplateProps } from './SlideTimelineEvolutionTemplate';
 
-export type TimelineEvolutionEditorialProps = SlideTimelineEvolutionTemplateProps;
-export type TimelineEvolutionKineticProps = SlideTimelineEvolutionTemplateProps;
-export type TimelineEvolutionBlueprintProps = SlideTimelineEvolutionTemplateProps;
-
-export const timelineEvolutionEditorialSampleProps = slideTimelineEvolutionSampleProps;
-export const timelineEvolutionKineticSampleProps = slideTimelineEvolutionSampleProps;
-export const timelineEvolutionBlueprintSampleProps = slideTimelineEvolutionSampleProps;
-
-export const buildTimelineEvolutionEditorialMdx = buildSlideTimelineEvolutionMdx;
-export const buildTimelineEvolutionEditorialJsx = buildSlideTimelineEvolutionJsx;
-export const buildTimelineEvolutionKineticMdx = buildSlideTimelineEvolutionMdx;
-export const buildTimelineEvolutionKineticJsx = buildSlideTimelineEvolutionJsx;
-export const buildTimelineEvolutionBlueprintMdx = buildSlideTimelineEvolutionMdx;
-export const buildTimelineEvolutionBlueprintJsx = buildSlideTimelineEvolutionJsx;
-
-export function TimelineEvolutionEditorial(props: TimelineEvolutionEditorialProps) {
+/** Ba mục danh mục của cùng một component, mỗi mục mở sẵn một theme. */
+export function TimelineEvolutionEditorial(props: SlideTimelineEvolutionTemplateProps) {
   return createElement(SlideTimelineEvolutionTemplate, { ...props, theme: props.theme ?? 'editorial' });
 }
 
-export function TimelineEvolutionKinetic(props: TimelineEvolutionKineticProps) {
+export function TimelineEvolutionKinetic(props: SlideTimelineEvolutionTemplateProps) {
   return createElement(SlideTimelineEvolutionTemplate, { ...props, theme: props.theme ?? 'modern' });
 }
 
-export function TimelineEvolutionBlueprint(props: TimelineEvolutionBlueprintProps) {
+export function TimelineEvolutionBlueprint(props: SlideTimelineEvolutionTemplateProps) {
   return createElement(SlideTimelineEvolutionTemplate, { ...props, theme: props.theme ?? 'blueprint' });
 }

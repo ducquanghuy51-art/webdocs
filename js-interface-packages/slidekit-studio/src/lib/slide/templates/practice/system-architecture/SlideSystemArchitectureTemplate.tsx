@@ -1,168 +1,130 @@
 'use client';
 
-import type { CSSProperties } from 'react';
-import { motion, useReducedMotion } from 'motion/react';
-import type { CanonicalThemeId } from '@webdocs/scene-renderer';
-import { themeCssVars } from '@webdocs/scene-renderer/theme';
-import { SlideThemeProvider, useSlideTheme } from '../../../../core/tokens';
+import type { TemplateProps } from '@webdocs/domain-visuals/contracts';
+import { useSlideTheme } from '../../../../core/tokens';
+import { SlideArchitectureNodeCanvas } from '../../../../primitives/signatures/SlideArchitectureNodeCanvas';
 import { useSlideStep } from '../../../../core/state/StepContext';
-import { SlideArchitectureNodeCanvas, SlideSpecSheet, SlideFootnoteReferenceBar, type ArchEdgeItem, type ArchNodeItem, type SpecSheetRow, type TerminalLine } from '../../../../primitives';
-import { TerminalBlock } from '../../../../domains';
-import { buildStandardJsxSnippet, buildStandardMdxSnippet } from '../../shared/snippet-helpers';
+import { SlideRichMathText } from '../../../../primitives/typography/SlideRichMathText';
+import { contentParts } from '../../opening/content';
+import { defineSlideTemplate } from '../../shared/define-slide-template';
+import { TemplateStep } from '../../shared/TemplateStep';
+import { BlockLabel, Marker } from '../parts';
+import { systemArchitectureProfile } from './profile';
 
-export interface SlideSystemArchitectureTemplateProps {
-  readonly eyebrow?: string;
-  readonly sectionCode?: string;
-  readonly title?: string;
-  readonly canvasTitle?: string;
-  readonly layerLabels?: string[];
-  readonly nodes?: ArchNodeItem[];
-  readonly edges?: ArchEdgeItem[];
-  readonly specTitle?: string;
-  readonly specRows?: SpecSheetRow[];
-  readonly terminalTitle?: string;
-  readonly terminalEntries?: TerminalLine[];
-  readonly sourceCitation?: string;
-  readonly sectionTag?: string;
-  readonly theme?: CanonicalThemeId;
-}
+export type SlideSystemArchitectureTemplateProps = TemplateProps<'slide', 'system-architecture'>;
 
-export const slideSystemArchitectureSampleProps: Required<Omit<SlideSystemArchitectureTemplateProps, 'theme'>> = {
-  eyebrow: 'Hệ thống Máy tính · Kiến trúc Trình biên dịch (Compiler Pipeline)',
-  sectionCode: 'ARCH · COMPILER DAG',
-  title: 'Luồng Biên dịch Đa tầng từ Mã nguồn đến Mã Máy Tối ưu',
-  canvasTitle: 'Sơ đồ Luồng Dữ liệu Biến đổi Biểu diễn Trung gian (IR)',
-  layerLabels: ['Front-End', 'Analysis', 'Optimizer', 'Back-End'],
-  nodes: [
-    { id: 'lex', label: 'Lexer & Parser', subtitle: 'Token → AST', layer: 0 },
-    { id: 'sem', label: 'Type Checker', subtitle: 'Static Inference', layer: 1, accent: true },
-    { id: 'ir', label: 'SSA IR Gen', subtitle: '3-Address Code', layer: 1 },
-    { id: 'opt', label: 'Loop & DCE Pass', subtitle: 'LLVM Passes', layer: 2, accent: true },
-    { id: 'asm', label: 'Register Alloc', subtitle: 'x86-64 / ARM64', layer: 3 },
-  ],
-  edges: [
-    { id: 'e1', from: 'lex', to: 'sem', label: 'AST' },
-    { id: 'e2', from: 'sem', to: 'ir', label: 'Typed AST' },
-    { id: 'e3', from: 'ir', to: 'opt', label: 'SSA Form' },
-    { id: 'e4', from: 'opt', to: 'asm', label: 'Opt IR' },
-  ],
-  specTitle: 'Thông số Hiệu năng Biên dịch',
-  specRows: [
-    { id: 's1', badge: 'AST', title: 'Phân tích cú pháp', value: 'O(n)', unit: 'LL(k)' },
-    { id: 's2', badge: 'SSA', title: 'Giảm lệnh dư (DCE)', value: '−34%', unit: 'instr', emphasis: true },
-    { id: 's3', badge: 'REG', title: 'Tô màu đồ thị thanh ghi', value: '98.4%', unit: 'hit' },
-  ],
-  terminalTitle: 'clang-ir-verify',
-  terminalEntries: [
-    { kind: 'command', text: 'clang -O2 -emit-llvm -S kernel.c -o kernel.ll' },
-    { kind: 'stdout', text: 'Passes: mem2reg -> instcombine -> loop-vectorize' },
-    { kind: 'success', text: '✓ Verified SSA invariants · 0 register spills in hot loop' },
-  ],
-  sourceCitation: 'Aho, A. V. et al. Compilers: Principles, Techniques, and Tools (Dragon Book).',
-  sectionTag: 'Khoa học Máy tính · Architecture Plate',
-};
-
-export function buildSlideSystemArchitectureMdx(props: SlideSystemArchitectureTemplateProps): string {
-  const merged = { ...slideSystemArchitectureSampleProps, ...props };
-  return buildStandardMdxSnippet('SlideSystemArchitectureTemplate', merged.title, merged as Record<string, unknown>);
-}
-
-export function buildSlideSystemArchitectureJsx(props: SlideSystemArchitectureTemplateProps): string {
-  const merged = { ...slideSystemArchitectureSampleProps, ...props };
-  return buildStandardJsxSnippet(
-    'SlideSystemArchitectureTemplate',
-    'SystemArchitectureSlide',
-    merged as Record<string, unknown>,
-  );
-}
-
-export function SlideSystemArchitectureTemplate(props: SlideSystemArchitectureTemplateProps) {
-  const theme = useSlideTheme(props.theme);
-  const activeId = theme.id;
-  const prefersReduced = Boolean(useReducedMotion());
+/** Có `nodes` thì vẽ sơ đồ khối, mỗi tầng một cột; không thì xếp các tầng thành dải. */
+function SystemArchitectureBody({ layers, specs = [], nodes = [], edges = [], terminalEntries = [], headings }: SlideSystemArchitectureTemplateProps) {
+  const theme = useSlideTheme();
+  const { colors, spacing, textSizes } = theme;
   const { printMode } = useSlideStep();
-  const instant = prefersReduced || printMode;
+  const tiers = layers.map((entry) => ({
+    ...contentParts(entry),
+    metric: typeof entry === 'string' ? undefined : entry.metric,
+    emphasis: typeof entry !== 'string' && Boolean(entry.emphasis),
+  }));
+  const dense = tiers.length > 3;
+  const side = specs.length > 0 || terminalEntries.length > 0;
 
-  const merged = { ...slideSystemArchitectureSampleProps, ...props };
-  const isBlueprint = activeId === 'blueprint';
-  const cssVars = themeCssVars(theme) as CSSProperties;
+  const captions = tiers.some((tier) => tier.detail || tier.metric);
+  const diagram = nodes.length > 0 ? (
+    <div style={{ width: '100%', maxWidth: side ? 740 : undefined, margin: '0 auto' }}>
+      <SlideArchitectureNodeCanvas
+        layerLabels={tiers.map((tier) => tier.title)}
+        nodes={nodes.map((node) => ({ id: node.id, layer: node.layer, label: node.title ?? node.detail ?? node.id, subtitle: node.title ? node.detail : undefined, accent: node.emphasis }))}
+        edges={edges.map((edge, index) => ({ ...edge, id: `${edge.from}-${edge.to}-${index}` }))}
+        stepSync
+        printMode={printMode}
+      />
+      {captions ? (
+        <div style={{ display: 'grid', gridTemplateColumns: `repeat(${tiers.length}, minmax(0, 1fr))`, gap: spacing[12], marginTop: spacing[4] }}>
+          {tiers.map((tier, index) => (
+            <div key={index} style={{ fontSize: textSizes.label, textAlign: 'center', color: colors.textSecondary }}>
+              {tier.detail ? <SlideRichMathText content={tier.detail} lineHeight={1.4} align="center" /> : null}
+              {tier.metric}
+            </div>
+          ))}
+        </div>
+      ) : null}
+    </div>
+  ) : (
+    <ol aria-label={headings?.layers ?? 'Các tầng'} style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: spacing[dense ? 8 : 16] }}>
+      {tiers.map((tier, index) => (
+        <li key={index}>
+          <TemplateStep order={index + 1}>
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'max-content minmax(0, 3fr) minmax(0, 7fr) max-content',
+                alignItems: 'center',
+                gap: spacing[16],
+                backgroundColor: colors.surface,
+                borderRadius: theme.radius.md,
+                borderLeft: `${tier.emphasis ? theme.stroke.emphasis * 2 : theme.stroke.grid}px solid ${tier.emphasis ? colors.accent : colors.borderStrong}`,
+                padding: `${spacing[dense ? 8 : 16]}px ${spacing[16]}px`,
+              }}
+            >
+              <Marker size={textSizes.label}>{index + 1}</Marker>
+              <SlideRichMathText content={tier.title} lineHeight={1.35} style={{ fontSize: dense ? textSizes.label + 4 : textSizes.subtitle, fontWeight: 600 }} />
+              <SlideRichMathText content={tier.detail ?? ''} lineHeight={1.4} style={{ fontSize: dense ? textSizes.label + 1 : textSizes.body - 2, color: colors.textSecondary }} />
+              <span style={{ fontSize: textSizes.label, fontFamily: theme.fonts.mono, color: colors.textSecondary }}>{tier.metric}</span>
+            </div>
+          </TemplateStep>
+        </li>
+      ))}
+    </ol>
+  );
+
+  if (!side) return diagram;
+
+  /* Bảng và nhật ký viết bằng cỡ chữ của theme: khối dựng sẵn có chữ nhỏ hơn sàn khi chiếu. */
+  const rule = `${theme.stroke.grid}px solid ${colors.border}`;
+  const small = { fontSize: textSizes.label, lineHeight: 1.45 } as const;
+  const inks = { command: colors.textPrimary, stdout: colors.textSecondary, stderr: theme.colors.tones.danger.ink, success: theme.colors.tones.success.ink, info: theme.colors.tones.info.ink };
 
   return (
-    <SlideThemeProvider theme={activeId}>
-      <section
-        data-slide-theme={activeId}
-        aria-label={merged.title}
-        style={{ ...cssVars, backgroundColor: 'var(--theme-background)', color: 'var(--theme-text-primary)', fontFamily: 'var(--theme-font-body)' }}
-        className={`w-full h-full relative overflow-hidden flex flex-col justify-between px-[64px] pt-[28px] pb-[24px] ${
-          isBlueprint ? 'blueprint-grid' : ''
-        }`}
-      >
-        <header className="flex flex-col gap-0.5 border-b pb-2.5 shrink-0" style={{ borderColor: 'var(--theme-border)' }}>
-          <div className="flex items-baseline justify-between">
-            <span
-              className="font-sans text-[11.5px] font-semibold uppercase tracking-[0.18em]"
-              style={{ color: 'var(--theme-accent)' }}
-            >
-              {merged.eyebrow}
-            </span>
-            <span
-              className="font-mono text-[11px] uppercase tracking-[0.14em] tabular-nums"
-              style={{ color: 'var(--theme-text-secondary)' }}
-            >
-              {merged.sectionCode}
-            </span>
-          </div>
-          <h1
-            className="font-display text-[27px] leading-[1.15] tracking-[-0.02em] font-semibold"
-            style={{ color: 'var(--theme-text-primary)', textWrap: 'balance' }}
-          >
-            {merged.title}
-          </h1>
-        </header>
-
-        <div className="flex flex-col gap-3 flex-1 justify-center py-2 min-h-0">
-          <motion.div
-            initial={instant ? false : { opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: instant ? 0 : 0.48, ease: [0.22, 1, 0.36, 1] }}
-            className="w-full max-w-[780px] mx-auto"
-          >
-            <SlideArchitectureNodeCanvas
-              title={merged.canvasTitle}
-              layerLabels={merged.layerLabels}
-              nodes={merged.nodes}
-              edges={merged.edges}
-              stepSync
-              printMode={printMode}
-            />
-          </motion.div>
-
-          <div className="grid grid-cols-12 gap-5 items-stretch">
-            <div className="col-span-6">
-              <SlideSpecSheet
-                title={merged.specTitle}
-                drawingCode={merged.sectionCode}
-                revision="IR-V2"
-                dimensionLabel="4 STAGES"
-                rows={merged.specRows}
-                printMode={printMode}
-              />
+    <div style={{ display: 'flex', flexDirection: 'column', gap: spacing[8] }}>
+      {diagram}
+      <TemplateStep order={layers.length}>
+        <div style={{ display: 'grid', gridTemplateColumns: `repeat(${specs.length && terminalEntries.length ? 2 : 1}, minmax(0, 1fr))`, gap: spacing[32], alignItems: 'start' }}>
+          {specs.length > 0 ? (
+            <div>
+              <BlockLabel>{headings?.specs ?? 'Thông số'}</BlockLabel>
+              <dl style={{ margin: `${spacing[4]}px 0 0` }}>
+                {specs.map((spec, index) => (
+                  <div key={index} style={{ ...small, display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: spacing[12], borderTop: rule, padding: `0`, fontWeight: spec.emphasis ? 600 : 400 }}>
+                    <dt style={{ minWidth: 0 }}>
+                      {spec.badge ? <span style={{ marginRight: spacing[8], color: colors.accent, fontWeight: 600 }}>{spec.badge}</span> : null}
+                      {spec.label}
+                      {spec.detail ? <span style={{ color: colors.textSecondary }}> · {spec.detail}</span> : null}
+                    </dt>
+                    <dd style={{ margin: 0, flexShrink: 0, fontFamily: theme.fonts.mono }}>
+                      {spec.value}
+                      {spec.unit ? ` ${spec.unit}` : ''}
+                      {spec.tolerance ? <span style={{ color: colors.textSecondary }}> ({spec.tolerance})</span> : null}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
             </div>
-            <div className="col-span-6">
-              <TerminalBlock
-                title={merged.terminalTitle}
-                entries={merged.terminalEntries}
-                printMode={printMode}
-              />
+          ) : null}
+          {terminalEntries.length > 0 ? (
+            <div>
+              <BlockLabel>{headings?.terminalEntries ?? 'Nhật ký lệnh'}</BlockLabel>
+              <div style={{ ...small, marginTop: spacing[4], padding: `${spacing[8]}px ${spacing[12]}px`, borderRadius: theme.radius.md, backgroundColor: colors.codeBackground, fontFamily: theme.fonts.mono }}>
+                {terminalEntries.map((entry, index) => (
+                  <div key={index} style={{ color: inks[entry.kind], whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>
+                    {entry.kind === 'command' ? `${entry.prompt ?? '$'} ` : ''}
+                    {entry.text}
+                  </div>
+                ))}
+              </div>
             </div>
-          </div>
+          ) : null}
         </div>
-
-        <SlideFootnoteReferenceBar
-          sectionTag={merged.sectionTag}
-          references={[{ id: 'ref-1', marker: '[1]', text: merged.sourceCitation }]}
-        />
-      </section>
-    </SlideThemeProvider>
+      </TemplateStep>
+    </div>
   );
 }
+
+export const SlideSystemArchitectureTemplate = defineSlideTemplate(systemArchitectureProfile, SystemArchitectureBody);

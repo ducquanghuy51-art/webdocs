@@ -52,38 +52,46 @@ import {
   SplitComparisonBlueprint,
   SplitComparisonEditorial,
   SplitComparisonKinetic,
+  SlideSplitComparisonTemplate,
 } from '../../templates/analysis/split-comparison';
 import {
   PillarGridBlueprint,
   PillarGridEditorial,
   PillarGridKinetic,
+  SlidePillarGridTemplate,
 } from '../../templates/analysis/pillar-grid';
 import {
   VisualSpotlightBlueprint,
   VisualSpotlightEditorial,
   VisualSpotlightKinetic,
+  SlideVisualSpotlightTemplate,
 } from '../../templates/analysis/visual-spotlight';
 import {
   TimelineEvolutionBlueprint,
   TimelineEvolutionEditorial,
   TimelineEvolutionKinetic,
+  SlideTimelineEvolutionTemplate,
 } from '../../templates/analysis/timeline-evolution';
 import {
+  SlideStepDerivationTemplate,
   StepDerivationBlueprint,
   StepDerivationEditorial,
   StepDerivationKinetic,
 } from '../../templates/practice/step-derivation';
 import {
+  SlideCodeWalkthroughTemplate,
   CodeWalkthroughBlueprint,
   CodeWalkthroughEditorial,
   CodeWalkthroughKinetic,
 } from '../../templates/practice/code-walkthrough';
 import {
+  SlideWorkedExampleTemplate,
   WorkedExampleBlueprint,
   WorkedExampleEditorial,
   WorkedExampleKinetic,
 } from '../../templates/practice/worked-example';
 import {
+  SlideSummaryChecklistTemplate,
   SummaryChecklistBlueprint,
   SummaryChecklistEditorial,
   SummaryChecklistKinetic,
@@ -98,13 +106,16 @@ import {
   DataStoryChartBlueprint,
   DataStoryChartEditorial,
   DataStoryChartKinetic,
+  SlideDataStoryChartTemplate,
 } from '../../templates/analysis/data-story-chart';
 import {
   ProcessFrameworkBlueprint,
   ProcessFrameworkEditorial,
   ProcessFrameworkKinetic,
+  SlideProcessFrameworkTemplate,
 } from '../../templates/analysis/process-framework';
 import {
+  SlideClosingQaTemplate,
   ClosingQaBlueprint,
   ClosingQaEditorial,
   ClosingQaKinetic,
@@ -158,6 +169,7 @@ import {
   AlgorithmTraceKinetic,
 } from '../../templates/stem/algorithm-trace';
 import {
+  SlideSystemArchitectureTemplate,
   SystemArchitectureBlueprint,
   SystemArchitectureEditorial,
   SystemArchitectureKinetic,
@@ -339,31 +351,39 @@ export const slideMdxComponents: MdxComponentMap = {
   SplitComparisonEditorial,
   SplitComparisonKinetic,
   SplitComparisonBlueprint,
+  SlideSplitComparisonTemplate,
 
   PillarGridEditorial,
   PillarGridKinetic,
   PillarGridBlueprint,
+  SlidePillarGridTemplate,
 
   VisualSpotlightEditorial,
   VisualSpotlightKinetic,
   VisualSpotlightBlueprint,
+  SlideVisualSpotlightTemplate,
 
   TimelineEvolutionEditorial,
   TimelineEvolutionKinetic,
   TimelineEvolutionBlueprint,
+  SlideTimelineEvolutionTemplate,
 
+  SlideStepDerivationTemplate,
   StepDerivationEditorial,
   StepDerivationKinetic,
   StepDerivationBlueprint,
 
+  SlideCodeWalkthroughTemplate,
   CodeWalkthroughEditorial,
   CodeWalkthroughKinetic,
   CodeWalkthroughBlueprint,
 
+  SlideWorkedExampleTemplate,
   WorkedExampleEditorial,
   WorkedExampleKinetic,
   WorkedExampleBlueprint,
 
+  SlideSummaryChecklistTemplate,
   SummaryChecklistEditorial,
   SummaryChecklistKinetic,
   SummaryChecklistBlueprint,
@@ -376,11 +396,14 @@ export const slideMdxComponents: MdxComponentMap = {
   DataStoryChartEditorial,
   DataStoryChartKinetic,
   DataStoryChartBlueprint,
+  SlideDataStoryChartTemplate,
 
   ProcessFrameworkEditorial,
   ProcessFrameworkKinetic,
   ProcessFrameworkBlueprint,
+  SlideProcessFrameworkTemplate,
 
+  SlideClosingQaTemplate,
   ClosingQaEditorial,
   ClosingQaKinetic,
   ClosingQaBlueprint,
@@ -422,6 +445,7 @@ export const slideMdxComponents: MdxComponentMap = {
   AlgorithmTraceKinetic,
   AlgorithmTraceBlueprint,
 
+  SlideSystemArchitectureTemplate,
   SystemArchitectureEditorial,
   SystemArchitectureKinetic,
   SystemArchitectureBlueprint,

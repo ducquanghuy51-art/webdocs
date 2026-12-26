@@ -1,44 +1,20 @@
 import { createElement } from 'react';
-import {
-  SlideClosingQaTemplate,
-  slideClosingQaSampleProps,
-  buildSlideClosingQaMdx,
-  buildSlideClosingQaJsx,
-  type SlideClosingQaTemplateProps,
-} from './SlideClosingQaTemplate';
+import { SlideClosingQaTemplate, type SlideClosingQaTemplateProps } from './SlideClosingQaTemplate';
 
 export { closingQaMeta } from './meta';
-export {
-  SlideClosingQaTemplate,
-  slideClosingQaSampleProps,
-  buildSlideClosingQaMdx,
-  buildSlideClosingQaJsx,
-  type SlideClosingQaTemplateProps,
-} from './SlideClosingQaTemplate';
+export { closingQaProfile, buildSlideClosingQaMdx, buildSlideClosingQaJsx } from './profile';
+export { closingQaSamples } from './samples';
+export { SlideClosingQaTemplate, type SlideClosingQaTemplateProps } from './SlideClosingQaTemplate';
 
-export type ClosingQaEditorialProps = SlideClosingQaTemplateProps;
-export type ClosingQaKineticProps = SlideClosingQaTemplateProps;
-export type ClosingQaBlueprintProps = SlideClosingQaTemplateProps;
-
-export const closingQaEditorialSampleProps = slideClosingQaSampleProps;
-export const closingQaKineticSampleProps = slideClosingQaSampleProps;
-export const closingQaBlueprintSampleProps = slideClosingQaSampleProps;
-
-export const buildClosingQaEditorialMdx = buildSlideClosingQaMdx;
-export const buildClosingQaEditorialJsx = buildSlideClosingQaJsx;
-export const buildClosingQaKineticMdx = buildSlideClosingQaMdx;
-export const buildClosingQaKineticJsx = buildSlideClosingQaJsx;
-export const buildClosingQaBlueprintMdx = buildSlideClosingQaMdx;
-export const buildClosingQaBlueprintJsx = buildSlideClosingQaJsx;
-
-export function ClosingQaEditorial(props: ClosingQaEditorialProps) {
+/** Ba mục danh mục của cùng một component, mỗi mục mở sẵn một theme. */
+export function ClosingQaEditorial(props: SlideClosingQaTemplateProps) {
   return createElement(SlideClosingQaTemplate, { ...props, theme: props.theme ?? 'editorial' });
 }
 
-export function ClosingQaKinetic(props: ClosingQaKineticProps) {
+export function ClosingQaKinetic(props: SlideClosingQaTemplateProps) {
   return createElement(SlideClosingQaTemplate, { ...props, theme: props.theme ?? 'modern' });
 }
 
-export function ClosingQaBlueprint(props: ClosingQaBlueprintProps) {
+export function ClosingQaBlueprint(props: SlideClosingQaTemplateProps) {
   return createElement(SlideClosingQaTemplate, { ...props, theme: props.theme ?? 'blueprint' });
 }

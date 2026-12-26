@@ -1,47 +1,15 @@
 import type { SlideRegistryEntry } from '../../../../core/types';
-import {
-  VisualSpotlightEditorial,
-  visualSpotlightEditorialSampleProps,
-  buildVisualSpotlightEditorialMdx,
-  buildVisualSpotlightEditorialJsx,
-  VisualSpotlightKinetic,
-  visualSpotlightKineticSampleProps,
-  buildVisualSpotlightKineticMdx,
-  buildVisualSpotlightKineticJsx,
-  VisualSpotlightBlueprint,
-  visualSpotlightBlueprintSampleProps,
-  buildVisualSpotlightBlueprintMdx,
-  buildVisualSpotlightBlueprintJsx,
-  type VisualSpotlightEditorialProps,
-  type VisualSpotlightKineticProps,
-  type VisualSpotlightBlueprintProps,
-} from './index';
-import {
-  visualSpotlightEditorialEntryMeta,
-  visualSpotlightKineticEntryMeta,
-  visualSpotlightBlueprintEntryMeta,
-} from './meta';
+import { VisualSpotlightBlueprint, VisualSpotlightEditorial, VisualSpotlightKinetic } from './index';
+import { visualSpotlightEntryMetas } from './meta';
+import { buildSlideVisualSpotlightJsx, buildSlideVisualSpotlightMdx } from './profile';
+import { visualSpotlightSamples } from './samples';
 
-export const visualSpotlightEntries: SlideRegistryEntry<any>[] = [
-  {
-    ...visualSpotlightEditorialEntryMeta,
-    component: VisualSpotlightEditorial,
-    defaultProps: visualSpotlightEditorialSampleProps,
-    buildMdxSnippet: buildVisualSpotlightEditorialMdx,
-    buildJsxSnippet: buildVisualSpotlightEditorialJsx,
-  } satisfies SlideRegistryEntry<VisualSpotlightEditorialProps>,
-  {
-    ...visualSpotlightKineticEntryMeta,
-    component: VisualSpotlightKinetic,
-    defaultProps: visualSpotlightKineticSampleProps,
-    buildMdxSnippet: buildVisualSpotlightKineticMdx,
-    buildJsxSnippet: buildVisualSpotlightKineticJsx,
-  } satisfies SlideRegistryEntry<VisualSpotlightKineticProps>,
-  {
-    ...visualSpotlightBlueprintEntryMeta,
-    component: VisualSpotlightBlueprint,
-    defaultProps: visualSpotlightBlueprintSampleProps,
-    buildMdxSnippet: buildVisualSpotlightBlueprintMdx,
-    buildJsxSnippet: buildVisualSpotlightBlueprintJsx,
-  } satisfies SlideRegistryEntry<VisualSpotlightBlueprintProps>,
-];
+export const visualSpotlightEntries: SlideRegistryEntry<any>[] = [VisualSpotlightEditorial, VisualSpotlightKinetic, VisualSpotlightBlueprint].map(
+  (component, index) => ({
+    ...visualSpotlightEntryMetas[index],
+    component,
+    defaultProps: visualSpotlightSamples.typical,
+    buildMdxSnippet: buildSlideVisualSpotlightMdx,
+    buildJsxSnippet: buildSlideVisualSpotlightJsx,
+  }),
+);

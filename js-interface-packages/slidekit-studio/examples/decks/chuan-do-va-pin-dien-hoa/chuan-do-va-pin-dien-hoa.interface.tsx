@@ -11,10 +11,10 @@ export function createChuanDoVaPinDienHoaSlides(): ReactNode[] {
   return [
     createElement(VisualSpotlightEditorial, {
       key: 'chuan-do-va-pin-dien-hoa-01',
-      kicker: 'Hóa học · Hóa Ứng dụng (fastappliedchemistry)',
+      eyebrow: 'Hóa học · Hóa Ứng dụng (fastappliedchemistry)',
       title: 'Tách mức Trường Tinh thể [Fe(CN)₆]⁴⁻',
       figureNumber: 'Hình UD.1',
-      caption: `Phức chất [Fe(CN)₆]⁴⁻ có trạng thái spin ${data.spinState} với ${data.unpairedElectrons} electron độc thân do phối tử CN⁻ gây tách mức mạnh (Δ₀ > P).`,
+      figureCaption: `Phức chất [Fe(CN)₆]⁴⁻ có trạng thái spin ${data.spinState} với ${data.unpairedElectrons} electron độc thân do phối tử CN⁻ gây tách mức mạnh (Δ₀ > P).`,
       diagramPreset: 'vector-projection',
       visual: createElement(FastSceneView, {
         scene: data.scene as never,
@@ -23,13 +23,13 @@ export function createChuanDoVaPinDienHoaSlides(): ReactNode[] {
       annotations: [
         {
           id: 'app-cft',
-          code: 'U1',
+          badge: 'U1',
           title: 'Tách mức t₂g và e_g',
           detail: 'Trong trường bát diện, 5 orbital d tách thành 3 orbital t₂g năng lượng thấp và 2 orbital e_g năng lượng cao.',
         },
         {
           id: 'app-spin',
-          code: 'U2',
+          badge: 'U2',
           title: `Trạng thái ${data.spinState} (${data.unpairedElectrons} e độc thân)`,
           detail: 'Toàn bộ 6 electron d ghép đôi ở phân mức t₂g nên phức chất có tính nghịch từ.',
         },
