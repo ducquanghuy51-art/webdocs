@@ -1,44 +1,20 @@
 import { createElement } from 'react';
-import {
-  SlideAgendaRoadmapTemplate,
-  slideAgendaRoadmapSampleProps,
-  buildSlideAgendaRoadmapMdx,
-  buildSlideAgendaRoadmapJsx,
-  type SlideAgendaRoadmapTemplateProps,
-} from './SlideAgendaRoadmapTemplate';
+import { SlideAgendaRoadmapTemplate, type SlideAgendaRoadmapTemplateProps } from './SlideAgendaRoadmapTemplate';
 
 export { agendaRoadmapMeta } from './meta';
-export {
-  SlideAgendaRoadmapTemplate,
-  slideAgendaRoadmapSampleProps,
-  buildSlideAgendaRoadmapMdx,
-  buildSlideAgendaRoadmapJsx,
-  type SlideAgendaRoadmapTemplateProps,
-} from './SlideAgendaRoadmapTemplate';
+export { agendaRoadmapProfile, buildSlideAgendaRoadmapMdx, buildSlideAgendaRoadmapJsx } from './profile';
+export { agendaRoadmapSamples } from './samples';
+export { SlideAgendaRoadmapTemplate, type SlideAgendaRoadmapTemplateProps } from './SlideAgendaRoadmapTemplate';
 
-export type AgendaRoadmapEditorialProps = SlideAgendaRoadmapTemplateProps;
-export type AgendaRoadmapKineticProps = SlideAgendaRoadmapTemplateProps;
-export type AgendaRoadmapBlueprintProps = SlideAgendaRoadmapTemplateProps;
-
-export const agendaRoadmapEditorialSampleProps = slideAgendaRoadmapSampleProps;
-export const agendaRoadmapKineticSampleProps = slideAgendaRoadmapSampleProps;
-export const agendaRoadmapBlueprintSampleProps = slideAgendaRoadmapSampleProps;
-
-export const buildAgendaRoadmapEditorialMdx = buildSlideAgendaRoadmapMdx;
-export const buildAgendaRoadmapEditorialJsx = buildSlideAgendaRoadmapJsx;
-export const buildAgendaRoadmapKineticMdx = buildSlideAgendaRoadmapMdx;
-export const buildAgendaRoadmapKineticJsx = buildSlideAgendaRoadmapJsx;
-export const buildAgendaRoadmapBlueprintMdx = buildSlideAgendaRoadmapMdx;
-export const buildAgendaRoadmapBlueprintJsx = buildSlideAgendaRoadmapJsx;
-
-export function AgendaRoadmapEditorial(props: AgendaRoadmapEditorialProps) {
+/** Ba mục danh mục của cùng một component, mỗi mục mở sẵn một theme. */
+export function AgendaRoadmapEditorial(props: SlideAgendaRoadmapTemplateProps) {
   return createElement(SlideAgendaRoadmapTemplate, { ...props, theme: props.theme ?? 'editorial' });
 }
 
-export function AgendaRoadmapKinetic(props: AgendaRoadmapKineticProps) {
+export function AgendaRoadmapKinetic(props: SlideAgendaRoadmapTemplateProps) {
   return createElement(SlideAgendaRoadmapTemplate, { ...props, theme: props.theme ?? 'modern' });
 }
 
-export function AgendaRoadmapBlueprint(props: AgendaRoadmapBlueprintProps) {
+export function AgendaRoadmapBlueprint(props: SlideAgendaRoadmapTemplateProps) {
   return createElement(SlideAgendaRoadmapTemplate, { ...props, theme: props.theme ?? 'blueprint' });
 }

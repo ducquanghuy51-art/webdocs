@@ -1,48 +1,20 @@
 import { createElement } from 'react';
-import {
-  SlideLessonIntroTemplate,
-  slideLessonIntroSampleProps,
-  buildSlideLessonIntroMdx,
-  buildSlideLessonIntroJsx,
-  type SlideLessonIntroTemplateProps,
-} from './SlideLessonIntroTemplate';
+import { SlideLessonIntroTemplate, type SlideLessonIntroTemplateProps } from './SlideLessonIntroTemplate';
 
 export { lessonIntroMeta } from './meta';
-export {
-  SlideLessonIntroTemplate,
-  slideLessonIntroSampleProps,
-  buildSlideLessonIntroMdx,
-  buildSlideLessonIntroJsx,
-  type SlideLessonIntroTemplateProps,
-} from './SlideLessonIntroTemplate';
+export { lessonIntroProfile, buildSlideLessonIntroMdx, buildSlideLessonIntroJsx } from './profile';
+export { lessonIntroSamples } from './samples';
+export { SlideLessonIntroTemplate, type SlideLessonIntroTemplateProps } from './SlideLessonIntroTemplate';
 
-export type LessonIntroEditorialProps = SlideLessonIntroTemplateProps;
-export type LessonIntroKineticProps = SlideLessonIntroTemplateProps;
-export type LessonIntroBlueprintProps = SlideLessonIntroTemplateProps;
-
-export const lessonIntroEditorialSampleProps = slideLessonIntroSampleProps;
-export const lessonIntroKineticSampleProps = slideLessonIntroSampleProps;
-export const lessonIntroBlueprintSampleProps = slideLessonIntroSampleProps;
-
-export const buildLessonIntroEditorialMdx = buildSlideLessonIntroMdx;
-export const buildLessonIntroEditorialJsx = buildSlideLessonIntroJsx;
-export const lessonIntroEditorialMdxSnippet = buildSlideLessonIntroMdx(slideLessonIntroSampleProps);
-
-export const buildLessonIntroKineticMdx = buildSlideLessonIntroMdx;
-export const buildLessonIntroKineticJsx = buildSlideLessonIntroJsx;
-export const lessonIntroKineticMdxSnippet = buildSlideLessonIntroMdx(slideLessonIntroSampleProps);
-
-export const buildLessonIntroBlueprintMdx = buildSlideLessonIntroMdx;
-export const buildLessonIntroBlueprintJsx = buildSlideLessonIntroJsx;
-
-export function LessonIntroEditorial(props: LessonIntroEditorialProps) {
+/** Ba mục danh mục của cùng một component, mỗi mục mở sẵn một theme. */
+export function LessonIntroEditorial(props: SlideLessonIntroTemplateProps) {
   return createElement(SlideLessonIntroTemplate, { ...props, theme: props.theme ?? 'editorial' });
 }
 
-export function LessonIntroKinetic(props: LessonIntroKineticProps) {
+export function LessonIntroKinetic(props: SlideLessonIntroTemplateProps) {
   return createElement(SlideLessonIntroTemplate, { ...props, theme: props.theme ?? 'modern' });
 }
 
-export function LessonIntroBlueprint(props: LessonIntroBlueprintProps) {
+export function LessonIntroBlueprint(props: SlideLessonIntroTemplateProps) {
   return createElement(SlideLessonIntroTemplate, { ...props, theme: props.theme ?? 'blueprint' });
 }

@@ -15,6 +15,99 @@ import type {
   WorkedExampleStep,
 } from '../../lib';
 
+const INPUT = 'w-full px-2.5 py-1.5 text-[12.5px] text-zinc-900 bg-white border border-zinc-200 rounded-md focus:outline-none focus:border-zinc-900';
+
+/** Bỏ khóa rỗng để giá trị đúng hợp đồng template. */
+const compact = (value: Record<string, unknown>) => Object.fromEntries(Object.entries(value).filter(([, item]) => item !== '' && item !== undefined));
+
+/** Danh sách mục tiêu hoặc chặng: mỗi mục là một chuỗi hoặc `{ title, detail, durationLabel }`. */
+function ContentListField({
+  label,
+  items,
+  withDuration,
+  onChange,
+}: {
+  readonly label: string;
+  readonly items: readonly any[];
+  readonly withDuration: boolean;
+  readonly onChange: (next: any[]) => void;
+}) {
+  const rows = items.map((item) => (typeof item === 'string' ? { title: item } : item));
+  const update = (index: number, key: string, value: string) =>
+    onChange(rows.map((row, i) => (i === index ? compact({ ...row, [key]: value }) : row)));
+  return (
+    <div className="pt-2 border-t border-zinc-200 space-y-2.5">
+      <div className="flex items-center justify-between">
+        <span className="text-[12.5px] font-semibold text-zinc-900">{label}</span>
+        <button
+          type="button"
+          onClick={() => onChange([...rows, { title: `Mục ${rows.length + 1}` }])}
+          className="inline-flex items-center gap-1 text-[12px] font-medium text-zinc-700 px-2 py-1 rounded-md hover:bg-zinc-100"
+        >
+          <Plus className="w-3.5 h-3.5" />
+          Thêm
+        </button>
+      </div>
+      {rows.map((row, index) => (
+        <div key={index} className="p-3 rounded-lg bg-zinc-50 border border-zinc-200 space-y-2">
+          <div className="flex items-center gap-2">
+            <input aria-label={`Tiêu đề mục ${index + 1}`} value={row.title ?? ''} onChange={(e) => update(index, 'title', e.target.value)} className={INPUT} />
+            <button
+              type="button"
+              onClick={() => onChange(rows.filter((_, i) => i !== index))}
+              disabled={rows.length <= 1}
+              aria-label={`Xóa mục ${index + 1}`}
+              className="p-1 rounded text-zinc-400 hover:text-red-600 disabled:opacity-30"
+            >
+              <Trash2 className="w-3.5 h-3.5" />
+            </button>
+          </div>
+          <input aria-label={`Mô tả mục ${index + 1}`} placeholder="Mô tả ngắn" value={row.detail ?? ''} onChange={(e) => update(index, 'detail', e.target.value)} className={INPUT} />
+          {withDuration ? (
+            <input aria-label={`Thời lượng mục ${index + 1}`} placeholder="Thời lượng" value={row.durationLabel ?? ''} onChange={(e) => update(index, 'durationLabel', e.target.value)} className={INPUT} />
+          ) : null}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/** Con số gây chú ý: giá trị, đơn vị, tên và điều kiện. Xóa giá trị là bỏ con số. */
+function StatisticField({
+  label,
+  value,
+  onChange,
+}: {
+  readonly label: string;
+  readonly value: Record<string, string> | undefined;
+  readonly onChange: (next: Record<string, unknown> | undefined) => void;
+}) {
+  const fields = [
+    ['value', 'Giá trị'],
+    ['unit', 'Đơn vị'],
+    ['label', 'Tên con số'],
+    ['detail', 'Điều kiện hoặc nguồn'],
+  ] as const;
+  return (
+    <fieldset className="pt-2 border-t border-zinc-200 space-y-2">
+      <legend className="text-[12.5px] font-semibold text-zinc-900">{label}</legend>
+      {fields.map(([key, name]) => (
+        <input
+          key={key}
+          aria-label={name}
+          placeholder={name}
+          value={value?.[key] ?? ''}
+          onChange={(e) => {
+            const next = compact({ ...value, [key]: e.target.value });
+            onChange(next.value ? next : undefined);
+          }}
+          className={INPUT}
+        />
+      ))}
+    </fieldset>
+  );
+}
+
 export interface PropsEditorProps {
   entry: SlideRegistryEntry<any>;
   values: Record<string, any>;
@@ -30,7 +123,6 @@ export function PropsEditor({ entry, values, onChange, onReset }: PropsEditorPro
     });
   };
 
-  const objectives: ObjectiveItem[] = Array.isArray(values.objectives) ? values.objectives : [];
   const notations: NotationItem[] = Array.isArray(values.notations) ? values.notations : [];
   const comparisonRows: ComparisonRow[] = Array.isArray(values.rows) ? values.rows : [];
   const annotations: VisualAnnotation[] = Array.isArray(values.annotations)
@@ -41,13 +133,11 @@ export function PropsEditor({ entry, values, onChange, onReset }: PropsEditorPro
   const workedSteps: WorkedExampleStep[] = Array.isArray(values.steps) ? values.steps : [];
   const pillars: PillarItem[] = Array.isArray(values.pillars) ? values.pillars : [];
   const milestones: TimelineMilestone[] = Array.isArray(values.milestones) ? values.milestones : [];
-  const agendaItems: AgendaItem[] = Array.isArray(values.items) ? values.items : [];
   const analogyMappings: AnalogyMappingItem[] = Array.isArray(values.mappings)
     ? values.mappings
     : [];
   const checklistItems: ChecklistItem[] = Array.isArray(values.items) ? values.items : [];
 
-  const maxObjectives = entry.style === 'obsidian-kinetic' ? 3 : 4;
 
   const updateArrayItem = <T,>(
     fieldKey: string,
@@ -161,93 +251,20 @@ export function PropsEditor({ entry, values, onChange, onReset }: PropsEditorPro
 
         {entry.propSchema.map((field) => {
           /* 1. Objectives list */
-          if (field.type === 'objectives') {
+          if (field.type === 'objectives' || field.type === 'agenda-items') {
             return (
-              <div key={field.key} className="pt-2 border-t border-zinc-200 space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="text-[12.5px] font-semibold text-zinc-900">{field.label}</span>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      if (objectives.length >= maxObjectives) return;
-                      updateField('objectives', [
-                        ...objectives,
-                        {
-                          id: `obj-${Date.now()}`,
-                          title: `Mục tiêu trọng tâm 0${objectives.length + 1}`,
-                          description: 'Mô tả ngắn gọn kết quả cần đạt sau phần nội dung này.',
-                        },
-                      ]);
-                    }}
-                    disabled={objectives.length >= maxObjectives}
-                    className="inline-flex items-center gap-1 text-[12px] font-medium text-zinc-700 hover:text-zinc-950 disabled:opacity-40 px-2 py-1 rounded-md hover:bg-zinc-100 transition-colors"
-                  >
-                    <Plus className="w-3.5 h-3.5" />
-                    Thêm ({objectives.length}/{maxObjectives})
-                  </button>
-                </div>
-
-                <div className="space-y-3">
-                  {objectives.map((item, idx) => (
-                    <div
-                      key={item.id || idx}
-                      className="p-3 rounded-lg bg-zinc-50 border border-zinc-200 space-y-2"
-                    >
-                      <div className="flex items-center justify-between">
-                        <span className="font-mono text-[11px] font-semibold text-zinc-500 tabular-nums">
-                          Mục tiêu {String(idx + 1).padStart(2, '0')}
-                        </span>
-                        <button
-                          type="button"
-                          onClick={() => removeArrayItem('objectives', objectives, idx)}
-                          disabled={objectives.length <= 1}
-                          aria-label={`Xóa mục tiêu ${idx + 1}`}
-                          className="p-1 rounded text-zinc-400 hover:text-red-600 hover:bg-red-50 disabled:opacity-30 transition-colors"
-                        >
-                          <Trash2 className="w-3.5 h-3.5" />
-                        </button>
-                      </div>
-
-                      <div>
-                        <label htmlFor={`obj-title-${idx}`} className="sr-only">
-                          Tiêu đề mục tiêu {idx + 1}
-                        </label>
-                        <input
-                          id={`obj-title-${idx}`}
-                          type="text"
-                          value={item.title}
-                          onChange={(e) =>
-                            updateArrayItem('objectives', objectives, idx, {
-                              title: e.target.value,
-                            })
-                          }
-                          placeholder="Tiêu đề mục tiêu..."
-                          className="w-full px-2.5 py-1.5 text-[12.5px] font-medium text-zinc-900 bg-white border border-zinc-200 rounded-md focus:outline-none focus:border-zinc-900 transition-colors"
-                        />
-                      </div>
-
-                      <div>
-                        <label htmlFor={`obj-desc-${idx}`} className="sr-only">
-                          Mô tả mục tiêu {idx + 1}
-                        </label>
-                        <textarea
-                          id={`obj-desc-${idx}`}
-                          rows={2}
-                          value={item.description}
-                          onChange={(e) =>
-                            updateArrayItem('objectives', objectives, idx, {
-                              description: e.target.value,
-                            })
-                          }
-                          placeholder="Mô tả ngắn..."
-                          className="w-full px-2.5 py-1.5 text-[12px] text-zinc-700 bg-white border border-zinc-200 rounded-md focus:outline-none focus:border-zinc-900 transition-colors resize-none leading-relaxed"
-                        />
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
+              <ContentListField
+                key={field.key}
+                label={field.label}
+                items={values[field.key] ?? []}
+                withDuration={field.type === 'agenda-items'}
+                onChange={(next) => updateField(field.key, next)}
+              />
             );
+          }
+
+          if (field.type === 'statistic') {
+            return <StatisticField key={field.key} label={field.label} value={values[field.key]} onChange={(next) => updateField(field.key, next)} />;
           }
 
           /* 2. Math Notations list */
@@ -1064,96 +1081,6 @@ export function PropsEditor({ entry, values, onChange, onReset }: PropsEditorPro
           }
 
           /* 5f. Agenda Roadmap Items (3–5 stops) */
-          if (field.type === 'agenda-items') {
-            return (
-              <div key={field.key} className="pt-2 border-t border-zinc-200 space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="text-[12.5px] font-semibold text-zinc-900">{field.label}</span>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      if (agendaItems.length >= 5) return;
-                      const nextIdx = String(agendaItems.length + 1).padStart(2, '0');
-                      updateField('items', [
-                        ...agendaItems,
-                        {
-                          id: `ag-${Date.now()}`,
-                          index: nextIdx,
-                          title: `Chặng nội dung ${nextIdx}`,
-                          description: 'Tóm tắt trọng tâm và mục tiêu của phần này.',
-                          duration: '15 phút',
-                        },
-                      ]);
-                    }}
-                    disabled={agendaItems.length >= 5}
-                    className="inline-flex items-center gap-1 text-[12px] font-medium text-zinc-700 hover:text-zinc-950 disabled:opacity-40 px-2 py-1 rounded-md hover:bg-zinc-100 transition-colors"
-                  >
-                    <Plus className="w-3.5 h-3.5" />
-                    Thêm ({agendaItems.length}/5)
-                  </button>
-                </div>
-
-                <div className="space-y-2.5">
-                  {agendaItems.map((ag, idx) => (
-                    <div
-                      key={ag.id || idx}
-                      className="p-3 rounded-lg bg-zinc-50 border border-zinc-200 space-y-2"
-                    >
-                      <div className="flex items-center justify-between">
-                        <span className="font-mono text-[11px] font-semibold text-zinc-500 tabular-nums">
-                          Chặng {ag.index || String(idx + 1).padStart(2, '0')}
-                        </span>
-                        <button
-                          type="button"
-                          onClick={() => removeArrayItem('items', agendaItems, idx, 2)}
-                          disabled={agendaItems.length <= 2}
-                          aria-label={`Xóa chặng ${idx + 1}`}
-                          className="p-1 rounded text-zinc-400 hover:text-red-600 hover:bg-red-50 disabled:opacity-30 transition-colors"
-                        >
-                          <Trash2 className="w-3.5 h-3.5" />
-                        </button>
-                      </div>
-                      <div className="grid grid-cols-3 gap-2">
-                        <input
-                          type="text"
-                          aria-label={`Tiêu đề chặng ${idx + 1}`}
-                          value={ag.title}
-                          onChange={(e) =>
-                            updateArrayItem('items', agendaItems, idx, { title: e.target.value })
-                          }
-                          placeholder="Tiêu đề chặng..."
-                          className="col-span-2 px-2.5 py-1.5 text-[12.5px] font-medium text-zinc-900 bg-white border border-zinc-200 rounded-md focus:outline-none focus:border-zinc-900"
-                        />
-                        <input
-                          type="text"
-                          aria-label={`Thời lượng chặng ${idx + 1}`}
-                          value={ag.duration}
-                          onChange={(e) =>
-                            updateArrayItem('items', agendaItems, idx, { duration: e.target.value })
-                          }
-                          placeholder="20 phút"
-                          className="px-2 py-1.5 font-mono text-[11.5px] text-zinc-900 bg-white border border-zinc-200 rounded-md focus:outline-none focus:border-zinc-900"
-                        />
-                      </div>
-                      <textarea
-                        rows={2}
-                        aria-label={`Mô tả chặng ${idx + 1}`}
-                        value={ag.description}
-                        onChange={(e) =>
-                          updateArrayItem('items', agendaItems, idx, {
-                            description: e.target.value,
-                          })
-                        }
-                        placeholder="Mô tả ngắn..."
-                        className="w-full px-2.5 py-1.5 text-[12px] text-zinc-700 bg-white border border-zinc-200 rounded-md focus:outline-none focus:border-zinc-900 resize-none"
-                      />
-                    </div>
-                  ))}
-                </div>
-              </div>
-            );
-          }
-
           /* 5g. Intuition ↔ Formal Mappings */
           if (field.type === 'analogy-mappings') {
             return (
