@@ -38,15 +38,13 @@ export const physicsExperimentLabMeta: SlidePurposeMeta = {
 };
 
 export const physicsLabSchema: SlidePropField[] = [
-  { key: 'eyebrow', label: 'Chuyên đề Thực nghiệm', type: 'text', group: 'header' },
-  { key: 'sectionCode', label: 'Mã bài thí nghiệm', type: 'text', group: 'header' },
-  { key: 'title', label: 'Tiêu đề thí nghiệm', type: 'text', group: 'header' },
-  { key: 'apparatusSummary', label: 'Thiết bị & quy trình đo', type: 'textarea', group: 'content' },
-  { key: 'plotTitle', label: 'Tiêu đề đồ thị hồi quy', type: 'text', group: 'content' },
-  { key: 'plotSubtitle', label: 'Phương trình hồi quy & R²', type: 'text', group: 'content' },
-  { key: 'conclusionHeading', label: 'Tiêu đề kết luận', type: 'text', group: 'objectives' },
-  { key: 'conclusionBody', label: 'Đánh giá sai số', type: 'textarea', group: 'objectives' },
-  { key: 'sourceCitation', label: 'Nguồn tham khảo', type: 'text', group: 'footer' },
+  { key: 'eyebrow', label: 'Dòng trên tiêu đề', type: 'text', group: 'header' },
+  { key: 'sectionCode', label: 'Mã mục', type: 'text', group: 'header' },
+  { key: 'title', label: 'Tiêu đề', type: 'text', group: 'header' },
+  { key: 'subtitle', label: 'Phụ đề', type: 'text', group: 'header' },
+  { key: 'conclusion', label: 'Kết luận', type: 'textarea', group: 'content' },
+  { key: 'apparatus', label: 'Dụng cụ', type: 'textarea', group: 'content' },
+  { key: 'source', label: 'Nguồn', type: 'text', group: 'footer' },
 ];
 
 export const physicsExperimentLabEditorialEntryMeta: SlideEntryMeta = {

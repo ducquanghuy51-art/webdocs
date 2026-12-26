@@ -38,14 +38,15 @@ export const chemistryMolecularMeta: SlidePurposeMeta = {
 };
 
 export const chemistryMolecularSchema: SlidePropField[] = [
-  { key: 'eyebrow', label: 'Chuyên đề Hóa cấu trúc', type: 'text', group: 'header' },
-  { key: 'sectionCode', label: 'Mã phân tử', type: 'text', group: 'header' },
-  { key: 'title', label: 'Tiêu đề chính', type: 'text', group: 'header' },
-  { key: 'moleculeName', label: 'Tên phân tử', type: 'text', group: 'content' },
-  { key: 'iupacFormula', label: 'Công thức & M (g/mol)', type: 'text', group: 'content' },
-  { key: 'geometryNote', label: 'Góc liên kết & Lai hóa', type: 'text', group: 'content' },
-  { key: 'polaritySummary', label: 'Nhận xét độ phân cực', type: 'textarea', group: 'objectives' },
-  { key: 'sourceCitation', label: 'Nguồn tham khảo', type: 'text', group: 'footer' },
+  { key: 'eyebrow', label: 'Dòng trên tiêu đề', type: 'text', group: 'header' },
+  { key: 'sectionCode', label: 'Mã mục', type: 'text', group: 'header' },
+  { key: 'title', label: 'Tiêu đề', type: 'text', group: 'header' },
+  { key: 'subtitle', label: 'Phụ đề', type: 'text', group: 'header' },
+  { key: 'formulaLatex', label: 'Công thức', type: 'text', group: 'content' },
+  { key: 'moleculeName', label: 'Tên chất', type: 'text', group: 'content' },
+  { key: 'geometry', label: 'Hình học', type: 'text', group: 'content' },
+  { key: 'insight', label: 'Nhận xét', type: 'textarea', group: 'content' },
+  { key: 'source', label: 'Nguồn', type: 'text', group: 'footer' },
 ];
 
 export const chemistryMolecularEditorialEntryMeta: SlideEntryMeta = {
