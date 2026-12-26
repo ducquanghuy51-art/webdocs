@@ -31,8 +31,8 @@ export const chemistryMolecularProfile: TemplateProfile<'slide', 'chemistry-mole
     insight: 'Nhận xét nối cấu trúc với tính chất.',
   },
   capacity: {
-    title: { characters: { min: 12, ideal: 30, max: 46 } },
-    subtitle: { characters: { min: 0, ideal: 40, max: 48 } },
+    title: { characters: { min: 12, ideal: 36, max: 56 } },
+    subtitle: { characters: { min: 0, ideal: 48, max: 70 } },
     geometry: { characters: { min: 0, ideal: 40, max: 60 } },
     properties: { items: { min: 1, ideal: 3, max: 4 }, characters: { min: 1, ideal: 18, max: 22 } },
     insight: { characters: { min: 10, ideal: 60, max: 80 } },

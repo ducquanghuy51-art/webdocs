@@ -27,8 +27,8 @@ export const chemistryReactionProfile: TemplateProfile<'slide', 'chemistry-react
     mechanismSteps: 'Các giai đoạn của cơ chế.',
   },
   capacity: {
-    title: { characters: { min: 12, ideal: 30, max: 46 } },
-    subtitle: { characters: { min: 0, ideal: 40, max: 66 } },
+    title: { characters: { min: 12, ideal: 36, max: 56 } },
+    subtitle: { characters: { min: 0, ideal: 48, max: 70 } },
     conditions: { items: { min: 1, ideal: 1, max: 2 }, characters: { min: 4, ideal: 30, max: 45 } },
     mechanismSteps: { items: { min: 1, ideal: 2, max: 3 }, characters: { min: 1, ideal: 24, max: 32 } },
   },

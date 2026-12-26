@@ -30,11 +30,11 @@ export const functionAnalysisProfile: TemplateProfile<'slide', 'function-analysi
     formulaTerms: 'Giải thích từng phần của công thức.',
   },
   capacity: {
-    title: { characters: { min: 6, ideal: 30, max: 46 } },
-    subtitle: { characters: { min: 0, ideal: 40, max: 44 } },
+    title: { characters: { min: 6, ideal: 36, max: 56 } },
+    subtitle: { characters: { min: 0, ideal: 48, max: 70 } },
     equationNumber: { characters: { min: 3, ideal: 5, max: 5 } },
     formulaParts: { items: { min: 1, ideal: 3, max: 4 } },
-    formulaTerms: { items: { min: 1, ideal: 2, max: 3 }, characters: { min: 1, ideal: 27, max: 32 } },
+    formulaTerms: { items: { min: 1, ideal: 2, max: 3 }, characters: { min: 1, ideal: 30, max: 40 } },
   },
   overflow: {
     strategy: 'condense',

@@ -37,8 +37,8 @@ export const chemistryMolecularSamples: TemplateSamples<Props> = {
   longest: {
     eyebrow: 'Hóa học 11 · Hợp chất carbonyl',
     sectionCode: 'Mục 3.4',
-    title: 'Acetone và liên kết đôi C=O phân cực mạnh',
-    subtitle: 'Nhóm carbonyl phẳng nằm giữa hai nhóm methyl',
+    title: 'Phân tử acetone và liên kết đôi C=O phân cực mạnh',
+    subtitle: 'Một nhóm carbonyl phẳng nằm giữa hai nhóm methyl tứ diện',
     formulaLatex: '\\mathrm{CH_3COCH_3}',
     moleculeName: 'Acetone (propanone)',
     geometry: 'Góc C–C–C khoảng $116°$; quanh C carbonyl là tam giác phẳng',

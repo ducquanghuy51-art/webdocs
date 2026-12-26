@@ -32,7 +32,7 @@ export const chemistryReactionSamples: TemplateSamples<Props> = {
   longest: {
     eyebrow: 'Hóa học 10 · Động hóa học và xúc tác dị thể',
     sectionCode: 'Mục 5.2',
-    title: 'Phân hủy hydrogen iodide trên bề mặt vàng',
+    title: 'Phân hủy hydrogen iodide trên bề mặt kim loại vàng',
     subtitle: 'Phản ứng thu nhiệt nhẹ, rào năng lượng giảm rõ khi có xúc tác',
     formulaLatex: '\\mathrm{2HI(g) \\longrightarrow H_2(g) + I_2(g)}',
     energyProfile: {

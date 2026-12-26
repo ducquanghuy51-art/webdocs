@@ -28,8 +28,8 @@ export const physicsExperimentLabProfile: TemplateProfile<'slide', 'physics-expe
     circuit: 'Sơ đồ mạch điện nối tiếp.',
   },
   capacity: {
-    title: { characters: { min: 6, ideal: 30, max: 44 } },
-    subtitle: { characters: { min: 0, ideal: 40, max: 60 } },
+    title: { characters: { min: 6, ideal: 36, max: 56 } },
+    subtitle: { characters: { min: 0, ideal: 48, max: 70 } },
     apparatus: { characters: { min: 0, ideal: 60, max: 80 } },
     conclusion: { characters: { min: 10, ideal: 60, max: 80 } },
   },

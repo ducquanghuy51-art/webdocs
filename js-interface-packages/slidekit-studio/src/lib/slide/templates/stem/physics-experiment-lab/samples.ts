@@ -45,7 +45,7 @@ export const physicsExperimentLabSamples: TemplateSamples<Props> = {
   longest: {
     eyebrow: 'Vật lý 11 · Dòng điện không đổi',
     sectionCode: 'Thực hành 4',
-    title: 'Kiểm nghiệm định luật Ohm cho điện trở',
+    title: 'Kiểm nghiệm định luật Ohm cho một điện trở thuần',
     subtitle: 'Đo cường độ dòng điện khi thay đổi hiệu điện thế hai đầu',
     apparatus: 'Vôn kế mắc song song, ampe kế mắc nối tiếp; đóng khóa K chỉ khi đọc số.',
     circuit: {

@@ -59,13 +59,14 @@ export const algorithmTraceSamples: TemplateSamples<Props> = {
   longest: {
     eyebrow: 'Tin học 11 · Số học và thuật toán',
     sectionCode: 'Mục 2.3',
-    title: 'Thuật toán Euclid tìm ước chung lớn nhất',
-    subtitle: 'Chạy tay với 1071 và 462 cho tới khi số dư bằng 0',
+    title: 'Thuật toán Euclid tìm ước chung lớn nhất của hai số',
+    subtitle: 'Chạy tay với hai số 1071 và 462 cho tới khi số dư bằng 0',
     filename: 'gcd.ts',
-    targetLabel: 'ƯCLN(a, b)',
+    targetLabel: 'ƯCLN của 1071 và 462',
     language: 'typescript',
     code: `function gcd(a: number, b: number): number {
   // Đầu vào: a >= b >= 0
+  // Lặp tới khi số dư bằng 0
   // Bất biến: gcd(a, b) không đổi
   while (b !== 0) {
     const r = a % b;

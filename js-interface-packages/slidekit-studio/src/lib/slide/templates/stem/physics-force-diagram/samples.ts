@@ -39,7 +39,7 @@ export const physicsForceDiagramSamples: TemplateSamples<Props> = {
   longest: {
     eyebrow: 'Vật lý 10 · Cân bằng của vật trên mặt nghiêng',
     sectionCode: 'Bài toán 2.4',
-    title: 'Thùng hàng nằm yên trên tấm ván nghiêng 20°',
+    title: 'Thùng hàng nằm yên trên tấm ván đặt nghiêng góc 20°',
     subtitle: 'Ma sát nghỉ cân bằng thành phần trọng lực dọc theo mặt nghiêng',
     quantities: [
       { symbolLatex: 'm', meaning: 'Khối lượng thùng hàng', value: '12', unit: 'kg' },

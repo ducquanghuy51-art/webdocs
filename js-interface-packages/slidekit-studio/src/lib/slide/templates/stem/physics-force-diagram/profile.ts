@@ -27,8 +27,8 @@ export const physicsForceDiagramProfile: TemplateProfile<'slide', 'physics-force
     steps: 'Các bước giải.',
   },
   capacity: {
-    title: { characters: { min: 6, ideal: 30, max: 48 } },
-    subtitle: { characters: { min: 0, ideal: 40, max: 66 } },
+    title: { characters: { min: 6, ideal: 36, max: 56 } },
+    subtitle: { characters: { min: 0, ideal: 48, max: 70 } },
     quantities: { items: { min: 1, ideal: 4, max: 6 }, characters: { min: 2, ideal: 16, max: 30 } },
     steps: { items: { min: 1, ideal: 2, max: 3 }, characters: { min: 0, ideal: 24, max: 48 } },
     figureCaption: { characters: { min: 0, ideal: 40, max: 48 } },

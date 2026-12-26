@@ -24,7 +24,7 @@ transition: "directional-slide"
       { id: "gauss-peak", x: 0, y: 3.2, label: "Đỉnh (0, 3.2)", kind: "extremum" }
     ]
   }}
-  equationNumber="I = 5.476 · μ = 2.651"
+  equationNumber="(3.4)"
   formulaParts={[
     { latex: "\\int_{-1}^{1} 3.2 e^{-0.5 x^2}\\,dx \\approx " },
     { latex: "5.476", termId: "integral-area" }
@@ -34,14 +34,14 @@ transition: "directional-slide"
       id: "integral-area",
       symbolLatex: "I",
       title: "Diện tích tô màu",
-      detail: "fastcalc.computeIntegral trên [-1, 1] cho kết quả 5.476",
+      detail: "Tính trên [-1, 1] bằng fastcalc: 5.476",
       seriesIndex: 1
     },
     {
       id: "mean-height",
       symbolLatex: "\\mu",
       title: "Chiều cao trung bình",
-      detail: "faststats.statMean trên 10 điểm lấy mẫu: 2.651",
+      detail: "Trung bình 10 điểm: 2.651",
       seriesIndex: 2
     }
   ]}

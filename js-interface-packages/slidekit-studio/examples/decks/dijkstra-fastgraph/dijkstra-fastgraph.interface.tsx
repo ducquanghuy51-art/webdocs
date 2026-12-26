@@ -26,7 +26,7 @@ export function createDijkstraSlides(): ReactNode[] {
       filename: 'dijkstra.ts',
       language: 'typescript',
       code: DIJKSTRA_CODE,
-      targetLabel: `Lộ trình tối ưu: ${data.path.join(' → ')}`,
+      targetLabel: `${data.path.join(' → ')}`,
       timeComplexity: 'O((V + E) log V)',
       spaceComplexity: 'O(V)',
       fastGraphDemo: true,

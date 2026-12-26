@@ -34,13 +34,13 @@ export const algorithmTraceProfile: TemplateProfile<'slide', 'algorithm-trace'> 
     fastGraphTarget: 'Đỉnh đích của Dijkstra.',
   },
   capacity: {
-    title: { characters: { min: 6, ideal: 30, max: 44 } },
-    subtitle: { characters: { min: 0, ideal: 40, max: 54 } },
+    title: { characters: { min: 6, ideal: 36, max: 56 } },
+    subtitle: { characters: { min: 0, ideal: 48, max: 70 } },
     frames: { items: { min: 1, ideal: 3, max: 3 }, characters: { min: 1, ideal: 60, max: 120 } },
-    code: { lines: { min: 1, ideal: 8, max: 10 } },
+    code: { lines: { min: 1, ideal: 8, max: 13 } },
     timeComplexity: { characters: { min: 1, ideal: 8, max: 18 } },
     spaceComplexity: { characters: { min: 1, ideal: 4, max: 4 } },
-    targetLabel: { characters: { min: 1, ideal: 4, max: 10 } },
+    targetLabel: { characters: { min: 1, ideal: 10, max: 20 } },
   },
   overflow: {
     strategy: 'condense',
