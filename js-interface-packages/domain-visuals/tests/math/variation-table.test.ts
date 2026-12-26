@@ -188,3 +188,15 @@ test('Cột được nhấn và LaTeX trong giá trị', () => {
   const html = render({ xValues: ['-\\infty', '\\frac{1}{2}', '+\\infty'], derivativeSigns: ['-', '+'], yValues: ['+\\infty', '-\\frac{1}{4}', '+\\infty'] });
   assert.ok(html.includes('class="katex"') && html.includes('mfrac'));
 });
+
+test('Bảng nhiều mốc vẫn vừa cột sách trên điện thoại, không phải cuộn ngang', () => {
+  const html = render({
+    theme: 'editorial',
+    width: 326,
+    xValues: ['-∞', '0', '1', '2', '+∞'],
+    derivativeSigns: ['+', '0', '-', '||', '-', '0', '+'],
+    yValues: ['-∞', '-1', '-∞ || +∞', '3', '+∞'],
+  });
+  const width = Number(html.match(/viewBox="0 0 ([\d.]+)/)![1]);
+  assert.ok(width <= 326, `bảng rộng ${width}`);
+});

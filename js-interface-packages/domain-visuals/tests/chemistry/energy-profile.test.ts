@@ -142,3 +142,20 @@ test('Khung hẹp: nhãn Ea đứng trên mức đỉnh để không đè đư�
   assert.ok(y(300, 'activation-label') < y(300, 'peak-level'), 'khung hẹp: nhãn Ea phải ở trên mức đỉnh');
   assert.ok(y(520, 'activation-label') > y(520, 'peak-level'), 'khung rộng: nhãn Ea cạnh mũi tên như cũ');
 });
+
+test('Khung quá thấp thì hình cao thêm, rào năng lượng không bị ép dẹt', () => {
+  const { segments } = drawFigure(EnergyProfileView, {
+    theme: 'editorial',
+    width: 420,
+    height: 200,
+    reactantsEnergy: 0,
+    activationEnergy: 75,
+    productsEnergy: -98,
+    catalyzedActivationEnergy: 56,
+    reactantsLabel: 'H2O2',
+    productsLabel: 'H2O + ½O2',
+  });
+  const level = (part: string) => segments.find((segment) => segment.part === part)!.y1;
+  const span = level('products-level') - level('peak-level');
+  assert.ok(span >= 90, `vùng vẽ chỉ cao ${span}`);
+});
