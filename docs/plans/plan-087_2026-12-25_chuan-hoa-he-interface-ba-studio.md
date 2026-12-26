@@ -1,6 +1,6 @@
 # Kế hoạch `plan-087`: Chuẩn hóa hệ Interface ba studio, chạy song song tối đa
 
-- **Trạng thái:** 🔵 Đang làm Giai đoạn 1, 2 và 4 song song (40 trên 69 gói đã ghép). Chủ dự án cho phép bắt đầu với 8 subagent và đồng ý Q1–Q3 ngày 25/12/2026
+- **Trạng thái:** 🔵 Đang làm Giai đoạn 1, 2 và 4 song song (42 trên 69 gói đã ghép). Chủ dự án cho phép bắt đầu với 8 subagent và đồng ý Q1–Q3 ngày 25/12/2026
 - **Ngày tạo:** 2026-12-25
 - **Phạm vi:** `remotion-studio` · `slidekit-studio` · `mdx-book-studio` · `studio-shell` · `scene-renderer` · `domain-visuals` · `fastdocs` (chỉ gói `mdx-books` và lockfile) · `scripts/`, `.github/`, `docs/` ở gốc
 - **Tiền nhiệm (Trước đó):** [guide-008 — Mô tả chuẩn hóa](../guide/guide-008_2026-12-25_mo-ta-chuan-hoa-he-interface-ba-studio.md) (đã duyệt) · [rev-118 — Kiểm toán ba studio](../reviews/rev-118_2026-12-25_kiem-toan-toan-dien-ba-studio.md) · [plan-086](plan-086_2026-12-25_xu-ly-rev-118-ba-studio.md) (đã đóng, nhập vào kế hoạch này)
@@ -180,10 +180,10 @@ Phần rộng nhất: 15 gói template và 6 gói ví dụ, không chung tệp.
 | S3 | `slidekit-studio`: `templates/analysis` | Phân tích 6 template: hồ sơ 9 phần, 3 dữ liệu mẫu, 4 theme, mọi khổ | P3, P4 | TPL-1 đến 5 |
 | S4 | `slidekit-studio`: `templates/practice` | Luyện tập 6 template: hồ sơ 9 phần, 3 dữ liệu mẫu, 4 theme, mọi khổ | P3, P4 | TPL-1 đến 5 |
 | S5 | `slidekit-studio`: `templates/stem` | Chuyên ngành 6 template: hồ sơ 9 phần, 3 dữ liệu mẫu, 4 theme, mọi khổ | P3, P4, K1, K2 | TPL-1 đến 5 |
-| B1 | `mdx-book-studio`: `templates/opening` | Mở đầu 4 template: hồ sơ 9 phần, 3 dữ liệu mẫu, 4 theme, mọi khổ | P5, P6 | TPL-1 đến 5 |
+| ✅ B1 | `mdx-book-studio`: `templates/opening` | Mở đầu 4 template: hồ sơ 9 phần, 3 dữ liệu mẫu, 4 theme, mọi khổ | P5, P6 | TPL-1 đến 5 |
 | B2 | `mdx-book-studio`: `templates/theory` | Lý thuyết 6 template: hồ sơ 9 phần, 3 dữ liệu mẫu, 4 theme, mọi khổ | P5, P6 | TPL-1 đến 5 |
 | B3 | `mdx-book-studio`: `templates/analysis` | Phân tích 6 template: hồ sơ 9 phần, 3 dữ liệu mẫu, 4 theme, mọi khổ | P5, P6 | TPL-1 đến 5 |
-| B4 | `mdx-book-studio`: `templates/practice` | Luyện tập 6 template: hồ sơ 9 phần, 3 dữ liệu mẫu, 4 theme, mọi khổ | P5, P6 | TPL-1 đến 5 |
+| ✅ B4 | `mdx-book-studio`: `templates/practice` | Luyện tập 6 template: hồ sơ 9 phần, 3 dữ liệu mẫu, 4 theme, mọi khổ | P5, P6 | TPL-1 đến 5 |
 | B5 | `mdx-book-studio`: `templates/stem` | Chuyên ngành 6 template: hồ sơ 9 phần, 3 dữ liệu mẫu, 4 theme, mọi khổ | P5, P6, K1, K2 | TPL-1 đến 5 |
 | V1 | `remotion-studio/examples`: nhóm THCS | Sửa video trống, công thức, nhãn chồng, hình quá nhỏ | P1, P2 | F-10, F-11, F-12 |
 | V2 | `remotion-studio/examples`: nhóm THPT | Sửa video trống, công thức, nhãn chồng, hình quá nhỏ | P1, P2 | F-10, F-11, F-12 |

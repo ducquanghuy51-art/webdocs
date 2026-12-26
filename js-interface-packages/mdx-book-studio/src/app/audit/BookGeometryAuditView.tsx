@@ -91,7 +91,7 @@ export function BookGeometryAuditView({
           const SectionComponent = entry.component;
           return (
             <div key={`tpl-${entry.purpose}`} data-audit-item={entry.purpose} data-audit-group="templates">
-              {/* Template có hồ sơ chỉ dựng khi đủ dữ liệu, nên đo bằng mẫu điển hình. */}
+              {/* Template đã có hồ sơ chỉ dựng khi đủ dữ liệu: đo bằng mẫu điển hình. */}
               <SectionComponent {...(entry.profile?.samples.typical ?? { title: entry.viLabel })} />
             </div>
           );
