@@ -336,6 +336,7 @@ Giai đoạn sau mẫu vàng được bắt đầu.
 
 **Còn nợ:**
 
+- E4: phần sửa `AGENTS.md` của remotion và slidekit (commit 8299e1b, nhánh cục bộ `wip/087-E4`) chờ chủ dự án duyệt; `CLAUDE.md` gốc còn trỏ plan-081/083.
 - Sau E1: cổng `open` đỏ 1 mục (`compiler-sample.ts` của domain-visuals có subtitle 98 ký tự, tối đa 72); cổng `geometry` đỏ 6 mục, chưa đối chứng với bản trước; `adaptDatasetToBoxGroup` còn định nghĩa tứ phân vị riêng.
 - Tám video `Fast*` khoa học (hóa, lý, nhiệt, hạt nhân) và `examples/fast-compute-showcase` chưa gói nào nhận (theo báo cáo V4).
 - `faststats` ném `TypeError` thô khi kiểm định z thiếu `sample` (dự án js-compute-packages, hỏi trước khi sửa).

@@ -5,7 +5,9 @@
 - **Tiền nhiệm (Trước đó):** [guide-003](guide-003_2026-12-12_thiet-ke-chuan-cac-goi-js-compute-va-jsatlas.md) · [rev-011](../reviews/rev-011_2026-12-14_tai-danh-gia-cau-truc-src-va-thu-muc-goc-js-interface-packages-sau-plan-021.md) · [plan-021](../plans/plan-021_2026-12-14_don-sach-artifact-cuc-bo-va-tach-test-2-goi-loi-js-interface-packages.md)
 - **Kế nhiệm / Liên quan:** [rev-022](../reviews/rev-022_2026-12-16_danh-gia-tuan-thu-js-interface-theo-guide-004.md) · [rev-053](../reviews/rev-053_2026-12-17_so-sanh-doi-chieu-component-nguoi-dung-cuoi-js-interface.md) · [plan-051](../plans/plan-051_2026-12-17_dong-bo-ngan-han-phan-loai-ten-goi-va-chuan-ui-js-interface.md) · [plan-052](../plans/plan-052_2026-12-17_mo-rong-trung-han-primitives-diagrams-va-40-domain-visuals-js-interface.md) · [plan-053](../plans/plan-053_2026-12-17_kien-truc-dai-han-mot-nguon-chan-ly-ba-hinh-thai-js-interface.md) · [rev-056](../reviews/rev-056_2026-12-17_tong-ket-kien-truc-dai-han-plan-053-mot-nguon-ba-hinh-thai.md)
 
-> Tài liệu này là **chuẩn mực chính thức v2.0** để khởi tạo và duy trì mọi thư viện giao diện mới trong `js-interface-packages/`, đảm bảo **đồng bộ tuyệt đối** cấu trúc 6 ngăn, kiến trúc lõi `@webdocs/domain-visuals` (40/40 renderer + `UnifiedVisualTheme` + `lessons/`) và vượt qua cổng kiểm định tự động `npm run verify:ecosystem` (15 mục đối xứng + test toàn hệ sinh thái).
+> Tài liệu này là **chuẩn mực chính thức v2.0** để khởi tạo và duy trì mọi thư viện giao diện mới trong `js-interface-packages/`, đảm bảo **đồng bộ tuyệt đối** cấu trúc 6 ngăn, kiến trúc lõi `@webdocs/domain-visuals` (48 renderer + `UnifiedVisualTheme` + `lessons/`) và vượt qua cổng kiểm định tự động `npm run verify:ecosystem`.
+>
+> Các chỗ ghi "Mục N" của `verify-interface-symmetry.mjs` là số mục của cổng cũ; cổng hiện chia theo tệp trong `scripts/verify-interface/checks/`. Khi tài liệu này khác guide-008 thì guide-008 đúng.
 
 ---
 
@@ -368,34 +370,17 @@ export default defineConfig({
    - [ ] `tsc --noEmit` đạt 0 lỗi.
    - [ ] Toàn bộ test trong `tests/` PASS 100%; **0** tệp test trong `src/`.
    - [ ] `vite build` thành công.
-   - [ ] `node scripts/verify-interface-symmetry.mjs` (từ gốc `webdocs/`) PASS 100% (13/13 mục).
+   - [ ] `node scripts/verify-interface-symmetry.mjs` (từ gốc `webdocs/`) đạt (kết quả XANH).
 
 ---
 
-## 5. Chuẩn Template Thuần & 4 Theme Đồng bộ (Khóa CI Mục 13 sau `plan-032`)
+## 5. Template, theme và khung app
 
-- **1 component thuần / mục đích (26 mục đích × 5 nhóm):** Mỗi mục đích template (`opening`, `theory`, `analysis`, `practice`, `stem`) chỉ có **1 component thuần duy nhất** (`Slide*Template` / `Video*Scene` / `Book*Section`) đọc theme từ 4 `CanonicalThemeId` (`editorial`, `modern`, `blueprint`, `chalkboard`). **Cấm** nhân bản 3 thư mục style cũ (`academic-editorial/`, `obsidian-kinetic/`, `blueprint-studio/`) trong `slidekit-studio/src/lib/slide/templates/`.
-- **4 Theme chuẩn trong `mdx-book-studio`:** `BOOK_THEMES` chỉ chứa đúng 4 theme chuẩn `["editorial", "modern", "blueprint", "chalkboard"]`; **cấm** alias theme cũ (`classic`, `notebook`) trong `BOOK_THEMES` và CSS `[data-style]`. Cả 4 `blocks.css` phải có rule `[data-block="book-section"]`.
-- **Khóa CI tự động:** Mục 13 trong [scripts/verify-interface-symmetry.mjs](../../scripts/verify-interface-symmetry.mjs) kiểm tra và chặn tự động mọi vi phạm nêu trên.
+Các mục 5–7 cũ (26 template, bảng màu chép tay, header theo `plan-063`) đã được thay. Chuẩn hiện hành:
 
----
-
-## 6. Chuẩn Ruột 28 Templates, `CANONICAL_TEMPLATE_SAMPLES` & `CHALKBOARD_THEME` (Khóa CI Mục 21 sau `plan-062`)
-
-- **Nguồn dữ liệu mẫu dùng chung:** `@webdocs/domain-visuals/templates` export `CANONICAL_TEMPLATE_GROUP_TAGS` (`28/28` mục đích) và `CANONICAL_TEMPLATE_SAMPLES` (`lesson-intro`, `6` mục `theory/`, `6` mục `stem/`).
-- **Công thức KaTeX thật trên `mdx-book-studio`:** `6/6` template `theory/` dùng `BookRichMathText`, `BookAnnotatedEquation`, `BookEquationDerivation` (render qua `katex`, không dùng Unicode thuần); `BookSectionScaffold` hỗ trợ `archetype` (`hero`, `split`, `theorem`, `standard`) và surface styling rõ rệt cho `blueprint` / `chalkboard`.
-- **STEM Domain Visuals thật (`6/6`):** Cả `mdx-book-studio` (`Book*`) và `remotion-studio` (`Video*`) đều phải nhúng wrapper canonical thật (`VariationTable`, `ForceVector`, `SpringOscillator`, `EnergyProfile`, `MoleculeDiagram`, `TraceTable`) thay vì vẽ `<svg>` tay hardcode.
-- **Theme bảng phấn chính thức:** `remotion-studio` khai báo `CHALKBOARD_THEME` (`#14221b`, text `#f8fafc`, accent `#facc15`) tại `src/lib/core/tokens/tokens.ts` và kết nối trực tiếp vào `FocusStageView.tsx`.
-- **Khóa CI tự động:** Mục 21 trong [scripts/verify-interface-symmetry.mjs](../../scripts/verify-interface-symmetry.mjs) kiểm tra toàn bộ các ràng buộc trên.
-
----
-
-## 7. Chuẩn Header 3 Tầng, `Preview / MDX / JSX` & Inspector `Props & Đầu vào` (Khóa CI Mục 22 sau `plan-063`)
-
-- **Header (`StudioTopBar`) đồng bộ 100%:** breadcrumb cố định 3 tầng (`<Studio Name> / Templates / <Purpose Label>`), đúng **4 nút Theme** (`Editorial · Modern · Blueprint · Chalkboard`, không đặt `"Theo sách"` trên Topbar), Media Preset đặt **duy nhất 1 lần** trên Header (`Remotion`: `16:9 · 9:16 · 4:5 · 1:1`, `SlideKit`: `16:9 · 4:3`, `MDX-Book`: `Web · Tab · Mob · A4`).
-- **Template Workbench (phong cách `SlideKit`):** thanh tab **`[ Preview ] [ MDX ] [ JSX ]`** + badge `groupTag` + nút **Sao chép** 1 chạm + `stageFooter` dưới đáy canvas.
-- **Inspector bên phải (phong cách `Remotion`):** 3 tab chuẩn **`Props & Đầu vào | Cú pháp | Schema`**.
-- **Khóa CI tự động:** Mục 22 trong [scripts/verify-interface-symmetry.mjs](../../scripts/verify-interface-symmetry.mjs) kiểm tra toàn bộ các ràng buộc trên.
+- 28 template, theme, app trình diễn: [guide-008](guide-008_2026-12-25_mo-ta-chuan-hoa-he-interface-ba-studio.md) và [design-005](../design/design-005_2026-12-25_hop-dong-he-interface.md). Màu và phông chỉ định nghĩa ở `js-interface-packages/scene-renderer/src/theme/`.
+- Thêm hình hoặc template: [guide-009](guide-009_2026-12-26_them-hinh-va-template-moi.md).
+- Cổng kiểm tra: `npm run interface:check` (mỗi mục kiểm một tệp trong `scripts/verify-interface/checks/`) và [bộ đo ba studio](../../scripts/interface-gates/README.md).
 
 ---
 
@@ -410,4 +395,3 @@ Mọi component mới hoặc chỉnh sửa trong `js-interface-packages/` phải
 5. **Single Source of Truth:** Không tạo bản song song ngang hàng không phân tầng với canonical. Trên UI, `Domains` mặc định hiện đúng **48 Canonical** (`Slide*` / `Video*` / `Book*`); tầng mở rộng native đặt sau công tắc `+ Xem Native`.
 
 - **Cấm build artifact trong `src/lib/`:** mọi output declarations (`dist-libs/`) phải nằm ngoài `src/lib/`.
-- **Khóa CI tự động:** Mục 23 trong [scripts/verify-interface-symmetry.mjs](../../scripts/verify-interface-symmetry.mjs) kiểm tra toàn bộ các ràng buộc trên.
