@@ -12,10 +12,9 @@ export function createCauTaoNguyenTuBohrSlides(): ReactNode[] {
     createElement(VisualSpotlightEditorial, {
       key: 'cau-tao-nguyen-tu-bohr-01',
       eyebrow: 'Hóa học · Cấu tạo Nguyên tử (fastgeneralchemistry)',
-      title: `Cấu hình Electron & Mô hình Bohr: ${data.symbol} (Z = ${ATOMIC_NUMBER_Z})`,
+      title: `Cấu hình electron và mô hình Bohr: ${data.symbol} (Z = ${ATOMIC_NUMBER_Z})`,
       figureNumber: 'Hình HH.1',
-      figureCaption: `Nguyên tố ${data.symbol} (Z = ${ATOMIC_NUMBER_Z}): ${data.condensedConfig}, Chu kỳ ${data.period}, Nhóm ${data.group}, Khối ${data.block}.`,
-      diagramPreset: 'vector-projection',
+      figureCaption: `Electron phân bố trên các lớp của ${data.symbol}: 2, 8, 2.`,
       visual: createElement(FastSceneView, {
         scene: data.scene as never,
         theme: 'editorial',
@@ -24,14 +23,14 @@ export function createCauTaoNguyenTuBohrSlides(): ReactNode[] {
         {
           id: 'chem-config',
           badge: 'H1',
-          title: `Cấu hình thu gọn: ${data.condensedConfig}`,
-          detail: `Số electron lớp ngoài cùng: ${data.valenceElectrons}e (khối ${data.block}).`,
+          title: `Cấu hình: ${data.condensedConfig}`,
+          detail: `${data.valenceElectrons} electron lớp ngoài cùng, nguyên tố khối ${data.block}.`,
         },
         {
           id: 'chem-periodic',
           badge: 'H2',
-          title: `Vị trí Bảng tuần hoàn: Chu kỳ ${data.period}, Nhóm ${data.group}`,
-          detail: `Dựng trực tiếp từ computeElectronConfiguration(${ATOMIC_NUMBER_Z}) và buildBohrAtomScene(${ATOMIC_NUMBER_Z}).`,
+          title: `Chu kì ${data.period}, nhóm IIA`,
+          detail: 'Ba lớp electron; dễ nhường 2e để thành ion Mg²⁺.',
         },
       ],
     }),

@@ -2,12 +2,12 @@ import { createElement, type ReactNode } from 'react';
 import { AlgorithmTraceEditorial } from '../../../src/lib';
 import { computeDijkstraDeckData } from './dijkstra-fastgraph.compute';
 
-const DIJKSTRA_CODE = `function dijkstra(graph: Graph, source: NodeId, target: NodeId) {
+const DIJKSTRA_CODE = `function dijkstra(graph, source, target) {
   const dist = initDistances(graph, source, 0);
   const pq = new MinPriorityQueue([[source, 0]]);
   while (!pq.isEmpty()) {
     const [u, d] = pq.popMin();
-    if (u === target) return { distance: d, path: reconstructPath(u) };
+    if (u === target) return pathTo(u, d);
     for (const [v, weight] of graph.neighbors(u)) {
       if (d + weight < dist[v]) pq.push([v, d + weight]);
     }
@@ -33,8 +33,6 @@ export function createDijkstraSlides(): ReactNode[] {
       fastGraphSource: 'A',
       fastGraphTarget: 'E',
       frames: [],
-      source: 'Truy vết & dựng đồ thị thời gian thực bởi fastgraph',
-      sectionTag: 'Đồ thị · Dijkstra (1 Slide)',
     }),
   ];
 }

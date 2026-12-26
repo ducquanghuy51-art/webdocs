@@ -10,9 +10,12 @@ import {
   intersectLineCircle,
   isTangent,
 } from 'fastgeo';
-import { createSceneBuilder, shapeLayer } from 'fastgeo/ir';
+import { createSceneBuilder } from 'fastgeo/ir';
+import { resolveTheme } from 'fastgeo/themes';
 import { renderSvg } from 'fastgeo/svg';
 import { resolveFastThemeId } from '../../../src/lib/compute/theme/theme-mapper';
+
+type XY = { readonly x: number; readonly y: number };
 
 export interface Imo2025P2RuntimeOutput {
   problem: string;
@@ -71,48 +74,70 @@ export function computeImo2025P2DeckData(): Imo2025P2RuntimeOutput {
   const isTangentVerified = isTangent(tangentLine, circumBEF);
   const circumradiusBEF = Math.hypot(circumBEF.center.x - B.x, circumBEF.center.y - B.y);
 
-  const lineMN = createLine('MN', C, D);
-  const triBEF = createTriangle('BEF', B, E, F);
-
   const theme = resolveFastThemeId('editorial');
-  const bounds = { x: [-4.5, 8.2] as const, y: [-5.6, 5.2] as const };
-  const entities = [
-    Omega,
-    Gamma,
-    circumBEF,
-    lineMN,
-    lineAP,
-    tangentLine,
-    triACD,
-    triBEF,
-    M,
-    N,
-    A,
-    B,
-    C,
-    D,
-    P,
-    E,
-    F,
-    H,
+  const { slots } = resolveTheme(theme);
+  const width = 640;
+  const height = 400;
+
+  /** Đoạn thẳng đi qua `from`, kéo từ tham số t0 đến t1 theo véc-tơ tới `to`. */
+  const along = (from: XY, to: XY, t0: number, t1: number): [[number, number], [number, number]] => [
+    [from.x + t0 * (to.x - from.x), from.y + t0 * (to.y - from.y)],
+    [from.x + t1 * (to.x - from.x), from.y + t1 * (to.y - from.y)],
   ];
+  const onAP = [A, P, E, F].map((p) => ((p.x - A.x) * (P.x - A.x) + (p.y - A.y) * (P.y - A.y)) / ((P.x - A.x) ** 2 + (P.y - A.y) ** 2));
+  const [apFrom, apTo] = along(A, P, Math.min(...onAP) - 0.15, Math.max(...onAP) + 0.15);
+  // Tiếp điểm là hình chiếu của tâm (BEF) lên ℓ_H.
+  const ux = P.x - A.x;
+  const uy = P.y - A.y;
+  const center = circumBEF.center;
+  const k = ((center.x - H.x) * ux + (center.y - H.y) * uy) / (ux * ux + uy * uy);
+  const tangentFrom = Math.min(0, k) - 0.35;
+  const tangentTo = Math.max(0, k) + 0.35;
+  const [lFrom, lTo] = along(H, { x: H.x + ux, y: H.y + uy }, tangentFrom, tangentTo);
 
-  const layer = shapeLayer(entities as Parameters<typeof shapeLayer>[0], theme);
-  const scene = createSceneBuilder({
-    width: 640,
-    height: 360,
-    theme,
-    grid: false,
-    showAxes: false,
-  })
-    .setViewport(bounds, { padding: 20, grid: false })
-    .addLayer(layer)
-    .build();
+  const circles = [
+    { c: Omega, stroke: slots.series[0]!, width: 2 },
+    { c: Gamma, stroke: slots.series[0]!, width: 2 },
+    { c: circumBEF, stroke: slots.series[1]!, width: 3 },
+  ];
+  const extent = [
+    ...circles.flatMap(({ c }) => [
+      [c.center.x - c.radius, c.center.y - c.radius],
+      [c.center.x + c.radius, c.center.y + c.radius],
+    ]),
+    apFrom,
+    apTo,
+    lFrom,
+    lTo,
+  ] as [number, number][];
+  const xs = extent.map((p) => p[0]);
+  const ys = extent.map((p) => p[1]);
 
-  const svg = renderSvg(scene, {
-    themeId: theme,
-    background: null,
-  });
+  const builder = createSceneBuilder({ width, height, theme, grid: false, showAxes: false }).setViewport(
+    { x: [Math.min(...xs), Math.max(...xs)], y: [Math.min(...ys), Math.max(...ys)] },
+    { padding: 36, grid: false },
+  );
+  for (const { c, stroke, width: w } of circles) {
+    builder.addCircle({ id: c.id, center: [c.center.x, c.center.y], radius: c.radius, stroke, fill: 'none', width: w });
+  }
+  builder
+    .addPolyline({ id: 'MN', points: [[C.x, C.y], [D.x, D.y]], stroke: slots.ink, width: 1.2 })
+    .addPolyline({ id: 'ACD', points: [[C.x, C.y], [A.x, A.y], [D.x, D.y]], stroke: slots.ink, width: 1.2 })
+    .addPolyline({ id: 'BEF', points: [[B.x, B.y], [E.x, E.y], [F.x, F.y]], closed: true, stroke: slots.series[1]!, width: 1.2 })
+    .addLine({ id: 'AP', from: apFrom, to: apTo, stroke: slots.ink, width: 2 })
+    .addLine({ id: 'lineH', from: lFrom, to: lTo, stroke: slots.series[2]!, width: 3 });
+
+  // Nhãn điểm: [tên, điểm, lệch ngang, lệch dọc] theo pixel.
+  const labels: [string, XY, number, number][] = [
+    ['M', M, -8, 22], ['N', N, 6, 22], ['A', A, -6, -12], ['B', B, -6, 24], ['C', C, -20, 6],
+    ['D', D, 8, 6], ['P', P, 8, -8], ['E', E, -20, -6], ['F', F, 8, -8], ['H', H, -22, 2],
+  ];
+  for (const [name, p, dx, dy] of labels) {
+    builder.addCircle({ id: `pt-${name}`, center: [p.x, p.y], radiusPx: 4, fill: slots.ink, stroke: slots.ink });
+    builder.addText({ id: `label-${name}`, at: [p.x, p.y], text: name, fill: slots.ink, fontSize: 19, dx, dy });
+  }
+
+  const svg = renderSvg(builder.build(), { themeId: theme, background: null });
 
   return {
     problem: 'IMO 2025 Problem 2 (Geometry)',
