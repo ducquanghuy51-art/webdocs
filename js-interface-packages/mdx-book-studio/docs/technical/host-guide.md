@@ -1,6 +1,6 @@
 # Hướng dẫn tích hợp mdx-books vào một web
 
-Dành cho người làm một web **bất kỳ** muốn hiển thị sách soạn bằng mdx-books. Ví dụ chạy được nằm ở [`examples/host-next/`](../../examples/host-next/README.md); mọi đoạn mã dưới đây lấy từ đó. Lệnh `npm run test:host` ở gốc dự án mdx-books dựng và dò chính dự án mẫu này bằng gói đã đóng.
+Dành cho người làm một web **bất kỳ** muốn hiển thị sách soạn bằng mdx-books. Ví dụ chạy được nằm ở [`tests/host-next/`](../../tests/host-next/README.md); mọi đoạn mã dưới đây lấy từ đó. Lệnh `npm run test:host` ở gốc dự án mdx-books dựng và dò chính dự án mẫu này bằng gói đã đóng.
 
 **Phạm vi đã thử:** Next.js 16 (App Router), Node `>= 22.18`, React 19, chỉ ESM. Framework khác chưa thử.
 

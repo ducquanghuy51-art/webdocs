@@ -1,6 +1,6 @@
 # Sách mẫu và sách thử
 
-Thư mục này **không dành cho sách thật** (nơi để sách thật chưa quyết). Mỗi cuốn là một thư mục tự chứa, cách đặt tên và cấu trúc ở [docs/authoring/book-structure.md](../docs/authoring/book-structure.md). **Cả bảy cuốn đều đang được test dùng: không xóa, không đổi tên, không đổi `id` nếu chưa sửa test tương ứng.**
+Thư mục này **không dành cho sách thật** (nơi để sách thật chưa quyết). Mỗi cuốn là một thư mục tự chứa, cách đặt tên và cấu trúc ở [docs/authoring/book-structure.md](../../docs/authoring/book-structure.md). **Cả bảy cuốn đều đang được test dùng: không xóa, không đổi tên, không đổi `id` nếu chưa sửa test tương ứng.**
 
 | Cuốn (thư mục = `id`) | Dùng để làm gì | Test và công cụ dùng nó |
 |---|---|---|
