@@ -64,8 +64,9 @@ function DataStoryChartBody({
           <SlideBarChart
             bars={chart.categories.map((label, index) => ({ label, value: chart.series[0].values[index] ?? 0 }))}
             unit={chart.unit}
-            width={720}
-            height={380}
+            width={560}
+            className="w-full h-auto"
+            height={300}
           />
         ) : (
           <BarChartBlock

@@ -8,7 +8,7 @@ export const splitComparisonMeta: SlidePurposeMeta = {
   description: 'Hai phương án đặt cạnh nhau, đối chiếu theo từng tiêu chí, có kết luận.',
   subjects: ['presentation', 'math', 'physics', 'cs'],
   flowStage: 'theory',
-  styles: analysisStyles('split-comparison', 'SplitComparison', ['#1E40AF', '#38BDF8', '#EA580C']),
+  styles: analysisStyles('split-comparison', 'SplitComparison', ['#FAF8F4', '#07090F', '#F4F6F9']),
 };
 
 export const splitComparisonSchema: SlidePropField[] = [

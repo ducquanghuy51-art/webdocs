@@ -266,7 +266,10 @@ export function SpotlightDiagramSvg({
         u
       </text>
       <text x="434" y="218" fill={palette.secondary} fontSize="18" fontWeight="600" fontFamily="var(--theme-font-mono)">
-        e = u − proj_v(u) ⊥ v
+        e = u − proj_v(u)
+      </text>
+      <text x="434" y="242" fill={palette.secondary} fontSize="18" fontWeight="600" fontFamily="var(--theme-font-mono)">
+        e ⊥ v
       </text>
       <text x="218" y="356" fill={palette.secondary} fontSize="18" fontWeight="700" fontFamily="var(--theme-font-mono)">
         proj_v(u) = (u·v / ‖v‖²) v

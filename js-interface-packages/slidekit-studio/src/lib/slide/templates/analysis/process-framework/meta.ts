@@ -8,7 +8,7 @@ export const processFrameworkMeta: SlidePurposeMeta = {
   description: 'Các giai đoạn nối tiếp, kèm nguyên tắc và giới hạn áp dụng.',
   subjects: ['presentation', 'physics', 'chemistry', 'cs'],
   flowStage: 'theory',
-  styles: analysisStyles('process-framework', 'ProcessFramework', ['#FAF8F4', '#07090F', '#F4F6F9']),
+  styles: analysisStyles('process-framework', 'ProcessFramework', ['#1E40AF', '#38BDF8', '#EA580C']),
 };
 
 export const processFrameworkSchema: SlidePropField[] = [

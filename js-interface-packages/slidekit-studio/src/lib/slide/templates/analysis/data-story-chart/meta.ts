@@ -8,7 +8,7 @@ export const dataStoryChartMeta: SlidePurposeMeta = {
   description: 'Biểu đồ cột hoặc dãy số thống kê đặt cạnh số liệu chính và một nhận định.',
   subjects: ['presentation', 'math', 'physics', 'cs'],
   flowStage: 'visual',
-  styles: analysisStyles('data-story-chart', 'DataStoryChart', ['#FAF8F4', '#07090F', '#F4F6F9']),
+  styles: analysisStyles('data-story-chart', 'DataStoryChart', ['#1E40AF', '#38BDF8', '#EA580C']),
 };
 
 export const dataStoryChartSchema: SlidePropField[] = [
