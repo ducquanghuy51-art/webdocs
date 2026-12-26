@@ -1,6 +1,6 @@
 # Kế hoạch `plan-087`: Chuẩn hóa hệ Interface ba studio, chạy song song tối đa
 
-- **Trạng thái:** 🔵 Đang làm Giai đoạn 6 và 7 (62 trên 69 gói đã ghép). Chủ dự án cho phép bắt đầu với 8 subagent và đồng ý Q1–Q3 ngày 25/12/2026
+- **Trạng thái:** 🔵 Đang làm Giai đoạn 6 và 7 (63 trên 69 gói đã ghép). Chủ dự án cho phép bắt đầu với 8 subagent và đồng ý Q1–Q3 ngày 25/12/2026
 - **Ngày tạo:** 2026-12-25
 - **Phạm vi:** `remotion-studio` · `slidekit-studio` · `mdx-book-studio` · `studio-shell` · `scene-renderer` · `domain-visuals` · `fastdocs` (chỉ gói `mdx-books` và lockfile) · `scripts/`, `.github/`, `docs/` ở gốc
 - **Tiền nhiệm (Trước đó):** [guide-008 — Mô tả chuẩn hóa](../guide/guide-008_2026-12-25_mo-ta-chuan-hoa-he-interface-ba-studio.md) (đã duyệt) · [rev-118 — Kiểm toán ba studio](../reviews/rev-118_2026-12-25_kiem-toan-toan-dien-ba-studio.md) · [plan-086](plan-086_2026-12-25_xu-ly-rev-118-ba-studio.md) (đã đóng, nhập vào kế hoạch này)
@@ -205,7 +205,7 @@ C1, C2 chạy sớm ngay khi có bộ đo. E1–E3 đổi import khắp studio n
 | ✅ C1 | `.github/workflows`, `scripts/` | CI ba studio chạy song song; danh sách lỗi còn mở chỉ được ngắn đi | N2, N4, N5, N9 | F-05 |
 | ✅ C2 | `scripts/verify-*` | Cổng đối xứng phân tích cú pháp; bỏ nhánh dự phòng tĩnh; bắt đủ 9 lỗi cài thử cũ | N1, N2 | F-04 |
 | ✅ E1 | `remotion-studio/src/lib` | Gỡ chu trình 144 tệp; gỡ thư viện thừa; làm rõ 101 và 97 | R1–R5, V1–V4, A2 | F-17, F-21, F-23 |
-| E2 | `slidekit-studio/src/lib` | Gỡ 32 import ngược; gỡ thư viện thừa | S1–S5, V5, A3 | F-17, F-21 |
+| ✅ E2 | `slidekit-studio/src/lib` | Gỡ 32 import ngược; gỡ thư viện thừa | S1–S5, V5, A3 | F-17, F-21 |
 | E3 | `mdx-book-studio` | Lệnh chết, cảnh báo KaTeX, màu viết cứng còn lại | B1–B5, V6, A4 | F-19, F-20, F-24 |
 | E4 | `docs/`, AGENTS, guide cũ | Sửa tài liệu lệch; viết hướng dẫn thêm hình và template mới | C2, K1, K2 | F-22 |
 
@@ -322,7 +322,7 @@ Giai đoạn sau mẫu vàng được bắt đầu.
 
 ## Bàn giao ngày 26/12/2026 (dừng vì hết quota)
 
-**Tiến độ:** 62/69 gói (thêm S1–S5, R1–R5, V1–V5, E1) đã ghép và push lên `claude/trusting-volta-enuo1k`. Chưa mở pull request.
+**Tiến độ:** 63/69 gói (thêm S1–S5, R1–R5, V1–V5, E1, E2) đã ghép và push lên `claude/trusting-volta-enuo1k`. Chưa mở pull request.
 
 **Làm tiếp theo thứ tự:**
 
