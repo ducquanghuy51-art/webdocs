@@ -1,44 +1,20 @@
 import { createElement } from 'react';
-import {
-  SlidePhysicsForceDiagramTemplate,
-  slidePhysicsForceDiagramSampleProps,
-  buildSlidePhysicsForceDiagramMdx,
-  buildSlidePhysicsForceDiagramJsx,
-  type SlidePhysicsForceDiagramTemplateProps,
-} from './SlidePhysicsForceDiagramTemplate';
+import { SlidePhysicsForceDiagramTemplate, type SlidePhysicsForceDiagramTemplateProps } from './SlidePhysicsForceDiagramTemplate';
 
 export { physicsForceDiagramMeta } from './meta';
-export {
-  SlidePhysicsForceDiagramTemplate,
-  slidePhysicsForceDiagramSampleProps,
-  buildSlidePhysicsForceDiagramMdx,
-  buildSlidePhysicsForceDiagramJsx,
-  type SlidePhysicsForceDiagramTemplateProps,
-} from './SlidePhysicsForceDiagramTemplate';
+export { physicsForceDiagramProfile, buildSlidePhysicsForceDiagramMdx, buildSlidePhysicsForceDiagramJsx } from './profile';
+export { physicsForceDiagramSamples } from './samples';
+export { SlidePhysicsForceDiagramTemplate, type SlidePhysicsForceDiagramTemplateProps } from './SlidePhysicsForceDiagramTemplate';
 
-export type PhysicsForceDiagramEditorialProps = SlidePhysicsForceDiagramTemplateProps;
-export type PhysicsForceDiagramKineticProps = SlidePhysicsForceDiagramTemplateProps;
-export type PhysicsForceDiagramBlueprintProps = SlidePhysicsForceDiagramTemplateProps;
-
-export const physicsForceDiagramEditorialSampleProps = slidePhysicsForceDiagramSampleProps;
-export const physicsForceDiagramKineticSampleProps = slidePhysicsForceDiagramSampleProps;
-export const physicsForceDiagramBlueprintSampleProps = slidePhysicsForceDiagramSampleProps;
-
-export const buildPhysicsForceDiagramEditorialMdx = buildSlidePhysicsForceDiagramMdx;
-export const buildPhysicsForceDiagramEditorialJsx = buildSlidePhysicsForceDiagramJsx;
-export const buildPhysicsForceDiagramKineticMdx = buildSlidePhysicsForceDiagramMdx;
-export const buildPhysicsForceDiagramKineticJsx = buildSlidePhysicsForceDiagramJsx;
-export const buildPhysicsForceDiagramBlueprintMdx = buildSlidePhysicsForceDiagramMdx;
-export const buildPhysicsForceDiagramBlueprintJsx = buildSlidePhysicsForceDiagramJsx;
-
-export function PhysicsForceDiagramEditorial(props: PhysicsForceDiagramEditorialProps) {
+/** Ba mục danh mục của cùng một component, mỗi mục mở sẵn một theme. */
+export function PhysicsForceDiagramEditorial(props: SlidePhysicsForceDiagramTemplateProps) {
   return createElement(SlidePhysicsForceDiagramTemplate, { ...props, theme: props.theme ?? 'editorial' });
 }
 
-export function PhysicsForceDiagramKinetic(props: PhysicsForceDiagramKineticProps) {
+export function PhysicsForceDiagramKinetic(props: SlidePhysicsForceDiagramTemplateProps) {
   return createElement(SlidePhysicsForceDiagramTemplate, { ...props, theme: props.theme ?? 'modern' });
 }
 
-export function PhysicsForceDiagramBlueprint(props: PhysicsForceDiagramBlueprintProps) {
+export function PhysicsForceDiagramBlueprint(props: SlidePhysicsForceDiagramTemplateProps) {
   return createElement(SlidePhysicsForceDiagramTemplate, { ...props, theme: props.theme ?? 'blueprint' });
 }

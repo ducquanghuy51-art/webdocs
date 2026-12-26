@@ -1,9 +1,3 @@
 {
-  "slidekit-studio:algorithm-trace": {"lạ sourceCitation":1,"thiếu footer":1,"thiếu subtitle":1},
-  "slidekit-studio:chemistry-molecular": {"lạ geometryNote":1,"lạ iupacFormula":1,"lạ polaritySummary":1,"lạ sourceCitation":1,"lạ specRows":1,"lạ specTitle":1,"thiếu footer":1,"thiếu formulaLatex":1,"thiếu subtitle":1},
-  "slidekit-studio:chemistry-reaction": {"lạ conditionsLabel":1,"lạ energy":1,"lạ equationLatex":1,"lạ mechanismHeading":1,"lạ sourceCitation":1,"thiếu footer":1,"thiếu formulaLatex":1,"thiếu subtitle":1},
-  "slidekit-studio:function-analysis": {"lạ equationTag":1,"lạ formulaTitle":1,"lạ sourceCitation":1,"thiếu footer":1},
-  "slidekit-studio:key-takeaway-quote": {"thiếu subtitle":1,"thiếu title":1},
-  "slidekit-studio:physics-experiment-lab": {"lạ apparatusSummary":1,"lạ columns":1,"lạ conclusionBody":1,"lạ conclusionHeading":1,"lạ plotSubtitle":1,"lạ plotTitle":1,"lạ points":1,"lạ rows":1,"lạ sourceCitation":1,"lạ tableTitle":1,"lạ xLabel":1,"lạ xUnit":1,"lạ yLabel":1,"lạ yUnit":1,"thiếu conclusion":1,"thiếu dataTable":1,"thiếu footer":1,"thiếu scatterPlot":1,"thiếu subtitle":1},
-  "slidekit-studio:physics-force-diagram": {"lạ bodyLabel":1,"lạ diagramLabel":1,"lạ equationTitle":1,"lạ equations":1,"lạ inclineAngleDeg":1,"lạ sourceCitation":1,"lạ useDomainVisual":1,"lạ vectors":1,"thiếu footer":1,"thiếu forceDiagram":1,"thiếu subtitle":1}
+  "slidekit-studio:key-takeaway-quote": {"thiếu subtitle":1,"thiếu title":1}
 }

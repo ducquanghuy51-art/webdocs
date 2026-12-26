@@ -1,44 +1,20 @@
 import { createElement } from 'react';
-import {
-  SlideAlgorithmTraceTemplate,
-  slideAlgorithmTraceSampleProps,
-  buildSlideAlgorithmTraceMdx,
-  buildSlideAlgorithmTraceJsx,
-  type SlideAlgorithmTraceTemplateProps,
-} from './SlideAlgorithmTraceTemplate';
+import { SlideAlgorithmTraceTemplate, type SlideAlgorithmTraceTemplateProps } from './SlideAlgorithmTraceTemplate';
 
 export { algorithmTraceMeta } from './meta';
-export {
-  SlideAlgorithmTraceTemplate,
-  slideAlgorithmTraceSampleProps,
-  buildSlideAlgorithmTraceMdx,
-  buildSlideAlgorithmTraceJsx,
-  type SlideAlgorithmTraceTemplateProps,
-} from './SlideAlgorithmTraceTemplate';
+export { algorithmTraceProfile, buildSlideAlgorithmTraceMdx, buildSlideAlgorithmTraceJsx } from './profile';
+export { algorithmTraceSamples } from './samples';
+export { SlideAlgorithmTraceTemplate, type SlideAlgorithmTraceTemplateProps } from './SlideAlgorithmTraceTemplate';
 
-export type AlgorithmTraceEditorialProps = SlideAlgorithmTraceTemplateProps;
-export type AlgorithmTraceKineticProps = SlideAlgorithmTraceTemplateProps;
-export type AlgorithmTraceBlueprintProps = SlideAlgorithmTraceTemplateProps;
-
-export const algorithmTraceEditorialSampleProps = slideAlgorithmTraceSampleProps;
-export const algorithmTraceKineticSampleProps = slideAlgorithmTraceSampleProps;
-export const algorithmTraceBlueprintSampleProps = slideAlgorithmTraceSampleProps;
-
-export const buildAlgorithmTraceEditorialMdx = buildSlideAlgorithmTraceMdx;
-export const buildAlgorithmTraceEditorialJsx = buildSlideAlgorithmTraceJsx;
-export const buildAlgorithmTraceKineticMdx = buildSlideAlgorithmTraceMdx;
-export const buildAlgorithmTraceKineticJsx = buildSlideAlgorithmTraceJsx;
-export const buildAlgorithmTraceBlueprintMdx = buildSlideAlgorithmTraceMdx;
-export const buildAlgorithmTraceBlueprintJsx = buildSlideAlgorithmTraceJsx;
-
-export function AlgorithmTraceEditorial(props: AlgorithmTraceEditorialProps) {
+/** Ba mục danh mục của cùng một component, mỗi mục mở sẵn một theme. */
+export function AlgorithmTraceEditorial(props: SlideAlgorithmTraceTemplateProps) {
   return createElement(SlideAlgorithmTraceTemplate, { ...props, theme: props.theme ?? 'editorial' });
 }
 
-export function AlgorithmTraceKinetic(props: AlgorithmTraceKineticProps) {
+export function AlgorithmTraceKinetic(props: SlideAlgorithmTraceTemplateProps) {
   return createElement(SlideAlgorithmTraceTemplate, { ...props, theme: props.theme ?? 'modern' });
 }
 
-export function AlgorithmTraceBlueprint(props: AlgorithmTraceBlueprintProps) {
+export function AlgorithmTraceBlueprint(props: SlideAlgorithmTraceTemplateProps) {
   return createElement(SlideAlgorithmTraceTemplate, { ...props, theme: props.theme ?? 'blueprint' });
 }

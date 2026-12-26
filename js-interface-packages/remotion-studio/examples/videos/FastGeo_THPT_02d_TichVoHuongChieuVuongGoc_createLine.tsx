@@ -2,22 +2,19 @@ import React, {useMemo} from 'react';
 import {
   Sequence} from 'remotion';
 import {
-  Fade,
   useVideoTheme,
 } from '@lib/core';
 import {
   VideoStageLayout,
 } from '@lib/video';
-import {SplitFrame} from '@lib/general';
 import {VideoTitleCard} from '@lib/primitives';
+import {THPT_FIGURE, ThptLessonFrame, type ThptStep} from './ThptLessonFrame';
 import {
   GeoAngle,
   GeoSegment,
   GeoVector,
   GeometryCanvas,
   GeoPoint,
-  AlgStepDerivation,
-  type DerivationStep,
   type GeoBoundableInput,
 } from '@lib/math';
 import {
@@ -54,37 +51,29 @@ const ThptDotProductScene: React.FC = () => {
     return {O, U, V, W, projV, vecU, vecV, vecW, bounds, dotUV, dotUW, angUV};
   }, []);
 
-  const steps: DerivationStep[] = [
+  const steps: ThptStep[] = [
     {
-      id: 'dot-uv',
-      left: '\\vec{u} \\cdot \\vec{v}',
-      relation: '=',
-      right: '\\lvert\\vec{u}\\rvert\\lvert\\vec{v}\\rvert\\cos(\\vec{u},\\vec{v})',
-      note: `Tích vô hướng u·v = ${model.dotUV.toFixed(2)} (góc ${model.angUV.toFixed(1)}°, hình chiếu H lên đường chứa u).`,
-      accent: 'highlight',
+      latex: '\\vec{u} \\cdot \\vec{v} = \\lvert\\vec{u}\\rvert\\,\\lvert\\vec{v}\\rvert\\cos(\\vec{u},\\vec{v})',
+      note: `u·v ≈ ${model.dotUV.toFixed(2)}, góc giữa hai vectơ ${model.angUV.toFixed(1)}°. OH là hình chiếu của v lên giá của u.`,
       delayFrames: 8,
     },
     {
-      id: 'perp',
-      left: '\\vec{u} \\perp \\vec{w}',
-      relation: '\\iff',
-      right: '\\vec{u} \\cdot \\vec{w} = 0',
-      note: `Kiểm chứng bằng fastgeo: computeDotProduct(u, w) = ${model.dotUW.toFixed(2)}.`,
-      accent: 'result',
+      latex: '\\vec{u} \\perp \\vec{w} \\iff \\vec{u} \\cdot \\vec{w} = 0',
+      note: `Với u, w khác vectơ không. Trên hình u·w = ${Math.abs(model.dotUW).toFixed(2)}.`,
       delayFrames: 64,
     },
   ];
 
   return (
-    <SplitFrame
-      ratio={[1.2, 1]}
-      primary={
-        <Fade inFrames={12}>
+    <ThptLessonFrame
+      category="Vectơ trong mặt phẳng"
+      title="Tích vô hướng"
+      steps={steps}
+      figure={
           <GeometryCanvas
             entities={model.bounds}
-            width={920}
-            height={720}
-            ariaLabel="Minh họa tích vô hướng và chiếu vuông góc bằng fastgeo"
+            {...THPT_FIGURE}
+            ariaLabel="Minh họa tích vô hướng và chiếu vuông góc"
           >
             <GeoSegment from={model.V} to={model.projV} color={theme.colors.textSecondary} dashed strokeWidth={1.6} delayFrames={24} durationFrames={20} />
             <GeoVector vector={model.vecU} color={palette[0]} strokeWidth={2.8} delayFrames={6} durationFrames={22} label="u" />
@@ -95,23 +84,9 @@ const ThptDotProductScene: React.FC = () => {
             <GeoAngle vertex={model.O} rayA={model.U} rayB={model.W} color={palette[2]} isRightAngle delayFrames={66} />
             <GeoAngle vertex={model.projV} rayA={model.V} rayB={model.O} color={theme.colors.textSecondary} isRightAngle delayFrames={30} />
 
-            <GeoPoint at={model.O} label="O" color={theme.colors.textPrimary} radius={5} delayFrames={6} />
-            <GeoPoint at={model.projV} label="H" color={theme.colors.textSecondary} radius={5} delayFrames={28} />
+            <GeoPoint at={model.O} label="O" labelAngleDeg={215} color={theme.colors.textPrimary} radius={5} delayFrames={6} />
+            <GeoPoint at={model.projV} label="H" labelAngleDeg={-70} color={theme.colors.textSecondary} radius={5} delayFrames={28} />
           </GeometryCanvas>
-        </Fade>
-      }
-      secondary={
-        <div style={{display: 'flex', flexDirection: 'column', gap: 20, paddingRight: 24}}>
-          <AlgStepDerivation steps={steps} fontSize={23} alignRelations={false} focusMode="active-bright" />
-          <Fade delayFrames={76} inFrames={18}>
-            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textSecondary, fontFamily: theme.fonts.body, fontSize: 16, lineHeight: 1.65}}>
-              <div>Hình học THPT · 2.2 Tích vô hướng &amp; Chiếu vuông góc (100% fastgeo)</div>
-              <strong style={{color: theme.colors.tones.success.ink}}>
-                u·v = {model.dotUV.toFixed(2)} · u·w = {model.dotUW.toFixed(2)} (u ⊥ w)
-              </strong>
-            </div>
-          </Fade>
-        </div>
       }
     />
   );

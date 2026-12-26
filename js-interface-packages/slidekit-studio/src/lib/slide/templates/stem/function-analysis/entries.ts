@@ -1,47 +1,17 @@
 import type { SlideRegistryEntry } from '../../../../core/types';
-import {
-  FunctionAnalysisEditorial,
-  functionAnalysisEditorialSampleProps,
-  buildFunctionAnalysisEditorialMdx,
-  buildFunctionAnalysisEditorialJsx,
-  FunctionAnalysisKinetic,
-  functionAnalysisKineticSampleProps,
-  buildFunctionAnalysisKineticMdx,
-  buildFunctionAnalysisKineticJsx,
-  FunctionAnalysisBlueprint,
-  functionAnalysisBlueprintSampleProps,
-  buildFunctionAnalysisBlueprintMdx,
-  buildFunctionAnalysisBlueprintJsx,
-  type FunctionAnalysisEditorialProps,
-  type FunctionAnalysisKineticProps,
-  type FunctionAnalysisBlueprintProps,
-} from './index';
-import {
-  functionAnalysisEditorialEntryMeta,
-  functionAnalysisKineticEntryMeta,
-  functionAnalysisBlueprintEntryMeta,
-} from './meta';
+import { FunctionAnalysisBlueprint, FunctionAnalysisEditorial, FunctionAnalysisKinetic } from './index';
+import { functionAnalysisBlueprintEntryMeta, functionAnalysisEditorialEntryMeta, functionAnalysisKineticEntryMeta } from './meta';
+import { buildSlideFunctionAnalysisJsx, buildSlideFunctionAnalysisMdx } from './profile';
+import { functionAnalysisSamples } from './samples';
 
 export const functionAnalysisEntries: SlideRegistryEntry<any>[] = [
-  {
-    ...functionAnalysisEditorialEntryMeta,
-    component: FunctionAnalysisEditorial,
-    defaultProps: functionAnalysisEditorialSampleProps,
-    buildMdxSnippet: buildFunctionAnalysisEditorialMdx,
-    buildJsxSnippet: buildFunctionAnalysisEditorialJsx,
-  } satisfies SlideRegistryEntry<FunctionAnalysisEditorialProps>,
-  {
-    ...functionAnalysisKineticEntryMeta,
-    component: FunctionAnalysisKinetic,
-    defaultProps: functionAnalysisKineticSampleProps,
-    buildMdxSnippet: buildFunctionAnalysisKineticMdx,
-    buildJsxSnippet: buildFunctionAnalysisKineticJsx,
-  } satisfies SlideRegistryEntry<FunctionAnalysisKineticProps>,
-  {
-    ...functionAnalysisBlueprintEntryMeta,
-    component: FunctionAnalysisBlueprint,
-    defaultProps: functionAnalysisBlueprintSampleProps,
-    buildMdxSnippet: buildFunctionAnalysisBlueprintMdx,
-    buildJsxSnippet: buildFunctionAnalysisBlueprintJsx,
-  } satisfies SlideRegistryEntry<FunctionAnalysisBlueprintProps>,
-];
+  [functionAnalysisEditorialEntryMeta, FunctionAnalysisEditorial] as const,
+  [functionAnalysisKineticEntryMeta, FunctionAnalysisKinetic] as const,
+  [functionAnalysisBlueprintEntryMeta, FunctionAnalysisBlueprint] as const,
+].map(([meta, component]) => ({
+  ...meta,
+  component,
+  defaultProps: functionAnalysisSamples.typical,
+  buildMdxSnippet: buildSlideFunctionAnalysisMdx,
+  buildJsxSnippet: buildSlideFunctionAnalysisJsx,
+}));
