@@ -1,47 +1,17 @@
 import type { SlideRegistryEntry } from '../../../../core/types';
-import {
-  PhysicsForceDiagramEditorial,
-  physicsForceDiagramEditorialSampleProps,
-  buildPhysicsForceDiagramEditorialMdx,
-  buildPhysicsForceDiagramEditorialJsx,
-  PhysicsForceDiagramKinetic,
-  physicsForceDiagramKineticSampleProps,
-  buildPhysicsForceDiagramKineticMdx,
-  buildPhysicsForceDiagramKineticJsx,
-  PhysicsForceDiagramBlueprint,
-  physicsForceDiagramBlueprintSampleProps,
-  buildPhysicsForceDiagramBlueprintMdx,
-  buildPhysicsForceDiagramBlueprintJsx,
-  type PhysicsForceDiagramEditorialProps,
-  type PhysicsForceDiagramKineticProps,
-  type PhysicsForceDiagramBlueprintProps,
-} from './index';
-import {
-  physicsForceDiagramEditorialEntryMeta,
-  physicsForceDiagramKineticEntryMeta,
-  physicsForceDiagramBlueprintEntryMeta,
-} from './meta';
+import { PhysicsForceDiagramBlueprint, PhysicsForceDiagramEditorial, PhysicsForceDiagramKinetic } from './index';
+import { physicsForceDiagramBlueprintEntryMeta, physicsForceDiagramEditorialEntryMeta, physicsForceDiagramKineticEntryMeta } from './meta';
+import { buildSlidePhysicsForceDiagramJsx, buildSlidePhysicsForceDiagramMdx } from './profile';
+import { physicsForceDiagramSamples } from './samples';
 
 export const physicsForceDiagramEntries: SlideRegistryEntry<any>[] = [
-  {
-    ...physicsForceDiagramEditorialEntryMeta,
-    component: PhysicsForceDiagramEditorial,
-    defaultProps: physicsForceDiagramEditorialSampleProps,
-    buildMdxSnippet: buildPhysicsForceDiagramEditorialMdx,
-    buildJsxSnippet: buildPhysicsForceDiagramEditorialJsx,
-  } satisfies SlideRegistryEntry<PhysicsForceDiagramEditorialProps>,
-  {
-    ...physicsForceDiagramKineticEntryMeta,
-    component: PhysicsForceDiagramKinetic,
-    defaultProps: physicsForceDiagramKineticSampleProps,
-    buildMdxSnippet: buildPhysicsForceDiagramKineticMdx,
-    buildJsxSnippet: buildPhysicsForceDiagramKineticJsx,
-  } satisfies SlideRegistryEntry<PhysicsForceDiagramKineticProps>,
-  {
-    ...physicsForceDiagramBlueprintEntryMeta,
-    component: PhysicsForceDiagramBlueprint,
-    defaultProps: physicsForceDiagramBlueprintSampleProps,
-    buildMdxSnippet: buildPhysicsForceDiagramBlueprintMdx,
-    buildJsxSnippet: buildPhysicsForceDiagramBlueprintJsx,
-  } satisfies SlideRegistryEntry<PhysicsForceDiagramBlueprintProps>,
-];
+  [physicsForceDiagramEditorialEntryMeta, PhysicsForceDiagramEditorial] as const,
+  [physicsForceDiagramKineticEntryMeta, PhysicsForceDiagramKinetic] as const,
+  [physicsForceDiagramBlueprintEntryMeta, PhysicsForceDiagramBlueprint] as const,
+].map(([meta, component]) => ({
+  ...meta,
+  component,
+  defaultProps: physicsForceDiagramSamples.typical,
+  buildMdxSnippet: buildSlidePhysicsForceDiagramMdx,
+  buildJsxSnippet: buildSlidePhysicsForceDiagramJsx,
+}));

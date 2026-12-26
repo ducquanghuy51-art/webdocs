@@ -38,13 +38,12 @@ export const chemistryReactionMeta: SlidePurposeMeta = {
 };
 
 export const chemistryReactionSchema: SlidePropField[] = [
-  { key: 'eyebrow', label: 'Chuyên đề Hóa học', type: 'text', group: 'header' },
-  { key: 'sectionCode', label: 'Mã cơ chế', type: 'text', group: 'header' },
-  { key: 'title', label: 'Tiêu đề phản ứng', type: 'text', group: 'header' },
-  { key: 'equationLatex', label: 'Phương trình hóa học KaTeX', type: 'text', group: 'content' },
-  { key: 'conditionsLabel', label: 'Điều kiện & Xúc tác', type: 'text', group: 'content' },
-  { key: 'mechanismHeading', label: 'Tiêu đề cột cơ chế', type: 'text', group: 'objectives' },
-  { key: 'sourceCitation', label: 'Nguồn tham khảo', type: 'text', group: 'footer' },
+  { key: 'eyebrow', label: 'Dòng trên tiêu đề', type: 'text', group: 'header' },
+  { key: 'sectionCode', label: 'Mã mục', type: 'text', group: 'header' },
+  { key: 'title', label: 'Tiêu đề', type: 'text', group: 'header' },
+  { key: 'subtitle', label: 'Phụ đề', type: 'text', group: 'header' },
+  { key: 'formulaLatex', label: 'Công thức', type: 'text', group: 'content' },
+  { key: 'source', label: 'Nguồn', type: 'text', group: 'footer' },
 ];
 
 export const chemistryReactionEditorialEntryMeta: SlideEntryMeta = {
