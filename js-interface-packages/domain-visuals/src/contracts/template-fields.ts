@@ -135,7 +135,7 @@ export const TEMPLATE_DATA_FIELDS = {
     book: { required: ['quantities', 'forceDiagram'], optional: ['formulaLatex'] },
   },
   'physics-experiment-lab': {
-    video: { required: ['measurements', 'conclusion'], optional: ['hypothesis', 'formulaLatex', 'dataTable', 'visual'] },
+    video: { required: ['measurements', 'conclusion'], optional: ['hypothesis', 'formulaLatex', 'dataTable'] },
     slide: { required: ['conclusion'], optional: ['apparatus', 'scatterPlot', 'dataTable', 'circuit'], anyOf: ['scatterPlot', 'dataTable', 'circuit'] },
     book: { required: ['measurements'], optional: ['formulaLatex', 'dataTable', 'circuit', 'visual'] },
   },
@@ -150,7 +150,7 @@ export const TEMPLATE_DATA_FIELDS = {
     book: { required: ['formulaLatex', 'atoms'], optional: ['bonds'] },
   },
   'algorithm-trace': {
-    video: { required: ['traceTable'], optional: ['timeComplexity', 'spaceComplexity', 'invariant'] },
+    video: { required: [], optional: ['traceTable', 'timeComplexity', 'spaceComplexity', 'invariant'] },
     slide: { required: [], optional: ['traceTable', 'timeComplexity', 'spaceComplexity', 'frames', 'targetLabel', 'code', 'language', 'filename', 'fastGraphDemo', 'fastGraphSource', 'fastGraphTarget'], anyOf: ['traceTable', 'frames', 'fastGraphDemo', 'fastGraphSource'] },
     book: { required: ['traceTable'], optional: ['lead'] },
   },
@@ -264,7 +264,7 @@ export const TEMPLATE_RESERVED_FIELDS: Readonly<
     book: ['visual', 'figureCaption', 'steps', 'conditions'],
   },
   'physics-experiment-lab': {
-    video: ['apparatus', 'scatterPlot', 'circuit'],
+    video: ['visual', 'apparatus', 'scatterPlot', 'circuit'],
     slide: ['visual', 'formulaLatex', 'hypothesis', 'measurements'],
     book: ['conclusion', 'hypothesis', 'apparatus', 'scatterPlot'],
   },

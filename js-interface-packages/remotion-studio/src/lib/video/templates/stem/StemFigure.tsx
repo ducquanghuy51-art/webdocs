@@ -1,4 +1,5 @@
 import React, {useLayoutEffect, useRef, useState} from 'react';
+import {useRemeasureOnFonts} from '../../../layouts/shell/useRemeasureOnFonts';
 import {isSquarish, type StemPartsProps} from './stemParts';
 
 /**
@@ -28,6 +29,7 @@ export const StemFigure: React.FC<StemFigureProps> = ({scene, height, magnify = 
     1.3,
     Math.min(desired, size.width / (minSize[0] || 1), target / (minSize[1] || 1)),
   );
+  useRemeasureOnFonts();
   useLayoutEffect(() => {
     if (!host.current || !inner.current) return;
     const width = host.current.clientWidth || size.width;

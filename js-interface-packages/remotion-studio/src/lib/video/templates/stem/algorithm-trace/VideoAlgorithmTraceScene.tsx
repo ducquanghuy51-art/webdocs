@@ -11,7 +11,7 @@ export type VideoAlgorithmTraceSceneProps = TemplateProps<'video', 'algorithm-tr
 
 const Body: React.FC<TemplateBodyProps<'algorithm-trace'>> = ({data, scene, stagger}) => {
   const {traceTable} = data;
-  const steps = limitItems(traceTable.steps, data.maxItems);
+  const steps = limitItems(traceTable?.steps ?? [], data.maxItems);
   const rows = [
     ...(data.invariant ? [{label: 'Bất biến', value: data.invariant}] : []),
     ...(data.timeComplexity ? [{label: 'Thời gian', value: data.timeComplexity}] : []),
@@ -19,9 +19,11 @@ const Body: React.FC<TemplateBodyProps<'algorithm-trace'>> = ({data, scene, stag
   ];
   return (
     <div style={{display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: scene.space(isWide(scene) ? 32 : 24)}}>
-      <StemFigure scene={scene} height={scene.stage.height * (isWide(scene) ? 0.44 : 0.36)}>
-        {(width) => <VideoTraceTable {...traceTable} steps={steps.shown} width={width} progress={scene.progress(FIGURE_START, FIGURE_FRAMES)} />}
-      </StemFigure>
+      {traceTable ? (
+        <StemFigure scene={scene} height={scene.stage.height * (isWide(scene) ? 0.44 : 0.36)}>
+          {(width) => <VideoTraceTable {...traceTable} steps={steps.shown} width={width} progress={scene.progress(FIGURE_START, FIGURE_FRAMES)} />}
+        </StemFigure>
+      ) : null}
       <StemRows scene={scene} rows={rows} stagger={stagger} hidden={steps.hidden} />
     </div>
   );

@@ -18,9 +18,7 @@ const Body: React.FC<TemplateBodyProps<'physics-experiment-lab'>> = ({data, scen
       : {label: item.label, value: item.unit ? `${item.value} ${item.unit}` : item.value},
   );
   const table = data.dataTable;
-  const figure = data.visual ? (
-    <div style={risingStyle(scene.progress(FIGURE_START, 20), scene.space(16))}>{data.visual}</div>
-  ) : table ? (
+  const figure = table ? (
     <StemFigure scene={scene} magnify={isSquarish(scene) ? 0.88 : 1} height={scene.stage.height * 0.4}>
       {(width) => (
         <VideoTraceTable

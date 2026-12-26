@@ -10,6 +10,24 @@ import {chemistryMolecularProfile} from './profile';
 
 export type VideoChemistryMolecularSceneProps = TemplateProps<'video', 'chemistry-molecular'>;
 
+/** Đặt phân tử giữa khung và phóng đều, giữ nguyên góc liên kết. */
+function centerAtoms<T extends {x: number; y: number}>(atoms: readonly T[], width: number, height: number): T[] {
+  const margin = 56;
+  const xs = atoms.map((atom) => atom.x);
+  const ys = atoms.map((atom) => atom.y);
+  const [left, right, top, bottom] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+  const scale = Math.min(
+    1.6,
+    (width - 2 * margin) / Math.max(1, right - left),
+    (height - 2 * margin) / Math.max(1, bottom - top),
+  );
+  return atoms.map((atom) => ({
+    ...atom,
+    x: width / 2 + (atom.x - (left + right) / 2) * scale,
+    y: height / 2 + (atom.y - (top + bottom) / 2) * scale,
+  }));
+}
+
 const Body: React.FC<TemplateBodyProps<'chemistry-molecular'>> = ({data, scene, stagger}) => {
   const properties = limitItems(data.properties ?? [], data.maxItems);
   const rows = properties.shown.map(({label, value, unit}) => ({label, value: unit ? `${value} ${unit}` : value}));
@@ -30,9 +48,9 @@ const Body: React.FC<TemplateBodyProps<'chemistry-molecular'>> = ({data, scene, 
         scene={scene}
         figure={
           atoms ? (
-            <StemFigure scene={scene} magnify={atoms.length > 6 ? 1.35 : 1.8} minSize={isLinear ? [320, 200] : [340, 250]} height={scene.stage.height * (isLinear ? (isWide(scene) ? 0.34 : 0.3) : isWide(scene) ? 0.56 : 0.38)}>
+            <StemFigure scene={scene} magnify={atoms.length > 6 ? 1.35 : 1.8} minSize={isLinear ? [360, 160] : [420, 340]} height={scene.stage.height * (isLinear ? (isWide(scene) ? 0.34 : 0.3) : isWide(scene) ? 0.56 : 0.38)}>
               {(width, height) => (
-                <VideoMoleculeDiagram atoms={atoms} bonds={data.bonds ?? []} width={width} height={height} progress={scene.progress(FIGURE_START, FIGURE_FRAMES)} />
+                <VideoMoleculeDiagram atoms={centerAtoms(atoms, width, height)} bonds={data.bonds ?? []} width={width} height={height} progress={scene.progress(FIGURE_START, FIGURE_FRAMES)} />
               )}
             </StemFigure>
           ) : null

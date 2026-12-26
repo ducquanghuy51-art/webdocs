@@ -11,7 +11,6 @@ export const physicsExperimentLabProfile: TemplateProfile<'video', 'physics-expe
     hypothesis: 'Giả thuyết cần kiểm nghiệm.',
     formulaLatex: 'Hệ thức cần kiểm nghiệm (LaTeX).',
     dataTable: 'Bảng số liệu nhiều lần đo.',
-    visual: 'Hình dựng sẵn thay cho bảng, ví dụ con lắc lò xo đang dao động.',
   },
   capacity: {
     title: {characters: {min: 4, ideal: 28, max: 38}},
