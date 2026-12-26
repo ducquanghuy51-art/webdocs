@@ -16,11 +16,14 @@ describe('K2-03: sơ đồ lực của cảnh video vẽ theo dữ liệu truy�
     expect(html).toContain('42,4');
   });
 
-  it('bỏ vectors thì hình tự dựng bộ lực theo góc nghiêng', () => {
-    const html = htmlOf(
-      <VideoPhysicsForceDiagramScene title="Mặt nghiêng" quantities={['$\\alpha = 45°$']} forceDiagram={{ inclineAngleDeg: 45 }} />,
-    );
+  it('đổi góc nghiêng thì hình và danh sách tính lại cùng nhau', () => {
+    const element = <VideoPhysicsForceDiagramScene title="Mặt nghiêng" forceDiagram={{ inclineAngleDeg: 45 }} />;
+    const html = htmlOf(element);
+    const text = html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
     expect(html).toContain('data-part="incline"');
-    expect(html).not.toContain('42,4');
+    expect(text).toContain('α = 45°');
+    expect(text).toContain('Phản lực N = 34,6 N');
+    expect(text).toContain('Gia tốc a = 5,5 m/s²');
+    expect(text).not.toContain('42,4');
   });
 });

@@ -1,5 +1,6 @@
 import React from 'react';
 import type {TemplateProps} from '@webdocs/domain-visuals/contracts';
+import {completeSlidingIncline} from '@webdocs/domain-visuals/physics';
 import {VideoForceVector} from '../../../../domains/physics/VideoForceVector';
 import {defineVideoTemplate, limitItems, type TemplateBodyProps} from '../../shared';
 import {StemFigure} from '../StemFigure';
@@ -8,7 +9,10 @@ import {StemSplit} from '../StemSplit';
 import {FIGURE_FRAMES, FIGURE_START, isWide, stemEnterFrames} from '../stemParts';
 import {physicsForceDiagramProfile} from './profile';
 
-export type VideoPhysicsForceDiagramSceneProps = TemplateProps<'video', 'physics-force-diagram'>;
+type ContractProps = TemplateProps<'video', 'physics-force-diagram'>;
+
+/** `quantities` bỏ được khi sơ đồ chỉ có góc nghiêng: danh sách tính cùng hình. */
+export type VideoPhysicsForceDiagramSceneProps = Omit<ContractProps, 'quantities'> & Partial<Pick<ContractProps, 'quantities'>>;
 
 const Body: React.FC<TemplateBodyProps<'physics-force-diagram'>> = ({data, scene, stagger}) => {
   const quantities = limitItems(data.quantities, data.maxItems);
@@ -35,10 +39,23 @@ const Body: React.FC<TemplateBodyProps<'physics-force-diagram'>> = ({data, scene
   );
 };
 
-/** Sơ đồ lực lớn, các đại lượng bên cạnh. */
-export const VideoPhysicsForceDiagramScene: React.FC<VideoPhysicsForceDiagramSceneProps> = defineVideoTemplate({
+const Template = defineVideoTemplate({
   profile: physicsForceDiagramProfile,
   Body,
   stagger: 10,
   enterFrames: (data, stagger) => stemEnterFrames(data.quantities.length, stagger),
 });
+
+/** Sơ đồ lực lớn, các đại lượng bên cạnh. */
+export const VideoPhysicsForceDiagramScene: React.FC<VideoPhysicsForceDiagramSceneProps> = (props) => {
+  const computed = completeSlidingIncline(props.forceDiagram);
+  return (
+    <Template
+      {...props}
+      forceDiagram={computed?.forceDiagram ?? props.forceDiagram}
+      // Thiếu cả hai thì phép kiểm hợp đồng của khung báo lỗi.
+      quantities={(props.quantities ?? computed?.quantities)!}
+    />
+  );
+};
+VideoPhysicsForceDiagramScene.displayName = Template.displayName;

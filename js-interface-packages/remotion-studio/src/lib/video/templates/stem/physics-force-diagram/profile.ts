@@ -7,7 +7,7 @@ export const physicsForceDiagramProfile: TemplateProfile<'video', 'physics-force
   rules: {enterFrames: 150, holdFrames: 60, exitFrames: 0, reducedMotion: 'final-frame'},
   fields: {
     quantities: 'Đại lượng đã cho và cần tìm: ký hiệu, ý nghĩa, giá trị, đơn vị; hoặc một câu.',
-    forceDiagram: 'Sơ đồ lực: tên vật, góc mặt nghiêng, các vectơ. Bỏ vectors thì dựng bộ lực chuẩn theo góc.',
+    forceDiagram: 'Sơ đồ lực: tên vật, góc mặt nghiêng, các vectơ. Bỏ vectors thì tính lực, gia tốc theo góc (μ = 0,20; g = 9,8 m/s²).',
   },
   capacity: {
     title: {characters: {min: 4, ideal: 28, max: 39}},
