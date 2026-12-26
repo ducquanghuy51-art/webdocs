@@ -44,7 +44,7 @@ export function SparseStage({ items, label, lead, closing, connector, firstStep 
   const { colors, spacing, textSizes, fonts, stroke, radius } = theme;
   const alone = items.length === 1;
   const longest = Math.max(...items.map((item) => (item.title ?? item.detail ?? '').length));
-  const scale = longest <= 16 ? (alone ? 1.5 : 1.3) : longest <= 48 ? (alone ? 1.25 : 1) : 0.85;
+  const scale = longest <= 16 ? (alone ? 1.5 : 1.3) : longest <= 48 ? (alone ? 1.15 : 1) : 0.85;
   const headline = Math.round(textSizes.title * scale);
   const height = lead || closing ? 260 : 380;
 
