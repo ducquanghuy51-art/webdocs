@@ -3,22 +3,73 @@ import { Plus, RotateCcw, Trash2 } from 'lucide-react';
 import type {
   AgendaItem,
   AnalogyMappingItem,
-  ChecklistItem,
-  CodeWalkthroughStep,
   ComparisonRow,
-  DerivationStep,
   ObjectiveItem,
   PillarItem,
   SlideRegistryEntry,
   TimelineMilestone,
   VisualAnnotation,
-  WorkedExampleStep,
 } from '../../lib';
 
 const INPUT = 'w-full px-2.5 py-1.5 text-[12.5px] text-zinc-900 bg-white border border-zinc-200 rounded-md focus:outline-none focus:border-zinc-900';
 
 /** Bỏ khóa rỗng để giá trị đúng hợp đồng template. */
 const compact = (value: Record<string, unknown>) => Object.fromEntries(Object.entries(value).filter(([, item]) => item !== '' && item !== undefined));
+
+/** Danh sách bản ghi: mỗi mục một nhóm ô chữ theo `fields`; mục viết gọn bằng chuỗi vào ô đầu. */
+function RecordListField({
+  label,
+  items,
+  fields,
+  onChange,
+}: {
+  readonly label: string;
+  readonly items: readonly any[];
+  readonly fields: readonly (readonly [string, string])[];
+  readonly onChange: (next: any[] | undefined) => void;
+}) {
+  const rows = items.map((item) => (typeof item === 'string' ? { [fields[0][0]]: item } : item));
+  const update = (index: number, key: string, value: string) => {
+    /* `layer` và `step` là số trong hợp đồng. */
+    const next = (key === 'layer' || key === 'step') && value !== '' ? Number(value) : value;
+    onChange(rows.map((row, i) => (i === index ? compact({ ...row, [key]: next }) : row)));
+  };
+  return (
+    <fieldset className="pt-2 border-t border-zinc-200 space-y-2.5">
+      <legend className="text-[12.5px] font-semibold text-zinc-900">{label}</legend>
+      <button
+        type="button"
+        onClick={() => onChange([...rows, Object.fromEntries([[fields[0][0], `Mục ${rows.length + 1}`]])])}
+        className="inline-flex items-center gap-1 text-[12px] font-medium text-zinc-700 px-2 py-1 rounded-md hover:bg-zinc-100"
+      >
+        <Plus className="w-3.5 h-3.5" />
+        Thêm
+      </button>
+      {rows.map((row, index) => (
+        <div key={index} className="p-3 rounded-lg bg-zinc-50 border border-zinc-200 space-y-2">
+          {fields.map(([key, name]) => (
+            <input
+              key={key}
+              aria-label={`${name}, ${label} ${index + 1}`}
+              placeholder={name}
+              value={row[key] ?? ''}
+              onChange={(e) => update(index, key, e.target.value)}
+              className={INPUT}
+            />
+          ))}
+          <button
+            type="button"
+            onClick={() => onChange(rows.length > 1 ? rows.filter((_, i) => i !== index) : undefined)}
+            aria-label={`Xóa ${label} ${index + 1}`}
+            className="p-1 rounded text-zinc-400 hover:text-red-600"
+          >
+            <Trash2 className="w-3.5 h-3.5" />
+          </button>
+        </div>
+      ))}
+    </fieldset>
+  );
+}
 
 /** Danh sách mục tiêu hoặc chặng: mỗi mục là một chuỗi hoặc `{ title, detail, durationLabel }`. */
 function ContentListField({
@@ -137,15 +188,11 @@ export function PropsEditor({ entry, values, onChange, onReset }: PropsEditorPro
   const annotations: VisualAnnotation[] = Array.isArray(values.annotations)
     ? values.annotations
     : [];
-  const derivationSteps: DerivationStep[] = Array.isArray(values.steps) ? values.steps : [];
-  const codeSteps: CodeWalkthroughStep[] = Array.isArray(values.steps) ? values.steps : [];
-  const workedSteps: WorkedExampleStep[] = Array.isArray(values.steps) ? values.steps : [];
   const pillars: PillarItem[] = Array.isArray(values.pillars) ? values.pillars : [];
   const milestones: TimelineMilestone[] = Array.isArray(values.milestones) ? values.milestones : [];
   const analogyMappings: AnalogyMappingItem[] = Array.isArray(values.mappings)
     ? values.mappings
     : [];
-  const checklistItems: ChecklistItem[] = Array.isArray(values.items) ? values.items : [];
 
 
   const updateArrayItem = <T,>(
@@ -377,29 +424,28 @@ export function PropsEditor({ entry, values, onChange, onReset }: PropsEditorPro
                   <button
                     type="button"
                     onClick={() => {
-                      if (comparisonRows.length >= 4) return;
+                      if (comparisonRows.length >= 5) return;
                       updateField('rows', [
                         ...comparisonRows,
                         {
-                          id: `row-${Date.now()}`,
                           criterion: `Tiêu chí 0${comparisonRows.length + 1}`,
-                          leftValue: 'Đặc tính phương án A',
-                          rightValue: 'Đặc tính phương án B',
+                          left: 'Đặc tính phương án A',
+                          right: 'Đặc tính phương án B',
                         },
                       ]);
                     }}
-                    disabled={comparisonRows.length >= 4}
+                    disabled={comparisonRows.length >= 5}
                     className="inline-flex items-center gap-1 text-[12px] font-medium text-zinc-700 hover:text-zinc-950 disabled:opacity-40 px-2 py-1 rounded-md hover:bg-zinc-100 transition-colors"
                   >
                     <Plus className="w-3.5 h-3.5" />
-                    Thêm ({comparisonRows.length}/4)
+                    Thêm ({comparisonRows.length}/5)
                   </button>
                 </div>
 
                 <div className="space-y-2.5">
                   {comparisonRows.map((row, idx) => (
                     <div
-                      key={row.id || idx}
+                      key={idx}
                       className="p-3 rounded-lg bg-zinc-50 border border-zinc-200 space-y-2"
                     >
                       <div className="flex items-center justify-between">
@@ -441,10 +487,10 @@ export function PropsEditor({ entry, values, onChange, onReset }: PropsEditorPro
                           <textarea
                             id={`cmp-left-${idx}`}
                             rows={2}
-                            value={row.leftValue}
+                            value={row.left}
                             onChange={(e) =>
                               updateArrayItem('rows', comparisonRows, idx, {
-                                leftValue: e.target.value,
+                                left: e.target.value,
                               })
                             }
                             placeholder="Bên trái..."
@@ -458,10 +504,10 @@ export function PropsEditor({ entry, values, onChange, onReset }: PropsEditorPro
                           <textarea
                             id={`cmp-right-${idx}`}
                             rows={2}
-                            value={row.rightValue}
+                            value={row.right}
                             onChange={(e) =>
                               updateArrayItem('rows', comparisonRows, idx, {
-                                rightValue: e.target.value,
+                                right: e.target.value,
                               })
                             }
                             placeholder="Bên phải..."
@@ -491,7 +537,7 @@ export function PropsEditor({ entry, values, onChange, onReset }: PropsEditorPro
                         ...annotations,
                         {
                           id: `ann-${Date.now()}`,
-                          code: nextNum,
+                          badge: nextNum,
                           title: `Điểm chú giải ${nextNum}`,
                           detail: 'Giải thích trực quan ý nghĩa thành phần trong sơ đồ.',
                         },
@@ -513,7 +559,7 @@ export function PropsEditor({ entry, values, onChange, onReset }: PropsEditorPro
                     >
                       <div className="flex items-center justify-between">
                         <span className="font-mono text-[11px] font-semibold text-zinc-500 tabular-nums">
-                          Chú giải {ann.code || String(idx + 1).padStart(2, '0')}
+                          Chú giải {ann.badge || String(idx + 1).padStart(2, '0')}
                         </span>
                         <button
                           type="button"
@@ -533,10 +579,10 @@ export function PropsEditor({ entry, values, onChange, onReset }: PropsEditorPro
                           <input
                             id={`ann-code-${idx}`}
                             type="text"
-                            value={ann.code}
+                            value={ann.badge}
                             onChange={(e) =>
                               updateArrayItem('annotations', annotations, idx, {
-                                code: e.target.value,
+                                badge: e.target.value,
                               })
                             }
                             placeholder="01"
@@ -585,315 +631,8 @@ export function PropsEditor({ entry, values, onChange, onReset }: PropsEditorPro
             );
           }
 
-          /* 5. Step Derivation Steps */
-          if (field.type === 'derivation-steps') {
-            return (
-              <div key={field.key} className="pt-2 border-t border-zinc-200 space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="text-[12.5px] font-semibold text-zinc-900">{field.label}</span>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      if (derivationSteps.length >= 4) return;
-                      updateField('steps', [
-                        ...derivationSteps,
-                        {
-                          id: `step-${Date.now()}`,
-                          label: `Bước biến đổi 0${derivationSteps.length + 1}`,
-                          formula: String.raw`f(x) = g(x) + c`,
-                          note: 'Chú giải lý do hoặc định lý áp dụng tại bước này.',
-                        },
-                      ]);
-                    }}
-                    disabled={derivationSteps.length >= 4}
-                    className="inline-flex items-center gap-1 text-[12px] font-medium text-zinc-700 hover:text-zinc-950 disabled:opacity-40 px-2 py-1 rounded-md hover:bg-zinc-100 transition-colors"
-                  >
-                    <Plus className="w-3.5 h-3.5" />
-                    Thêm ({derivationSteps.length}/4)
-                  </button>
-                </div>
-
-                {field.helperText && (
-                  <p className="text-[11.5px] text-zinc-500 leading-snug">{field.helperText}</p>
-                )}
-
-                <div className="space-y-2.5">
-                  {derivationSteps.map((step, idx) => (
-                    <div
-                      key={step.id || idx}
-                      className="p-3 rounded-lg bg-zinc-50 border border-zinc-200 space-y-2"
-                    >
-                      <div className="flex items-center justify-between">
-                        <span className="font-mono text-[11px] font-semibold text-zinc-500 tabular-nums">
-                          Bước {String(idx + 1).padStart(2, '0')} (order={`{${idx + 1}}`})
-                        </span>
-                        <button
-                          type="button"
-                          onClick={() => removeArrayItem('steps', derivationSteps, idx)}
-                          disabled={derivationSteps.length <= 1}
-                          aria-label={`Xóa bước biến đổi ${idx + 1}`}
-                          className="p-1 rounded text-zinc-400 hover:text-red-600 hover:bg-red-50 disabled:opacity-30 transition-colors"
-                        >
-                          <Trash2 className="w-3.5 h-3.5" />
-                        </button>
-                      </div>
-                      <div>
-                        <label htmlFor={`step-label-${idx}`} className="sr-only">
-                          Tên bước {idx + 1}
-                        </label>
-                        <input
-                          id={`step-label-${idx}`}
-                          type="text"
-                          value={step.label}
-                          onChange={(e) =>
-                            updateArrayItem('steps', derivationSteps, idx, {
-                              label: e.target.value,
-                            })
-                          }
-                          placeholder="Tên bước..."
-                          className="w-full px-2.5 py-1.5 text-[12.5px] font-medium text-zinc-900 bg-white border border-zinc-200 rounded-md focus:outline-none focus:border-zinc-900"
-                        />
-                      </div>
-                      <div>
-                        <label htmlFor={`step-formula-${idx}`} className="sr-only">
-                          Công thức LaTeX bước {idx + 1}
-                        </label>
-                        <input
-                          id={`step-formula-${idx}`}
-                          type="text"
-                          value={step.formula}
-                          onChange={(e) =>
-                            updateArrayItem('steps', derivationSteps, idx, {
-                              formula: e.target.value,
-                            })
-                          }
-                          placeholder="Công thức LaTeX..."
-                          className="w-full px-2.5 py-1.5 font-mono text-[11.5px] text-zinc-900 bg-white border border-zinc-200 rounded-md focus:outline-none focus:border-zinc-900"
-                        />
-                      </div>
-                      <div>
-                        <label htmlFor={`step-note-${idx}`} className="sr-only">
-                          Chú giải bước {idx + 1}
-                        </label>
-                        <textarea
-                          id={`step-note-${idx}`}
-                          rows={2}
-                          value={step.note}
-                          onChange={(e) =>
-                            updateArrayItem('steps', derivationSteps, idx, {
-                              note: e.target.value,
-                            })
-                          }
-                          placeholder="Giải thích..."
-                          className="w-full px-2.5 py-1.5 text-[12px] text-zinc-700 bg-white border border-zinc-200 rounded-md focus:outline-none focus:border-zinc-900 resize-none"
-                        />
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            );
-          }
-
-          /* 5b. Code Walkthrough Steps */
-          if (field.type === 'code-steps') {
-            return (
-              <div key={field.key} className="pt-2 border-t border-zinc-200 space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="text-[12.5px] font-semibold text-zinc-900">{field.label}</span>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      if (codeSteps.length >= 4) return;
-                      updateField('steps', [
-                        ...codeSteps,
-                        {
-                          id: `cstep-${Date.now()}`,
-                          lines: '1-2',
-                          title: `Khối lệnh 0${codeSteps.length + 1}`,
-                          explanation: 'Giải thích vai trò khối lệnh và tính chất bất biến tại đây.',
-                        },
-                      ]);
-                    }}
-                    disabled={codeSteps.length >= 4}
-                    className="inline-flex items-center gap-1 text-[12px] font-medium text-zinc-700 hover:text-zinc-950 disabled:opacity-40 px-2 py-1 rounded-md hover:bg-zinc-100 transition-colors"
-                  >
-                    <Plus className="w-3.5 h-3.5" />
-                    Thêm ({codeSteps.length}/4)
-                  </button>
-                </div>
-
-                {field.helperText && (
-                  <p className="text-[11.5px] text-zinc-500 leading-snug">{field.helperText}</p>
-                )}
-
-                <div className="space-y-2.5">
-                  {codeSteps.map((step, idx) => (
-                    <div
-                      key={step.id || idx}
-                      className="p-3 rounded-lg bg-zinc-50 border border-zinc-200 space-y-2"
-                    >
-                      <div className="flex items-center justify-between">
-                        <span className="font-mono text-[11px] font-semibold text-zinc-500 tabular-nums">
-                          Bước {String(idx + 1).padStart(2, '0')} · Dòng {step.lines || '—'}
-                        </span>
-                        <button
-                          type="button"
-                          onClick={() => removeArrayItem('steps', codeSteps, idx)}
-                          disabled={codeSteps.length <= 1}
-                          aria-label={`Xóa bước phân tích mã ${idx + 1}`}
-                          className="p-1 rounded text-zinc-400 hover:text-red-600 hover:bg-red-50 disabled:opacity-30 transition-colors"
-                        >
-                          <Trash2 className="w-3.5 h-3.5" />
-                        </button>
-                      </div>
-                      <div className="grid grid-cols-3 gap-2">
-                        <div>
-                          <label htmlFor={`cstep-lines-${idx}`} className="sr-only">
-                            Dòng highlight bước {idx + 1}
-                          </label>
-                          <input
-                            id={`cstep-lines-${idx}`}
-                            type="text"
-                            value={step.lines}
-                            onChange={(e) =>
-                              updateArrayItem('steps', codeSteps, idx, { lines: e.target.value })
-                            }
-                            placeholder="3-5"
-                            className="w-full px-2 py-1.5 font-mono text-[12px] text-zinc-900 bg-white border border-zinc-200 rounded-md focus:outline-none focus:border-zinc-900"
-                          />
-                        </div>
-                        <div className="col-span-2">
-                          <label htmlFor={`cstep-title-${idx}`} className="sr-only">
-                            Tiêu đề bước mã {idx + 1}
-                          </label>
-                          <input
-                            id={`cstep-title-${idx}`}
-                            type="text"
-                            value={step.title}
-                            onChange={(e) =>
-                              updateArrayItem('steps', codeSteps, idx, { title: e.target.value })
-                            }
-                            placeholder="Tiêu đề khối lệnh..."
-                            className="w-full px-2.5 py-1.5 text-[12.5px] font-medium text-zinc-900 bg-white border border-zinc-200 rounded-md focus:outline-none focus:border-zinc-900"
-                          />
-                        </div>
-                      </div>
-                      <div>
-                        <label htmlFor={`cstep-exp-${idx}`} className="sr-only">
-                          Giải thích bước mã {idx + 1}
-                        </label>
-                        <textarea
-                          id={`cstep-exp-${idx}`}
-                          rows={2}
-                          value={step.explanation}
-                          onChange={(e) =>
-                            updateArrayItem('steps', codeSteps, idx, {
-                              explanation: e.target.value,
-                            })
-                          }
-                          placeholder="Giải thích logic..."
-                          className="w-full px-2.5 py-1.5 text-[12px] text-zinc-700 bg-white border border-zinc-200 rounded-md focus:outline-none focus:border-zinc-900 resize-none"
-                        />
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            );
-          }
-
-          /* 5c. Worked Example Steps */
-          if (field.type === 'worked-steps') {
-            return (
-              <div key={field.key} className="pt-2 border-t border-zinc-200 space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="text-[12.5px] font-semibold text-zinc-900">{field.label}</span>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      if (workedSteps.length >= 4) return;
-                      updateField('steps', [
-                        ...workedSteps,
-                        {
-                          id: `wstep-${Date.now()}`,
-                          title: `Bước giải 0${workedSteps.length + 1}`,
-                          expression: String.raw`x = \frac{-b}{2a}`,
-                          explanation: 'Trình bày phép tính hoặc lập luận ngắn gọn.',
-                        },
-                      ]);
-                    }}
-                    disabled={workedSteps.length >= 4}
-                    className="inline-flex items-center gap-1 text-[12px] font-medium text-zinc-700 hover:text-zinc-950 disabled:opacity-40 px-2 py-1 rounded-md hover:bg-zinc-100 transition-colors"
-                  >
-                    <Plus className="w-3.5 h-3.5" />
-                    Thêm ({workedSteps.length}/4)
-                  </button>
-                </div>
-
-                {field.helperText && (
-                  <p className="text-[11.5px] text-zinc-500 leading-snug">{field.helperText}</p>
-                )}
-
-                <div className="space-y-2.5">
-                  {workedSteps.map((step, idx) => (
-                    <div
-                      key={step.id || idx}
-                      className="p-3 rounded-lg bg-zinc-50 border border-zinc-200 space-y-2"
-                    >
-                      <div className="flex items-center justify-between">
-                        <span className="font-mono text-[11px] font-semibold text-zinc-500 tabular-nums">
-                          Bước giải {String(idx + 1).padStart(2, '0')}
-                        </span>
-                        <button
-                          type="button"
-                          onClick={() => removeArrayItem('steps', workedSteps, idx)}
-                          disabled={workedSteps.length <= 1}
-                          aria-label={`Xóa bước giải ${idx + 1}`}
-                          className="p-1 rounded text-zinc-400 hover:text-red-600 hover:bg-red-50 disabled:opacity-30 transition-colors"
-                        >
-                          <Trash2 className="w-3.5 h-3.5" />
-                        </button>
-                      </div>
-                      <input
-                        type="text"
-                        aria-label={`Tiêu đề bước giải ${idx + 1}`}
-                        value={step.title}
-                        onChange={(e) =>
-                          updateArrayItem('steps', workedSteps, idx, { title: e.target.value })
-                        }
-                        placeholder="Tên bước giải..."
-                        className="w-full px-2.5 py-1.5 text-[12.5px] font-medium text-zinc-900 bg-white border border-zinc-200 rounded-md focus:outline-none focus:border-zinc-900"
-                      />
-                      <input
-                        type="text"
-                        aria-label={`Biểu thức LaTeX bước giải ${idx + 1}`}
-                        value={step.expression}
-                        onChange={(e) =>
-                          updateArrayItem('steps', workedSteps, idx, {
-                            expression: e.target.value,
-                          })
-                        }
-                        placeholder="Biểu thức LaTeX..."
-                        className="w-full px-2.5 py-1.5 font-mono text-[11.5px] text-zinc-900 bg-white border border-zinc-200 rounded-md focus:outline-none focus:border-zinc-900"
-                      />
-                      <textarea
-                        rows={2}
-                        aria-label={`Giải thích bước giải ${idx + 1}`}
-                        value={step.explanation}
-                        onChange={(e) =>
-                          updateArrayItem('steps', workedSteps, idx, {
-                            explanation: e.target.value,
-                          })
-                        }
-                        placeholder="Giải thích..."
-                        className="w-full px-2.5 py-1.5 text-[12px] text-zinc-700 bg-white border border-zinc-200 rounded-md focus:outline-none focus:border-zinc-900 resize-none"
-                      />
-                    </div>
-                  ))}
-                </div>
-              </div>
-            );
+          if (field.type === 'records' && field.itemFields) {
+            return <RecordListField key={field.key} label={field.label} items={values[field.key] ?? []} fields={field.itemFields} onChange={(next) => updateField(field.key, next)} />;
           }
 
           /* 5d. Pillar Grid Items (3–4 columns) */
@@ -911,9 +650,9 @@ export function PropsEditor({ entry, values, onChange, onReset }: PropsEditorPro
                         ...pillars,
                         {
                           id: `pil-${Date.now()}`,
-                          index: nextIdx,
+                          badge: nextIdx,
                           title: `Trụ cột ${nextIdx}`,
-                          description: 'Mô tả tính chất trọng tâm của trụ cột hệ thống.',
+                          detail: 'Mô tả tính chất trọng tâm của trụ cột hệ thống.',
                           metric: 'Tiêu chuẩn mới',
                         },
                       ]);
@@ -938,7 +677,7 @@ export function PropsEditor({ entry, values, onChange, onReset }: PropsEditorPro
                     >
                       <div className="flex items-center justify-between">
                         <span className="font-mono text-[11px] font-semibold text-zinc-500 tabular-nums">
-                          Cột {pillar.index || String(idx + 1).padStart(2, '0')}
+                          Cột {pillar.badge || String(idx + 1).padStart(2, '0')}
                         </span>
                         <button
                           type="button"
@@ -954,9 +693,9 @@ export function PropsEditor({ entry, values, onChange, onReset }: PropsEditorPro
                         <input
                           type="text"
                           aria-label={`Số hiệu trụ cột ${idx + 1}`}
-                          value={pillar.index}
+                          value={pillar.badge}
                           onChange={(e) =>
-                            updateArrayItem('pillars', pillars, idx, { index: e.target.value })
+                            updateArrayItem('pillars', pillars, idx, { badge: e.target.value })
                           }
                           placeholder="01"
                           className="px-2 py-1.5 font-mono text-[12px] text-zinc-900 bg-white border border-zinc-200 rounded-md focus:outline-none focus:border-zinc-900"
@@ -975,10 +714,10 @@ export function PropsEditor({ entry, values, onChange, onReset }: PropsEditorPro
                       <textarea
                         rows={2}
                         aria-label={`Mô tả trụ cột ${idx + 1}`}
-                        value={pillar.description}
+                        value={pillar.detail}
                         onChange={(e) =>
                           updateArrayItem('pillars', pillars, idx, {
-                            description: e.target.value,
+                            detail: e.target.value,
                           })
                         }
                         placeholder="Mô tả..."
@@ -1015,9 +754,9 @@ export function PropsEditor({ entry, values, onChange, onReset }: PropsEditorPro
                         ...milestones,
                         {
                           id: `ms-${Date.now()}`,
-                          marker: `Mốc ${milestones.length + 1}`,
+                          time: `Mốc ${milestones.length + 1}`,
                           title: `Giai đoạn 0${milestones.length + 1}`,
-                          summary: 'Tóm tắt bước ngoặt quan trọng tại cột mốc này.',
+                          detail: 'Tóm tắt bước ngoặt quan trọng tại cột mốc này.',
                         },
                       ]);
                     }}
@@ -1053,10 +792,10 @@ export function PropsEditor({ entry, values, onChange, onReset }: PropsEditorPro
                         <input
                           type="text"
                           aria-label={`Nhãn mốc ${idx + 1}`}
-                          value={ms.marker}
+                          value={ms.time}
                           onChange={(e) =>
                             updateArrayItem('milestones', milestones, idx, {
-                              marker: e.target.value,
+                              time: e.target.value,
                             })
                           }
                           placeholder="2024"
@@ -1078,10 +817,10 @@ export function PropsEditor({ entry, values, onChange, onReset }: PropsEditorPro
                       <textarea
                         rows={2}
                         aria-label={`Mô tả mốc ${idx + 1}`}
-                        value={ms.summary}
+                        value={ms.detail}
                         onChange={(e) =>
                           updateArrayItem('milestones', milestones, idx, {
-                            summary: e.target.value,
+                            detail: e.target.value,
                           })
                         }
                         placeholder="Mô tả..."
@@ -1173,81 +912,6 @@ export function PropsEditor({ entry, values, onChange, onReset }: PropsEditorPro
             );
           }
 
-          /* 5h. Summary Checklist Items */
-          if (field.type === 'checklist-items') {
-            return (
-              <div key={field.key} className="pt-2 border-t border-zinc-200 space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="text-[12.5px] font-semibold text-zinc-900">{field.label}</span>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      if (checklistItems.length >= 4) return;
-                      updateField('items', [
-                        ...checklistItems,
-                        {
-                          id: `chk-${Date.now()}`,
-                          title: `Điểm cốt lõi 0${checklistItems.length + 1}`,
-                          detail: 'Ghi nhớ ngắn gọn cần mang theo sang buổi học kế tiếp.',
-                        },
-                      ]);
-                    }}
-                    disabled={checklistItems.length >= 4}
-                    className="inline-flex items-center gap-1 text-[12px] font-medium text-zinc-700 hover:text-zinc-950 disabled:opacity-40 px-2 py-1 rounded-md hover:bg-zinc-100 transition-colors"
-                  >
-                    <Plus className="w-3.5 h-3.5" />
-                    Thêm ({checklistItems.length}/4)
-                  </button>
-                </div>
-
-                <div className="space-y-2.5">
-                  {checklistItems.map((chk, idx) => (
-                    <div
-                      key={chk.id || idx}
-                      className="p-3 rounded-lg bg-zinc-50 border border-zinc-200 space-y-2"
-                    >
-                      <div className="flex items-center justify-between">
-                        <span className="font-mono text-[11px] font-semibold text-zinc-500 tabular-nums">
-                          Mục 0{idx + 1}
-                        </span>
-                        <button
-                          type="button"
-                          onClick={() => removeArrayItem('items', checklistItems, idx)}
-                          disabled={checklistItems.length <= 1}
-                          aria-label={`Xóa mục tổng kết ${idx + 1}`}
-                          className="p-1 rounded text-zinc-400 hover:text-red-600 hover:bg-red-50 disabled:opacity-30 transition-colors"
-                        >
-                          <Trash2 className="w-3.5 h-3.5" />
-                        </button>
-                      </div>
-                      <input
-                        type="text"
-                        aria-label={`Tiêu đề mục tổng kết ${idx + 1}`}
-                        value={chk.title}
-                        onChange={(e) =>
-                          updateArrayItem('items', checklistItems, idx, { title: e.target.value })
-                        }
-                        placeholder="Ý cốt lõi..."
-                        className="w-full px-2.5 py-1.5 text-[12.5px] font-medium text-zinc-900 bg-white border border-zinc-200 rounded-md focus:outline-none focus:border-zinc-900"
-                      />
-                      <textarea
-                        rows={2}
-                        aria-label={`Chi tiết mục tổng kết ${idx + 1}`}
-                        value={chk.detail}
-                        onChange={(e) =>
-                          updateArrayItem('items', checklistItems, idx, { detail: e.target.value })
-                        }
-                        placeholder="Giải thích ngắn..."
-                        className="w-full px-2.5 py-1.5 text-[12px] text-zinc-700 bg-white border border-zinc-200 rounded-md focus:outline-none focus:border-zinc-900 resize-none"
-                      />
-                    </div>
-                  ))}
-                </div>
-              </div>
-            );
-          }
-
-          /* 6. Select dropdown */
           const inputId = `prop-input-${field.key}`;
           const stringVal = typeof values[field.key] === 'string' ? values[field.key] : '';
 

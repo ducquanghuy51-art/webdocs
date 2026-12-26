@@ -165,7 +165,7 @@ export function BarChartBlock({
           </div>
 
           {isMultiSeries && (
-            <div className="flex items-center gap-3.5 shrink-0 text-[11px]">
+            <div className="flex items-center gap-3.5 shrink-0" style={{ fontSize: theme.textSizes.caption }}>
               {series.map((s, sIdx) => {
                 const active = !hasFocusFilter || !stepSync || sIdx === effectiveStep - 1;
                 return (
@@ -214,7 +214,7 @@ export function BarChartBlock({
                   y={pad.top + plotH + 16}
                   textAnchor="middle"
                   fill={theme.colors.textSecondary}
-                  fontSize="10.5"
+                  fontSize="13"
                   fontFamily={theme.fonts.mono}
                 >
                   {formatMetricValue(tick, unit)}
@@ -239,7 +239,7 @@ export function BarChartBlock({
                 y={y + 3.5}
                 textAnchor="end"
                 fill={theme.colors.textSecondary}
-                fontSize="10.5"
+                fontSize="13"
                 fontFamily={theme.fonts.mono}
               >
                 {formatMetricValue(tick, '')}
@@ -272,7 +272,7 @@ export function BarChartBlock({
                     stroke={theme.colors.surface}
                     strokeWidth="3.5"
                     paintOrder="stroke"
-                    fontSize="10"
+                    fontSize="12.5"
                     fontWeight="600"
                     fontFamily={theme.fonts.mono}
                   >
@@ -303,7 +303,7 @@ export function BarChartBlock({
                   stroke={theme.colors.surface}
                   strokeWidth="3.5"
                   paintOrder="stroke"
-                  fontSize="10"
+                  fontSize="12.5"
                   fontWeight="600"
                   fontFamily={theme.fonts.mono}
                 >
@@ -368,7 +368,7 @@ export function BarChartBlock({
                       y={pad.top + plotH - ((totalVal - scale.min) / span) * plotH - 6}
                       textAnchor="middle"
                       fill={theme.colors.textSecondary}
-                      fontSize="10.5"
+                      fontSize="13"
                       fontWeight="600"
                       fontFamily={theme.fonts.mono}
                     >
@@ -381,7 +381,7 @@ export function BarChartBlock({
                     y={pad.top + plotH + 18}
                     textAnchor="middle"
                     fill={theme.colors.textSecondary}
-                    fontSize="11"
+                    fontSize="13"
                   >
                     {catLabel}
                   </text>
@@ -449,7 +449,7 @@ export function BarChartBlock({
                   y={pad.top + plotH + 18}
                   textAnchor="middle"
                   fill={theme.colors.textSecondary}
-                  fontSize="11"
+                  fontSize="13"
                 >
                   {catLabel}
                 </text>
@@ -475,7 +475,7 @@ export function BarChartBlock({
                 y={centerY + 4}
                 textAnchor="end"
                 fill={theme.colors.textSecondary}
-                fontSize="11"
+                fontSize="13"
               >
                 {catLabel}
               </text>
@@ -510,7 +510,7 @@ export function BarChartBlock({
                         y={y + barH / 2 + 3.5}
                         fill={focused ? theme.colors.textPrimary : theme.colors.textSecondary}
                         opacity={hasFocusFilter && !focused ? 0.35 : 1}
-                        fontSize="10"
+                        fontSize="12.5"
                         fontWeight="600"
                         fontFamily={theme.fonts.mono}
                       >

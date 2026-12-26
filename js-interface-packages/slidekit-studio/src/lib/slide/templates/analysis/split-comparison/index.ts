@@ -1,44 +1,20 @@
 import { createElement } from 'react';
-import {
-  SlideSplitComparisonTemplate,
-  slideSplitComparisonSampleProps,
-  buildSlideSplitComparisonMdx,
-  buildSlideSplitComparisonJsx,
-  type SlideSplitComparisonTemplateProps,
-} from './SlideSplitComparisonTemplate';
+import { SlideSplitComparisonTemplate, type SlideSplitComparisonTemplateProps } from './SlideSplitComparisonTemplate';
 
 export { splitComparisonMeta } from './meta';
-export {
-  SlideSplitComparisonTemplate,
-  slideSplitComparisonSampleProps,
-  buildSlideSplitComparisonMdx,
-  buildSlideSplitComparisonJsx,
-  type SlideSplitComparisonTemplateProps,
-} from './SlideSplitComparisonTemplate';
+export { splitComparisonProfile, buildSlideSplitComparisonMdx, buildSlideSplitComparisonJsx } from './profile';
+export { splitComparisonSamples } from './samples';
+export { SlideSplitComparisonTemplate, type SlideSplitComparisonTemplateProps } from './SlideSplitComparisonTemplate';
 
-export type SplitComparisonEditorialProps = SlideSplitComparisonTemplateProps;
-export type SplitComparisonKineticProps = SlideSplitComparisonTemplateProps;
-export type SplitComparisonBlueprintProps = SlideSplitComparisonTemplateProps;
-
-export const splitComparisonEditorialSampleProps = slideSplitComparisonSampleProps;
-export const splitComparisonKineticSampleProps = slideSplitComparisonSampleProps;
-export const splitComparisonBlueprintSampleProps = slideSplitComparisonSampleProps;
-
-export const buildSplitComparisonEditorialMdx = buildSlideSplitComparisonMdx;
-export const buildSplitComparisonEditorialJsx = buildSlideSplitComparisonJsx;
-export const buildSplitComparisonKineticMdx = buildSlideSplitComparisonMdx;
-export const buildSplitComparisonKineticJsx = buildSlideSplitComparisonJsx;
-export const buildSplitComparisonBlueprintMdx = buildSlideSplitComparisonMdx;
-export const buildSplitComparisonBlueprintJsx = buildSlideSplitComparisonJsx;
-
-export function SplitComparisonEditorial(props: SplitComparisonEditorialProps) {
+/** Ba mục danh mục của cùng một component, mỗi mục mở sẵn một theme. */
+export function SplitComparisonEditorial(props: SlideSplitComparisonTemplateProps) {
   return createElement(SlideSplitComparisonTemplate, { ...props, theme: props.theme ?? 'editorial' });
 }
 
-export function SplitComparisonKinetic(props: SplitComparisonKineticProps) {
+export function SplitComparisonKinetic(props: SlideSplitComparisonTemplateProps) {
   return createElement(SlideSplitComparisonTemplate, { ...props, theme: props.theme ?? 'modern' });
 }
 
-export function SplitComparisonBlueprint(props: SplitComparisonBlueprintProps) {
+export function SplitComparisonBlueprint(props: SlideSplitComparisonTemplateProps) {
   return createElement(SlideSplitComparisonTemplate, { ...props, theme: props.theme ?? 'blueprint' });
 }

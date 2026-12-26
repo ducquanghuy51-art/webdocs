@@ -1,47 +1,15 @@
 import type { SlideRegistryEntry } from '../../../../core/types';
-import {
-  WorkedExampleEditorial,
-  workedExampleEditorialSampleProps,
-  buildWorkedExampleEditorialMdx,
-  buildWorkedExampleEditorialJsx,
-  WorkedExampleKinetic,
-  workedExampleKineticSampleProps,
-  buildWorkedExampleKineticMdx,
-  buildWorkedExampleKineticJsx,
-  WorkedExampleBlueprint,
-  workedExampleBlueprintSampleProps,
-  buildWorkedExampleBlueprintMdx,
-  buildWorkedExampleBlueprintJsx,
-  type WorkedExampleEditorialProps,
-  type WorkedExampleKineticProps,
-  type WorkedExampleBlueprintProps,
-} from './index';
-import {
-  workedExampleEditorialEntryMeta,
-  workedExampleKineticEntryMeta,
-  workedExampleBlueprintEntryMeta,
-} from './meta';
+import { WorkedExampleBlueprint, WorkedExampleEditorial, WorkedExampleKinetic } from './index';
+import { workedExampleEntryMetas } from './meta';
+import { buildSlideWorkedExampleJsx, buildSlideWorkedExampleMdx } from './profile';
+import { workedExampleSamples } from './samples';
 
-export const workedExampleEntries: SlideRegistryEntry<any>[] = [
-  {
-    ...workedExampleEditorialEntryMeta,
-    component: WorkedExampleEditorial,
-    defaultProps: workedExampleEditorialSampleProps,
-    buildMdxSnippet: buildWorkedExampleEditorialMdx,
-    buildJsxSnippet: buildWorkedExampleEditorialJsx,
-  } satisfies SlideRegistryEntry<WorkedExampleEditorialProps>,
-  {
-    ...workedExampleKineticEntryMeta,
-    component: WorkedExampleKinetic,
-    defaultProps: workedExampleKineticSampleProps,
-    buildMdxSnippet: buildWorkedExampleKineticMdx,
-    buildJsxSnippet: buildWorkedExampleKineticJsx,
-  } satisfies SlideRegistryEntry<WorkedExampleKineticProps>,
-  {
-    ...workedExampleBlueprintEntryMeta,
-    component: WorkedExampleBlueprint,
-    defaultProps: workedExampleBlueprintSampleProps,
-    buildMdxSnippet: buildWorkedExampleBlueprintMdx,
-    buildJsxSnippet: buildWorkedExampleBlueprintJsx,
-  } satisfies SlideRegistryEntry<WorkedExampleBlueprintProps>,
-];
+export const workedExampleEntries: SlideRegistryEntry<any>[] = [WorkedExampleEditorial, WorkedExampleKinetic, WorkedExampleBlueprint].map(
+  (component, index) => ({
+    ...workedExampleEntryMetas[index],
+    component,
+    defaultProps: workedExampleSamples.typical,
+    buildMdxSnippet: buildSlideWorkedExampleMdx,
+    buildJsxSnippet: buildSlideWorkedExampleJsx,
+  }),
+);
