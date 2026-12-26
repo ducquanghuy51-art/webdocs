@@ -11,7 +11,7 @@ export function BookTheoremCorollarySection(props: BookTheoremCorollarySectionPr
   return (
     <BookTemplateSection
       profile={bookTheoremCorollaryProfile}
-      props={{ ...props, style: { breakInside: "auto", ...props.style } }}
+      props={props}
       eyebrow="Định lý và hệ quả"
       body={() => (
         <>

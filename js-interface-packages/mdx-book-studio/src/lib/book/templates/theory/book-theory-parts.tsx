@@ -14,6 +14,8 @@ const PRINTED = ["intuition-analogy", "key-takeaway-quote", "theorem-proof", "th
   .join(", ");
 
 const CSS = `
+/* Công thức trong dòng xuống dòng nguyên khối; chỉ ngắt bên trong khi dài hơn cả cột. */
+${ROOT} [data-part="section-inner"] .katex:not(.katex-display > .katex) { display: inline-block; max-width: 100%; }
 ${ROOT} [data-part="theory-band"] {
   padding: var(--theme-space-16);
   background: var(--theme-accent-soft);

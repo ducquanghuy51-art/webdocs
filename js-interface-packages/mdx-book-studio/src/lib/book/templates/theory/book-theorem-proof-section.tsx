@@ -10,7 +10,7 @@ export function BookTheoremProofSection(props: BookTheoremProofSectionProps) {
   return (
     <BookTemplateSection
       profile={bookTheoremProofProfile}
-      props={{ ...props, style: { breakInside: "auto", ...props.style } }}
+      props={props}
       eyebrow="Định lý"
       body={() => (
         <>

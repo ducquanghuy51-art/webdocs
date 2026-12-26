@@ -10,7 +10,7 @@ export function BookPropertyAxiomsSection(props: BookPropertyAxiomsSectionProps)
   return (
     <BookTemplateSection
       profile={bookPropertyAxiomsProfile}
-      props={{ ...props, style: { breakInside: "auto", ...props.style } }}
+      props={props}
       eyebrow="Tiên đề và tính chất"
       body={() => (
         <>
