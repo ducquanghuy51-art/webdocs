@@ -28,4 +28,6 @@ export const PHYSICS_AUDIT_SAMPLES: Readonly<Record<string, Record<string, unkno
       { label: "B", mass: 2, velocityBefore: 0, velocityAfter: 3 },
     ],
   },
+  PhasorDiagramView: { phasors: [{ label: "U_R", magnitude: 80, angleDeg: 0 }, { label: "U_L", magnitude: 90, angleDeg: 90 }, { label: "U_C", magnitude: 30, angleDeg: -90 }, { label: "U", magnitude: 100, angleDeg: 36.87 }], phaseAngleLabel: "φ = 36,9°" },
+  NuclearDecayCurveView: { halfLife: 5.27, initialAmount: 100, unit: "%", timeUnit: "năm", maxHalfLives: 4 },
 };

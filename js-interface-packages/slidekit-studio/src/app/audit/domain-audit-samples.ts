@@ -241,4 +241,14 @@ export const DOMAIN_AUDIT_SAMPLES: Readonly<Record<string, Record<string, unknow
       { step: 2, values: { lo: 4, hi: 7 } },
     ],
   },
+
+  // Dữ liệu `typical` của hồ sơ hình
+  ProbabilityTreeView: { root: { id: 'root', label: 'Ω', children: [{ id: 'A', label: 'A', probability: '0.6', children: [{ id: 'AB', label: 'B', outcome: 'P(A∩B)=0.42', probability: '0.7', emphasis: true }, { id: 'ABc', label: 'B̄', outcome: 'P(A∩B̄)=0.18', probability: '0.3' }] }, { id: 'Ac', label: 'Ā', probability: '0.4', children: [{ id: 'AcB', label: 'B', outcome: 'P(Ā∩B)=0.08', probability: '0.2' }, { id: 'AcBc', label: 'B̄', outcome: 'P(Ā∩B̄)=0.32', probability: '0.8' }] }] } },
+  VennProbabilityView: { sets: [{ label: 'A', value: 'P(A)=0.5' }, { label: 'B', value: 'P(B)=0.4' }], intersectionLabel: 'P(A∩B)=0.15' },
+  HeatmapMatrixView: { rowLabels: ['Chiều cao', 'Cân nặng', 'Thời gian chạy'], columnLabels: ['Chiều cao', 'Cân nặng', 'Thời gian chạy'], values: [[1, 0.78, -0.35], [0.78, 1, -0.18], [-0.35, -0.18, 1]], min: -1, max: 1 },
+  RadarChartView: { axes: ['Tốc độ', 'Độ chính xác', 'Bộ nhớ', 'Ổn định', 'Mở rộng'], series: [{ label: 'Thuật toán A', values: [88, 92, 74, 90, 82] }, { label: 'Thuật toán B', values: [72, 80, 91, 78, 86] }], maxValue: 100 },
+  PieDonutChartView: { slices: [{ label: 'Toán', value: 42 }, { label: 'Vật lý', value: 28 }, { label: 'Hóa học', value: 18 }, { label: 'Tin học', value: 12 }], centerLabel: '100%' },
+  PhasorDiagramView: { phasors: [{ label: 'U_R', magnitude: 80, angleDeg: 0 }, { label: 'U_L', magnitude: 90, angleDeg: 90 }, { label: 'U_C', magnitude: 30, angleDeg: -90 }, { label: 'U', magnitude: 100, angleDeg: 36.87 }], phaseAngleLabel: 'φ = 36,9°' },
+  NuclearDecayCurveView: { halfLife: 5.27, initialAmount: 100, unit: '%', timeUnit: 'năm', maxHalfLives: 4 },
+  HessCycleDiagramView: { states: ['C(s) + O₂(g)', 'CO₂(g)', 'CO(g) + ½O₂(g)'], steps: [{ from: 0, to: 1, label: 'ΔH₁', enthalpy: -393.5, emphasis: true }, { from: 0, to: 2, label: 'ΔH₂', enthalpy: -110.5 }, { from: 2, to: 1, label: 'ΔH₃', enthalpy: -283 }] },
 };
