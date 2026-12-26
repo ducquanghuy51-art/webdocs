@@ -7,30 +7,7 @@ import { SlideMorphElement } from '../../../core/motion/SlideMorphElement';
 import { useSlideTheme } from '../../../core/tokens';
 import type { BenchmarkBarItem } from '../../../primitives/shared/charts/types';
 import { formatMetricValue } from '../../../primitives/shared/charts/utils';
-
-export interface ProgressBenchmarkBarProps {
-  /** Ranked comparison items (e.g., models, latency benchmarks, accuracy scores). */
-  items: BenchmarkBarItem[];
-  /** Optional card title. */
-  title?: string;
-  /** Optional subtitle or evaluation metric note. */
-  subtitle?: string;
-  /** Maximum scale domain; defaults to `max(items, baseline) * 1.08`. */
-  maxValue?: number;
-  /** Optional unit suffix appended to numeric values (e.g., `"%"`, `"tok/s"`, `"ms"`). */
-  unit?: string;
-  /** Optional vertical dashed baseline reference line. */
-  baseline?: { value: number; label: string };
-  /** Syncs focus row progression with `StepContext`. Defaults to `false`. */
-  stepSync?: boolean;
-  /** Optional explicit 1-based step override. */
-  activeStep?: number;
-  /** Optional Magic Move identifier for `SlideMorphElement`. */
-  morphId?: string;
-  /** Forces full static bar widths for print/PDF export. */
-  printMode?: boolean;
-  className?: string;
-}
+import type { ProgressBenchmarkBarProps } from '../../../primitives/shared/charts/types';
 
 /**
  * Horizontal comparative benchmark bar primitive engineered for ML evaluation,

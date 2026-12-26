@@ -6,35 +6,7 @@ import { useSlideStep } from '../../../core/state/StepContext';
 import { SlideMorphElement } from '../../../core/motion/SlideMorphElement';
 import { useSlideTheme } from '../../../core/tokens';
 import type { TerminalLine } from '../../../primitives/code/types';
-
-export interface TerminalBlockProps {
-  /** Structured terminal interaction lines (commands, stdout, stderr, success, info). */
-  entries?: TerminalLine[];
-  /** Shorthand single command when `entries` is omitted. */
-  command?: string;
-  /** Shorthand output text (newline-separated) paired with `command`. */
-  output?: string;
-  /** Optional window title (e.g., `"Benchmark Suite"`). */
-  title?: string;
-  /** Working directory displayed in the minimalist header (e.g., `"~/slide-kit"`). */
-  cwd?: string;
-  /** Shell label (e.g., `"zsh"`, `"bash"`, `"python"`). Defaults to `"zsh"`. */
-  shell?: string;
-  /** Optional process exit code rendered as explicit unboxed status text (`exit 0` or `exit 1`). */
-  exitCode?: number;
-  /** Displays a subtle CAD block cursor at the end of the active command. Defaults to `true`. */
-  showCursor?: boolean;
-  /** Synchronizes entry reveal with `StepContext` based on each entry's `step` property. */
-  stepSync?: boolean;
-  /** Optional explicit step override for standalone labs. */
-  activeStep?: number;
-  /** Optional Magic Move identifier for `SlideMorphElement`. */
-  morphId?: string;
-  /** Reveals all terminal entries immediately for print/PDF export. */
-  printMode?: boolean;
-  /** Optional wrapper classes. */
-  className?: string;
-}
+import type { TerminalBlockProps } from '../../../primitives/code/types';
 
 /**
  * Minimalist CLI & REPL presentation primitive designed for technical keynotes.

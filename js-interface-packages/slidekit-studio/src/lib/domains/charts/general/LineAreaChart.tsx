@@ -15,36 +15,7 @@ import {
   formatMetricValue,
 } from '../../../primitives/shared/charts/utils';
 import { type ChartPoint2D } from '../../../primitives/shared/utils';
-
-export interface LineAreaChartProps {
-  /** Ordered X-axis labels (e.g., epochs, quarters, input sizes). */
-  labels: string[];
-  /** One or more numeric series matching `labels.length`. */
-  series: LineChartSeries[];
-  /** Optional chart title. */
-  title?: string;
-  /** Optional subtitle. */
-  subtitle?: string;
-  /** Optional unit suffix (e.g., `"%"`, `"ms"`, `"loss"`). */
-  unit?: string;
-  /** Curve interpolation mode: Fritsch–Carlson monotone spline (`'smooth'`) or `'linear'`. Defaults to `'smooth'`. */
-  curve?: 'smooth' | 'linear';
-  /** Renders subtle vertical gradient fill under the primary series. Defaults to `true`. */
-  showArea?: boolean;
-  /** Shows circular data point markers. Defaults to `true`. */
-  showPoints?: boolean;
-  /** Optional horizontal benchmark threshold line. */
-  benchmark?: { value: number; label: string };
-  /** Progressively draws / focuses series via `StepContext`. Defaults to `false`. */
-  stepSync?: boolean;
-  /** Optional explicit 1-based step override. */
-  activeStep?: number;
-  /** Optional Magic Move identifier for `SlideMorphElement`. */
-  morphId?: string;
-  /** Forces complete instant render for PDF/print export. */
-  printMode?: boolean;
-  className?: string;
-}
+import type { LineAreaChartProps } from '../../../primitives/shared/charts/types';
 
 /**
  * Keynote-grade multi-series SVG trend line & area chart primitive featuring

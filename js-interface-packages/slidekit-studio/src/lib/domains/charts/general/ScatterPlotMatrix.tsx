@@ -11,36 +11,7 @@ import {
   computeNiceTicks,
   formatMetricValue,
 } from '../../../primitives/shared/charts/utils';
-
-export interface ScatterPlotMatrixProps {
-  /** 2D coordinate points with optional bubble size, group, and highlight callout label. */
-  points: ScatterPoint[];
-  /** Optional X-axis title. */
-  xLabel?: string;
-  /** Optional Y-axis title. */
-  yLabel?: string;
-  /** Optional X-axis unit suffix. */
-  xUnit?: string;
-  /** Optional Y-axis unit suffix. */
-  yUnit?: string;
-  /** Optional chart title. */
-  title?: string;
-  /** Optional subtitle. */
-  subtitle?: string;
-  /** Draws Ordinary Least Squares linear regression trendline with R² annotation. Defaults to `true`. */
-  showRegression?: boolean;
-  /** Optional quadrant divider coordinates. */
-  quadrantLines?: { x: number; y: number };
-  /** Progressively highlights groups or highlighted points via `StepContext`. Defaults to `false`. */
-  stepSync?: boolean;
-  /** Optional explicit 1-based step override. */
-  activeStep?: number;
-  /** Optional Magic Move identifier for `SlideMorphElement`. */
-  morphId?: string;
-  /** Forces complete static output for print/PDF export. */
-  printMode?: boolean;
-  className?: string;
-}
+import type { ScatterPlotMatrixProps } from '../../../primitives/shared/charts/types';
 
 /**
  * Pure-SVG 2D XY Scatter & Bubble plot primitive with automatic nice axis scaling,

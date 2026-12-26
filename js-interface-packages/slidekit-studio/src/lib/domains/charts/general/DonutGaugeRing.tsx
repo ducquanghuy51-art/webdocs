@@ -9,34 +9,7 @@ import { useSlideTheme } from '../../../core/tokens';
 import type { DonutSegment } from '../../../primitives/shared/charts/types';
 import { describeSvgArc } from '../../../primitives/shared/utils';
 import { formatMetricValue } from '../../../primitives/shared/charts/utils';
-
-export interface DonutGaugeRingProps {
-  /** Segments to visualize (in `'gauge'` mode, the first segment drives the primary arc fill). */
-  segments: DonutSegment[];
-  /** Display mode: full 360° `'donut'` breakdown or 220° Apple Watch-style `'gauge'`. Defaults to `'donut'`. */
-  mode?: 'donut' | 'gauge';
-  /** Maximum value for `'gauge'` mode. Defaults to `100`. */
-  maxValue?: number;
-  /** Optional card title. */
-  title?: string;
-  /** Optional subtitle. */
-  subtitle?: string;
-  /** Hero value rendered inside the ring center (defaults to total sum in donut or primary % in gauge). */
-  centerValue?: string | number;
-  /** Quiet label beneath the center hero value. */
-  centerLabel?: string;
-  /** Optional unit suffix for segment breakdown values. */
-  unit?: string;
-  /** Focuses individual segments in sequence via `StepContext`. Defaults to `false`. */
-  stepSync?: boolean;
-  /** Optional explicit 1-based step override. */
-  activeStep?: number;
-  /** Optional Magic Move identifier for `SlideMorphElement`. */
-  morphId?: string;
-  /** Renders full opacity without transition delay in print/PDF export. */
-  printMode?: boolean;
-  className?: string;
-}
+import type { DonutGaugeRingProps } from '../../../primitives/shared/charts/types';
 
 /**
  * Apple Keynote-grade Donut & Precision Arc Gauge primitive rendered purely with SVG arcs,

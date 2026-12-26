@@ -7,43 +7,7 @@ import { resolveSyntaxColor, type ThemeColors } from '@webdocs/scene-renderer/th
 import { useSlideTheme } from '../../../core/tokens';
 import type { CodeDiffLine } from '../../../primitives/code/types';
 import { computeCodeDiffLines, tokenizeCodeLine } from '../../../primitives/code/utils';
-
-export type DiffCodeMode = 'unified' | 'split';
-
-export interface DiffCodeBlockProps {
-  /** Original code version (before change). Used with `afterCode` unless `lines` is provided. */
-  beforeCode?: string;
-  /** Updated code version (after change). Used with `beforeCode` unless `lines` is provided. */
-  afterCode?: string;
-  /** Optional precomputed diff lines overriding `beforeCode`/`afterCode`. */
-  lines?: CodeDiffLine[];
-  /** Layout mode: `'unified'` stacked diff or `'split'` side-by-side comparison. Defaults to `'unified'`. */
-  mode?: DiffCodeMode;
-  /** Optional filename header (e.g., `"attention.ts"`). */
-  filename?: string;
-  /** Optional language for syntax highlighting (e.g., `"typescript"`, `"python"`, `"sql"`). */
-  language?: string;
-  /** Column heading for before side in split mode. Defaults to `"Trước"`. */
-  beforeLabel?: string;
-  /** Column heading for after side in split mode. Defaults to `"Sau"`. */
-  afterLabel?: string;
-  /** Starting 1-based line number. Defaults to `1`. */
-  startLine?: number;
-  /** Enables pure-TS syntax token coloring inside diff rows. Defaults to `true`. */
-  syntaxHighlight?: boolean;
-  /** Shows clean unboxed `+added / -removed` counts in header. Defaults to `true`. */
-  showStats?: boolean;
-  /** Syncs focus with `StepContext`: Step 1 highlights removals (`-`), Step 2 highlights additions (`+`). */
-  stepSync?: boolean;
-  /** Optional explicit step override (`0` overview, `1` focus removed, `2` focus added). */
-  activeStep?: number;
-  /** Optional Magic Move identifier for `SlideMorphElement`. */
-  morphId?: string;
-  /** Reveals all diff lines without dimming for print/PDF export. */
-  printMode?: boolean;
-  /** Optional wrapper classes. */
-  className?: string;
-}
+import type { DiffCodeBlockProps, DiffCodeMode } from '../../../primitives/code/types';
 
 function renderSyntaxTokens(
   text: string,

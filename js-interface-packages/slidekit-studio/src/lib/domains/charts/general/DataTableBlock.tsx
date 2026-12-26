@@ -6,30 +6,7 @@ import { SlideMorphElement } from '../../../core/motion/SlideMorphElement';
 import { useSlideTheme } from '../../../core/tokens';
 import type { DataTableColumn, DataTableRow } from '../../../primitives/shared/charts/types';
 import { formatMetricValue } from '../../../primitives/shared/charts/utils';
-
-export interface DataTableBlockProps {
-  /** Column schema definitions with optional numeric alignment and inline micro-bars. */
-  columns: DataTableColumn[];
-  /** Table rows keyed by `column.key`. */
-  rows: DataTableRow[];
-  /** Optional editorial table title. */
-  title?: string;
-  /** Optional subtitle or dataset note. */
-  subtitle?: string;
-  /** Optional 0-based row indices to highlight statically. */
-  highlightRows?: number[];
-  /** Connects row spotlight progression to `StepContext` (`Step 1` -> row 0, etc.). Defaults to `false`. */
-  stepSync?: boolean;
-  /** Optional explicit 1-based step override. */
-  activeStep?: number;
-  /** Compact row height variant for dense slides. Defaults to `false`. */
-  compact?: boolean;
-  /** Optional Magic Move identifier for `SlideMorphElement`. */
-  morphId?: string;
-  /** Reveals all rows at full opacity for print/PDF export. */
-  printMode?: boolean;
-  className?: string;
-}
+import type { DataTableBlockProps } from '../../../primitives/shared/charts/types';
 
 /**
  * Apple Keynote-inspired Magic Table primitive.
