@@ -102,6 +102,9 @@ export function PageTurnFlowLab() {
                 <p style={{ margin: "0 0 10px", fontSize: 15, lineHeight: 1.65, fontWeight: 500 }}>{page.lead}</p>
                 <p style={{ margin: "0 0 16px", fontSize: 14.5, lineHeight: 1.7, color: "var(--theme-text-secondary)" }}>{page.body}</p>
                 <div
+                  role="region"
+                  aria-label="Công thức"
+                  tabIndex={0}
                   style={{ padding: "12px 16px", borderRadius: 8, background: "var(--theme-background)", textAlign: "center", overflowX: "auto" }}
                   dangerouslySetInnerHTML={{ __html: equationHtml }}
                 />
