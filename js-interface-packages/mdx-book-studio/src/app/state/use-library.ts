@@ -11,6 +11,13 @@ export interface LibrarySummaryItem {
   problem?: { message: string; file?: string };
 }
 
+/** Số sách máy chủ ghi sẵn trong trang; không có khi trang không do máy chủ xem trước dựng. */
+function declaredCount(): number | undefined {
+  if (typeof document === "undefined") return undefined;
+  const value = document.querySelector('meta[name="mdx-example-count"]')?.getAttribute("content");
+  return value ? Number(value) : undefined;
+}
+
 /** Danh sách sách mẫu, cùng sách và bài đang mở theo địa chỉ hiện tại. */
 export function useLibrary(route: RouteState) {
   const [entries, setEntries] = useState<LibrarySummaryItem[]>([]);
@@ -57,5 +64,7 @@ export function useLibrary(route: RouteState) {
       .catch((err) => setError(err instanceof Error ? err.message : "Không tải được bài học"));
   }, [route, entries]);
 
-  return { entries, activeBook, activeLesson, lockedPage, error, loading };
+  const exampleCount = entries.length || loading ? entries.length || declaredCount() : 0;
+
+  return { entries, exampleCount, activeBook, activeLesson, lockedPage, error, loading };
 }

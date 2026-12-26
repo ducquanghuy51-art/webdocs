@@ -20,6 +20,7 @@ export function BookStudioApp() {
     pillar,
     setPillar,
     entries,
+    exampleCount,
     activeBook,
     activeLesson,
     componentSlot,
@@ -70,7 +71,7 @@ export function BookStudioApp() {
       activeStudio="mdxbook"
       activePillar={pillar}
       onSelectPillar={handleSelectPillar}
-      examplesCount={entries.length || undefined}
+      examplesCount={exampleCount}
       templatesCount={TEMPLATE_CATALOG.length}
       templateGroups={TEMPLATE_TREE_GROUPS}
       activeTemplateId={`${selectedPurpose}:${resolvedCanonicalTheme}`}
