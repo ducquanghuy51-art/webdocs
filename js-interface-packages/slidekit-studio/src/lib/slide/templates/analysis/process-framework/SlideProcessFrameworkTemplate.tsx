@@ -6,6 +6,7 @@ import { SlideProcessChevronFlow } from '../../../../primitives/diagrams/SlidePr
 import { SlideCallout } from '../../../../primitives/overlays/SlideCallout';
 import { SlideRichMathText } from '../../../../primitives/typography/SlideRichMathText';
 import { contentParts } from '../../opening/content';
+import { isSparse, SparseStage } from '../../shared/SparseStage';
 import { defineSlideTemplate } from '../../shared/define-slide-template';
 import { processFrameworkProfile } from './profile';
 
@@ -29,6 +30,16 @@ function ProcessFrameworkBody({ stages, principle, limitation, headings }: Slide
     const { title, detail } = contentParts(note);
     return [{ heading: detail ? title : heading, text: detail ?? title }];
   });
+
+  if (notes.length === 0 && isSparse(steps.length, steps.flatMap((step) => [step.title, step.detail]))) {
+    return (
+      <SparseStage
+        label="Các giai đoạn"
+        connector="→"
+        items={steps.map((step, index) => ({ mark: String(index + 1).padStart(2, '0'), title: step.title, detail: step.detail }))}
+      />
+    );
+  }
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: spacing[32] }}>

@@ -5,6 +5,7 @@ import { useSlideTheme } from '../../../../core/tokens';
 import { SplitSlideLayout } from '../../../../layouts/split';
 import { SlideCodeBlock } from '../../../../primitives/code/SlideCodeBlock';
 import { SlideRichMathText } from '../../../../primitives/typography/SlideRichMathText';
+import { isSparse, SparseStage, SPARSE_MAX_ITEMS } from '../../shared/SparseStage';
 import { defineSlideTemplate } from '../../shared/define-slide-template';
 import { TemplateStep } from '../../shared/TemplateStep';
 import { BlockLabel, Marker } from '../parts';
@@ -21,6 +22,25 @@ function CodeWalkthroughBody({ code, language, codeNotes, filename, complexityNo
   const dense = lines.length > 10 || codeNotes.length > 3;
   /* Cỡ chữ mã co theo dòng dài nhất để khỏi phải cuộn ngang, không dưới 14. */
   const codeSize = Math.max(14, Math.min(lines.length > 11 ? textSizes.code - 2 : dense ? textSizes.code : textSizes.code + 2, Math.floor(540 / (Math.max(widest, 1) * 0.61))));
+
+  /* Mã một hai dòng: khối mã chiếm cả bề ngang, ý giải thích là thẻ lớn bên dưới. */
+  if (!complexityNote && lines.length <= SPARSE_MAX_ITEMS && widest <= 48 && isSparse(codeNotes.length, codeNotes.flatMap((note) => [note.title, note.detail]))) {
+    return (
+      <SparseStage
+        label={headings?.codeNotes ?? 'Giải thích'}
+        lead={
+          <SlideCodeBlock
+            code={code}
+            language={language}
+            title={filename}
+            stepHighlightMap={Object.fromEntries(codeNotes.map((note, index) => [index + 1, note.lines]))}
+            style={{ fontSize: Math.min(textSizes.code * 2, Math.floor(820 / (Math.max(widest, 1) * 0.61))) }}
+          />
+        }
+        items={codeNotes.map((note) => ({ title: note.title, detail: note.detail }))}
+      />
+    );
+  }
 
   return (
     <SplitSlideLayout

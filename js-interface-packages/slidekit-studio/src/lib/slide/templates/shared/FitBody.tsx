@@ -52,7 +52,8 @@ export function FitBody({ children }: { readonly children: ReactNode }) {
         for (let zoom = 1 - STEP; zoom > MIN_ZOOM - STEP / 2 && tallerThan(1); zoom -= STEP) zoomTo(zoom);
         return;
       }
-      if (tallerThan(GROW_FILL)) return;
+      // Bố cục đã đặt cỡ sẵn (`SparseStage`) thì chỉ thu khi tràn, không phóng.
+      if (tallerThan(GROW_FILL) || element.querySelector('[data-fit="designed"]')) return;
       const allowed = squeezed(element);
       const narrowest = figureWidths(element).map((width) => Math.min(width, MIN_FIGURE_WIDTH));
       /* Tìm nhị phân mức lớn nhất trong (`from`, `to`] còn cao không quá `share` của vùng. */
