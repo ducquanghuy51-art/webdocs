@@ -47,13 +47,13 @@ slidekit-studio/
   docs/                         # Tài liệu thiết kế & hướng dẫn nội bộ
   scripts/                      # run-tests.mjs, verify-lib.mjs
   examples/                     # Dữ liệu bài giảng mẫu & live-deck compute/mdx
-  tests/                        # Toàn bộ unit/contract tests tập trung (16 tệp)
+  tests/                        # Toàn bộ unit/contract tests tập trung
   src/
     app/                        # Ứng dụng Catalog & Live Deck Demo (tách khỏi thư viện)
     lib/                        # 6 ngăn chuẩn hóa đồng bộ với js-interface-packages
       core/                     # Stage, Deck, StepContext, Transitions, Animations, Types
       layouts/                  # Re-export các layout trình chiếu thuần túy & layout chrome primitives
-      primitives/               # 36 primitive blocks (core, data, diagrams, media, signatures)
+      primitives/               # typography, surfaces, overlays, diagrams, code, media, effects, animation, signatures, shared
       domains/                  # Wrapper trực quan theo miền (math, physics, chemistry, charts, code)
       compute/                  # Compute adapters kết nối js-compute-packages
       slide/                    # Ngăn đặc thù Slide (4 tiểu-ngăn phân nhóm sâu: stage, navigation, compiler, templates)
@@ -99,7 +99,7 @@ Khi được yêu cầu bổ sung một slide mới, thực hiện lần lượt
   - Re-export ra `src/lib/slide/index.ts` và `src/lib/index.ts`.
 
 - [ ] **Bước 4 — Khai báo trong MDX Mapping:**
-  - Import và ánh xạ component mới vào đối tượng `slideMdxComponents` trong `src/lib/slide/mdx/mdx-components.tsx` để tác giả có thể gọi trực tiếp `<NewSlideComponent ... />` trong tệp `.mdx`.
+  - Import và ánh xạ component mới vào đối tượng `slideMdxComponents` trong `src/lib/slide/compiler/assets/mdx-components.tsx` để tác giả có thể gọi trực tiếp `<NewSlideComponent ... />` trong tệp `.mdx`.
 
 ---
 
