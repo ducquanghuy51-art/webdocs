@@ -10,7 +10,7 @@ export function ExamplesGalleryScreen({ studio }: { studio: StudioState }) {
     <>
       {error ? <p data-part="error">{error}</p> : null}
       <StudioExamplesGallery
-        subtitle="Sách mẫu đọc được trọn vẹn, đúng giao diện ruột sách."
+        subtitle="Bài giảng hoàn chỉnh kèm mã nguồn — nhấn vào thẻ để mở bản xem trực tiếp."
         items={entries.map((item) => {
           const book = item.book;
           const theme = CANONICAL_THEME_SWATCHES.find((swatch) => swatch.id === (book?.theme ?? "editorial"));

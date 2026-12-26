@@ -34,6 +34,7 @@ export const StudioComponentWorkbench: FC<StudioComponentWorkbenchProps> = ({
   renderStage,
   getSnippets,
   stageFooter,
+  gridFooter,
   onCopySnippet,
   copied = false,
   emptyText = 'Không có mục nào khớp bộ lọc. Đổi từ khóa hoặc chọn “Tất cả”.',
@@ -110,8 +111,8 @@ export const StudioComponentWorkbench: FC<StudioComponentWorkbenchProps> = ({
         >
           <h1>{activeItem.title}</h1>
           <p className="ws-stage-sub">
-            <span className="ws-mono">{activeItem.name}</span>
             <ItemMeta item={activeItem} />
+            <span className="ws-mono">{activeItem.name}</span>
           </p>
           {activeItem.description ? <p className="ws-stage-desc">{activeItem.description}</p> : null}
           {activeItem.syncNote ? <p className="ws-stage-desc">{activeItem.syncNote}</p> : null}
@@ -189,6 +190,7 @@ export const StudioComponentWorkbench: FC<StudioComponentWorkbenchProps> = ({
           ))}
         </ul>
       )}
+      {gridFooter}
     </div>
   );
 };

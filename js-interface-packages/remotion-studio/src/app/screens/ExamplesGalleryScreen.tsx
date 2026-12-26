@@ -6,7 +6,7 @@ export function ExamplesGalleryScreen({app}: {app: StudioApp}) {
 
   return (
     <StudioExamplesGallery
-      subtitle="Video bài giảng và minh họa hoàn chỉnh — nhấn vào thẻ để mở bản xem trực tiếp."
+      subtitle="Bài giảng hoàn chỉnh kèm mã nguồn — nhấn vào thẻ để mở bản xem trực tiếp."
       maxVisible={visibleCount}
       onLoadMore={() => setVisibleCount((prev) => prev + 24)}
       items={filteredItems.map((it) => ({
