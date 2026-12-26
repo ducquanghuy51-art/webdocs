@@ -1,6 +1,6 @@
 # Kế hoạch `plan-087`: Chuẩn hóa hệ Interface ba studio, chạy song song tối đa
 
-- **Trạng thái:** 🔵 Đang làm Giai đoạn 1, 2 và 4 song song (37 trên 69 gói đã ghép). Chủ dự án cho phép bắt đầu với 8 subagent và đồng ý Q1–Q3 ngày 25/12/2026
+- **Trạng thái:** 🔵 Đang làm Giai đoạn 1, 2 và 4 song song (39 trên 69 gói đã ghép). Chủ dự án cho phép bắt đầu với 8 subagent và đồng ý Q1–Q3 ngày 25/12/2026
 - **Ngày tạo:** 2026-12-25
 - **Phạm vi:** `remotion-studio` · `slidekit-studio` · `mdx-book-studio` · `studio-shell` · `scene-renderer` · `domain-visuals` · `fastdocs` (chỉ gói `mdx-books` và lockfile) · `scripts/`, `.github/`, `docs/` ở gốc
 - **Tiền nhiệm (Trước đó):** [guide-008 — Mô tả chuẩn hóa](../guide/guide-008_2026-12-25_mo-ta-chuan-hoa-he-interface-ba-studio.md) (đã duyệt) · [rev-118 — Kiểm toán ba studio](../reviews/rev-118_2026-12-25_kiem-toan-toan-dien-ba-studio.md) · [plan-086](plan-086_2026-12-25_xu-ly-rev-118-ba-studio.md) (đã đóng, nhập vào kế hoạch này)
@@ -157,7 +157,7 @@ Sáu gói, mỗi studio hai. Bắt đầu khi mẫu vàng được duyệt.
 | ✅ P1 | `remotion-studio`: `primitives/typography`, `code`, `media`, `surfaces` | Khối lõi về chữ, công thức, vật chứa; đổi tên theo hợp đồng; sửa công thức thừa dấu | G1, **duyệt mẫu vàng** | PRI-1 đến 4, F-11 |
 | P2 | `remotion-studio`: `primitives/diagrams`, `overlays`, phần đặc thù | 7 sơ đồ và nhóm nhấn mạnh; thêm khối còn thiếu | G1, **duyệt mẫu vàng** | PRI-1 đến 4 |
 | ✅ P3 | `slidekit-studio`: `primitives/typography`, `code`, `media`, `surfaces` | Khối lõi về chữ, công thức, vật chứa; đổi tên theo hợp đồng | G2, **duyệt mẫu vàng** | PRI-1 đến 4 |
-| P4 | `slidekit-studio`: `primitives/diagrams`, `overlays`, phần đặc thù | 7 sơ đồ và nhóm nhấn mạnh; thêm khối còn thiếu | G2, **duyệt mẫu vàng** | PRI-1 đến 4 |
+| ✅ P4 | `slidekit-studio`: `primitives/diagrams`, `overlays`, phần đặc thù | 7 sơ đồ và nhóm nhấn mạnh; thêm khối còn thiếu | G2, **duyệt mẫu vàng** | PRI-1 đến 4 |
 | ✅ P5 | `mdx-book-studio`: `primitives/typography`, `code`, `media`, `surfaces` | Khối lõi về chữ, công thức, vật chứa; đổi tên theo hợp đồng | G3, **duyệt mẫu vàng** | PRI-1 đến 4 |
 | ✅ P6 | `mdx-book-studio`: `primitives/diagrams`, `overlays`, phần đặc thù | 7 sơ đồ và nhóm nhấn mạnh; thêm khối còn thiếu | G3, **duyệt mẫu vàng** | PRI-1 đến 4 |
 
@@ -202,7 +202,7 @@ C1, C2 chạy sớm ngay khi có bộ đo. E1–E3 đổi import khắp studio n
 
 | Gói | Sở hữu | Việc | Chờ gói | Đóng |
 | --- | --- | --- | --- | --- |
-| C1 | `.github/workflows`, `scripts/` | CI ba studio chạy song song; danh sách lỗi còn mở chỉ được ngắn đi | N2, N4, N5, N9 | F-05 |
+| ✅ C1 | `.github/workflows`, `scripts/` | CI ba studio chạy song song; danh sách lỗi còn mở chỉ được ngắn đi | N2, N4, N5, N9 | F-05 |
 | ✅ C2 | `scripts/verify-*` | Cổng đối xứng phân tích cú pháp; bỏ nhánh dự phòng tĩnh; bắt đủ 9 lỗi cài thử cũ | N1, N2 | F-04 |
 | E1 | `remotion-studio/src/lib` | Gỡ chu trình 144 tệp; gỡ thư viện thừa; làm rõ 101 và 97 | R1–R5, V1–V4, A2 | F-17, F-21, F-23 |
 | E2 | `slidekit-studio/src/lib` | Gỡ 32 import ngược; gỡ thư viện thừa | S1–S5, V5, A3 | F-17, F-21 |
@@ -317,3 +317,5 @@ Giai đoạn sau mẫu vàng được bắt đầu.
 **Bổ sung (25/12/2026): tứ phân vị trong `faststats`.** Chủ dự án đồng ý sửa `js-compute-packages/faststats`; đã sửa và ghép (`statSummary`, `statIQR`, `statOutliers`, biểu đồ hộp của `faststats/ir`). `statQuantile` (phân vị bất kì) giữ nội suy. Việc còn lại: bỏ đoạn tự tính thay thế trong `remotion-studio/src/lib/compute/engines/math/faststats.ts` (làm ở E1); hai bản cùng định nghĩa ở `remotion-studio` và `domain-visuals` chưa gộp về `faststats`.
 
 **Sửa sau duyệt mẫu vàng (đã ghép 25/12/2026):** bộ biểu tượng hộp ghi chú chung cho ba studio; chữ công thức trong hình đặc thù; SlideCallout xem thử đã tô nền theme; `guide-008` mục 4.3 chép đúng nguồn. Màu cảnh báo Editorial đã đổi thành `#874b08`; chủ dự án duyệt thêm ngoại lệ cho hai cặp (cảnh báo với nhấn chính, với nổi bật) trong phép kiểm khoảng cách màu. Lỗi đã biết từ bộ đo, giao E1: 6 template Remotion không mở ở bản dev do vòng import; `PeriodicTableHighlightView` bị cắt trong app.
+
+**Còn mở sau C1 (để đến đợt dọn cuối E/Z):** cổng trình duyệt trên CI đang đỏ (khoảng 30 lỗi mới ở shell, theme, geometry và các dòng đã hết cần `--prune`); cổng `mutations` chưa bắt được lỗi hai bản React của sách; `domain-visuals/package-lock.json` trỏ `react` sang thư mục của SlideKit; CI chưa chạy trên GitHub (chỉ chạy khi push vào `master` hoặc mở PR).
