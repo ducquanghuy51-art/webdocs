@@ -2,21 +2,18 @@ import React, {useMemo} from 'react';
 import {
   Sequence} from 'remotion';
 import {
-  Fade,
   useVideoTheme,
 } from '@lib/core';
 import {
   VideoStageLayout,
 } from '@lib/video';
-import {SplitFrame} from '@lib/general';
 import {VideoTitleCard} from '@lib/primitives';
+import {THPT_FIGURE, ThptLessonFrame, type ThptStep} from './ThptLessonFrame';
 import {
   GeoAngle,
   GeoSegment,
   GeometryCanvas,
   GeoPoint,
-  AlgStepDerivation,
-  type DerivationStep,
   type GeoBoundableInput,
 } from '@lib/math';
 import {computeDotProduct, createPoint, createVector, type PointEntity} from 'fastgeo';
@@ -59,36 +56,29 @@ const ThptThreePerpendicularsScene: React.FC = () => {
     return {pA, pB, pC, pS, bounds, dotProj, dotSlant};
   }, []);
 
-  const steps: DerivationStep[] = [
+  const steps: ThptStep[] = [
     {
-      id: 'proj',
-      left: 'SA \\perp (ABC),\\; AB\\text{ là hình chiếu của }SB',
-      relation: '',
-      right: '',
-      note: 'Đường thẳng a = BC nằm trong (ABC).',
+      latex: 'SA \\perp (ABC),\\quad BC \\subset (ABC)',
+      note: 'AB là hình chiếu của đường xiên SB trên mặt phẳng (ABC).',
       delayFrames: 8,
     },
     {
-      id: 'three-perp',
-      left: 'BC \\perp AB',
-      relation: '\\iff',
-      right: 'BC \\perp SB',
-      note: `Kiểm chứng 3D: v_AB·v_BC = ${model.dotProj.toFixed(2)} ⇔ v_SB·v_BC = ${model.dotSlant.toFixed(2)}.`,
-      accent: 'result',
+      latex: 'BC \\perp AB \\iff BC \\perp SB',
+      note: 'Đường thẳng trong mặt phẳng vuông góc với đường xiên khi và chỉ khi vuông góc với hình chiếu.',
       delayFrames: 64,
     },
   ];
 
   return (
-    <SplitFrame
-      ratio={[1.2, 1]}
-      primary={
-        <Fade inFrames={12}>
+    <ThptLessonFrame
+      category="Quan hệ vuông góc trong không gian"
+      title="Ba đường vuông góc"
+      steps={steps}
+      figure={
           <GeometryCanvas
             entities={model.bounds}
-            width={920}
-            height={720}
-            ariaLabel="Minh họa định lý ba đường vuông góc bằng fastgeo"
+            {...THPT_FIGURE}
+            ariaLabel="Minh họa định lý ba đường vuông góc"
           >
             <GeoSegment from={model.pA} to={model.pC} color={theme.colors.textSecondary} dashed strokeWidth={1.8} delayFrames={6} durationFrames={20} />
             <GeoSegment from={model.pA} to={model.pB} color={palette[0]} strokeWidth={2.6} delayFrames={10} durationFrames={20} />
@@ -101,25 +91,11 @@ const ThptThreePerpendicularsScene: React.FC = () => {
             <GeoAngle vertex={model.pB} rayA={model.pA} rayB={model.pC} color={palette[0]} isRightAngle delayFrames={36} />
             <GeoAngle vertex={model.pB} rayA={model.pS} rayB={model.pC} color={palette[1]} isRightAngle delayFrames={64} />
 
-            <GeoPoint at={model.pS} label="S" color={theme.colors.textPrimary} radius={6} delayFrames={16} />
-            <GeoPoint at={model.pA} label="A" color={palette[0]} radius={6} delayFrames={10} />
-            <GeoPoint at={model.pB} label="B" color={palette[1]} radius={6} delayFrames={12} />
-            <GeoPoint at={model.pC} label="C" color={palette[2]} radius={6} delayFrames={14} />
+            <GeoPoint at={model.pS} label="S" labelAngleDeg={90} color={theme.colors.textPrimary} radius={6} delayFrames={16} />
+            <GeoPoint at={model.pA} label="A" labelAngleDeg={30} color={palette[0]} radius={6} delayFrames={10} />
+            <GeoPoint at={model.pB} label="B" labelAngleDeg={215} color={palette[1]} radius={6} delayFrames={12} />
+            <GeoPoint at={model.pC} label="C" labelAngleDeg={-35} color={palette[2]} radius={6} delayFrames={14} />
           </GeometryCanvas>
-        </Fade>
-      }
-      secondary={
-        <div style={{display: 'flex', flexDirection: 'column', gap: 20, paddingRight: 24}}>
-          <AlgStepDerivation steps={steps} fontSize={23} alignRelations={false} focusMode="active-bright" />
-          <Fade delayFrames={76} inFrames={18}>
-            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textSecondary, fontFamily: theme.fonts.body, fontSize: 16, lineHeight: 1.65}}>
-              <div>Hình học THPT · 2.3 Định lý ba đường vuông góc (3D fastgeo)</div>
-              <strong style={{color: theme.colors.tones.success.ink}}>
-                AB·BC = {model.dotProj.toFixed(2)} ⇔ SB·BC = {model.dotSlant.toFixed(2)}
-              </strong>
-            </div>
-          </Fade>
-        </div>
       }
     />
   );

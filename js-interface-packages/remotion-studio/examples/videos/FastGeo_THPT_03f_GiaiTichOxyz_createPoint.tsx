@@ -2,21 +2,18 @@ import React, {useMemo} from 'react';
 import {
   Sequence} from 'remotion';
 import {
-  Fade,
   useVideoTheme,
 } from '@lib/core';
 import {
   VideoStageLayout,
 } from '@lib/video';
-import {SplitFrame} from '@lib/general';
 import {VideoTitleCard} from '@lib/primitives';
+import {THPT_FIGURE, ThptLessonFrame, type ThptStep} from './ThptLessonFrame';
 import {
   GeoSegment,
   GeoVector,
   GeometryCanvas,
   GeoPoint,
-  AlgStepDerivation,
-  type DerivationStep,
   type GeoBoundableInput,
 } from '@lib/math';
 import {
@@ -68,36 +65,29 @@ const ThptOxyzScene: React.FC = () => {
     return {pO, pA, pB, pC, pN, bounds, cross, triple, vol, oneSixthTriple: triple / 6};
   }, []);
 
-  const steps: DerivationStep[] = [
+  const steps: ThptStep[] = [
     {
-      id: 'cross',
-      left: '[\\vec{u}, \\vec{v}]',
-      relation: '=',
-      right: `(${model.cross.dx.toFixed(1)},\\; ${model.cross.dy.toFixed(1)},\\; ${(model.cross.dz ?? 0).toFixed(1)})`,
-      note: 'Tích có hướng vuông góc với mặt phẳng (OAB) (computeCrossProduct).',
+      latex: `[\\vec{u}, \\vec{v}] = (${model.cross.dx.toFixed(2)};\\; ${model.cross.dy.toFixed(2)};\\; ${(model.cross.dz ?? 0).toFixed(2)})`,
+      note: 'Tích có hướng vuông góc với mặt phẳng (OAB). Hình vẽ rút ngắn vectơ này.',
       delayFrames: 8,
     },
     {
-      id: 'triple',
-      left: 'V_{O.ABC} = \\frac{1}{6}\\lvert[\\vec{u},\\vec{v}]\\cdot\\vec{w}\\rvert',
-      relation: '=',
-      right: `${model.vol.toFixed(3)}`,
-      note: `Tích hỗn tạp = ${model.triple.toFixed(3)} → V = ${model.oneSixthTriple.toFixed(3)} (khớp computeTetrahedronVolume).`,
-      accent: 'result',
+      latex: `V_{O.ABC} = \\frac{1}{6}\\lvert[\\vec{u},\\vec{v}]\\cdot\\vec{w}\\rvert \\approx ${model.vol.toFixed(3)}`,
+      note: `Tích hỗn tạp có giá trị tuyệt đối ${model.triple.toFixed(3)}.`,
       delayFrames: 64,
     },
   ];
 
   return (
-    <SplitFrame
-      ratio={[1.2, 1]}
-      primary={
-        <Fade inFrames={12}>
+    <ThptLessonFrame
+      category="Phương pháp tọa độ Oxyz"
+      title="Tích có hướng và thể tích"
+      steps={steps}
+      figure={
           <GeometryCanvas
             entities={model.bounds}
-            width={920}
-            height={720}
-            ariaLabel="Minh họa tích có hướng và tích hỗn tạp trong không gian Oxyz bằng fastgeo"
+            {...THPT_FIGURE}
+            ariaLabel="Minh họa tích có hướng và tích hỗn tạp trong không gian Oxyz"
           >
             <GeoSegment from={model.pA} to={model.pB} color={theme.colors.textSecondary} dashed strokeWidth={1.6} delayFrames={12} durationFrames={20} />
             <GeoSegment from={model.pB} to={model.pC} color={theme.colors.textSecondary} dashed strokeWidth={1.6} delayFrames={14} durationFrames={20} />
@@ -108,25 +98,11 @@ const ThptOxyzScene: React.FC = () => {
             <GeoVector from={model.pO} to={model.pC} color={palette[2]} strokeWidth={2.6} delayFrames={52} durationFrames={20} label="w" />
             <GeoVector from={model.pO} to={model.pN} color={palette[1]} strokeWidth={2.8} delayFrames={24} durationFrames={22} label="[u,v]" />
 
-            <GeoPoint at={model.pO} label="O" color={theme.colors.textPrimary} radius={6} delayFrames={6} />
-            <GeoPoint at={model.pA} label="A" color={palette[0]} radius={5} delayFrames={8} />
-            <GeoPoint at={model.pB} label="B" color={palette[0]} radius={5} delayFrames={12} />
-            <GeoPoint at={model.pC} label="C" color={palette[2]} radius={5} delayFrames={52} />
+            <GeoPoint at={model.pO} label="O" labelAngleDeg={215} color={theme.colors.textPrimary} radius={6} delayFrames={6} />
+            <GeoPoint at={model.pA} label="A" labelAngleDeg={-20} color={palette[0]} radius={5} delayFrames={8} />
+            <GeoPoint at={model.pB} label="B" labelAngleDeg={20} color={palette[0]} radius={5} delayFrames={12} />
+            <GeoPoint at={model.pC} label="C" labelAngleDeg={60} color={palette[2]} radius={5} delayFrames={52} />
           </GeometryCanvas>
-        </Fade>
-      }
-      secondary={
-        <div style={{display: 'flex', flexDirection: 'column', gap: 20, paddingRight: 24}}>
-          <AlgStepDerivation steps={steps} fontSize={22} alignRelations={false} focusMode="active-bright" />
-          <Fade delayFrames={76} inFrames={18}>
-            <div style={{padding: '14px 18px', borderRadius: 12, border: `1px solid ${theme.colors.border}`, backgroundColor: theme.colors.surface, color: theme.colors.textSecondary, fontFamily: theme.fonts.body, fontSize: 16, lineHeight: 1.65}}>
-              <div>Hình học THPT · 2.3 Giải tích không gian Oxyz (3D fastgeo)</div>
-              <strong style={{color: theme.colors.tones.success.ink}}>
-                |[u, v]·w| = {model.triple.toFixed(3)} · V(O.ABC) = {model.vol.toFixed(3)}
-              </strong>
-            </div>
-          </Fade>
-        </div>
       }
     />
   );
