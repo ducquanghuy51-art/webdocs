@@ -14,7 +14,7 @@ import {BaseEffectProps} from '@lib/core';
 
 export type AuroraMeshVariant = 'orbs' | 'ribbons' | 'spotlight-wash';
 
-export interface AuroraMeshBackdropProps extends BaseEffectProps {
+export interface VideoAuroraMeshBackdropProps extends BaseEffectProps {
   /** Visual topology ('orbs' isotropic glow, 'ribbons' tilted ellipses, 'spotlight-wash' top studio wash). */
   variant?: AuroraMeshVariant;
   palette?: string[];
@@ -29,7 +29,7 @@ export interface AuroraMeshBackdropProps extends BaseEffectProps {
   zIndex?: number;
 }
 
-export const AuroraMeshBackdrop: React.FC<AuroraMeshBackdropProps> = ({
+export const VideoAuroraMeshBackdrop: React.FC<VideoAuroraMeshBackdropProps> = ({
   variant = 'orbs',
   palette,
   periodFrames,

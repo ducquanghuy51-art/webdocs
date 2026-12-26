@@ -9,7 +9,7 @@ import {
   VideoStageLayout,
 } from '@lib/video';
 import {SplitFrame} from '@lib/general';
-import {TitleCard} from '@lib/primitives';
+import {VideoTitleCard} from '@lib/primitives';
 import {
   GeoCircle,
   GeoLine,
@@ -109,7 +109,7 @@ const HsgRadicalCenterScene: React.FC = () => {
 export const HsgRadicalCenter: React.FC = () => (
   <VideoStageLayout>
     <Sequence from={0} durationInFrames={50}>
-      <TitleCard title="Tâm đẳng phương" subtitle="Ba trục đẳng phương đồng quy tại một điểm" fadeInFrames={15} outFrames={10} totalFrames={50} />
+      <VideoTitleCard title="Tâm đẳng phương" subtitle="Ba trục đẳng phương đồng quy tại một điểm" fadeInFrames={15} outFrames={10} totalFrames={50} />
     </Sequence>
     <Sequence from={50} durationInFrames={HSG_RADICAL_CENTER_DURATION_FRAMES - 50}>
       <HsgRadicalCenterScene />

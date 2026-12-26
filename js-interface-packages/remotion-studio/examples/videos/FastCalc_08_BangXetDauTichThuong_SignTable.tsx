@@ -7,13 +7,13 @@ import {
 } from '@lib/core';
 import {
   Latex,
-  SectionHeader,
+  VideoSectionHeader,
 } from '@lib/primitives';
 import {
   VideoStageLayout,
 } from '@lib/video';
 import {VideoFrame} from '@lib/general';
-import {TitleCard} from '@lib/primitives';
+import {VideoTitleCard} from '@lib/primitives';
 import {CalcSignTable} from '@lib/math';
 import {solveEquation} from 'fastcalc';
 
@@ -27,7 +27,7 @@ const SignRationalScene: React.FC = () => {
   }, []);
 
   return (
-    <VideoFrame header={<SectionHeader title="Bảng xét dấu Tích – Thương Phân thức" subtitle="Phân biệt nghiệm tử (0) và nghiệm mẫu (||) với phân số đồng bộ" />}>
+    <VideoFrame header={<VideoSectionHeader title="Bảng xét dấu Tích – Thương Phân thức" subtitle="Phân biệt nghiệm tử (0) và nghiệm mẫu (||) với phân số đồng bộ" />}>
       <div style={{display: 'flex', flexDirection: 'column', gap: 24, alignItems: 'center', width: '100%'}}>
         <Fade inFrames={10}>
           <Latex
@@ -73,7 +73,7 @@ const SignRationalScene: React.FC = () => {
 export const SignTableRationalFastCalc: React.FC = () => (
   <VideoStageLayout>
     <Sequence from={0} durationInFrames={50}>
-      <TitleCard
+      <VideoTitleCard
         title="CalcSignTable · Tích – Thương"
         subtitle="Xét dấu đa nhân tử và nghiệm phân số trong fastcalc"
         fadeInFrames={14}

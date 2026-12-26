@@ -9,7 +9,7 @@ import {
   VideoStageLayout,
 } from '@lib/video';
 import {SplitFrame} from '@lib/general';
-import {TitleCard} from '@lib/primitives';
+import {VideoTitleCard} from '@lib/primitives';
 import {
   GeoCircle,
   GeoSegment,
@@ -125,7 +125,7 @@ const OlyButterflyScene: React.FC = () => {
 export const OlyButterfly: React.FC = () => (
   <VideoStageLayout>
     <Sequence from={0} durationInFrames={50}>
-      <TitleCard title="Định lý Con Bướm (Butterfly)" subtitle="Hai dây AB, CD qua trung điểm M của PQ tạo nên MX = MY" fadeInFrames={15} outFrames={10} totalFrames={50} />
+      <VideoTitleCard title="Định lý Con Bướm (Butterfly)" subtitle="Hai dây AB, CD qua trung điểm M của PQ tạo nên MX = MY" fadeInFrames={15} outFrames={10} totalFrames={50} />
     </Sequence>
     <Sequence from={50} durationInFrames={OLY_BUTTERFLY_DURATION_FRAMES - 50}>
       <OlyButterflyScene />

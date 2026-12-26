@@ -9,7 +9,7 @@ import {
   VideoStageLayout,
 } from '@lib/video';
 import {SplitFrame} from '@lib/general';
-import {TitleCard} from '@lib/primitives';
+import {VideoTitleCard} from '@lib/primitives';
 import {
   GeoCircle,
   GeoPolygon,
@@ -120,7 +120,7 @@ const OlyBrocardScene: React.FC = () => {
 export const OlyBrocard: React.FC = () => (
   <VideoStageLayout>
     <Sequence from={0} durationInFrames={50}>
-      <TitleCard title="Định lý Brocard" subtitle="Tâm O là trực tâm tam giác đường chéo △EFG" fadeInFrames={15} outFrames={10} totalFrames={50} />
+      <VideoTitleCard title="Định lý Brocard" subtitle="Tâm O là trực tâm tam giác đường chéo △EFG" fadeInFrames={15} outFrames={10} totalFrames={50} />
     </Sequence>
     <Sequence from={50} durationInFrames={OLY_BROCARD_DURATION_FRAMES - 50}>
       <OlyBrocardScene />

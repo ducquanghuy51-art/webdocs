@@ -24,7 +24,7 @@ import {
 
 export type ContourWaveVariant = 'topographic' | 'silks';
 
-export interface ContourWaveBackdropProps extends BaseEffectProps {
+export interface VideoContourWaveBackdropProps extends BaseEffectProps {
   /** Visual style ('topographic' Marching Squares isolines or 'silks' layered harmonic waves). */
   variant?: ContourWaveVariant;
   /** Number of contour thresholds or silk layers (default 7, clamped by quality tier). */
@@ -58,7 +58,7 @@ function samplePaletteColor(palette: string[], t: number): string {
   return lerpRgbColor(palette[idx], palette[idx + 1], localT);
 }
 
-export const ContourWaveBackdrop: React.FC<ContourWaveBackdropProps> = ({
+export const VideoContourWaveBackdrop: React.FC<VideoContourWaveBackdropProps> = ({
   variant = 'topographic',
   levels = 7,
   frequency = 1,

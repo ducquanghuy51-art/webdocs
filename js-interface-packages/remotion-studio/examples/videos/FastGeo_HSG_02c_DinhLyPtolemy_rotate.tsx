@@ -9,7 +9,7 @@ import {
   VideoStageLayout,
 } from '@lib/video';
 import {SplitFrame} from '@lib/general';
-import {TitleCard} from '@lib/primitives';
+import {VideoTitleCard} from '@lib/primitives';
 import {
   GeoCircle,
   GeoSegment,
@@ -113,7 +113,7 @@ const HsgPtolemyScene: React.FC = () => {
 export const HsgPtolemy: React.FC = () => (
   <VideoStageLayout>
     <Sequence from={0} durationInFrames={50}>
-      <TitleCard title="Định lý Ptolemy" subtitle="AB·CD + AD·BC = AC·BD trong tứ giác nội tiếp" fadeInFrames={15} outFrames={10} totalFrames={50} />
+      <VideoTitleCard title="Định lý Ptolemy" subtitle="AB·CD + AD·BC = AC·BD trong tứ giác nội tiếp" fadeInFrames={15} outFrames={10} totalFrames={50} />
     </Sequence>
     <Sequence from={50} durationInFrames={HSG_PTOLEMY_DURATION_FRAMES - 50}>
       <HsgPtolemyScene />

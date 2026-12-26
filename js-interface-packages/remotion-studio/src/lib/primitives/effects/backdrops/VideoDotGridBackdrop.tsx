@@ -19,7 +19,7 @@ export type DotGridVariant = 'pattern' | 'ripple' | 'radar' | 'wave-mask';
 export type DotGridShape = 'dot' | 'cross' | 'plus' | 'diamond' | 'hex';
 export type DotGridRenderMode = 'auto' | 'mask' | 'nodes';
 
-export interface DotGridBackdropProps extends BaseEffectProps {
+export interface VideoDotGridBackdropProps extends BaseEffectProps {
   variant?: DotGridVariant;
   shape?: DotGridShape;
   /** Rendering strategy ('mask' uses <=12 SVG nodes via SVG pattern + gradient mask; 'nodes' scales individual markers). */
@@ -85,7 +85,7 @@ function renderPatternMarker(
   );
 }
 
-export const DotGridBackdrop: React.FC<DotGridBackdropProps> = ({
+export const VideoDotGridBackdrop: React.FC<VideoDotGridBackdropProps> = ({
   variant = 'pattern',
   shape = 'dot',
   renderMode = 'auto',

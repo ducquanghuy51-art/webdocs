@@ -47,7 +47,7 @@ export interface CameraShakeEvent {
   seed?: string;
 }
 
-export interface CameraRigProps extends BaseEffectProps {
+export interface VideoCameraRigProps extends BaseEffectProps {
   children: React.ReactNode;
   keyframes: CameraKeyframe[];
   /** Unit for keyframe x/y focus coordinates (default 'percent'). */
@@ -78,7 +78,7 @@ interface ResolvedKeyframe {
   easing: NonSpringEasingPreset | ((t: number) => number);
 }
 
-export const CameraRig: React.FC<CameraRigProps> = ({
+export const VideoCameraRig: React.FC<VideoCameraRigProps> = ({
   children,
   keyframes,
   unit = 'percent',

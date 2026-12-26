@@ -2,18 +2,17 @@ import React from 'react';
 import {
   toRgba,
   useMotionProgress,
-  useVideoTheme,
   type MotionTimingProps,
 } from '@lib/core';
+import {useBlockType} from '../typography/blockFrame';
+import {richNode} from '../typography/richNode';
 
-export type SpeechBubbleTail = 'top' | 'bottom' | 'left' | 'right' | 'none';
+export type VideoSpeechBubbleTail = 'top' | 'bottom' | 'left' | 'right' | 'none';
 
-export interface SpeechBubbleProps extends MotionTimingProps {
+export interface VideoSpeechBubbleProps extends MotionTimingProps {
   speaker?: string;
   children: React.ReactNode;
-  tail?: SpeechBubbleTail;
-  accentColor?: string;
-  backgroundColor?: string;
+  tail?: VideoSpeechBubbleTail;
   maxWidth?: number | string;
   style?: React.CSSProperties;
 }
@@ -21,26 +20,24 @@ export interface SpeechBubbleProps extends MotionTimingProps {
 /**
  * Directional speech/note bubble with a 4-way pointer tail for annotating diagrams or characters.
  */
-export const SpeechBubble: React.FC<SpeechBubbleProps> = ({
+export const VideoSpeechBubble: React.FC<VideoSpeechBubbleProps> = ({
   speaker,
   children,
   tail = 'bottom',
-  accentColor,
-  backgroundColor,
-  maxWidth = 440,
+  maxWidth,
   delayFrames = 0,
   durationFrames = 18,
   style,
 }) => {
-  const theme = useVideoTheme();
+  const {theme, type, space} = useBlockType();
   const {progress} = useMotionProgress({
     delayFrames,
     durationFrames,
     easing: 'editorialOut',
   });
 
-  const accent = accentColor ?? theme.colors.accent;
-  const bg = backgroundColor ?? theme.colors.surfaceElevated;
+  const accent = theme.colors.accent;
+  const bg = theme.colors.surfaceElevated;
   const borderCol = toRgba(accent, 0.55);
 
   const tailStyle: React.CSSProperties | null =
@@ -86,8 +83,8 @@ export const SpeechBubble: React.FC<SpeechBubbleProps> = ({
       style={{
         position: 'relative',
         display: 'inline-block',
-        maxWidth,
-        padding: '14px 20px',
+        maxWidth: maxWidth ?? Math.round(560 * type.unit),
+        padding: `${space(12)}px ${space(24)}px`,
         borderRadius: theme.radius.md,
         backgroundColor: bg,
         border: `1.5px solid ${borderCol}`,
@@ -102,7 +99,7 @@ export const SpeechBubble: React.FC<SpeechBubbleProps> = ({
       {speaker ? (
         <div
           style={{
-            fontSize: 15,
+            fontSize: type.caption,
             fontWeight: 600,
             color: accent,
             textTransform: 'uppercase',
@@ -115,12 +112,12 @@ export const SpeechBubble: React.FC<SpeechBubbleProps> = ({
       ) : null}
       <div
         style={{
-          fontSize: 22,
-          lineHeight: 1.45,
+          fontSize: type.label,
+          lineHeight: theme.lineHeights.body,
           color: theme.colors.textPrimary,
         }}
       >
-        {children}
+        {richNode(children)}
       </div>
     </div>
   );

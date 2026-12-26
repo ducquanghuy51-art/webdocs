@@ -9,7 +9,7 @@ import {
   VideoStageLayout,
 } from '@lib/video';
 import {SplitFrame} from '@lib/general';
-import {TitleCard} from '@lib/primitives';
+import {VideoTitleCard} from '@lib/primitives';
 import {
   GeoCircle,
   GeoSegment,
@@ -121,7 +121,7 @@ const OlySpiralSimilarityScene: React.FC = () => {
 export const OlySpiralSimilarity: React.FC = () => (
   <VideoStageLayout>
     <Sequence from={0} durationInFrames={50}>
-      <TitleCard title="Phép vị tự quay (Spiral Similarity)" subtitle="Tâm vị tự quay duy nhất biến đoạn AB thành CD" fadeInFrames={15} outFrames={10} totalFrames={50} />
+      <VideoTitleCard title="Phép vị tự quay (Spiral Similarity)" subtitle="Tâm vị tự quay duy nhất biến đoạn AB thành CD" fadeInFrames={15} outFrames={10} totalFrames={50} />
     </Sequence>
     <Sequence from={50} durationInFrames={OLY_SPIRAL_SIMILARITY_DURATION_FRAMES - 50}>
       <OlySpiralSimilarityScene />

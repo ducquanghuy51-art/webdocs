@@ -21,7 +21,7 @@ export type HighlightVariant =
   | 'box'
   | 'underline-wave';
 
-export interface HighlighterSweepProps extends BaseEffectProps {
+export interface VideoHighlighterSweepProps extends BaseEffectProps {
   children: React.ReactNode;
   variant?: HighlightVariant;
   color?: string;
@@ -54,7 +54,7 @@ const buildWavePath = (yBase: number, amplitude: number, cycles: number): string
   return d;
 };
 
-export const HighlighterSweep: React.FC<HighlighterSweepProps> = ({
+export const VideoHighlighterSweep: React.FC<VideoHighlighterSweepProps> = ({
   children,
   variant = 'underline',
   color,

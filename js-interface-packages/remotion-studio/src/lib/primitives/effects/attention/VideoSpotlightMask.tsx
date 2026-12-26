@@ -49,7 +49,7 @@ export interface SpotlightTarget {
   label?: SpotlightTargetLabel;
 }
 
-export interface SpotlightMaskProps extends BaseEffectProps {
+export interface VideoSpotlightMaskProps extends BaseEffectProps {
   targets: SpotlightTarget[];
   unit?: 'px' | 'percent';
   anchor?: 'center' | 'top-left';
@@ -167,7 +167,7 @@ const interpolateBoxArrays = (
   );
 };
 
-export const SpotlightMask: React.FC<SpotlightMaskProps> = ({
+export const VideoSpotlightMask: React.FC<VideoSpotlightMaskProps> = ({
   targets,
   unit = 'px',
   anchor = 'center',

@@ -23,7 +23,7 @@ import {
   SvgLatex,
   VideoKineticText,
   VideoAnimatedNumber,
-  AuroraMeshBackdrop,
+  VideoAuroraMeshBackdrop,
   VideoSurfaceCard,
 } from '@lib/primitives';
 import {
@@ -1044,7 +1044,7 @@ export const PrismSplitRevealDemo: React.FC = () => {
   const theme = useVideoTheme();
   return (
     <VideoStageLayout padding={80}>
-      <AuroraMeshBackdrop intensity={0.9} periodFrames={180} />
+      <VideoAuroraMeshBackdrop intensity={0.9} periodFrames={180} />
       <div
         style={{
           position: 'relative',

@@ -9,7 +9,7 @@ import {
   VideoStageLayout,
 } from '@lib/video';
 import {SplitFrame} from '@lib/general';
-import {TitleCard} from '@lib/primitives';
+import {VideoTitleCard} from '@lib/primitives';
 import {
   GeoCircle,
   GeoLine,
@@ -109,7 +109,7 @@ const HsgPowerRadicalAxisScene: React.FC = () => {
 export const HsgPowerRadicalAxis: React.FC = () => (
   <VideoStageLayout>
     <Sequence from={0} durationInFrames={50}>
-      <TitleCard title="Phương tích & Trục đẳng phương" subtitle="PO² − R² & Tập hợp điểm có cùng phương tích" fadeInFrames={15} outFrames={10} totalFrames={50} />
+      <VideoTitleCard title="Phương tích & Trục đẳng phương" subtitle="PO² − R² & Tập hợp điểm có cùng phương tích" fadeInFrames={15} outFrames={10} totalFrames={50} />
     </Sequence>
     <Sequence from={50} durationInFrames={HSG_POWER_RADICAL_AXIS_DURATION_FRAMES - 50}>
       <HsgPowerRadicalAxisScene />

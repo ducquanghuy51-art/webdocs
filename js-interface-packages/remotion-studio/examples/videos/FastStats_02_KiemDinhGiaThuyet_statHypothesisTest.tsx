@@ -1,7 +1,7 @@
 import React, {useMemo} from 'react';
 import {Sequence} from 'remotion';
 import {Fade, useVideoTheme} from '@lib/core';
-import {Latex, TitleCard} from '@lib/primitives';
+import {Latex, VideoTitleCard} from '@lib/primitives';
 import {VideoStageLayout} from '@lib/video';
 import {SplitFrame} from '@lib/general';
 import {
@@ -44,7 +44,7 @@ export const FastStatsHypothesisTestVideo: React.FC = () => {
   return (
     <VideoStageLayout>
       <Sequence from={0} durationInFrames={75}>
-        <TitleCard
+        <VideoTitleCard
           title="Kiểm định Giả thuyết & Phân phối Chuẩn"
           subtitle="Tính toán trực tiếp từ faststats (statHypothesisTest · statContinuousDist)"
           fadeInFrames={16}

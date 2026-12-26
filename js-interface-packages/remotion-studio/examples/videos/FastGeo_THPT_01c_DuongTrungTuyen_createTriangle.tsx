@@ -9,7 +9,7 @@ import {
   VideoStageLayout,
 } from '@lib/video';
 import {SplitFrame} from '@lib/general';
-import {TitleCard} from '@lib/primitives';
+import {VideoTitleCard} from '@lib/primitives';
 import {
   GeoPolygon,
   GeoSegment,
@@ -111,7 +111,7 @@ const ThptMedianFormulaScene: React.FC = () => {
 export const ThptMedianFormula: React.FC = () => (
   <VideoStageLayout>
     <Sequence from={0} durationInFrames={50}>
-      <TitleCard
+      <VideoTitleCard
         title="Công thức đường trung tuyến"
         subtitle="mₐ² = (2(b² + c²) − a²) / 4"
         fadeInFrames={15}

@@ -9,7 +9,7 @@ import {useSvgId} from '@lib/core';
 
 export type FilmGrainVariant = 'silver-halide' | 'paper-fibers';
 
-export interface FilmGrainOverlayProps extends BaseEffectProps {
+export interface VideoFilmGrainOverlayProps extends BaseEffectProps {
   /** Grain texture aesthetic ('silver-halide' cinema grain vs 'paper-fibers' woven editorial texture). */
   variant?: FilmGrainVariant;
   opacity?: number;
@@ -34,7 +34,7 @@ const hashSeedNumber = (seed: string): number => {
   return Math.max(1, hash);
 };
 
-export const FilmGrainOverlay: React.FC<FilmGrainOverlayProps> = ({
+export const VideoFilmGrainOverlay: React.FC<VideoFilmGrainOverlayProps> = ({
   variant = 'silver-halide',
   opacity,
   baseFrequency,

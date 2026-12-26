@@ -12,7 +12,7 @@ import {
   VideoStageLayout,
 } from '@lib/video';
 import {SplitFrame} from '@lib/general';
-import {TitleCard} from '@lib/primitives';
+import {VideoTitleCard} from '@lib/primitives';
 import {
   CalcAnimatedCurve,
   CalcCoordinatePlane,
@@ -98,7 +98,7 @@ const TangentAtPointScene: React.FC = () => {
 export const TangentAtPointFastCalc: React.FC = () => (
   <VideoStageLayout>
     <Sequence from={0} durationInFrames={50}>
-      <TitleCard
+      <VideoTitleCard
         title="Tiếp tuyến tại Một điểm"
         subtitle="solveTangentLines(f, {at: 2}) + Tam giác hệ số góc"
         fadeInFrames={14}

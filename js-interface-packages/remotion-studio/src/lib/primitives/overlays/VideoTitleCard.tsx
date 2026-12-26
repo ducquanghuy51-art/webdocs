@@ -4,6 +4,7 @@ import {
 import {
   Fade,
   MaskedRise,
+  MIN_TEXT_PX,
   type MotionTimingProps,
   resolveTimingFrames,
   SpringSlide,
@@ -13,7 +14,7 @@ import {
   useSafeVideoConfig,
   useVideoTheme,
 } from '@lib/core';
-import {CompositeBackdrop} from '../effects';
+import {VideoCompositeBackdrop} from '../effects';
 import {type BackdropQuietLevel, type BackdropStagePreset} from '../effects';
 import {VideoSurfaceCard} from '../surfaces';
 import {VideoKineticText} from '../typography';
@@ -27,16 +28,16 @@ import {
   computeTitleMeasurePx,
 } from '@lib/core';
 
-export type TitleCardVariant =
+export type VideoTitleCardVariant =
   | 'centered'
   | 'editorial'
   | 'chapter'
   | 'split-hero'
   | 'glass-card';
 
-export type TitleCardMotionPreset = 'spring-slide' | 'masked-rise' | 'kinetic';
+export type VideoTitleCardMotionPreset = 'spring-slide' | 'masked-rise' | 'kinetic';
 
-export interface TitleCardProps extends MotionTimingProps {
+export interface VideoTitleCardProps extends MotionTimingProps {
   /** Main display title (supports plain string, JSX, or <Latex />). */
   title: React.ReactNode;
   /** Optional subtitle displayed below the main title. */
@@ -48,14 +49,14 @@ export interface TitleCardProps extends MotionTimingProps {
   /** Optional metadata footer line (author, course, duration). */
   meta?: React.ReactNode;
   /** Visual composition archetype (default `'centered'`). */
-  variant?: TitleCardVariant;
+  variant?: VideoTitleCardVariant;
   /** Text alignment override (defaults to `'left'` for `'editorial'` / `'split-hero'`, `'center'` otherwise). */
   align?: 'center' | 'left';
   /** Entrance animation style for text lines (default `'spring-slide'`). */
-  motionPreset?: TitleCardMotionPreset;
+  motionPreset?: VideoTitleCardMotionPreset;
   /** Draws an animated accent hairline between title and metadata. */
   showAccentRule?: boolean;
-  /** Optional CompositeBackdrop preset layered beneath the title card. */
+  /** Optional VideoCompositeBackdrop preset layered beneath the title card. */
   backdropPreset?: BackdropStagePreset;
   /** Central figure-ground scrim intensity when `backdropPreset` is enabled (default `'strong'`). */
   backdropQuietCenter?: BackdropQuietLevel;
@@ -63,13 +64,12 @@ export interface TitleCardProps extends MotionTimingProps {
   /** Exit fade duration in frames before `totalFrames`. */
   outFrames?: number;
   totalFrames?: number;
-  accentColor?: string;
   /** Applies StageContext safeInsets padding (default `true`). */
   respectSafeArea?: boolean;
   style?: React.CSSProperties;
 }
 
-export const TitleCard: React.FC<TitleCardProps> = ({
+export const VideoTitleCard: React.FC<VideoTitleCardProps> = ({
   title,
   subtitle,
   eyebrow,
@@ -88,7 +88,6 @@ export const TitleCard: React.FC<TitleCardProps> = ({
   delaySec,
   durationFrames,
   durationSec,
-  accentColor,
   respectSafeArea = true,
   style,
 }) => {
@@ -122,15 +121,15 @@ export const TitleCard: React.FC<TitleCardProps> = ({
     align ??
     (variant === 'editorial' || variant === 'split-hero' ? 'left' : 'center');
 
-  const resolvedAccent = accentColor ?? theme.colors.accent;
-  const subtitleColor = accentColor ?? theme.colors.textSecondary;
+  const resolvedAccent = theme.colors.accent;
+  const subtitleColor = theme.colors.textSecondary;
   const resolvedShowRule =
     showAccentRule ?? (variant !== 'centered' || Boolean(eyebrow));
 
   const titleSize = Math.round(theme.textSizes.display * typeScale);
   const subtitleSize = Math.round(theme.textSizes.subtitle * typeScale);
-  const eyebrowSize = Math.max(15, Math.round(theme.textSizes.label * uiScale));
-  const metaSize = Math.max(14, Math.round(theme.textSizes.caption * uiScale));
+  const eyebrowSize = Math.max(MIN_TEXT_PX.caption, Math.round(theme.textSizes.label * uiScale));
+  const metaSize = Math.max(MIN_TEXT_PX.caption, Math.round(theme.textSizes.caption * uiScale));
   const chapterSize = Math.round(titleSize * (variant === 'split-hero' ? 1.05 : 1.25));
 
   const safeInsets = respectSafeArea
@@ -469,10 +468,9 @@ export const TitleCard: React.FC<TitleCardProps> = ({
 
   const innerLayer = backdropPreset ? (
     <>
-      <CompositeBackdrop
+      <VideoCompositeBackdrop
         preset={backdropPreset}
         quietCenter={backdropQuietCenter}
-        accentColor={accentColor}
         zIndex={STAGE_Z_LAYERS.backdrop}
       />
       <div

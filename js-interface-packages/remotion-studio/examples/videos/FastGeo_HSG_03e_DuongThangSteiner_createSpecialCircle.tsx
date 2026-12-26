@@ -9,7 +9,7 @@ import {
   VideoStageLayout,
 } from '@lib/video';
 import {SplitFrame} from '@lib/general';
-import {TitleCard} from '@lib/primitives';
+import {VideoTitleCard} from '@lib/primitives';
 import {
   GeoCircle,
   GeoLine,
@@ -118,7 +118,7 @@ const HsgSteinerLineScene: React.FC = () => {
 export const HsgSteinerLine: React.FC = () => (
   <VideoStageLayout>
     <Sequence from={0} durationInFrames={50}>
-      <TitleCard title="Đường thẳng Steiner" subtitle="Điểm đối xứng của P ∈ (ABC) qua 3 cạnh thẳng hàng và đi qua trực tâm H" fadeInFrames={15} outFrames={10} totalFrames={50} />
+      <VideoTitleCard title="Đường thẳng Steiner" subtitle="Điểm đối xứng của P ∈ (ABC) qua 3 cạnh thẳng hàng và đi qua trực tâm H" fadeInFrames={15} outFrames={10} totalFrames={50} />
     </Sequence>
     <Sequence from={50} durationInFrames={HSG_STEINER_LINE_DURATION_FRAMES - 50}>
       <HsgSteinerLineScene />

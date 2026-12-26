@@ -12,7 +12,7 @@ import {
   VideoStageLayout,
 } from '@lib/video';
 import {SplitFrame} from '@lib/general';
-import {TitleCard} from '@lib/primitives';
+import {VideoTitleCard} from '@lib/primitives';
 import {CalcAnimatedCurve, CalcCoordinatePlane} from '@lib/math';
 import {computeFourierSeries} from 'fastcalc';
 
@@ -100,7 +100,7 @@ const FourierFastCalcScene: React.FC = () => {
 export const FourierFastCalc: React.FC = () => (
   <VideoStageLayout>
     <Sequence from={0} durationInFrames={60}>
-      <TitleCard
+      <VideoTitleCard
         title="Chuỗi Fourier & Hiện tượng Gibbs"
         subtitle="computeFourierSeries trực tiếp trên CalcCoordinatePlane"
         fadeInFrames={16}

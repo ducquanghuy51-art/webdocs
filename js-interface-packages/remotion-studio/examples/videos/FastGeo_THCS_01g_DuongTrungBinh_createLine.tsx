@@ -9,7 +9,7 @@ import {
   VideoStageLayout,
 } from '@lib/video';
 import {SplitFrame} from '@lib/general';
-import {TitleCard} from '@lib/primitives';
+import {VideoTitleCard} from '@lib/primitives';
 import {
   GeoSegment,
   GeometryCanvas,
@@ -133,7 +133,7 @@ const ThcsMidsegmentScene: React.FC = () => {
 export const ThcsMidsegment: React.FC = () => (
   <VideoStageLayout>
     <Sequence from={0} durationInFrames={50}>
-      <TitleCard
+      <VideoTitleCard
         title="Tính chất đường trung bình"
         subtitle="Đường trung bình của tam giác và hình thang"
         fadeInFrames={15}

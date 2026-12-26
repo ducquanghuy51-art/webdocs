@@ -9,7 +9,7 @@ import {
   VideoStageLayout,
 } from '@lib/video';
 import {SplitFrame} from '@lib/general';
-import {TitleCard} from '@lib/primitives';
+import {VideoTitleCard} from '@lib/primitives';
 import {
   GeoAngle,
   GeoCircle,
@@ -153,7 +153,7 @@ const IMO2024GeometryScene: React.FC = () => {
 export const IMO2024Geometry: React.FC = () => (
   <VideoStageLayout>
     <Sequence from={0} durationInFrames={60}>
-      <TitleCard title="IMO 2024 · Hình học · Bài 4" subtitle="Hai tiếp tuyến với đường tròn nội tiếp và một hệ thức tổng góc" fadeInFrames={16} outFrames={10} totalFrames={60} />
+      <VideoTitleCard title="IMO 2024 · Hình học · Bài 4" subtitle="Hai tiếp tuyến với đường tròn nội tiếp và một hệ thức tổng góc" fadeInFrames={16} outFrames={10} totalFrames={60} />
     </Sequence>
     <Sequence from={60} durationInFrames={IMO2024_GEOMETRY_DURATION_FRAMES - 60}>
       <IMO2024GeometryScene />
