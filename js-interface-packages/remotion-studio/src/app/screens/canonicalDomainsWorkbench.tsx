@@ -70,12 +70,12 @@ export function renderCanonicalDomainsWorkbench(app: StudioApp) {
           query={domainQuery}
           onQueryChange={setDomainQuery}
           queryPlaceholder="Tìm hình"
-          rightExtra={
-            <button type="button" onClick={() => setShowNativeDomains(true)} className="ws-btn ws-btn-outline">
-              + Hình đặc thù ({nativeDomainItems.length})
-            </button>
-          }
         />
+      }
+      gridFooter={
+        <button type="button" onClick={() => setShowNativeDomains(true)} className="ws-btn ws-btn-outline self-start">
+          + Hình đặc thù ({nativeDomainItems.length})
+        </button>
       }
       onCopySnippet={() => {
         const snippet = buildVideoDomainSnippet(activeDomain);

@@ -182,6 +182,8 @@ export interface StudioComponentWorkbenchProps {
   /** Mã nhúng của mục đang mở; có thì hiện ba phần xem Preview, MDX, JSX. */
   readonly getSnippets?: (item: StudioWorkbenchItem) => StudioSnippets;
   /** Thanh điều khiển riêng của studio, đặt dưới sân khấu. */
+  /** Lối đi riêng của studio, đặt dưới lưới để dải lọc ba app giống nhau. */
+  readonly gridFooter?: ReactNode;
   readonly stageFooter?: ReactNode;
   readonly onCopySnippet?: (item: StudioWorkbenchItem) => void;
   readonly copied?: boolean;

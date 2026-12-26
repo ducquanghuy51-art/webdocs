@@ -1700,6 +1700,34 @@
   overflow: auto;
 }
 
+/* ── Khung đứng yên giữa ba studio (APP-1) ────────────────────────────── */
+
+/* Tên studio, khổ xem và nội dung sân khấu dài ngắn khác nhau không được đẩy phần còn lại của khung. */
+@media (min-width: 1025px) {
+  .ws-breadcrumb li:first-child {
+    width: 8.75rem;
+  }
+
+  .ws-viewport {
+    display: flex;
+    flex: none;
+    justify-content: flex-end;
+    width: 196px;
+  }
+
+  .ws-viewport .ws-seg-btn {
+    padding: 0 8px;
+  }
+
+  .ws-themes .ws-seg-btn {
+    padding: 0 7px 0 3px;
+  }
+
+  .ws-workbench-stage {
+    min-height: clamp(360px, 100vh - 300px, 720px);
+  }
+}
+
 /* ── Màn hẹp ──────────────────────────────────────────────────────────── */
 
 /* Tên theme nhường chỗ cho đường dẫn; ô màu vẫn mang tên cho trình đọc màn hình. */

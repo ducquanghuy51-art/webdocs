@@ -30,7 +30,7 @@ export const StudioOverview: FC<StudioOverviewProps> = ({ studio, counts, templa
     <div className="ws-overview" data-studio-overview={studio}>
       <div className="ws-page-head">
         <h1>
-          <span data-ws-varies="studio">{STUDIO_NAMES[studio].outputVi}</span> bài giảng, dựng từ mẫu có sẵn
+          Bài giảng từ mẫu có sẵn, xuất thành <span data-ws-varies="studio">{STUDIO_NAMES[studio].outputVi.toLowerCase()}</span>
         </h1>
         <p>Chọn một mẫu theo mạch bài học, thay nội dung của bạn, rồi xuất.</p>
       </div>
