@@ -64,7 +64,7 @@ function SystemArchitectureBody({ layers, specs = [], nodes = [], edges = [], te
                 padding: `${spacing[dense ? 8 : 16]}px ${spacing[16]}px`,
               }}
             >
-              <Marker size={textSizes.label}>{index + 1}</Marker>
+              <Marker>{index + 1}</Marker>
               <SlideRichMathText content={tier.title} lineHeight={1.35} style={{ fontSize: dense ? textSizes.label + 4 : textSizes.subtitle, fontWeight: 600 }} />
               <SlideRichMathText content={tier.detail ?? ''} lineHeight={1.4} style={{ fontSize: dense ? textSizes.label + 1 : textSizes.body - 2, color: colors.textSecondary }} />
               <span style={{ fontSize: textSizes.label, fontFamily: theme.fonts.mono, color: colors.textSecondary }}>{tier.metric}</span>

@@ -52,10 +52,10 @@ function WorkedExampleBody({ problem, answer, steps = [], givenLatex, strategy, 
               <li key={index}>
                 <TemplateStep order={index + 1}>
                   <div style={{ display: 'grid', gridTemplateColumns: 'max-content minmax(0, 1fr)', columnGap: spacing[12], alignItems: dense && step.latex && !step.detail ? 'center' : 'start' }}>
-                    <Marker size={textSizes.label}>{index + 1}</Marker>
+                    <Marker>{index + 1}</Marker>
                     <div style={{ fontWeight: step.emphasis ? 600 : 400, ...(dense && step.latex && !step.detail ? { display: 'grid', gridTemplateColumns: 'minmax(0, 2fr) minmax(0, 3fr)', alignItems: 'center', columnGap: spacing[12] } : {}) }}>
                       {step.title ? <SlideRichMathText content={step.title} lineHeight={1.4} style={{ fontSize: size, fontWeight: 600 }} /> : null}
-                      {step.detail ? <SlideRichMathText content={step.detail} lineHeight={1.4} style={{ fontSize: step.title ? textSizes.label : size }} /> : null}
+                      {step.detail ? <SlideRichMathText content={step.detail} lineHeight={1.4} style={{ fontSize: step.title ? textSizes.label + 2 : size }} /> : null}
                       {step.latex ? <FitMath latex={step.latex} fontSize={size} /> : null}
                     </div>
                   </div>
@@ -69,7 +69,7 @@ function WorkedExampleBody({ problem, answer, steps = [], givenLatex, strategy, 
         <div style={panelStyle(theme, true, dense)}>
           <BlockLabel accent>{headings?.answer ?? 'Đáp số'}</BlockLabel>
           <SlideRichMathText content={answer} lineHeight={1.55} style={{ marginTop: spacing[4], fontSize: dense ? textSizes.label + 4 : textSizes.subtitle }} />
-          {insight ? <SlideRichMathText content={insight} lineHeight={1.45} style={{ marginTop: spacing[8], fontSize: textSizes.label, color: colors.textSecondary }} /> : null}
+          {insight ? <SlideRichMathText content={insight} lineHeight={1.45} style={{ marginTop: spacing[8], fontSize: textSizes.label + 2, color: colors.textSecondary }} /> : null}
         </div>
       </TemplateStep>
       <FastCalcNote expression={fastCalcExpression} />

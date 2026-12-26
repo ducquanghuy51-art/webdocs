@@ -46,13 +46,13 @@ function CodeWalkthroughBody({ code, language, codeNotes, filename, complexityNo
               <li key={index}>
                 <TemplateStep order={index + 1}>
                   <div style={{ display: 'flex', alignItems: 'flex-start', gap: spacing[12] }}>
-                    <Marker size={textSizes.label}>{index + 1}</Marker>
+                    <Marker>{index + 1}</Marker>
                     <div style={{ minWidth: 0, flex: 1 }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', gap: spacing[12], alignItems: 'baseline' }}>
                         {note.title ? <SlideRichMathText content={note.title} lineHeight={1.35} style={{ fontSize: dense ? textSizes.label + 2 : textSizes.body - 2, fontWeight: 600 }} /> : <span />}
-                        <span style={{ flexShrink: 0, fontSize: textSizes.caption, fontFamily: theme.fonts.mono, color: colors.textSecondary }}>dòng {note.lines}</span>
+                        <span style={{ flexShrink: 0, fontSize: textSizes.label + 2, fontFamily: theme.fonts.mono, color: colors.textSecondary }}>dòng {note.lines}</span>
                       </div>
-                      {note.detail ? <SlideRichMathText content={note.detail} lineHeight={1.45} style={{ fontSize: dense ? textSizes.label : textSizes.label + 2, color: colors.textSecondary }} /> : null}
+                      {note.detail ? <SlideRichMathText content={note.detail} lineHeight={1.45} style={{ fontSize: textSizes.label + 2, color: colors.textSecondary }} /> : null}
                     </div>
                   </div>
                 </TemplateStep>

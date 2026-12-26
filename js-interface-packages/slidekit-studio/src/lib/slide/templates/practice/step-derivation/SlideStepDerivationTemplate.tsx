@@ -17,7 +17,7 @@ function StepDerivationBody({ problem, givenLatex, steps, conclusion, fastCalcEx
   const theme = useSlideTheme();
   const { colors, spacing, textSizes } = theme;
   const dense = steps.length > 2;
-  const size = dense ? textSizes.label + 1 : textSizes.body - 2;
+  const size = dense ? textSizes.label + 2 : textSizes.body - 2;
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: spacing[dense ? 8 : 12] }}>
@@ -38,10 +38,10 @@ function StepDerivationBody({ problem, givenLatex, steps, conclusion, fastCalcEx
             <li key={index} style={{ borderTop: `${theme.stroke.grid}px solid ${colors.border}`, padding: `${spacing[dense ? 4 : 8]}px 0` }}>
               <TemplateStep order={index + 1}>
                 <div style={{ display: 'grid', gridTemplateColumns: step.latex ? 'max-content minmax(0, 6fr) minmax(0, 7fr)' : 'max-content minmax(0, 1fr)', alignItems: 'center', columnGap: spacing[16] }}>
-                  <Marker size={textSizes.label}>{index + 1}</Marker>
+                  <Marker>{index + 1}</Marker>
                   <div style={{ fontWeight: step.emphasis ? 600 : 400 }}>
                     {step.title ? <SlideRichMathText content={step.title} lineHeight={1.35} style={{ fontSize: size, fontWeight: 600 }} /> : null}
-                    {step.detail ? <SlideRichMathText content={step.detail} lineHeight={1.4} style={{ fontSize: step.title ? textSizes.label : size, color: step.title ? colors.textSecondary : undefined }} /> : null}
+                    {step.detail ? <SlideRichMathText content={step.detail} lineHeight={1.4} style={{ fontSize: step.title ? textSizes.label + 2 : size, color: step.title ? colors.textSecondary : undefined }} /> : null}
                   </div>
                   {step.latex ? <FitMath latex={step.latex} fontSize={size} /> : null}
                 </div>
