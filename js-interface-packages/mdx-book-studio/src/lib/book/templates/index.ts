@@ -31,6 +31,11 @@ export {
 export {
   BookConceptDefinitionSection,
   bookConceptDefinitionProfile,
+  bookIntuitionAnalogyProfile,
+  bookKeyTakeawayQuoteProfile,
+  bookTheoremProofProfile,
+  bookTheoremCorollaryProfile,
+  bookPropertyAxiomsProfile,
   BookIntuitionAnalogySection,
   BookKeyTakeawayQuoteSection,
   BookTheoremProofSection,
@@ -42,7 +47,6 @@ export {
   type BookTheoremProofSectionProps,
   type BookTheoremCorollarySectionProps,
   type BookPropertyAxiomsSectionProps,
-  type BookPropertyAxiomItem,
 } from "./theory/index.ts";
 export {
   BookSplitComparisonSection,

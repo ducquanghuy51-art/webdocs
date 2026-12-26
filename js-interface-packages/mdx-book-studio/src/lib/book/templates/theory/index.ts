@@ -3,5 +3,10 @@ export { BookIntuitionAnalogySection, type BookIntuitionAnalogySectionProps } fr
 export { BookKeyTakeawayQuoteSection, type BookKeyTakeawayQuoteSectionProps } from "./book-key-takeaway-quote-section.tsx";
 export { BookTheoremProofSection, type BookTheoremProofSectionProps } from "./book-theorem-proof-section.tsx";
 export { BookTheoremCorollarySection, type BookTheoremCorollarySectionProps } from "./book-theorem-corollary-section.tsx";
-export { BookPropertyAxiomsSection, type BookPropertyAxiomsSectionProps, type BookPropertyAxiomItem } from "./book-property-axioms-section.tsx";
+export { BookPropertyAxiomsSection, type BookPropertyAxiomsSectionProps } from "./book-property-axioms-section.tsx";
 export { bookConceptDefinitionProfile } from "./book-concept-definition-profile.ts";
+export { bookIntuitionAnalogyProfile } from "./book-intuition-analogy-profile.ts";
+export { bookKeyTakeawayQuoteProfile } from "./book-key-takeaway-quote-profile.ts";
+export { bookTheoremProofProfile } from "./book-theorem-proof-profile.ts";
+export { bookTheoremCorollaryProfile } from "./book-theorem-corollary-profile.ts";
+export { bookPropertyAxiomsProfile } from "./book-property-axioms-profile.ts";

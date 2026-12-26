@@ -1,60 +1,30 @@
-import { CANONICAL_TEMPLATE_SAMPLES } from "@webdocs/domain-visuals/templates";
-import { BookRichMathText } from "../../../primitives/typography/index.ts";
-import { useBookTheme } from "../../themes/book-theme.tsx";
-import { BookTemplateFrame } from "../shared/book-template-frame.tsx";
-import type { BookSectionTemplateBaseProps } from "../shared/book-template-helpers.ts";
+import type { TemplateProps } from "@webdocs/domain-visuals/contracts";
 
-export interface BookKeyTakeawayQuoteSectionProps extends BookSectionTemplateBaseProps {
-  quote?: string;
-  author?: string;
-  source?: string;
-}
+import { BookQuoteBlock } from "../../../primitives/overlays/book-quote-block.tsx";
+import { BookText } from "../shared/book-template-text.tsx";
+import { BookTheoryStyles } from "./book-theory-parts.tsx";
+import { BookTemplateSection } from "../shared/book-template-section.tsx";
+import { bookKeyTakeawayQuoteProfile } from "./book-key-takeaway-quote-profile.ts";
 
-const SAMPLE = CANONICAL_TEMPLATE_SAMPLES["key-takeaway-quote"];
+export type BookKeyTakeawayQuoteSectionProps = TemplateProps<"book", "key-takeaway-quote">;
 
 export function BookKeyTakeawayQuoteSection(props: BookKeyTakeawayQuoteSectionProps) {
-  const theme = useBookTheme();
-  const { title, subtitle, eyebrow, highlights, caption, footer, style, children } = props;
   return (
-    <BookTemplateFrame
-      id="key-takeaway-quote"
-      anchorId={props.anchorId}
-      eyebrow={eyebrow ?? SAMPLE.defaultEyebrow}
-      title={title ?? SAMPLE.defaultTitle}
-      subtitle={subtitle}
-      highlights={highlights}
-      caption={caption}
-      footer={footer}
-      style={style}
-    >
-      <blockquote
-        style={{
-          margin: 0,
-          paddingLeft: 16,
-          borderLeft: `4px solid ${theme.accent}`,
-          fontStyle: "italic",
-          fontSize: 18,
-        }}
-      >
-        <BookRichMathText content={props.quote ?? SAMPLE.quote ?? ""} />
-      </blockquote>
-      {SAMPLE.formulaLatex ? (
-        <div
-          style={{
-            padding: "8px 14px",
-            borderRadius: 8,
-            backgroundColor: theme.accentSoft,
-            border: `1px solid ${theme.border}`,
-          }}
-        >
-          <BookRichMathText content={`$$${SAMPLE.formulaLatex}$$`} align="center" />
-        </div>
-      ) : null}
-      <div style={{ fontSize: 14, color: theme.textSecondary }}>
-        — <strong>{props.author ?? SAMPLE.author}</strong>
-        {props.source ? ` (${props.source})` : null}
-      </div>
-      {children}
-    </BookTemplateFrame>
+    <BookTemplateSection
+      profile={bookKeyTakeawayQuoteProfile}
+      props={props}
+      eyebrow="Ghi nhớ"
+      body={() => (
+        <>
+          <BookTheoryStyles />
+          <BookQuoteBlock
+            quote={<BookText text={props.quote} />}
+            author={props.author ? <BookText text={props.author} /> : undefined}
+            source={props.source ? <BookText text={props.source} /> : undefined}
+            style={{ fontSize: "1.15em", maxWidth: "none" }}
+          />
+        </>
+      )}
+    />
   );
 }
