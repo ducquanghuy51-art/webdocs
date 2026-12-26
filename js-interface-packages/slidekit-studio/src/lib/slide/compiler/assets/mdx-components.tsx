@@ -69,21 +69,25 @@ import {
   TimelineEvolutionKinetic,
 } from '../../templates/analysis/timeline-evolution';
 import {
+  SlideStepDerivationTemplate,
   StepDerivationBlueprint,
   StepDerivationEditorial,
   StepDerivationKinetic,
 } from '../../templates/practice/step-derivation';
 import {
+  SlideCodeWalkthroughTemplate,
   CodeWalkthroughBlueprint,
   CodeWalkthroughEditorial,
   CodeWalkthroughKinetic,
 } from '../../templates/practice/code-walkthrough';
 import {
+  SlideWorkedExampleTemplate,
   WorkedExampleBlueprint,
   WorkedExampleEditorial,
   WorkedExampleKinetic,
 } from '../../templates/practice/worked-example';
 import {
+  SlideSummaryChecklistTemplate,
   SummaryChecklistBlueprint,
   SummaryChecklistEditorial,
   SummaryChecklistKinetic,
@@ -105,6 +109,7 @@ import {
   ProcessFrameworkKinetic,
 } from '../../templates/analysis/process-framework';
 import {
+  SlideClosingQaTemplate,
   ClosingQaBlueprint,
   ClosingQaEditorial,
   ClosingQaKinetic,
@@ -158,6 +163,7 @@ import {
   AlgorithmTraceKinetic,
 } from '../../templates/stem/algorithm-trace';
 import {
+  SlideSystemArchitectureTemplate,
   SystemArchitectureBlueprint,
   SystemArchitectureEditorial,
   SystemArchitectureKinetic,
@@ -352,18 +358,22 @@ export const slideMdxComponents: MdxComponentMap = {
   TimelineEvolutionKinetic,
   TimelineEvolutionBlueprint,
 
+  SlideStepDerivationTemplate,
   StepDerivationEditorial,
   StepDerivationKinetic,
   StepDerivationBlueprint,
 
+  SlideCodeWalkthroughTemplate,
   CodeWalkthroughEditorial,
   CodeWalkthroughKinetic,
   CodeWalkthroughBlueprint,
 
+  SlideWorkedExampleTemplate,
   WorkedExampleEditorial,
   WorkedExampleKinetic,
   WorkedExampleBlueprint,
 
+  SlideSummaryChecklistTemplate,
   SummaryChecklistEditorial,
   SummaryChecklistKinetic,
   SummaryChecklistBlueprint,
@@ -381,6 +391,7 @@ export const slideMdxComponents: MdxComponentMap = {
   ProcessFrameworkKinetic,
   ProcessFrameworkBlueprint,
 
+  SlideClosingQaTemplate,
   ClosingQaEditorial,
   ClosingQaKinetic,
   ClosingQaBlueprint,
@@ -422,6 +433,7 @@ export const slideMdxComponents: MdxComponentMap = {
   AlgorithmTraceKinetic,
   AlgorithmTraceBlueprint,
 
+  SlideSystemArchitectureTemplate,
   SystemArchitectureEditorial,
   SystemArchitectureKinetic,
   SystemArchitectureBlueprint,
